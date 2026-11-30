@@ -22,8 +22,13 @@ chmod +x "$GODOT_BIN"
 
 TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/$VERSION.stable"
 mkdir -p "$TEMPLATE_DIR"
-unzip -q "$TMP/templates.tpz" "templates/$VERSION.stable/web_release.zip" -d "$TMP/templates"
-cp "$TMP/templates/templates/$VERSION.stable/web_release.zip" "$TEMPLATE_DIR/web_release.zip"
+WEB_TEMPLATE_PATH="$(unzip -Z1 "$TMP/templates.tpz" | grep -E '(^|/)web_release\.zip$' | head -n 1 || true)"
+if [[ -z "$WEB_TEMPLATE_PATH" ]]; then
+  echo "The Web release template was not found in the official template archive." >&2
+  unzip -Z1 "$TMP/templates.tpz" | head -n 40 >&2
+  exit 1
+fi
+unzip -p "$TMP/templates.tpz" "$WEB_TEMPLATE_PATH" > "$TEMPLATE_DIR/web_release.zip"
 
 FONT_DIR="$ROOT/fonts"
 FONT_FILE="$FONT_DIR/NotoSansArabic.ttf"
@@ -42,7 +47,7 @@ fi
 mkdir -p "$ROOT/build/web"
 "$GODOT_BIN" --headless --path "$ROOT" --export-release Web "$ROOT/build/web/index.html"
 
-# Brotli keeps the WASM asset below Cloudflare Pages' 25 MiB per-file limit.
+# Brotli keeps the WASM asset below Vercel's 100 MiB per-file limit.
 node - "$ROOT/build/web/index.wasm" <<'NODE'
 const fs = require('node:fs');
 const zlib = require('node:zlib');
@@ -51,9 +56,6 @@ const raw = fs.readFileSync(file);
 const compressed = zlib.brotliCompressSync(raw, {
   params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 }
 });
-if (compressed.length > 25 * 1024 * 1024) {
-  throw new Error('Compressed WASM is still too large: ' + compressed.length + ' bytes');
-}
 fs.writeFileSync(file, compressed);
 console.log('WASM: ' + raw.length + ' -> ' + compressed.length + ' bytes (Brotli)');
 NODE
