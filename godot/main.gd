@@ -528,7 +528,7 @@ func _open_tower_reward(cleared_floor: int) -> void:
         if not tower_owned.has(str(card["id"])):
             available.append(card)
     available.shuffle()
-    for i in range(mini(3, available.size())):
+    for i in range(available.size()):
         reward_choices.append(available[i].duplicate(true))
     if reward_choices.is_empty():
         _advance_tower_floor(cleared_floor, "اكتملت مجموعة بطاقات امتياز البرج.")
@@ -1033,12 +1033,19 @@ func _continue_match() -> void:
     if tower_mode:
         if tower_battle_won:
             pending_cleared_floor = tower_floor
-            tower_points += 2
-            _save_progress()
-            if SKY_MILESTONES.has(pending_cleared_floor):
-                _open_tower_reward(pending_cleared_floor)
-                return
-            _advance_tower_floor(pending_cleared_floor, "")
+            if pending_cleared_floor < 50:
+                tower_points += 2
+                _save_progress()
+                if SKY_MILESTONES.has(pending_cleared_floor):
+                    _open_tower_reward(pending_cleared_floor)
+                    return
+                _advance_tower_floor(pending_cleared_floor, "")
+            else:
+                tower_completed = true
+                _save_progress()
+                _start_tower_battle()
+                status_label.text = "وصلت إلى قمة برج السماء! اكتملت الطوابق الخمسون. يمكنك إعادة تحدي القمة."
+                _refresh()
         else:
             _start_tower_battle()
             status_label.text = "لم تجتز الطابق %d. يمكنك المحاولة مرة أخرى." % tower_floor
