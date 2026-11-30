@@ -49,23 +49,7 @@ fi
 mkdir -p "$ROOT/build/web"
 "$GODOT_BIN" --headless --path "$ROOT" --export-release Web "$ROOT/build/web/index.html"
 
-# Brotli compresses the WASM asset for faster mobile delivery.
-node - "$ROOT/build/web/index.wasm" <<'NODE'
-const fs = require('node:fs');
-const zlib = require('node:zlib');
-const file = process.argv[2];
-const raw = fs.readFileSync(file);
-const compressed = zlib.brotliCompressSync(raw, {
-  params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 }
-});
-fs.writeFileSync(file, compressed);
-console.log('WASM: ' + raw.length + ' -> ' + compressed.length + ' bytes (Brotli)');
-NODE
-
-cat > "$ROOT/build/web/_headers" <<'HEADERS'
-/index.wasm
-  Content-Type: application/wasm
-  Content-Encoding: br
-HEADERS
+# Keep the WASM file uncompressed on disk. Vercel applies transport compression
+# automatically; storing Brotli bytes without a matching response header breaks Godot.
 
 find "$ROOT/build/web" -type f -printf '%f %s bytes\n' | sort
