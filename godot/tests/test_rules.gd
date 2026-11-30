@@ -177,6 +177,20 @@ func _run_tests() -> void:
     game._add_xp(50)
     assert(game.profile_level == 2 and game.profile_xp == 0, "XP threshold should increase player level")
 
-    print("RULE_TESTS_OK: legacy combat, tower rewards, 200 AI, deck builder, collection, profile and XP")
+    game.tower_mode = false
+    game.bot_mode = false
+    game.battle_over = true
+    game.match_number = 1
+    game.player_wins = 1
+    game.enemy_wins = 0
+    game._continue_match()
+    assert(game.match_number == 2 and not game.battle_over, "winning the first battle should continue the same best-of-three match")
+    assert(game.player_team.size() == 5 and game.enemy_team.size() == 5, "the next match battle should deal a fresh 5v5")
+    game.battle_over = true
+    game.player_wins = 2
+    game.enemy_wins = 0
+    game._continue_match()
+    assert(game.match_number == 1 and game.player_wins == 0 and game.enemy_wins == 0, "two battle wins should finish the series and start a clean new match")
+    print("RULE_TESTS_OK: legacy combat, best-of-three series, tower rewards, 200 AI, deck builder, collection, profile and XP")
     game.queue_free()
     quit(0)
