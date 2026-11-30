@@ -49,8 +49,17 @@ func _run_tests() -> void:
     assert(game.round_number == 2, "enemy turn should advance round")
     assert(game.energy == 4, "end of enemy turn should restore 2 energy")
 
-    print("RULE_TESTS_OK: 30-card pool, 5v5 unique draw, duel resolution, enemy-first turn, energy regeneration")
+    game.player_team[0]["id"] = "c12"
+    game.player_team[0]["atk"] = 100
+    game.player_team[0]["hp"] = 999
+    game.enemy_team[0]["id"] = "unknown-test-card"
+    game.enemy_team[0]["hp"] = 1
+    game.enemy_team[0]["max"] = 1
+    game._open_duel(0, 0, "player")
+    game._auto_resolve_duel()
+    assert(not game.duel_active, "instant simulation should close the duel")
+    assert(game.enemy_team[0]["hp"] <= 0, "instant simulation should resolve the winning attack")
+
+    print("RULE_TESTS_OK: 30-card pool, 5v5 unique draw, live duel, instant resolution, enemy-first turn, energy regeneration")
     game.queue_free()
     quit(0)
-
-[executed on device: GATE-PC (c43bd859-e0b5-4ab1-97c3-26370e7a2c2c)]
