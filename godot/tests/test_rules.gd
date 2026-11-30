@@ -23,6 +23,8 @@ func _run_tests() -> void:
     game.profile_plays = 0
     game.profile_kills = 0
 
+    assert(game.home_panel.visible, 'main menu should open on launch')
+    game._close_home_menu()
     assert(game.player_team.size() == 5, "player team must contain 5 cards")
     assert(game.enemy_team.size() == 5, "enemy team must contain 5 cards")
     assert(game.energy == 3, "initial energy must be 3")
