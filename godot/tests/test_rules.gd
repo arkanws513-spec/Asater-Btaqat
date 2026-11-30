@@ -100,7 +100,7 @@ func _run_tests() -> void:
     assert(game._stats(game._card_by_id("t02"))["def"] == 34, "prestige card defense must match original tower stats")
     game.pending_cleared_floor = 5
     game._open_tower_reward(5)
-    assert(game.reward_panel.visible and game.reward_choices.size() == 3, "milestone floor should offer three reward choices")
+    assert(game.reward_panel.visible and game.reward_choices.size() == 14, "milestone floor should offer every unowned tower card")
     var reward_ids: Array[String] = []
     for reward in game.reward_choices:
         assert(not game.tower_owned.has(str(reward.id)), "reward options must be unowned tower cards")
@@ -110,6 +110,13 @@ func _run_tests() -> void:
     game.free_stats["atk"] = 2
     assert(game._stats(game._card_by_id("t02"))["atk_bonus"] == 2, "free stat upgrades should affect card attack")
     game.free_stats["atk"] = 0
+    game.tower_mode = true
+    game.tower_floor = 50
+    game.tower_battle_won = true
+    game.battle_over = true
+    game.tower_points = 0
+    game._continue_match()
+    assert(game.tower_completed and game.tower_points == 0, "final tower floor should complete without an extra floor reward")
     game._start_tower()
     assert(not game.tower_mode, "tower button should return to normal match mode")
 
