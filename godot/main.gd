@@ -4,6 +4,48 @@ extends Control
 # Source of truth reviewed: index.html cardPool + duel.js + modes.js.
 const MAX_ENERGY := 5
 const START_ENERGY := 3
+const SKY_MILESTONES: Array[int] = [5, 10, 15, 20, 30, 40, 50]
+const PROGRESS_PATH := "user://asater_progress.cfg"
+
+const TOWER_CARDS: Array[Dictionary] = [
+    {"id":"t01","name":"نصل الفجر","icon":"🗡️","role":"هجوم","desc":"هجوم شديد وسرعة عالية.","atk":10,"hp":25,"max":25},
+    {"id":"t02","name":"درع العرش","icon":"👑","role":"دفاع","desc":"دفاع وصد مرتفعان.","atk":4,"hp":42,"max":42},
+    {"id":"t03","name":"طيف القمر","icon":"🌘","role":"مراوغة","desc":"مراوغ بشكل استثنائي.","atk":7,"hp":22,"max":22},
+    {"id":"t04","name":"سهم العاصفة","icon":"🏹","role":"هجوم","desc":"يضرب بقوة مع دقة عالية.","atk":9,"hp":24,"max":24},
+    {"id":"t05","name":"حارس السماء","icon":"🛡️","role":"دفاع","desc":"يتحمل الضربات الثقيلة.","atk":3,"hp":45,"max":45},
+    {"id":"t06","name":"روح السراب","icon":"🦋","role":"مراوغة","desc":"يصعب إصابته.","atk":6,"hp":23,"max":23},
+    {"id":"t07","name":"ملك البرق","icon":"⚡","role":"هجوم","desc":"ضربة انفجارية.","atk":11,"hp":20,"max":20},
+    {"id":"t08","name":"حصن النجوم","icon":"🏰","role":"دفاع","desc":"أعلى دفاع في بطاقات البرج.","atk":2,"hp":48,"max":48},
+    {"id":"t09","name":"عين الليل","icon":"🌌","role":"دقة","desc":"توازن بين الهجوم والمراوغة.","atk":8,"hp":27,"max":27},
+    {"id":"t10","name":"فارس الشهاب","icon":"☄️","role":"هجوم","desc":"هجوم قوي جدًا.","atk":12,"hp":19,"max":19},
+    {"id":"t11","name":"حارس البوابة العليا","icon":"🚧","role":"دفاع","desc":"صد مرتفع للغاية.","atk":3,"hp":46,"max":46},
+    {"id":"t12","name":"راقص الريح","icon":"🌬️","role":"مراوغة","desc":"مراوغة أسطورية.","atk":7,"hp":21,"max":21},
+    {"id":"t13","name":"قاهر العمالقة","icon":"🐉","role":"هجوم","desc":"هجوم هائل مقابل دفاع أقل.","atk":13,"hp":18,"max":18},
+    {"id":"t14","name":"حارس الأفق","icon":"🌠","role":"دفاع","desc":"توازن دفاعي نادر.","atk":5,"hp":40,"max":40},
+    {"id":"t15","name":"إمبراطور البرج","icon":"🔱","role":"أسطوري","desc":"بطاقة نادرة من الطابق الأخير.","atk":14,"hp":30,"max":30}
+]
+const TOWER_STATS := {
+    "t01":{"rank":"امتياز البرج","def":8,"block":18,"dodge":24,"special":"نصل الفجر"},
+    "t02":{"rank":"امتياز البرج","def":34,"block":72,"dodge":2,"special":"درع العرش"},
+    "t03":{"rank":"امتياز البرج","def":8,"block":10,"dodge":72,"special":"طيف القمر"},
+    "t04":{"rank":"امتياز البرج","def":10,"block":12,"dodge":30,"special":"سهم العاصفة"},
+    "t05":{"rank":"امتياز البرج","def":38,"block":66,"dodge":3,"special":"حارس السماء"},
+    "t06":{"rank":"امتياز البرج","def":7,"block":9,"dodge":78,"special":"روح السراب"},
+    "t07":{"rank":"امتياز البرج","def":3,"block":5,"dodge":18,"special":"ملك البرق"},
+    "t08":{"rank":"امتياز البرج","def":42,"block":80,"dodge":1,"special":"حصن النجوم"},
+    "t09":{"rank":"امتياز البرج","def":12,"block":18,"dodge":36,"special":"عين الليل"},
+    "t10":{"rank":"امتياز البرج","def":2,"block":4,"dodge":20,"special":"فارس الشهاب"},
+    "t11":{"rank":"امتياز البرج","def":40,"block":76,"dodge":2,"special":"حارس البوابة العليا"},
+    "t12":{"rank":"امتياز البرج","def":8,"block":8,"dodge":82,"special":"راقص الريح"},
+    "t13":{"rank":"امتياز البرج","def":1,"block":3,"dodge":14,"special":"قاهر العمالقة"},
+    "t14":{"rank":"امتياز البرج","def":30,"block":52,"dodge":10,"special":"حارس الأفق"},
+    "t15":{"rank":"امتياز البرج","def":20,"block":28,"dodge":26,"special":"إمبراطور البرج"}
+}
+
+const BOT_FIRST_NAMES: Array[String] = ["رعد","ليث","سيف","آسر","يزن","فارس","قيس","شاهين","نادر","مالك","جاسر","برق","آدم","كاسر","سادن","هاشم","نور","عاصف","تميم","زيد"]
+const BOT_EPITHETS: Array[String] = ["الأسطوري","حارس الظلال","قاهر التنانين","سيد البرق","فارس الفجر","عين الصقر","ملك الرماد","سيف القمر","حامي العرش","صائد النجوم"]
+const BOT_STYLE_IDS: Array[String] = ["aggressive","tactical","defensive","balanced","chaotic"]
+const BOT_STYLE_NAMES: Array[String] = ["هجومي","تكتيكي","دفاعي","متوازن","مفاجآت"]
 
 const CARD_POOL: Array[Dictionary] = [
     {"id":"c01","name":"حارس الفجر","icon":"🌅","hp":28,"max":28,"atk":6,"cost":1,"role":"دفاع","desc":"يقلل أول ضرر يتلقاه كل دور."},
@@ -79,6 +121,16 @@ var round_number := 1
 var match_number := 1
 var player_wins := 0
 var enemy_wins := 0
+var tower_mode := false
+var tower_floor := 1
+var tower_points := 0
+var tower_owned: Array[String] = []
+var free_stats := {"atk":0,"def":0,"block":0,"dodge":0}
+var tower_battle_won := false
+var tower_completed := false
+var bot_mode := false
+var active_bot: Dictionary = {}
+var virtual_players: Array[Dictionary] = []
 var selected_player := -1
 var battle_over := false
 var duel_active := false
@@ -110,12 +162,236 @@ var player_count_label: Label
 var enemy_count_label: Label
 var end_turn_button: Button
 var next_battle_button: Button
+var tower_button: Button
+var stat_choice: OptionButton
+var spend_point_button: Button
+var bot_choice: OptionButton
+var challenge_bot_button: Button
 
 func _ready() -> void:
     rng.randomize()
     layout_direction = Control.LAYOUT_DIRECTION_RTL
+    _load_progress()
+    virtual_players = _build_virtual_players()
     _build_interface()
     _new_match()
+
+func _build_virtual_players() -> Array[Dictionary]:
+    var bots: Array[Dictionary] = []
+    for i in range(200):
+        var style_index := i % BOT_STYLE_IDS.size()
+        var deck_ids: Array[String] = []
+        for j in range(5):
+            deck_ids.append(str(CARD_POOL[(i * 7 + j * 11) % CARD_POOL.size()]["id"]))
+        var level := 1 + ((i * 13 + int(floor(float(i) / 7.0)) * 3) % 50)
+        bots.append({
+            "id":"ai-%03d" % (i + 1),
+            "number":i + 1,
+            "name":BOT_FIRST_NAMES[int(floor(float(i) / 10.0))] + " " + BOT_EPITHETS[i % BOT_EPITHETS.size()],
+            "level":level,
+            "rating":650 + ((i * 97) % 1850),
+            "style":BOT_STYLE_IDS[style_index],
+            "style_name":BOT_STYLE_NAMES[style_index],
+            "wins":int(floor(float(level) * 1.7 + float(i % 9))),
+            "deck_ids":deck_ids
+        })
+    return bots
+
+func _challenge_virtual_bot() -> void:
+    if bot_choice.selected < 0 or bot_choice.selected >= virtual_players.size():
+        return
+    active_bot = virtual_players[bot_choice.selected].duplicate(true)
+    bot_mode = true
+    tower_mode = false
+    match_number = 1
+    player_wins = 0
+    enemy_wins = 0
+    _start_bot_battle()
+
+func _start_bot_battle() -> void:
+    duel_timer.stop()
+    duel_active = false
+    duel_panel.visible = false
+    var player_pool: Array[Dictionary] = CARD_POOL.duplicate(true)
+    for id in tower_owned:
+        var owned_card := _card_by_id(id)
+        if not owned_card.is_empty():
+            player_pool.append(owned_card)
+    player_pool.shuffle()
+    player_team.clear()
+    enemy_team.clear()
+    var level := int(active_bot.get("level", 1))
+    var hp_boost := 1.0 + minf(0.2, float(level - 1) * 0.004)
+    var attack_boost := int(floor(float(level - 1) / 15.0))
+    var bot_deck: Array = active_bot.get("deck_ids", [])
+    for i in range(5):
+        player_team.append(_fresh_card(player_pool[i]))
+        var base := _card_by_id(str(bot_deck[i]))
+        if base.is_empty():
+            base = CARD_POOL[0].duplicate(true)
+        var foe := _fresh_card(base)
+        foe["max"] = int(round(float(foe["max"]) * hp_boost))
+        foe["hp"] = foe["max"]
+        foe["atk"] = int(foe["atk"]) + attack_boost
+        enemy_team.append(foe)
+    energy = START_ENERGY
+    round_number = 1
+    selected_player = -1
+    battle_over = false
+    _refresh()
+    status_label.text = "بدأت مواجهة %s — المستوى %d · التقييم %d · الأسلوب %s." % [active_bot["name"], level, active_bot["rating"], active_bot["style_name"]]
+
+func _choose_virtual_bot_action() -> Array[int]:
+    var style := str(active_bot.get("style", "balanced"))
+    var enemy_index := -1
+    var target_index := -1
+    var enemy_best := -1.0e20
+    var target_best := 1.0e20
+    for i in range(enemy_team.size()):
+        var unit: Dictionary = enemy_team[i]
+        if int(unit["hp"]) <= 0:
+            continue
+        var score: float = 0.0
+        match style:
+            "aggressive":
+                score = float(unit["atk"]) * 2.0 + float(unit["hp"]) * 0.08
+            "defensive":
+                score = float(unit["hp"]) * 0.35 + float(unit["atk"])
+            "tactical":
+                score = float(unit["atk"]) * 1.4 - float(unit["hp"]) * 0.08
+            "chaotic":
+                score = rng.randf() * 20.0 + float(unit["atk"])
+            _:
+                score = float(unit["atk"]) + float(unit["hp"]) * 0.12
+        if score > enemy_best:
+            enemy_best = score
+            enemy_index = i
+    for i in range(player_team.size()):
+        var unit: Dictionary = player_team[i]
+        if int(unit["hp"]) <= 0:
+            continue
+        var score: float = 0.0
+        match style:
+            "aggressive":
+                score = float(unit["hp"]) * 0.8 + float(unit["atk"]) * 0.25
+            "tactical":
+                score = float(unit["hp"]) * 0.65 + float(unit["atk"]) * 0.7
+            "defensive":
+                score = float(unit["hp"]) * 0.4 + float(unit["atk"]) * 0.3
+            "chaotic":
+                score = rng.randf() * 30.0 + float(unit["hp"])
+            _:
+                score = float(unit["hp"]) * 0.55 + float(unit["atk"]) * 0.45
+        if score < target_best:
+            target_best = score
+            target_index = i
+    return [enemy_index, target_index]
+
+func _load_progress() -> void:
+    var cfg := ConfigFile.new()
+    if cfg.load(PROGRESS_PATH) != OK:
+        return
+    tower_floor = clampi(int(cfg.get_value("tower", "floor", 1)), 1, 50)
+    tower_points = maxi(0, int(cfg.get_value("tower", "points", 0)))
+    tower_completed = bool(cfg.get_value("tower", "completed", false))
+    var saved_owned: Variant = cfg.get_value("tower", "owned", [])
+    tower_owned.clear()
+    if saved_owned is Array:
+        for id in saved_owned:
+            if TOWER_STATS.has(str(id)) and not tower_owned.has(str(id)):
+                tower_owned.append(str(id))
+    var saved_stats: Variant = cfg.get_value("tower", "free_stats", {})
+    if saved_stats is Dictionary:
+        for key in ["atk", "def", "block", "dodge"]:
+            free_stats[key] = maxi(0, int(saved_stats.get(key, 0)))
+
+func _save_progress() -> void:
+    var cfg := ConfigFile.new()
+    cfg.set_value("tower", "floor", tower_floor)
+    cfg.set_value("tower", "points", tower_points)
+    cfg.set_value("tower", "completed", tower_completed)
+    cfg.set_value("tower", "owned", tower_owned)
+    cfg.set_value("tower", "free_stats", free_stats)
+    var result := cfg.save(PROGRESS_PATH)
+    if result != OK:
+        push_warning("Could not save tower progress: %s" % result)
+
+func _card_by_id(card_id: String) -> Dictionary:
+    for card in TOWER_CARDS:
+        if str(card["id"]) == card_id:
+            return card.duplicate(true)
+    for card in CARD_POOL:
+        if str(card["id"]) == card_id:
+            return card.duplicate(true)
+    return {}
+
+func _start_tower() -> void:
+    if tower_mode:
+        _new_match()
+        status_label.text = "عدت إلى نمط المباراة العادي."
+        _refresh()
+        return
+    tower_mode = true
+    bot_mode = false
+    active_bot.clear()
+    tower_battle_won = false
+    _start_tower_battle()
+
+func _start_tower_battle() -> void:
+    duel_timer.stop()
+    duel_active = false
+    duel_panel.visible = false
+    var player_pool: Array[Dictionary] = CARD_POOL.duplicate(true)
+    for id in tower_owned:
+        var owned_card := _card_by_id(id)
+        if not owned_card.is_empty():
+            player_pool.append(owned_card)
+    player_pool.shuffle()
+    var enemy_pool: Array[Dictionary] = CARD_POOL.duplicate(true)
+    enemy_pool.shuffle()
+    player_team.clear()
+    enemy_team.clear()
+    for i in range(5):
+        player_team.append(_fresh_card(player_pool[i]))
+        var foe := _fresh_card(enemy_pool[i])
+        foe["max"] = int(round(float(foe["max"]) * (1.0 + float(tower_floor) * 0.035)))
+        foe["hp"] = foe["max"]
+        foe["atk"] = int(foe["atk"]) + int(floor(float(tower_floor) * 0.18))
+        foe["_tower_bonus"] = tower_floor
+        enemy_team.append(foe)
+    energy = START_ENERGY
+    round_number = 1
+    selected_player = -1
+    battle_over = false
+    tower_battle_won = false
+    _refresh()
+    status_label.text = "برج السماء — الطابق %d من 50. كل انتصار يمنحك نقطتي تطوير." % tower_floor
+
+func _grant_tower_reward(cleared_floor: int) -> String:
+    var available: Array[Dictionary] = []
+    for card in TOWER_CARDS:
+        if not tower_owned.has(str(card["id"])):
+            available.append(card)
+    if available.is_empty():
+        return "اكتملت مجموعة بطاقات امتياز البرج."
+    available.shuffle()
+    var reward: Dictionary = available[0]
+    tower_owned.append(str(reward["id"]))
+    _save_progress()
+    return "مكافأة الطابق %d: بطاقة %s %s." % [cleared_floor, reward["icon"], reward["name"]]
+
+func _spend_tower_point() -> void:
+    if tower_points <= 0:
+        status_label.text = "لا توجد نقاط تطوير حرة. اكسب نقطتين بعد اجتياز طابق."
+        return
+    var keys := ["atk", "def", "block", "dodge"]
+    var key: String = keys[clampi(stat_choice.selected, 0, 3)]
+    free_stats[key] = int(free_stats[key]) + 1
+    tower_points -= 1
+    _save_progress()
+    var names := {"atk":"الهجوم", "def":"الدفاع", "block":"الصد", "dodge":"المراوغة"}
+    status_label.text = "تم تطوير %s نقطة واحدة. المتبقي: %d." % [names[key], tower_points]
+    _refresh()
 
 func _build_interface() -> void:
     var bg := ColorRect.new()
@@ -202,6 +478,44 @@ func _build_interface() -> void:
     next_battle_button.pressed.connect(_continue_match)
     controls.add_child(next_battle_button)
 
+    var tower_controls := HBoxContainer.new()
+    tower_controls.add_theme_constant_override("separation", 6)
+    root.add_child(tower_controls)
+    tower_button = Button.new()
+    tower_button.text = "🏯 برج السماء"
+    tower_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    tower_button.custom_minimum_size.y = 42
+    tower_button.pressed.connect(_start_tower)
+    tower_controls.add_child(tower_button)
+    stat_choice = OptionButton.new()
+    stat_choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    stat_choice.custom_minimum_size.y = 42
+    stat_choice.add_item("+ هجوم")
+    stat_choice.add_item("+ دفاع")
+    stat_choice.add_item("+ صد")
+    stat_choice.add_item("+ مراوغة")
+    tower_controls.add_child(stat_choice)
+    spend_point_button = Button.new()
+    spend_point_button.text = "تطوير نقطة"
+    spend_point_button.custom_minimum_size.y = 42
+    spend_point_button.pressed.connect(_spend_tower_point)
+    tower_controls.add_child(spend_point_button)
+
+    var bot_controls := HBoxContainer.new()
+    bot_controls.add_theme_constant_override("separation", 6)
+    root.add_child(bot_controls)
+    bot_choice = OptionButton.new()
+    bot_choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    bot_choice.custom_minimum_size.y = 42
+    for bot in virtual_players:
+        bot_choice.add_item("%03d · %s · %s · م%d" % [bot["number"], bot["name"], bot["style_name"], bot["level"]])
+    bot_controls.add_child(bot_choice)
+    challenge_bot_button = Button.new()
+    challenge_bot_button.text = "🤖 تحدَّ"
+    challenge_bot_button.custom_minimum_size.y = 42
+    challenge_bot_button.pressed.connect(_challenge_virtual_bot)
+    bot_controls.add_child(challenge_bot_button)
+
     duel_timer = Timer.new()
     duel_timer.wait_time = 0.9
     duel_timer.one_shot = true
@@ -265,6 +579,10 @@ func _fresh_card(source: Dictionary) -> Dictionary:
     return card
 
 func _new_match() -> void:
+    tower_mode = false
+    bot_mode = false
+    active_bot.clear()
+    tower_battle_won = false
     duel_timer.stop()
     duel_active = false
     duel_panel.visible = false
@@ -277,11 +595,34 @@ func _new_match() -> void:
 func _continue_match() -> void:
     if not battle_over:
         return
+    if tower_mode:
+        var result_message := ""
+        if tower_battle_won:
+            var cleared_floor := tower_floor
+            tower_points += 2
+            if SKY_MILESTONES.has(cleared_floor):
+                result_message = _grant_tower_reward(cleared_floor)
+            if tower_floor < 50:
+                tower_floor += 1
+                result_message = "🏯 اجتزت الطابق %d! الطابق التالي %d — حصلت على نقطتي تطوير. %s" % [cleared_floor, tower_floor, result_message]
+            else:
+                tower_completed = true
+                result_message = "👑 أكملت برج السماء ذي الطوابق الخمسين! %s" % result_message
+            _save_progress()
+        else:
+            result_message = "لم تجتز الطابق %d. يمكنك المحاولة مرة أخرى." % tower_floor
+        _start_tower_battle()
+        status_label.text = result_message
+        _refresh()
+        return
     if player_wins >= 2 or enemy_wins >= 2 or match_number >= 3:
         _new_match()
     else:
         match_number += 1
-        _new_battle()
+        if bot_mode:
+            _start_bot_battle()
+        else:
+            _new_battle()
 
 func _new_battle() -> void:
     var deck := CARD_POOL.duplicate(true)
@@ -312,7 +653,8 @@ func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool)
         var card: Dictionary = team[i]
         var button := Button.new()
         var percent := int(round(float(card["hp"]) / float(card["max"]) * 100.0))
-        button.text = "%s\n%s\n%d/%d ♥\n⚡%d" % [card["icon"], card["name"], card["hp"], card["max"], card["cost"]]
+        var cost_text := str(card.get("cost", "—"))
+        button.text = "%s\n%s\n%d/%d ♥\n⚡%s" % [card["icon"], card["name"], card["hp"], card["max"], cost_text]
         button.custom_minimum_size = Vector2(0, 92)
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         button.add_theme_font_size_override("font_size", 11)
@@ -332,8 +674,15 @@ func _refresh() -> void:
         return
     _render_team(enemy_board, enemy_team, true)
     _render_team(player_board, player_team, false)
-    round_label.text = "المعركة %d من 3  ·  الدور %d  ·  النتيجة %d - %d" % [match_number, round_number, player_wins, enemy_wins]
+    if tower_mode:
+        round_label.text = "برج السماء · الطابق %d / 50 · الجولة %d · نقاط التطوير %d" % [tower_floor, round_number, tower_points]
+    elif bot_mode:
+        round_label.text = "مواجهة %s · المستوى %d · المعركة %d من 3 · النتيجة %d - %d" % [active_bot.get("name", "خصم افتراضي"), int(active_bot.get("level", 1)), match_number, player_wins, enemy_wins]
+    else:
+        round_label.text = "المعركة %d من 3  ·  الدور %d  ·  النتيجة %d - %d" % [match_number, round_number, player_wins, enemy_wins]
     end_turn_button.disabled = battle_over or duel_active
+    next_battle_button.text = "الطابق التالي" if tower_mode and tower_battle_won else ("إعادة المحاولة" if tower_mode else ("المعركة التالية" if battle_over and match_number < 3 else "مباراة جديدة"))
+    tower_button.text = "↩️ الوضع العادي" if tower_mode else "🏯 برج السماء · الطابق %d" % tower_floor
     energy_label.text = "⚡ طاقة الهجوم: %d / %d" % [energy, MAX_ENERGY]
     enemy_count_label.text = "%d بطاقات باقية" % _alive(enemy_team).size()
     player_count_label.text = "%d بطاقات باقية" % _alive(player_team).size()
@@ -354,21 +703,18 @@ func _select_target(index: int) -> void:
     var target: Dictionary = enemy_team[index]
     if int(target["hp"]) <= 0:
         return
-    if energy < int(attacker["cost"]):
-        status_label.text = "هذه البطاقة تحتاج طاقة أكثر."
-        return
     _open_duel(selected_player, index, "player")
 
 func _stats(card: Dictionary) -> Dictionary:
-    var base: Dictionary = DUEL_STATS.get(str(card["id"]), {"def":8,"block":10,"dodge":10,"rank":"عادي","special":"مهارة خاصة"})
+    var base: Dictionary = TOWER_STATS.get(str(card["id"]), DUEL_STATS.get(str(card["id"]), {"def":8,"block":10,"dodge":10,"rank":"عادي","special":"مهارة خاصة"}))
     var bonus := int(card.get("_tower_bonus", 0))
     return {
-        "def": int(base["def"]) + int(floor(bonus * 0.35)),
-        "block": min(95, int(base["block"])),
-        "dodge": min(90, int(base["dodge"])),
+        "def": int(base["def"]) + int(floor(bonus * 0.35)) + int(free_stats["def"]),
+        "block": mini(95, int(base["block"]) + int(free_stats["block"])),
+        "dodge": mini(90, int(base["dodge"]) + int(free_stats["dodge"])),
         "rank": str(base["rank"]),
         "special": str(base["special"]),
-        "atk_bonus": int(floor(bonus * 0.08))
+        "atk_bonus": int(floor(bonus * 0.08)) + int(free_stats["atk"])
     }
 
 func _open_duel(player_index: int, enemy_index: int, starter: String) -> void:
@@ -417,8 +763,9 @@ func _duel_attack() -> void:
     var attacker_side := "player" if player_turn else "enemy"
 
     if player_turn:
-        if energy >= int(attacker["cost"]):
-            energy -= int(attacker["cost"])
+        var attack_cost := int(attacker.get("cost", MAX_ENERGY + 1))
+        if energy >= attack_cost:
+            energy -= attack_cost
         else:
             damage = max(1, damage - 2)
         if str(attacker["id"]) == "c12":
@@ -545,8 +892,9 @@ func _auto_resolve_duel() -> void:
         var target_stats := _stats(target)
         var damage := int(attacker["atk"]) + int(attack_stats["atk_bonus"])
         if player_turn:
-            if sim_energy >= int(attacker["cost"]):
-                sim_energy -= int(attacker["cost"])
+            var attack_cost := int(attacker.get("cost", MAX_ENERGY + 1))
+            if sim_energy >= attack_cost:
+                sim_energy -= attack_cost
             else:
                 damage = maxi(1, damage - 2)
             if str(attacker["id"]) == "c12":
@@ -555,10 +903,10 @@ func _auto_resolve_duel() -> void:
                 damage += 8
             if str(attacker["id"]) == "c19" and int(sim_p["hp"]) < int(sim_p["max"]) * 0.55:
                 damage += 4
-            if str(attacker["id"]) == "c23" and int(sim_e["hp"]) <= int(sim_p["hp"]):
+            if str(attacker["id"]) == "c23" and int(sim_e["hp"]) <= _lowest_hp(_alive(enemy_team)):
                 damage += 3
             if str(attacker["id"]) == "c30":
-                damage += 8
+                damage += maxi(0, 5 - _alive(player_team).size()) * 2
         else:
             damage = maxi(0, damage - int(attacker.get("atk_debuff", 0)))
 
@@ -650,12 +998,20 @@ func _end_player_turn() -> void:
     if battle_over or duel_active:
         return
     var foes := _alive(enemy_team)
+
     var allies := _alive(player_team)
     if foes.is_empty() or allies.is_empty():
         _check_battle_result()
         return
-    var enemy_index := _random_alive_index(enemy_team)
-    var player_index := _random_alive_index(player_team)
+    var enemy_index := -1
+    var player_index := -1
+    if bot_mode:
+        var choice := _choose_virtual_bot_action()
+        enemy_index = choice[0]
+        player_index = choice[1]
+    else:
+        enemy_index = _random_alive_index(enemy_team)
+        player_index = _random_alive_index(player_team)
     if enemy_index < 0 or player_index < 0:
         return
     status_label.text = "%s اختار %s — تبدأ المواجهة!" % [enemy_team[enemy_index]["name"], player_team[player_index]["name"]]
@@ -675,13 +1031,21 @@ func _check_battle_result() -> void:
         return
     if _alive(enemy_team).is_empty():
         battle_over = true
-        player_wins += 1
-        status_label.text = "🏆 فزت بالمعركة! النتيجة %d - %d." % [player_wins, enemy_wins]
+        if tower_mode:
+            tower_battle_won = true
+            status_label.text = "🏆 انتصرت في الطابق %d! اضغط الطابق التالي لاستلام مكافأتك." % tower_floor
+        else:
+            player_wins += 1
+            status_label.text = "🏆 فزت بالمعركة! النتيجة %d - %d." % [player_wins, enemy_wins]
     elif _alive(player_team).is_empty():
         battle_over = true
-        enemy_wins += 1
-        status_label.text = "انتهت المعركة لصالح الخصم. النتيجة %d - %d." % [player_wins, enemy_wins]
-    if battle_over:
+        if tower_mode:
+            tower_battle_won = false
+            status_label.text = "انتهت محاولة الطابق %d. يمكنك إعادة المحاولة." % tower_floor
+        else:
+            enemy_wins += 1
+            status_label.text = "انتهت المعركة لصالح الخصم. النتيجة %d - %d." % [player_wins, enemy_wins]
+    if battle_over and not tower_mode:
         if player_wins >= 2 or enemy_wins >= 2 or match_number >= 3:
             status_label.text += "\nانتهت المباراة بعد %d معارك." % match_number
             next_battle_button.text = "مباراة جديدة"
