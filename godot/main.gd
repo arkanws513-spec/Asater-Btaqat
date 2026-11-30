@@ -604,14 +604,16 @@ func _build_interface() -> void:
     var enemy_heading := Label.new()
     enemy_heading.text = "فريق الخصم"
     enemy_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    enemy_heading.add_theme_color_override("font_color", Color("#ff899c"))
+    enemy_heading.add_theme_font_size_override("font_size", 16)
     root.add_child(enemy_heading)
     enemy_count_label = Label.new()
     enemy_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     root.add_child(enemy_count_label)
     enemy_board = GridContainer.new()
     enemy_board.columns = 2
-    enemy_board.add_theme_constant_override("h_separation", 4)
-    enemy_board.add_theme_constant_override("v_separation", 4)
+    enemy_board.add_theme_constant_override("h_separation", 8)
+    enemy_board.add_theme_constant_override("v_separation", 8)
     root.add_child(enemy_board)
 
     var versus := Label.new()
@@ -623,14 +625,16 @@ func _build_interface() -> void:
     var player_heading := Label.new()
     player_heading.text = "فريقك"
     player_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    player_heading.add_theme_color_override("font_color", Color("#82d2ff"))
+    player_heading.add_theme_font_size_override("font_size", 16)
     root.add_child(player_heading)
     player_count_label = Label.new()
     player_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     root.add_child(player_count_label)
     player_board = GridContainer.new()
     player_board.columns = 2
-    player_board.add_theme_constant_override("h_separation", 4)
-    player_board.add_theme_constant_override("v_separation", 4)
+    player_board.add_theme_constant_override("h_separation", 8)
+    player_board.add_theme_constant_override("v_separation", 8)
     root.add_child(player_board)
 
     energy_label = Label.new()
@@ -717,6 +721,12 @@ func _build_interface() -> void:
     duel_panel = PanelContainer.new()
     duel_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     duel_panel.visible = false
+    var duel_panel_style := StyleBoxFlat.new()
+    duel_panel_style.bg_color = Color("#0d1426")
+    duel_panel_style.border_color = Color("#d8b75f")
+    duel_panel_style.set_border_width_all(2)
+    duel_panel_style.set_corner_radius_all(20)
+    duel_panel.add_theme_stylebox_override("panel", duel_panel_style)
     add_child(duel_panel)
     var duel_box := VBoxContainer.new()
     duel_box.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -762,6 +772,12 @@ func _build_interface() -> void:
     deck_panel = PanelContainer.new()
     deck_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     deck_panel.visible = false
+    var deck_panel_style := StyleBoxFlat.new()
+    deck_panel_style.bg_color = Color("#0d1426")
+    deck_panel_style.border_color = Color("#d8b75f")
+    deck_panel_style.set_border_width_all(2)
+    deck_panel_style.set_corner_radius_all(20)
+    deck_panel.add_theme_stylebox_override("panel", deck_panel_style)
     add_child(deck_panel)
     var deck_box := VBoxContainer.new()
     deck_box.add_theme_constant_override("separation", 8)
@@ -798,6 +814,12 @@ func _build_interface() -> void:
     reward_panel = PanelContainer.new()
     reward_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     reward_panel.visible = false
+    var reward_panel_style := StyleBoxFlat.new()
+    reward_panel_style.bg_color = Color("#0d1426")
+    reward_panel_style.border_color = Color("#d8b75f")
+    reward_panel_style.set_border_width_all(2)
+    reward_panel_style.set_corner_radius_all(20)
+    reward_panel.add_theme_stylebox_override("panel", reward_panel_style)
     add_child(reward_panel)
     var reward_box := VBoxContainer.new()
     reward_box.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -821,6 +843,12 @@ func _build_interface() -> void:
     profile_panel = PanelContainer.new()
     profile_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     profile_panel.visible = false
+    var profile_panel_style := StyleBoxFlat.new()
+    profile_panel_style.bg_color = Color("#0d1426")
+    profile_panel_style.border_color = Color("#d8b75f")
+    profile_panel_style.set_border_width_all(2)
+    profile_panel_style.set_corner_radius_all(20)
+    profile_panel.add_theme_stylebox_override("panel", profile_panel_style)
     add_child(profile_panel)
     var profile_box := VBoxContainer.new()
     profile_box.add_theme_constant_override("separation", 8)
@@ -992,21 +1020,92 @@ func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool)
     for i in range(team.size()):
         var card: Dictionary = team[i]
         var button := Button.new()
-        var percent := int(round(float(card["hp"]) / float(card["max"]) * 100.0))
-        var cost_text := str(card.get("cost", "—"))
-        button.text = "%s\n%s\n%d/%d ♥\n⚡%s" % [card["icon"], card["name"], card["hp"], card["max"], cost_text]
-        button.custom_minimum_size = Vector2(0, 92)
+        var hp := int(card["hp"])
+        var max_hp := maxi(1, int(card["max"]))
+        var percent := int(round(float(hp) / float(max_hp) * 100.0))
+        var stats := _stats(card)
+        var selected := not is_enemy and selected_player == i
+        var normal := StyleBoxFlat.new()
+        normal.bg_color = Color("#2a1b31") if is_enemy else Color("#172b48")
+        normal.border_color = Color("#ff778b") if is_enemy else Color("#63baff")
+        if selected:
+            normal.border_color = Color("#ffd777")
+        normal.set_border_width_all(2 if selected else 1)
+        normal.set_corner_radius_all(13)
+        normal.shadow_color = Color(0, 0, 0, 0.35)
+        normal.shadow_size = 5
+        var hover := StyleBoxFlat.new()
+        hover.bg_color = Color("#3b263d") if is_enemy else Color("#203c60")
+        hover.border_color = Color("#ffd777")
+        hover.set_border_width_all(2)
+        hover.set_corner_radius_all(13)
+        var pressed := StyleBoxFlat.new()
+        pressed.bg_color = Color("#251a2a") if is_enemy else Color("#12233b")
+        pressed.border_color = Color("#ffd777")
+        pressed.set_border_width_all(2)
+        pressed.set_corner_radius_all(13)
+        button.add_theme_stylebox_override("normal", normal)
+        button.add_theme_stylebox_override("hover", hover)
+        button.add_theme_stylebox_override("pressed", pressed)
+        button.add_theme_color_override("font_color", Color("#f7f5ff"))
+        button.custom_minimum_size = Vector2(0, 116)
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        button.add_theme_font_size_override("font_size", 11)
-        button.disabled = int(card["hp"]) <= 0 or battle_over
+        button.disabled = hp <= 0 or battle_over
         if not is_enemy:
             button.pressed.connect(_select_player.bind(i))
         else:
             button.pressed.connect(_select_target.bind(i))
-        if not is_enemy and selected_player == i:
-            button.modulate = Color("#ffd777")
-        if percent <= 25:
-            button.modulate = Color("#ff8b8b")
+
+        var card_box := VBoxContainer.new()
+        card_box.set_anchors_preset(Control.PRESET_FULL_RECT)
+        card_box.offset_left = 6
+        card_box.offset_top = 5
+        card_box.offset_right = -6
+        card_box.offset_bottom = -5
+        card_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        card_box.add_theme_constant_override("separation", 2)
+        button.add_child(card_box)
+
+        var name_label := Label.new()
+        name_label.text = "%s  %s" % [card["icon"], card["name"]]
+        name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        name_label.add_theme_font_size_override("font_size", 12)
+        name_label.add_theme_color_override("font_color", Color("#ffe5a6") if selected else Color("#f7f5ff"))
+        name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        card_box.add_child(name_label)
+
+        var role_label := Label.new()
+        role_label.text = "%s · %s" % [card["role"], stats["rank"]]
+        role_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        role_label.add_theme_font_size_override("font_size", 9)
+        role_label.add_theme_color_override("font_color", Color("#ff9eac") if is_enemy else Color("#8fd4ff"))
+        role_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        card_box.add_child(role_label)
+
+        var health := ProgressBar.new()
+        health.min_value = 0
+        health.max_value = max_hp
+        health.value = clampi(hp, 0, max_hp)
+        health.show_percentage = false
+        health.custom_minimum_size.y = 8
+        health.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        var bar_bg := StyleBoxFlat.new()
+        bar_bg.bg_color = Color("#090d18")
+        bar_bg.set_corner_radius_all(5)
+        var bar_fill := StyleBoxFlat.new()
+        bar_fill.bg_color = Color("#ff697d") if percent <= 25 or is_enemy else Color("#59d6a3")
+        bar_fill.set_corner_radius_all(5)
+        health.add_theme_stylebox_override("background", bar_bg)
+        health.add_theme_stylebox_override("fill", bar_fill)
+        card_box.add_child(health)
+
+        var stats_label := Label.new()
+        stats_label.text = "♥ %d/%d   ⚔ %d   🛡 %d   ⚡ %s" % [hp, max_hp, int(card["atk"]) + int(stats["atk_bonus"]), int(stats["def"]), str(card.get("cost", "—"))]
+        stats_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        stats_label.add_theme_font_size_override("font_size", 9)
+        stats_label.add_theme_color_override("font_color", Color("#d6dcef"))
+        stats_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        card_box.add_child(stats_label)
         board.add_child(button)
 
 func _refresh() -> void:
