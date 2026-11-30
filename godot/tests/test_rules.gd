@@ -60,6 +60,47 @@ func _run_tests() -> void:
     assert(not game.duel_active, "instant simulation should close the duel")
     assert(game.enemy_team[0]["hp"] <= 0, "instant simulation should resolve the winning attack")
 
-    print("RULE_TESTS_OK: 30-card pool, 5v5 unique draw, live duel, instant resolution, enemy-first turn, energy regeneration")
+    assert(game.TOWER_CARDS.size() == 15, "tower must contain the original 15 prestige cards")
+    var tower_ids: Array[String] = []
+    for card in game.TOWER_CARDS:
+        assert(game.TOWER_STATS.has(card.id), "every tower card needs its original duel stats")
+        assert(not tower_ids.has(str(card.id)), "tower card IDs must be unique")
+        tower_ids.append(str(card.id))
+    assert(tower_ids.size() == 15, "all 15 tower cards should be unique")
+
+    game.tower_floor = 10
+    game.tower_owned.clear()
+    game.tower_owned.append("t01")
+    game._start_tower()
+    assert(game.tower_mode, "tower button should enter tower mode")
+    assert(game.player_team.size() == 5 and game.enemy_team.size() == 5, "tower battle should deal 5v5")
+    assert(game.enemy_team[0]["max"] > game._card_by_id(str(game.enemy_team[0]["id"]))["max"], "tower enemy HP should scale with floor")
+    assert(game.enemy_team[0]["_tower_bonus"] == 10, "tower floor bonus should be applied")
+    assert(game._stats(game._card_by_id("t02"))["def"] == 34, "prestige card defense must match original tower stats")
+    game.free_stats["atk"] = 2
+    assert(game._stats(game._card_by_id("t02"))["atk_bonus"] == 2, "free stat upgrades should affect card attack")
+    game.free_stats["atk"] = 0
+    game._start_tower()
+    assert(not game.tower_mode, "tower button should return to normal match mode")
+
+    assert(game.virtual_players.size() == 200, "exactly 200 virtual opponents should be generated")
+    var styles: Dictionary = {}
+    for bot in game.virtual_players:
+        styles[str(bot.style)] = true
+        assert(bot.deck_ids.size() == 5, "each virtual opponent needs a five-card deck")
+        var unique_deck: Array[String] = []
+        for card_id in bot.deck_ids:
+            assert(not unique_deck.has(str(card_id)), "virtual opponent deck must not repeat cards")
+            unique_deck.append(str(card_id))
+    assert(styles.size() == 5, "virtual opponents must cover all five original styles")
+    game.active_bot = game.virtual_players[0].duplicate(true)
+    game.bot_mode = true
+    game._start_bot_battle()
+    assert(game.enemy_team.size() == 5, "virtual opponent should load five fighters")
+    assert(str(game.enemy_team[0].id) == str(game.active_bot.deck_ids[0]), "virtual opponent deck order should be preserved")
+    var bot_action: Array[int] = game._choose_virtual_bot_action()
+    assert(bot_action.size() == 2 and bot_action[0] >= 0 and bot_action[1] >= 0, "AI should select a living attacker and target")
+
+    print("RULE_TESTS_OK: legacy combat, tower mode, 15 prestige cards, 200 AI opponents, 5 styles, AI decks and targeting")
     game.queue_free()
     quit(0)
