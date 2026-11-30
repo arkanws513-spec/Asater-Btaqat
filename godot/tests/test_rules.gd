@@ -195,5 +195,3 @@ func _run_tests() -> void:
     print("RULE_TESTS_OK: legacy combat, best-of-three series, tower rewards, 200 AI, deck builder, collection, profile and XP")
     game.queue_free()
     quit(0)
-
-[executed on device: GATE-PC (c43bd859-e0b5-4ab1-97c3-26370e7a2c2c)]
