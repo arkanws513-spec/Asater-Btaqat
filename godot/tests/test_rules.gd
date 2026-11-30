@@ -46,6 +46,9 @@ func _run_tests() -> void:
     game.enemy_team[0]["max"] = 1
     game.energy = 3
     game._open_duel(0, 0, "player")
+    assert(game.duel_panel.visible, "duel overlay should open")
+    assert(game.duel_player_info.text.contains("نصل") or game.duel_player_info.text.length() > 3, "duel card identity should be visible")
+    assert(game.duel_player_hpbar.value == game.player_team[0]["max"], "duel health bar should clamp to its maximum health")
     for _i in range(40):
         if not game.duel_active:
             break
