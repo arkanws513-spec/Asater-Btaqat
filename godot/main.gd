@@ -1594,5 +1594,3 @@ func _check_battle_result() -> void:
             status_label.text += "\nاستعد للمعركة التالية ضمن المباراة نفسها."
             next_battle_button.text = "المعركة التالية"
     _refresh()
-
-[executed on device: GATE-PC (c43bd859-e0b5-4ab1-97c3-26370e7a2c2c)]
