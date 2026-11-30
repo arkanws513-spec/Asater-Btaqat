@@ -1,189 +1,582 @@
 extends Control
 
-const PLAYER_START_HP := 120
-const ENEMY_START_HP := 110
+# Port of the original Asater-Btaqat turn-based rules.
+# Source of truth reviewed: index.html cardPool + duel.js + modes.js.
+const MAX_ENERGY := 5
 const START_ENERGY := 3
-const CARD_POOL := [
-    {"name": "نصل الفجر", "icon": "🗡️", "attack": 18, "cost": 1},
-    {"name": "درع العرش", "icon": "👑", "attack": 10, "cost": 1},
-    {"name": "سهم العاصفة", "icon": "🏹", "attack": 25, "cost": 2},
-    {"name": "ملك البرق", "icon": "⚡", "attack": 32, "cost": 3},
-    {"name": "عين الليل", "icon": "🌌", "attack": 15, "cost": 1}
+
+const CARD_POOL: Array[Dictionary] = [
+    {"id":"c01","name":"حارس الفجر","icon":"🌅","hp":28,"max":28,"atk":6,"cost":1,"role":"دفاع","desc":"يقلل أول ضرر يتلقاه كل دور."},
+    {"id":"c02","name":"شعلة زرقاء","icon":"🔥","hp":20,"max":20,"atk":9,"cost":2,"role":"سحر","desc":"ضرر مرتفع مقابل طاقة أكبر."},
+    {"id":"c03","name":"نسمة الشفاء","icon":"🌿","hp":24,"max":24,"atk":3,"cost":1,"role":"دعم","desc":"بعد الهجوم تعالج نفسها قليلًا."},
+    {"id":"c04","name":"مرآة الليل","icon":"🪞","hp":22,"max":22,"atk":5,"cost":1,"role":"مراوغة","desc":"أول هجوم يصيبها كل مباراة يضعف."},
+    {"id":"c05","name":"قلب الجبل","icon":"⛰️","hp":36,"max":36,"atk":4,"cost":2,"role":"ثبات","desc":"بطيئة لكنها تتحمل ضررًا كبيرًا."},
+    {"id":"c06","name":"برق خاطف","icon":"⚡","hp":19,"max":19,"atk":8,"cost":2,"role":"سرعة","desc":"إذا بقي الهدف وحيدًا تحصل على +2."},
+    {"id":"c07","name":"حارس البلور","icon":"💎","hp":30,"max":30,"atk":4,"cost":1,"role":"حماية","desc":"يمنح نفسه حماية مؤقتة بعد الهجوم."},
+    {"id":"c08","name":"دوامة الريح","icon":"🌪️","hp":23,"max":23,"atk":6,"cost":2,"role":"تحكم","desc":"يؤخر دور الهدف التالي."},
+    {"id":"c09","name":"نجمة الشفاء","icon":"⭐","hp":21,"max":21,"atk":2,"cost":1,"role":"دعم","desc":"تعيد 5 نقاط لأضعف حليف."},
+    {"id":"c10","name":"حكيم الرمال","icon":"🏜️","hp":25,"max":25,"atk":5,"cost":1,"role":"تكتيك","desc":"يكسب طاقة إضافية إذا لم يهزم هدفًا."},
+    {"id":"c11","name":"حارس الغابة","icon":"🌳","hp":32,"max":32,"atk":5,"cost":2,"role":"دفاع","desc":"يحمي أضعف حليف من جزء من الضرر."},
+    {"id":"c12","name":"طائر الرعد","icon":"🦅","hp":18,"max":18,"atk":10,"cost":3,"role":"قوة","desc":"أقوى ضربة في المجموعة."},
+    {"id":"c13","name":"قمر فضي","icon":"🌙","hp":24,"max":24,"atk":6,"cost":2,"role":"سحر","desc":"يستعيد نقطة طاقة عند إصابة هدف."},
+    {"id":"c14","name":"كتاب الأسرار","icon":"📖","hp":17,"max":17,"atk":7,"cost":2,"role":"معرفة","desc":"يتغير تأثيره كل دور."},
+    {"id":"c15","name":"حارس البوابة","icon":"🚪","hp":34,"max":34,"atk":3,"cost":1,"role":"تحصين","desc":"يمنح نفسه حماية قوية عند انخفاض صحته."},
+    {"id":"c16","name":"زهرة الربيع","icon":"🌸","hp":22,"max":22,"atk":4,"cost":1,"role":"شفاء","desc":"تعالج نفسها 4 بعد كل هجوم."},
+    {"id":"c17","name":"نجم الشمال","icon":"🧭","hp":26,"max":26,"atk":5,"cost":1,"role":"دقة","desc":"لا يتأثر بتأثيرات الإبطاء."},
+    {"id":"c18","name":"سحابة المطر","icon":"🌧️","hp":27,"max":27,"atk":4,"cost":2,"role":"دعم","desc":"تقلل هجوم الهدف في الدور القادم."},
+    {"id":"c19","name":"شعاع الشمس","icon":"☀️","hp":20,"max":20,"atk":8,"cost":2,"role":"نور","desc":"يزداد ضررها إذا كان حليف ضعيفًا."},
+    {"id":"c20","name":"حجر الحظ","icon":"🍀","hp":23,"max":23,"atk":5,"cost":1,"role":"حظ","desc":"فرصة لاستعادة الطاقة بعد اللعب."},
+    {"id":"c21","name":"حوت السحاب","icon":"🐋","hp":35,"max":35,"atk":4,"cost":2,"role":"عملاق","desc":"صحته مرتفعة وهجومه ثابت."},
+    {"id":"c22","name":"ثعلب الوهم","icon":"🦊","hp":19,"max":19,"atk":7,"cost":1,"role":"خداع","desc":"أول ضرر يتلقاه ينخفض بشدة."},
+    {"id":"c23","name":"عين الصقر","icon":"👁️","hp":21,"max":21,"atk":7,"cost":2,"role":"رصد","desc":"يستفيد من الهدف ذي الصحة الأقل."},
+    {"id":"c24","name":"نهر الحياة","icon":"💧","hp":29,"max":29,"atk":3,"cost":2,"role":"شفاء","desc":"يعالج أضعف حليف 7 نقاط."},
+    {"id":"c25","name":"حارس الثلج","icon":"❄️","hp":31,"max":31,"atk":4,"cost":1,"role":"تحكم","desc":"يخفض سرعة الخصم التالي."},
+    {"id":"c26","name":"شعلة النجوم","icon":"✨","hp":18,"max":18,"atk":9,"cost":3,"role":"أسطوري","desc":"ضرر ضخم لكن كلفته عالية."},
+    {"id":"c27","name":"فراشة الضوء","icon":"🦋","hp":16,"max":16,"atk":6,"cost":1,"role":"سرعة","desc":"تعيد نقطة طاقة مرة واحدة فقط في كل دور."},
+    {"id":"c28","name":"شجرة الحكمة","icon":"🌲","hp":33,"max":33,"atk":3,"cost":2,"role":"حكمة","desc":"تعطي أضعف حليف حماية مؤقتة."},
+    {"id":"c29","name":"بوابة الزمن","icon":"🌀","hp":20,"max":20,"atk":6,"cost":2,"role":"زمن","desc":"تؤخر رد الخصم في الدور التالي."},
+    {"id":"c30","name":"قلب النجمة","icon":"💫","hp":25,"max":25,"atk":7,"cost":2,"role":"أسطوري","desc":"تزداد قوتها قليلًا مع كل حليف ساقط."}
 ]
 
-var player_hp := PLAYER_START_HP
-var enemy_hp := ENEMY_START_HP
+const DUEL_STATS := {
+    "c01":{"rank":"نادر","def":14,"block":42,"dodge":6,"special":"درع الفجر: صد إضافي في أول ضربة"},
+    "c02":{"rank":"قوي جدًا","def":5,"block":8,"dodge":4,"special":"لهيب أزرق: فرصة ضربة حرجة"},
+    "c03":{"rank":"عادي","def":10,"block":12,"dodge":12,"special":"استعادة: يستعيد جزءًا من صحته"},
+    "c04":{"rank":"مراوغ","def":8,"block":10,"dodge":48,"special":"مرآة الليل: أول ضربة قد تنعكس"},
+    "c05":{"rank":"دفاع أسطوري","def":28,"block":62,"dodge":3,"special":"قلب الجبل: صد هائل"},
+    "c06":{"rank":"قوي","def":6,"block":8,"dodge":30,"special":"برق خاطف: ضرر أعلى عند بقاء هدف واحد"},
+    "c07":{"rank":"دفاع قوي","def":22,"block":48,"dodge":5,"special":"بلورة الحماية: درع مؤقت"},
+    "c08":{"rank":"قوي","def":12,"block":15,"dodge":18,"special":"دوامة: تقلل قوة الخصم"},
+    "c09":{"rank":"دعم","def":12,"block":14,"dodge":16,"special":"نور الشفاء: استعادة صحة"},
+    "c10":{"rank":"عادي","def":11,"block":18,"dodge":12,"special":"تركيز: يستعيد طاقة"},
+    "c11":{"rank":"دفاع قوي","def":24,"block":52,"dodge":4,"special":"جذور: يحمي نفسه"},
+    "c12":{"rank":"هجوم أسطوري","def":2,"block":5,"dodge":14,"special":"صاعقة الرعد: هجوم ضخم"},
+    "c13":{"rank":"قوي","def":9,"block":13,"dodge":20,"special":"المد القمري: طاقة إضافية"},
+    "c14":{"rank":"متقلب","def":7,"block":12,"dodge":22,"special":"كتاب الأسرار: تأثير عشوائي"},
+    "c15":{"rank":"دفاع أسطوري","def":30,"block":68,"dodge":2,"special":"حصن البوابة: صد شبه كامل"},
+    "c16":{"rank":"شفاء","def":13,"block":16,"dodge":18,"special":"تفتح: استعادة مستمرة"},
+    "c17":{"rank":"مراوغ","def":9,"block":15,"dodge":42,"special":"اتجاه: مراوغة عالية"},
+    "c18":{"rank":"دعم قوي","def":15,"block":20,"dodge":13,"special":"مطر: إضعاف الخصم"},
+    "c19":{"rank":"هجوم قوي","def":5,"block":7,"dodge":17,"special":"وهج الشمس: ضرر إضافي"},
+    "c20":{"rank":"حظ","def":10,"block":12,"dodge":28,"special":"مجازفة: فرصة صد أو طاقة"},
+    "c21":{"rank":"دفاع قوي","def":26,"block":45,"dodge":2,"special":"عملاق السحاب: ثبات عالٍ"},
+    "c22":{"rank":"مراوغ","def":7,"block":8,"dodge":55,"special":"الوهم: يتفادى أول هجوم غالبًا"},
+    "c23":{"rank":"هجوم قوي","def":6,"block":8,"dodge":25,"special":"رصد: يضرب نقطة الضعف"},
+    "c24":{"rank":"دعم","def":18,"block":25,"dodge":8,"special":"نهر الحياة: شفاء كبير"},
+    "c25":{"rank":"دفاع","def":21,"block":38,"dodge":9,"special":"تجميد: يضعف الهجوم التالي"},
+    "c26":{"rank":"هجوم أسطوري","def":1,"block":3,"dodge":9,"special":"شعلة النجوم: انفجار هائل"},
+    "c27":{"rank":"مراوغ","def":6,"block":9,"dodge":50,"special":"خفة: مراوغة ثم هجوم سريع"},
+    "c28":{"rank":"دفاع قوي","def":23,"block":50,"dodge":5,"special":"جذور الحكمة: درع للحظة"},
+    "c29":{"rank":"زمني","def":11,"block":14,"dodge":32,"special":"اختلال الزمن: فرصة لإعادة الدور"},
+    "c30":{"rank":"هجوم أسطوري","def":12,"block":10,"dodge":18,"special":"ثمن القوة: يزداد الهجوم مع سقوط الحلفاء"}
+}
+
+var rng := RandomNumberGenerator.new()
+var player_team: Array[Dictionary] = []
+var enemy_team: Array[Dictionary] = []
 var energy := START_ENERGY
 var round_number := 1
-var battle_finished := false
-var card_buttons: Array[Button] = []
+var match_number := 1
+var player_wins := 0
+var enemy_wins := 0
+var selected_player := -1
+var battle_over := false
+var duel_active := false
+var duel_step := 0
+var duel_player_index := -1
+var duel_enemy_index := -1
+var duel_starter := "player"
+var duel_paused := false
+var duel_timer: Timer
+var duel_used := {"player":false,"enemy":false}
 
-var status_label: Label
+var title_label: Label
 var round_label: Label
 var energy_label: Label
+var status_label: Label
+var player_board: GridContainer
+var enemy_board: GridContainer
 var player_hp_label: Label
 var enemy_hp_label: Label
-var player_bar: ProgressBar
-var enemy_bar: ProgressBar
-var hand_box: GridContainer
+var player_hp_bar: ProgressBar
+var enemy_hp_bar: ProgressBar
+var duel_panel: PanelContainer
+var duel_text: Label
+var duel_status: Label
+var duel_attack_button: Button
+var duel_pause_button: Button
+var player_count_label: Label
+var enemy_count_label: Label
+var end_turn_button: Button
+var next_battle_button: Button
 
 func _ready() -> void:
+    rng.randomize()
     layout_direction = Control.LAYOUT_DIRECTION_RTL
     _build_interface()
-    _refresh()
+    _new_match()
 
 func _build_interface() -> void:
-    var background := ColorRect.new()
-    background.color = Color("#090e20")
-    background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    add_child(background)
+    var bg := ColorRect.new()
+    bg.color = Color("#080d1b")
+    bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    add_child(bg)
 
-    var margin := MarginContainer.new()
-    margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    for side in ["left", "right"]:
-        margin.add_theme_constant_override("margin_" + side, 22)
-    margin.add_theme_constant_override("margin_top", 26)
-    margin.add_theme_constant_override("margin_bottom", 26)
-    add_child(margin)
+    var root := VBoxContainer.new()
+    root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    root.add_theme_constant_override("separation", 8)
+    root.add_theme_constant_override("margin_left", 14)
+    root.add_theme_constant_override("margin_right", 14)
+    root.add_theme_constant_override("margin_top", 14)
+    root.add_theme_constant_override("margin_bottom", 14)
+    add_child(root)
 
-    var column := VBoxContainer.new()
-    column.add_theme_constant_override("separation", 15)
-    margin.add_child(column)
-
-    var title := Label.new()
-    title.text = "𓂀 أساطير البطاقات"
-    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 32)
-    title.add_theme_color_override("font_color", Color("#ffd777"))
-    column.add_child(title)
+    title_label = Label.new()
+    title_label.text = "𓂀 أساطير البطاقات"
+    title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title_label.add_theme_font_size_override("font_size", 28)
+    title_label.add_theme_color_override("font_color", Color("#ffd777"))
+    root.add_child(title_label)
 
     round_label = Label.new()
     round_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    round_label.add_theme_font_size_override("font_size", 20)
-    column.add_child(round_label)
+    root.add_child(round_label)
 
-    _add_fighter_panel(column, "مقاتلك", "⚔️ فارس الفجر", true)
+    var enemy_heading := Label.new()
+    enemy_heading.text = "فريق الخصم"
+    enemy_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    root.add_child(enemy_heading)
+    enemy_count_label = Label.new()
+    enemy_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    root.add_child(enemy_count_label)
+    enemy_board = GridContainer.new()
+    enemy_board.columns = 2
+    enemy_board.add_theme_constant_override("h_separation", 4)
+    enemy_board.add_theme_constant_override("v_separation", 4)
+    root.add_child(enemy_board)
+
     var versus := Label.new()
     versus.text = "✦  ساحة المبارزة  ✦"
     versus.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     versus.add_theme_color_override("font_color", Color("#ffd777"))
-    column.add_child(versus)
-    _add_fighter_panel(column, "الخصم", "🐉 حارس الظلال", false)
+    root.add_child(versus)
+
+    var player_heading := Label.new()
+    player_heading.text = "فريقك"
+    player_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    root.add_child(player_heading)
+    player_count_label = Label.new()
+    player_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    root.add_child(player_count_label)
+    player_board = GridContainer.new()
+    player_board.columns = 2
+    player_board.add_theme_constant_override("h_separation", 4)
+    player_board.add_theme_constant_override("v_separation", 4)
+    root.add_child(player_board)
 
     energy_label = Label.new()
     energy_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     energy_label.add_theme_color_override("font_color", Color("#78c8ff"))
-    column.add_child(energy_label)
-
-    var hand_title := Label.new()
-    hand_title.text = "اختر بطاقة لتنفيذ حركتك"
-    hand_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    hand_title.add_theme_font_size_override("font_size", 20)
-    column.add_child(hand_title)
-
-    hand_box = GridContainer.new()
-    hand_box.columns = 2
-    hand_box.add_theme_constant_override("h_separation", 10)
-    hand_box.add_theme_constant_override("v_separation", 10)
-    column.add_child(hand_box)
-
-    for i in CARD_POOL.size():
-        var card: Dictionary = CARD_POOL[i]
-        var button := Button.new()
-        button.text = "%s  %s\nضرر %d  ·  طاقة %d" % [card.icon, card.name, card.attack, card.cost]
-        button.custom_minimum_size = Vector2(0, 92)
-        button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        button.pressed.connect(_play_card.bind(i))
-        hand_box.add_child(button)
-        card_buttons.append(button)
+    root.add_child(energy_label)
 
     status_label = Label.new()
-    status_label.custom_minimum_size.y = 76
+    status_label.custom_minimum_size.y = 44
     status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    column.add_child(status_label)
+    root.add_child(status_label)
 
-    var restart := Button.new()
-    restart.text = "إعادة المبارزة"
-    restart.custom_minimum_size.y = 52
-    restart.pressed.connect(_reset_battle)
-    column.add_child(restart)
+    var controls := HBoxContainer.new()
+    controls.add_theme_constant_override("separation", 8)
+    root.add_child(controls)
+    end_turn_button = Button.new()
+    end_turn_button.text = "إنهاء الدور"
+    end_turn_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    end_turn_button.custom_minimum_size.y = 48
+    end_turn_button.pressed.connect(_end_player_turn)
+    controls.add_child(end_turn_button)
+    next_battle_button = Button.new()
+    next_battle_button.text = "مباراة جديدة"
+    next_battle_button.custom_minimum_size.y = 48
+    next_battle_button.pressed.connect(_continue_match)
+    controls.add_child(next_battle_button)
 
-func _add_fighter_panel(parent: VBoxContainer, heading: String, fighter: String, is_player: bool) -> void:
-    var panel := PanelContainer.new()
-    panel.custom_minimum_size.y = 128
-    parent.add_child(panel)
-    var box := VBoxContainer.new()
-    box.add_theme_constant_override("separation", 8)
-    panel.add_child(box)
+    duel_timer = Timer.new()
+    duel_timer.wait_time = 0.9
+    duel_timer.one_shot = true
+    duel_timer.timeout.connect(_duel_attack)
+    add_child(duel_timer)
 
-    var name_label := Label.new()
-    name_label.text = heading + " — " + fighter
-    name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    name_label.add_theme_font_size_override("font_size", 20)
-    box.add_child(name_label)
+    duel_panel = PanelContainer.new()
+    duel_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    duel_panel.visible = false
+    add_child(duel_panel)
+    var duel_box := VBoxContainer.new()
+    duel_box.alignment = BoxContainer.ALIGNMENT_CENTER
+    duel_box.add_theme_constant_override("separation", 16)
+    duel_panel.add_child(duel_box)
+    var duel_title := Label.new()
+    duel_title.text = "مواجهة البطاقات"
+    duel_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    duel_title.add_theme_font_size_override("font_size", 26)
+    duel_title.add_theme_color_override("font_color", Color("#ffd777"))
+    duel_box.add_child(duel_title)
+    duel_text = Label.new()
+    duel_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    duel_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    duel_text.custom_minimum_size.y = 220
+    duel_box.add_child(duel_text)
+    duel_status = Label.new()
+    duel_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    duel_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    duel_status.custom_minimum_size.y = 70
+    duel_box.add_child(duel_status)
+    duel_attack_button = Button.new()
+    duel_attack_button.text = "⚔️ بدء الهجوم"
+    duel_attack_button.custom_minimum_size.y = 52
+    duel_attack_button.pressed.connect(_duel_attack)
+    duel_box.add_child(duel_attack_button)
+    duel_pause_button = Button.new()
+    duel_pause_button.text = "⏸️ إيقاف"
+    duel_pause_button.custom_minimum_size.y = 48
+    duel_pause_button.pressed.connect(_toggle_duel_pause)
+    duel_box.add_child(duel_pause_button)
+    var retreat := Button.new()
+    retreat.text = "إغلاق المواجهة"
+    retreat.custom_minimum_size.y = 48
+    retreat.pressed.connect(_close_duel)
+    duel_box.add_child(retreat)
 
-    var hp_label := Label.new()
-    hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    box.add_child(hp_label)
-    var bar := ProgressBar.new()
-    bar.min_value = 0
-    bar.max_value = PLAYER_START_HP if is_player else ENEMY_START_HP
-    bar.show_percentage = false
-    bar.custom_minimum_size.y = 22
-    box.add_child(bar)
+func _fresh_card(source: Dictionary) -> Dictionary:
+    var card := source.duplicate(true)
+    card["hp"] = int(card["max"])
+    card["shield"] = 0
+    card["skip"] = 0
+    card["used"] = false
+    card["duel_used"] = false
+    card["atk_debuff"] = 0
+    card["_tower_bonus"] = 0
+    return card
 
-    if is_player:
-        player_hp_label = hp_label
-        player_bar = bar
-    else:
-        enemy_hp_label = hp_label
-        enemy_bar = bar
+func _new_match() -> void:
+    duel_timer.stop()
+    duel_active = false
+    duel_panel.visible = false
+    battle_over = false
+    match_number = 1
+    player_wins = 0
+    enemy_wins = 0
+    _new_battle()
 
-func _play_card(index: int) -> void:
-    if battle_finished:
+func _continue_match() -> void:
+    if not battle_over:
         return
-    var card: Dictionary = CARD_POOL[index]
-    if energy < int(card.cost):
-        status_label.text = "طاقة غير كافية لهذه البطاقة. اختر بطاقة أقل تكلفة."
-        return
-
-    energy -= int(card.cost)
-    enemy_hp = max(0, enemy_hp - int(card.attack))
-    status_label.text = "%s أصابت حارس الظلال وألحقت %d نقطة ضرر." % [card.name, card.attack]
-
-    if enemy_hp <= 0:
-        battle_finished = true
-        status_label.text += "\n🏆 انتصرت في المبارزة!"
+    if player_wins >= 2 or enemy_wins >= 2 or match_number >= 3:
+        _new_match()
     else:
-        var enemy_damage := 14
-        player_hp = max(0, player_hp - enemy_damage)
-        status_label.text += "\nرد الخصم بهجوم مضاد وألحق بك %d نقطة ضرر." % enemy_damage
-        if player_hp <= 0:
-            battle_finished = true
-            status_label.text += "\n💀 خسرت المبارزة."
-        else:
-            round_number += 1
-            energy = min(5, energy + 2)
+        match_number += 1
+        _new_battle()
 
-    _refresh()
-
-func _reset_battle() -> void:
-    player_hp = PLAYER_START_HP
-    enemy_hp = ENEMY_START_HP
+func _new_battle() -> void:
+    var deck := CARD_POOL.duplicate(true)
+    deck.shuffle()
+    player_team.clear()
+    enemy_team.clear()
+    for i in range(5):
+        player_team.append(_fresh_card(deck[i]))
+        enemy_team.append(_fresh_card(deck[i + 5]))
     energy = START_ENERGY
     round_number = 1
-    battle_finished = false
-    status_label.text = "بدأت مبارزة جديدة. اختر بطاقة."
+    selected_player = -1
+    battle_over = false
     _refresh()
+    status_label.text = "تم توزيع 10 بطاقات مختلفة عشوائيًا: 5 لك و5 للخصم. اختر بطاقة ثم هدفًا."
+
+func _alive(team: Array[Dictionary]) -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    for card in team:
+        if int(card["hp"]) > 0:
+            result.append(card)
+    return result
+
+func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool) -> void:
+    for child in board.get_children():
+        child.queue_free()
+    for i in range(team.size()):
+        var card: Dictionary = team[i]
+        var button := Button.new()
+        var percent := int(round(float(card["hp"]) / float(card["max"]) * 100.0))
+        button.text = "%s\n%s\n%d/%d ♥\n⚡%d" % [card["icon"], card["name"], card["hp"], card["max"], card["cost"]]
+        button.custom_minimum_size = Vector2(0, 92)
+        button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        button.add_theme_font_size_override("font_size", 11)
+        button.disabled = int(card["hp"]) <= 0 or battle_over
+        if not is_enemy:
+            button.pressed.connect(_select_player.bind(i))
+        else:
+            button.pressed.connect(_select_target.bind(i))
+        if not is_enemy and selected_player == i:
+            button.modulate = Color("#ffd777")
+        if percent <= 25:
+            button.modulate = Color("#ff8b8b")
+        board.add_child(button)
 
 func _refresh() -> void:
-    player_hp_label.text = "الصحة: %d / %d" % [player_hp, PLAYER_START_HP]
-    enemy_hp_label.text = "الصحة: %d / %d" % [enemy_hp, ENEMY_START_HP]
-    player_bar.value = player_hp
-    enemy_bar.value = enemy_hp
-    round_label.text = "الجولة %d" % round_number
-    energy_label.text = "⚡ الطاقة المتاحة: %d / 5" % energy
-    for i in card_buttons.size():
-        card_buttons[i].disabled = battle_finished or energy < int(CARD_POOL[i].cost)
+    if not is_node_ready():
+        return
+    _render_team(enemy_board, enemy_team, true)
+    _render_team(player_board, player_team, false)
+    round_label.text = "المعركة %d من 3  ·  الدور %d  ·  النتيجة %d - %d" % [match_number, round_number, player_wins, enemy_wins]
+    end_turn_button.disabled = battle_over or duel_active
+    energy_label.text = "⚡ طاقة الهجوم: %d / %d" % [energy, MAX_ENERGY]
+    enemy_count_label.text = "%d بطاقات باقية" % _alive(enemy_team).size()
+    player_count_label.text = "%d بطاقات باقية" % _alive(player_team).size()
+
+func _select_player(index: int) -> void:
+    if battle_over or duel_active or index < 0 or index >= player_team.size():
+        return
+    if int(player_team[index]["hp"]) <= 0:
+        return
+    selected_player = index
+    status_label.text = "اختر بطاقة من فريق الخصم لاستهدافها."
+    _refresh()
+
+func _select_target(index: int) -> void:
+    if battle_over or duel_active or selected_player < 0 or index < 0 or index >= enemy_team.size():
+        return
+    var attacker: Dictionary = player_team[selected_player]
+    var target: Dictionary = enemy_team[index]
+    if int(target["hp"]) <= 0:
+        return
+    if energy < int(attacker["cost"]):
+        status_label.text = "هذه البطاقة تحتاج طاقة أكثر."
+        return
+    _open_duel(selected_player, index, "player")
+
+func _stats(card: Dictionary) -> Dictionary:
+    var base: Dictionary = DUEL_STATS.get(str(card["id"]), {"def":8,"block":10,"dodge":10,"rank":"عادي","special":"مهارة خاصة"})
+    var bonus := int(card.get("_tower_bonus", 0))
+    return {
+        "def": int(base["def"]) + int(floor(bonus * 0.35)),
+        "block": min(95, int(base["block"])),
+        "dodge": min(90, int(base["dodge"])),
+        "rank": str(base["rank"]),
+        "special": str(base["special"]),
+        "atk_bonus": int(floor(bonus * 0.08))
+    }
+
+func _open_duel(player_index: int, enemy_index: int, starter: String) -> void:
+    duel_timer.stop()
+    duel_player_index = player_index
+    duel_enemy_index = enemy_index
+    duel_starter = starter
+    duel_step = 1 if starter == "enemy" else 0
+    duel_paused = false
+    duel_used = {"player":false,"enemy":false}
+    player_team[player_index]["duel_used"] = false
+    enemy_team[enemy_index]["duel_used"] = false
+    duel_active = true
+    duel_panel.visible = true
+    duel_pause_button.text = "⏸️ إيقاف"
+    _refresh_duel()
+    duel_status.text = "اختيار المقاتلين تم — كل ضربة ستأتي بالتناوب."
+    duel_attack_button.disabled = false
+
+func _refresh_duel() -> void:
+    var p: Dictionary = player_team[duel_player_index]
+    var e: Dictionary = enemy_team[duel_enemy_index]
+    var ps := _stats(p)
+    var es := _stats(e)
+    duel_text.text = "%s\n%s  ·  %s\n%d / %d صحة  ·  ⚔️ %d  🛡️ %d  ⛨ %d%%  💨 %d%%\n\n                 VS\n\n%s\n%s  ·  %s\n%d / %d صحة  ·  ⚔️ %d  🛡️ %d  ⛨ %d%%  💨 %d%%" % [
+        p["icon"], p["name"], ps["rank"], p["hp"], p["max"], int(p["atk"])+int(ps["atk_bonus"]), ps["def"], ps["block"], ps["dodge"],
+        e["icon"], e["name"], es["rank"], e["hp"], e["max"], int(e["atk"])+int(es["atk_bonus"]), es["def"], es["block"], es["dodge"]
+    ]
+
+func _duel_attack() -> void:
+    if not duel_active or duel_paused:
+        return
+    var p: Dictionary = player_team[duel_player_index]
+    var e: Dictionary = enemy_team[duel_enemy_index]
+    if int(p["hp"]) <= 0 or int(e["hp"]) <= 0:
+        _close_duel()
+        return
+    var player_turn := duel_step % 2 == 0
+    var attacker: Dictionary = p if player_turn else e
+    var target: Dictionary = e if player_turn else p
+    var attack_stats := _stats(attacker)
+    var target_stats := _stats(target)
+    var damage := int(attacker["atk"]) + int(attack_stats["atk_bonus"])
+    var effect_text := ""
+    var attacker_side := "player" if player_turn else "enemy"
+
+    if player_turn:
+        if energy >= int(attacker["cost"]):
+            energy -= int(attacker["cost"])
+        else:
+            damage = max(1, damage - 2)
+        if str(attacker["id"]) == "c12":
+            damage += 5
+        if str(attacker["id"]) == "c26":
+            damage += 8
+        if str(attacker["id"]) == "c19" and int(p["hp"]) < int(p["max"]) * 0.55:
+            damage += 4
+        if str(attacker["id"]) == "c23" and int(target["hp"]) <= _lowest_hp(_alive(enemy_team)):
+            damage += 3
+        if str(attacker["id"]) == "c30":
+            damage += max(0, 5 - _alive(player_team).size()) * 2
+    else:
+        damage = max(0, damage - int(attacker.get("atk_debuff", 0)))
+
+    var effective_dodge: int = maxi(5, int(target_stats["dodge"]) - maxi(0, int(attacker["atk"]) - 5) * 2)
+    if rng.randf() * 100.0 < effective_dodge:
+        effect_text = "%s استخدم المراوغة وتفادى الضربة! (%d%%)" % [target["name"], effective_dodge]
+        duel_step += 1
+        duel_status.text = effect_text
+        _refresh_duel()
+        _refresh()
+        duel_attack_button.disabled = true
+        duel_timer.start()
+        return
+
+    var armor_pen: int = maxi(0, (int(attacker["atk"]) - 7) * 3)
+    var effective_def: int = maxi(0, int(target_stats["def"]) - armor_pen)
+    var reduced: int = maxi(1, int(round(float(damage) * (100.0 / (100.0 + float(effective_def))))))
+    var hit_type := "ضربة عادية"
+    if rng.randf() * 100.0 < float(target_stats["block"]):
+        reduced = max(1, int(round(float(reduced) * 0.35)))
+        hit_type = "صد"
+    if str(attacker["id"]) in ["c02","c12","c26"] and rng.randf() < 0.22:
+        reduced *= 2
+        hit_type = "ضربة حرجة"
+    if str(target["id"]) == "c04" and not bool(target.get("duel_used", false)):
+        target["duel_used"] = true
+        reduced = max(1, int(floor(reduced * 0.5)))
+    if str(target["id"]) == "c22" and not bool(target.get("duel_used", false)):
+        target["duel_used"] = true
+        reduced = max(1, int(floor(reduced * 0.7)))
+
+    if str(attacker["id"]) == "c20" and rng.randf() < 0.2:
+        energy = min(MAX_ENERGY, energy + 1)
+        effect_text += " استعاد طاقة."
+    if str(attacker["id"]) == "c03" or str(attacker["id"]) == "c16":
+        attacker["hp"] = min(int(attacker["max"]), int(attacker["hp"]) + (3 if str(attacker["id"]) == "c16" else 2))
+    if str(attacker["id"]) == "c24":
+        attacker["hp"] = min(int(attacker["max"]), int(attacker["hp"]) + 4)
+    if str(attacker["id"]) == "c28":
+        attacker["shield"] = max(int(attacker.get("shield", 0)), 5)
+    if str(attacker["id"]) == "c18" or str(attacker["id"]) == "c08":
+        target["atk_debuff"] = 2
+    if str(attacker["id"]) == "c25":
+        target["atk_debuff"] = 3
+    if str(attacker["id"]) == "c13":
+        energy = min(MAX_ENERGY, energy + 1)
+    if str(attacker["id"]) == "c10" and reduced < int(attacker["atk"]):
+        energy = min(MAX_ENERGY, energy + 1)
+    if str(attacker["id"]) == "c29" and rng.randf() < 0.18:
+        duel_step += 1
+        effect_text += " اختلال زمني: فرصة لدور إضافي."
+    if int(target.get("shield", 0)) > 0:
+        reduced = max(0, reduced - int(target["shield"]))
+        target["shield"] = 0
+    target["hp"] = max(0, int(target["hp"]) - reduced)
+    effect_text = "%s: %s تلقى %d ضرر." % [hit_type, target["name"], reduced] + effect_text
+
+    duel_step += 1
+    duel_status.text = effect_text
+    _refresh_duel()
+    _refresh()
+    if int(target["hp"]) <= 0:
+        duel_status.text += "\n%s حسم المواجهة ضد %s!" % [attacker["name"], target["name"]]
+        duel_attack_button.disabled = true
+        duel_timer.start(0.9)
+        return
+    duel_attack_button.disabled = true
+    duel_timer.start()
+
+func _lowest_hp(team: Array[Dictionary]) -> int:
+    var lowest := 999999
+    for card in team:
+        lowest = min(lowest, int(card["hp"]))
+    return lowest
+
+func _toggle_duel_pause() -> void:
+    if not duel_active:
+        return
+    duel_paused = not duel_paused
+    if duel_paused:
+        duel_timer.stop()
+        duel_pause_button.text = "▶️ متابعة"
+        duel_attack_button.disabled = true
+        duel_status.text = "المعركة متوقفة مؤقتًا."
+    else:
+        duel_pause_button.text = "⏸️ إيقاف"
+        duel_attack_button.disabled = false
+        duel_status.text = "استؤنفت المعركة — الهجمات بالتناوب."
+        duel_timer.start()
+
+func _close_duel() -> void:
+    if not duel_active:
+        return
+    duel_timer.stop()
+    var enemy_started := duel_starter == "enemy"
+    duel_active = false
+    duel_paused = false
+    duel_panel.visible = false
+    selected_player = -1
+    if enemy_started and not battle_over:
+        for card in player_team:
+            card["atk_debuff"] = 0
+            card["used"] = false
+        round_number += 1
+        energy = min(MAX_ENERGY, energy + 2)
+        status_label.text = "انتهى دور الخصم. حان دورك الآن، واستعدت نقطتين من الطاقة."
+    else:
+        status_label.text = "انتهت المواجهة. اختر تحركك التالي أو أنهِ دورك."
+    _check_battle_result()
+    _refresh()
+
+func _end_player_turn() -> void:
+    if battle_over or duel_active:
+        return
+    var foes := _alive(enemy_team)
+    var allies := _alive(player_team)
+    if foes.is_empty() or allies.is_empty():
+        _check_battle_result()
+        return
+    var enemy_index := _random_alive_index(enemy_team)
+    var player_index := _random_alive_index(player_team)
+    if enemy_index < 0 or player_index < 0:
+        return
+    status_label.text = "%s اختار %s — تبدأ المواجهة!" % [enemy_team[enemy_index]["name"], player_team[player_index]["name"]]
+    _open_duel(player_index, enemy_index, "enemy")
+
+func _random_alive_index(team: Array[Dictionary]) -> int:
+    var options: Array[int] = []
+    for i in range(team.size()):
+        if int(team[i]["hp"]) > 0:
+            options.append(i)
+    if options.is_empty():
+        return -1
+    return options[rng.randi_range(0, options.size() - 1)]
+
+func _check_battle_result() -> void:
+    if battle_over:
+        return
+    if _alive(enemy_team).is_empty():
+        battle_over = true
+        player_wins += 1
+        status_label.text = "🏆 فزت بالمعركة! النتيجة %d - %d." % [player_wins, enemy_wins]
+    elif _alive(player_team).is_empty():
+        battle_over = true
+        enemy_wins += 1
+        status_label.text = "انتهت المعركة لصالح الخصم. النتيجة %d - %d." % [player_wins, enemy_wins]
+    if battle_over:
+        if player_wins >= 2 or enemy_wins >= 2 or match_number >= 3:
+            status_label.text += "\nانتهت المباراة بعد %d معارك." % match_number
+            next_battle_button.text = "مباراة جديدة"
+        else:
+            status_label.text += "\nاستعد للمعركة التالية ضمن المباراة نفسها."
+            next_battle_button.text = "المعركة التالية"
+    _refresh()
+
+[executed on device: GATE-PC (c43bd859-e0b5-4ab1-97c3-26370e7a2c2c)]
