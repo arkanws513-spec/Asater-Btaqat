@@ -7,8 +7,21 @@ func _run_tests() -> void:
     var packed := load("res://main.tscn") as PackedScene
     assert(packed != null, "main.tscn failed to load")
     var game = packed.instantiate()
+    game.set_meta("test_mode", true)
     root.add_child(game)
     await process_frame
+    for key in ["atk", "def", "block", "dodge"]:
+        game.free_stats[key] = 0
+    game.tower_owned.clear()
+    game.saved_deck_ids.clear()
+    game.unlocked_cards.clear()
+    game.profile_xp = 0
+    game.profile_level = 1
+    game.profile_wins = 0
+    game.profile_losses = 0
+    game.profile_matches = 0
+    game.profile_plays = 0
+    game.profile_kills = 0
 
     assert(game.player_team.size() == 5, "player team must contain 5 cards")
     assert(game.enemy_team.size() == 5, "enemy team must contain 5 cards")
@@ -37,6 +50,7 @@ func _run_tests() -> void:
     game.duel_timer.stop()
     assert(game.enemy_team[0]["hp"] <= 0, "player duel attack should defeat a 1-HP target")
     assert(not game.duel_active, "duel should close after defeated target")
+    assert(game.profile_plays > 0 and game.profile_kills > 0, "live player attacks and kills should update profile statistics")
 
     game.battle_over = false
     game.player_team[0]["hp"] = 999
@@ -127,6 +141,28 @@ func _run_tests() -> void:
     assert(not game.deck_grid.get_child(30).disabled and game.deck_grid.get_child(31).disabled, "owned tower card should be selectable and unowned tower card locked")
     game.deck_panel.visible = false
 
-    print("RULE_TESTS_OK: legacy combat, tower, 3-choice rewards, 200 AI, 5 styles, saved decks and card unlocks")
+    var discovered_test: Array[String] = ["c01", "c02"]
+    game._discover_cards(discovered_test)
+    assert(game.unlocked_cards.has("c01") and game.unlocked_cards.has("c02"), "discovery should unlock and track base cards")
+    game._open_profile()
+    assert(game.profile_panel.visible, "player profile should open")
+    game._show_profile_tab("collection")
+    await process_frame
+    assert(game.profile_content.get_child_count() >= 32, "collection tab should show all 30 cards and tower collection")
+
+    game.match_number = 2
+    game.player_wins = 1
+    game.enemy_wins = 0
+    game.match_recorded = false
+    game.battle_over = false
+    game.tower_mode = false
+    game.enemy_team.clear()
+    game._check_battle_result()
+    assert(game.profile_matches == 1 and game.profile_wins == 1, "completed match should update player record")
+    assert(game.profile_xp == 50 and game.profile_level == 1, "match victory should award 50 XP")
+    game._add_xp(50)
+    assert(game.profile_level == 2 and game.profile_xp == 0, "XP threshold should increase player level")
+
+    print("RULE_TESTS_OK: legacy combat, tower rewards, 200 AI, deck builder, collection, profile and XP")
     game.queue_free()
     quit(0)
