@@ -177,6 +177,19 @@ var reward_panel: PanelContainer
 var reward_grid: GridContainer
 var reward_choices: Array[Dictionary] = []
 var pending_cleared_floor := 0
+var profile_panel: PanelContainer
+var profile_content: VBoxContainer
+var profile_title: Label
+var profile_button: Button
+var profile_xp := 0
+var profile_level := 1
+var profile_wins := 0
+var profile_losses := 0
+var profile_matches := 0
+var profile_plays := 0
+var profile_kills := 0
+var unlocked_cards: Array[String] = []
+var match_recorded := false
 
 func _ready() -> void:
     rng.randomize()
@@ -208,6 +221,7 @@ func _build_virtual_players() -> Array[Dictionary]:
     return bots
 
 func _challenge_virtual_bot() -> void:
+    match_recorded = false
     if bot_choice.selected < 0 or bot_choice.selected >= virtual_players.size():
         return
     active_bot = virtual_players[bot_choice.selected].duplicate(true)
@@ -234,8 +248,10 @@ func _start_bot_battle() -> void:
     var hp_boost := 1.0 + minf(0.2, float(level - 1) * 0.004)
     var attack_boost := int(floor(float(level - 1) / 15.0))
     var bot_deck: Array = active_bot.get("deck_ids", [])
+    var discovered: Array[String] = []
     for i in range(5):
         player_team.append(_fresh_card(player_deck[i]))
+        discovered.append(str(player_deck[i]["id"]))
         var base := _card_by_id(str(bot_deck[i]))
         if base.is_empty():
             base = CARD_POOL[0].duplicate(true)
@@ -244,6 +260,8 @@ func _start_bot_battle() -> void:
         foe["hp"] = foe["max"]
         foe["atk"] = int(foe["atk"]) + attack_boost
         enemy_team.append(foe)
+        discovered.append(str(foe["id"]))
+    _discover_cards(discovered)
     energy = START_ENERGY
     round_number = 1
     selected_player = -1
@@ -324,8 +342,42 @@ func _load_progress() -> void:
                 saved_deck_ids.append(card_id)
     if saved_deck_ids.size() != 5:
         saved_deck_ids.clear()
+    profile_xp = maxi(0, int(cfg.get_value("profile", "xp", 0)))
+    profile_level = maxi(1, int(cfg.get_value("profile", "level", 1)))
+    profile_wins = maxi(0, int(cfg.get_value("profile", "wins", 0)))
+    profile_losses = maxi(0, int(cfg.get_value("profile", "losses", 0)))
+    profile_matches = maxi(0, int(cfg.get_value("profile", "matches", 0)))
+    profile_plays = maxi(0, int(cfg.get_value("profile", "plays", 0)))
+    profile_kills = maxi(0, int(cfg.get_value("profile", "kills", 0)))
+    var saved_unlocked: Variant = cfg.get_value("profile", "unlocked", [])
+    unlocked_cards.clear()
+    if saved_unlocked is Array:
+        for id in saved_unlocked:
+            if _card_by_id(str(id)).size() > 0 and str(id).begins_with("c") and not unlocked_cards.has(str(id)):
+                unlocked_cards.append(str(id))
+
+func _xp_need() -> int:
+    return 100 + (profile_level - 1) * 50
+
+func _add_xp(amount: int) -> void:
+    profile_xp += amount
+    while profile_xp >= _xp_need():
+        profile_xp -= _xp_need()
+        profile_level += 1
+    _save_progress()
+
+func _discover_cards(ids: Array[String]) -> void:
+    var changed := false
+    for id in ids:
+        if id.begins_with("c") and _card_by_id(id).size() > 0 and not unlocked_cards.has(id):
+            unlocked_cards.append(id)
+            changed = true
+    if changed:
+        _save_progress()
 
 func _save_progress() -> void:
+    if has_meta("test_mode") and bool(get_meta("test_mode")):
+        return
     var cfg := ConfigFile.new()
     cfg.set_value("tower", "floor", tower_floor)
     cfg.set_value("tower", "points", tower_points)
@@ -333,6 +385,14 @@ func _save_progress() -> void:
     cfg.set_value("tower", "owned", tower_owned)
     cfg.set_value("tower", "free_stats", free_stats)
     cfg.set_value("tower", "deck_ids", saved_deck_ids)
+    cfg.set_value("profile", "xp", profile_xp)
+    cfg.set_value("profile", "level", profile_level)
+    cfg.set_value("profile", "wins", profile_wins)
+    cfg.set_value("profile", "losses", profile_losses)
+    cfg.set_value("profile", "matches", profile_matches)
+    cfg.set_value("profile", "plays", profile_plays)
+    cfg.set_value("profile", "kills", profile_kills)
+    cfg.set_value("profile", "unlocked", unlocked_cards)
     var result := cfg.save(PROGRESS_PATH)
     if result != OK:
         push_warning("Could not save tower progress: %s" % result)
@@ -642,6 +702,11 @@ func _build_interface() -> void:
     deck_button.custom_minimum_size.y = 42
     deck_button.pressed.connect(_open_deck_builder)
     bot_controls.add_child(deck_button)
+    profile_button = Button.new()
+    profile_button.text = "👤 ملفي"
+    profile_button.custom_minimum_size.y = 42
+    profile_button.pressed.connect(_open_profile)
+    bot_controls.add_child(profile_button)
 
     duel_timer = Timer.new()
     duel_timer.wait_time = 0.9
@@ -753,6 +818,96 @@ func _build_interface() -> void:
     reward_grid.add_theme_constant_override("h_separation", 8)
     reward_box.add_child(reward_grid)
 
+    profile_panel = PanelContainer.new()
+    profile_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    profile_panel.visible = false
+    add_child(profile_panel)
+    var profile_box := VBoxContainer.new()
+    profile_box.add_theme_constant_override("separation", 8)
+    profile_panel.add_child(profile_box)
+    profile_title = Label.new()
+    profile_title.text = "ملف اللاعب"
+    profile_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    profile_title.add_theme_font_size_override("font_size", 24)
+    profile_box.add_child(profile_title)
+    var profile_tabs := HBoxContainer.new()
+    profile_tabs.add_theme_constant_override("separation", 4)
+    profile_box.add_child(profile_tabs)
+    var tabs := [
+        ["الإحصائيات", "stats"],
+        ["الأهداف", "quests"],
+        ["مجموعتي", "collection"],
+        ["الموسوعة", "encyclopedia"]
+    ]
+    for tab in tabs:
+        var tab_button := Button.new()
+        tab_button.text = tab[0]
+        tab_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        tab_button.custom_minimum_size.y = 42
+        tab_button.pressed.connect(_show_profile_tab.bind(str(tab[1])))
+        profile_tabs.add_child(tab_button)
+    var profile_scroll := ScrollContainer.new()
+    profile_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    profile_box.add_child(profile_scroll)
+    profile_content = VBoxContainer.new()
+    profile_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    profile_scroll.add_child(profile_content)
+    var profile_close := Button.new()
+    profile_close.text = "إغلاق الملف"
+    profile_close.custom_minimum_size.y = 48
+    profile_close.pressed.connect(func(): profile_panel.visible = false)
+    profile_box.add_child(profile_close)
+
+func _profile_line(text_value: String) -> void:
+    var line := Label.new()
+    line.text = text_value
+    line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    line.custom_minimum_size.y = 30
+    profile_content.add_child(line)
+
+func _open_profile() -> void:
+    profile_panel.visible = true
+    _show_profile_tab("stats")
+
+func _show_profile_tab(tab: String) -> void:
+    var titles := {"stats":"إحصائيات اللاعب", "quests":"الأهداف", "collection":"مجموعتي", "encyclopedia":"موسوعة البطاقات"}
+    profile_title.text = str(titles.get(tab, "ملف اللاعب"))
+    for child in profile_content.get_children():
+        child.queue_free()
+    if tab == "stats":
+        var rate := 0 if profile_matches == 0 else int(round(float(profile_wins) / float(profile_matches) * 100.0))
+        _profile_line("المستوى %d · الخبرة %d / %d" % [profile_level, profile_xp, _xp_need()])
+        _profile_line("المباريات %d · الانتصارات %d · الخسائر %d · نسبة الفوز %d%%" % [profile_matches, profile_wins, profile_losses, rate])
+        _profile_line("الهجمات %d · البطاقات التي أسقطتها %d" % [profile_plays, profile_kills])
+        _profile_line("البرج: الطابق %d / 50 · نقاط التطوير %d · بطاقات الامتياز %d / 15" % [tower_floor, tower_points, tower_owned.size()])
+        _profile_line("صفاتك: هجوم %d · دفاع %d · صد %d · مراوغة %d" % [free_stats["atk"], free_stats["def"], free_stats["block"], free_stats["dodge"]])
+    elif tab == "quests":
+        _profile_line("الأهداف اليومية")
+        _profile_line("اربح مباراتين: %d / 2" % mini(profile_wins, 2))
+        _profile_line("أسقط 5 بطاقات: %d / 5" % mini(profile_kills, 5))
+        _profile_line("نفّذ 10 هجمات: %d / 10" % mini(profile_plays, 10))
+        _profile_line("تتقدم هذه الأهداف تلقائياً مع اللعب.")
+    elif tab == "collection":
+        _profile_line("البطاقات المكتشفة: %d / 30" % unlocked_cards.size())
+        for card in CARD_POOL:
+            var id := str(card["id"])
+            if unlocked_cards.has(id):
+                _profile_line("%s %s · %s" % [card["icon"], card["name"], card["role"]])
+            else:
+                _profile_line("❔ بطاقة مقفلة · اكتشفها أثناء المباريات")
+        _profile_line("بطاقات امتياز البرج المكتسبة: %d / 15" % tower_owned.size())
+        for id in tower_owned:
+            var tower_card := _card_by_id(id)
+            _profile_line("%s %s · %s" % [tower_card["icon"], tower_card["name"], tower_card["role"]])
+    elif tab == "encyclopedia":
+        for card in CARD_POOL:
+            var id := str(card["id"])
+            if unlocked_cards.has(id):
+                _profile_line("%s %s · صحة %d · هجوم %d · طاقة %d" % [card["icon"], card["name"], card["max"], card["atk"], card["cost"]])
+                _profile_line("%s — %s" % [card["role"], card["desc"]])
+            else:
+                _profile_line("❔ بطاقة غير مكتشفة — العب لاكتشافها.")
+
 func _fresh_card(source: Dictionary) -> Dictionary:
     var card := source.duplicate(true)
     card["hp"] = int(card["max"])
@@ -765,6 +920,7 @@ func _fresh_card(source: Dictionary) -> Dictionary:
     return card
 
 func _new_match() -> void:
+    match_recorded = false
     tower_mode = false
     bot_mode = false
     active_bot.clear()
@@ -809,9 +965,13 @@ func _new_battle() -> void:
     deck.shuffle()
     player_team.clear()
     enemy_team.clear()
+    var discovered: Array[String] = []
     for i in range(5):
         player_team.append(_fresh_card(deck[i]))
         enemy_team.append(_fresh_card(deck[i + 5]))
+        discovered.append(str(deck[i]["id"]))
+        discovered.append(str(deck[i + 5]["id"]))
+    _discover_cards(discovered)
     energy = START_ENERGY
     round_number = 1
     selected_player = -1
@@ -863,6 +1023,7 @@ func _refresh() -> void:
     end_turn_button.disabled = battle_over or duel_active
     next_battle_button.text = "الطابق التالي" if tower_mode and tower_battle_won else ("إعادة المحاولة" if tower_mode else ("المعركة التالية" if battle_over and match_number < 3 else "مباراة جديدة"))
     tower_button.text = "↩️ الوضع العادي" if tower_mode else "🏯 برج السماء · الطابق %d" % tower_floor
+    profile_button.text = "👤 ملفي · م%d" % profile_level
     energy_label.text = "⚡ طاقة الهجوم: %d / %d" % [energy, MAX_ENERGY]
     enemy_count_label.text = "%d بطاقات باقية" % _alive(enemy_team).size()
     player_count_label.text = "%d بطاقات باقية" % _alive(player_team).size()
@@ -943,6 +1104,8 @@ func _duel_attack() -> void:
     var attacker_side := "player" if player_turn else "enemy"
 
     if player_turn:
+        profile_plays += 1
+        _save_progress()
         var attack_cost := int(attacker.get("cost", MAX_ENERGY + 1))
         if energy >= attack_cost:
             energy -= attack_cost
@@ -1020,6 +1183,9 @@ func _duel_attack() -> void:
     _refresh_duel()
     _refresh()
     if int(target["hp"]) <= 0:
+        if player_turn:
+            profile_kills += 1
+            _save_progress()
         duel_status.text += "\n%s حسم المواجهة ضد %s!" % [attacker["name"], target["name"]]
         duel_attack_button.disabled = true
         duel_timer.start(0.9)
@@ -1146,6 +1312,8 @@ func _auto_resolve_duel() -> void:
     energy = sim_energy
     _close_duel()
     if winner == "player":
+        profile_kills += 1
+        _save_progress()
         status_label.text = "🏆 حسمت المحاكاة المواجهة لصالحك. ضررك %d · ضرر الخصم %d · %d ضربة." % [player_damage, enemy_damage, turns]
     elif winner == "enemy":
         status_label.text = "💥 حسمت المحاكاة المواجهة لصالح الخصم. ضررك %d · ضرر الخصم %d · %d ضربة." % [player_damage, enemy_damage, turns]
@@ -1226,6 +1394,16 @@ func _check_battle_result() -> void:
             enemy_wins += 1
             status_label.text = "انتهت المعركة لصالح الخصم. النتيجة %d - %d." % [player_wins, enemy_wins]
     if battle_over and not tower_mode:
+        if not match_recorded and (player_wins >= 2 or enemy_wins >= 2 or match_number >= 3):
+            match_recorded = true
+            profile_matches += 1
+            if player_wins >= 2:
+                profile_wins += 1
+                _add_xp(50)
+            else:
+                profile_losses += 1
+                _add_xp(20)
+            _save_progress()
         if player_wins >= 2 or enemy_wins >= 2 or match_number >= 3:
             status_label.text += "\nانتهت المباراة بعد %d معارك." % match_number
             next_battle_button.text = "مباراة جديدة"
