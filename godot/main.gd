@@ -131,6 +131,8 @@ var tower_completed := false
 var bot_mode := false
 var active_bot: Dictionary = {}
 var virtual_players: Array[Dictionary] = []
+var saved_deck_ids: Array[String] = []
+var deck_selection: Array[String] = []
 var selected_player := -1
 var battle_over := false
 var duel_active := false
@@ -167,6 +169,14 @@ var stat_choice: OptionButton
 var spend_point_button: Button
 var bot_choice: OptionButton
 var challenge_bot_button: Button
+var deck_button: Button
+var deck_panel: PanelContainer
+var deck_grid: GridContainer
+var deck_status: Label
+var reward_panel: PanelContainer
+var reward_grid: GridContainer
+var reward_choices: Array[Dictionary] = []
+var pending_cleared_floor := 0
 
 func _ready() -> void:
     rng.randomize()
@@ -217,7 +227,7 @@ func _start_bot_battle() -> void:
         var owned_card := _card_by_id(id)
         if not owned_card.is_empty():
             player_pool.append(owned_card)
-    player_pool.shuffle()
+    var player_deck := _get_player_deck(player_pool)
     player_team.clear()
     enemy_team.clear()
     var level := int(active_bot.get("level", 1))
@@ -225,7 +235,7 @@ func _start_bot_battle() -> void:
     var attack_boost := int(floor(float(level - 1) / 15.0))
     var bot_deck: Array = active_bot.get("deck_ids", [])
     for i in range(5):
-        player_team.append(_fresh_card(player_pool[i]))
+        player_team.append(_fresh_card(player_deck[i]))
         var base := _card_by_id(str(bot_deck[i]))
         if base.is_empty():
             base = CARD_POOL[0].duplicate(true)
@@ -304,6 +314,16 @@ func _load_progress() -> void:
     if saved_stats is Dictionary:
         for key in ["atk", "def", "block", "dodge"]:
             free_stats[key] = maxi(0, int(saved_stats.get(key, 0)))
+    var saved_deck: Variant = cfg.get_value("tower", "deck_ids", [])
+    saved_deck_ids.clear()
+    if saved_deck is Array:
+        for id in saved_deck:
+            var card_id := str(id)
+            var is_owned_tower := not card_id.begins_with("t") or tower_owned.has(card_id)
+            if is_owned_tower and not _card_by_id(card_id).is_empty() and not saved_deck_ids.has(card_id):
+                saved_deck_ids.append(card_id)
+    if saved_deck_ids.size() != 5:
+        saved_deck_ids.clear()
 
 func _save_progress() -> void:
     var cfg := ConfigFile.new()
@@ -312,9 +332,77 @@ func _save_progress() -> void:
     cfg.set_value("tower", "completed", tower_completed)
     cfg.set_value("tower", "owned", tower_owned)
     cfg.set_value("tower", "free_stats", free_stats)
+    cfg.set_value("tower", "deck_ids", saved_deck_ids)
     var result := cfg.save(PROGRESS_PATH)
     if result != OK:
         push_warning("Could not save tower progress: %s" % result)
+
+func _get_player_deck(pool: Array[Dictionary]) -> Array[Dictionary]:
+    if saved_deck_ids.size() == 5:
+        var selected: Array[Dictionary] = []
+        var valid := true
+        for id in saved_deck_ids:
+            if str(id).begins_with("t") and not tower_owned.has(str(id)):
+                valid = false
+                break
+            var card := _card_by_id(str(id))
+            if card.is_empty():
+                valid = false
+                break
+            selected.append(card)
+        if valid and selected.size() == 5:
+            return selected
+    var shuffled := CARD_POOL.duplicate(true)
+    shuffled.shuffle()
+    var result: Array[Dictionary] = []
+    for i in range(mini(5, shuffled.size())):
+        result.append(shuffled[i])
+    return result
+
+func _open_deck_builder() -> void:
+    deck_selection = saved_deck_ids.duplicate()
+    deck_panel.visible = true
+    _render_deck_builder()
+
+func _render_deck_builder() -> void:
+    for child in deck_grid.get_children():
+        child.queue_free()
+    deck_status.text = "اختر %d من 5 بطاقات." % deck_selection.size()
+    var pool: Array[Dictionary] = CARD_POOL.duplicate(true)
+    pool.append_array(TOWER_CARDS.duplicate(true))
+    for card in pool:
+        var id := str(card["id"])
+        var button := Button.new()
+        button.text = "%s\n%s\n%s · هجوم %d · صحة %d" % [card["icon"], card["name"], card["role"], card["atk"], card["max"]]
+        button.custom_minimum_size = Vector2(0, 76)
+        button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        button.disabled = str(id).begins_with("t") and not tower_owned.has(id)
+        if deck_selection.has(id):
+            button.modulate = Color("#ffd777")
+        button.pressed.connect(_toggle_deck_card.bind(id))
+        deck_grid.add_child(button)
+
+func _toggle_deck_card(card_id: String) -> void:
+    if deck_selection.has(card_id):
+        deck_selection.erase(card_id)
+    elif deck_selection.size() < 5:
+        if card_id.begins_with("t") and not tower_owned.has(card_id):
+            deck_status.text = "يجب اكتساب بطاقة البرج أولاً."
+            return
+        deck_selection.append(card_id)
+    else:
+        deck_status.text = "التشكيلة مكتملة. أزل بطاقة أولاً."
+        return
+    _render_deck_builder()
+
+func _save_deck_builder() -> void:
+    if deck_selection.size() != 5:
+        deck_status.text = "يجب اختيار خمس بطاقات بالضبط."
+        return
+    saved_deck_ids = deck_selection.duplicate()
+    _save_progress()
+    deck_panel.visible = false
+    status_label.text = "تم حفظ تشكيلتك. ستُستخدم في برج السماء وتحديات الخصوم الافتراضيين."
 
 func _card_by_id(card_id: String) -> Dictionary:
     for card in TOWER_CARDS:
@@ -346,13 +434,13 @@ func _start_tower_battle() -> void:
         var owned_card := _card_by_id(id)
         if not owned_card.is_empty():
             player_pool.append(owned_card)
-    player_pool.shuffle()
+    var player_deck := _get_player_deck(player_pool)
     var enemy_pool: Array[Dictionary] = CARD_POOL.duplicate(true)
     enemy_pool.shuffle()
     player_team.clear()
     enemy_team.clear()
     for i in range(5):
-        player_team.append(_fresh_card(player_pool[i]))
+        player_team.append(_fresh_card(player_deck[i]))
         var foe := _fresh_card(enemy_pool[i])
         foe["max"] = int(round(float(foe["max"]) * (1.0 + float(tower_floor) * 0.035)))
         foe["hp"] = foe["max"]
@@ -367,18 +455,52 @@ func _start_tower_battle() -> void:
     _refresh()
     status_label.text = "برج السماء — الطابق %d من 50. كل انتصار يمنحك نقطتي تطوير." % tower_floor
 
-func _grant_tower_reward(cleared_floor: int) -> String:
+func _open_tower_reward(cleared_floor: int) -> void:
+    reward_choices.clear()
     var available: Array[Dictionary] = []
     for card in TOWER_CARDS:
         if not tower_owned.has(str(card["id"])):
             available.append(card)
-    if available.is_empty():
-        return "اكتملت مجموعة بطاقات امتياز البرج."
     available.shuffle()
-    var reward: Dictionary = available[0]
-    tower_owned.append(str(reward["id"]))
+    for i in range(mini(3, available.size())):
+        reward_choices.append(available[i].duplicate(true))
+    if reward_choices.is_empty():
+        _advance_tower_floor(cleared_floor, "اكتملت مجموعة بطاقات امتياز البرج.")
+        return
+    for child in reward_grid.get_children():
+        child.queue_free()
+    for i in range(reward_choices.size()):
+        var card: Dictionary = reward_choices[i]
+        var choice := Button.new()
+        choice.text = "🎴\nامتياز مجهول %d\nاختر هذه البطاقة" % (i + 1)
+        choice.custom_minimum_size = Vector2(0, 120)
+        choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        choice.pressed.connect(_claim_tower_reward.bind(str(card["id"])))
+        reward_grid.add_child(choice)
+    reward_panel.visible = true
+
+func _claim_tower_reward(card_id: String) -> void:
+    for card in reward_choices:
+        if str(card["id"]) == card_id and not tower_owned.has(card_id):
+            tower_owned.append(card_id)
+            var reward_name := str(card["name"])
+            _advance_tower_floor(pending_cleared_floor, "حصلت على بطاقة %s %s." % [card["icon"], reward_name])
+            return
+
+func _advance_tower_floor(cleared_floor: int, reward_message: String) -> void:
+    reward_panel.visible = false
+    var summary := ""
+    if cleared_floor < 50:
+        tower_floor = cleared_floor + 1
+        summary = "اجتزت الطابق %d! انتقلت إلى الطابق %d وحصلت على نقطتي تطوير. %s" % [cleared_floor, tower_floor, reward_message]
+    else:
+        tower_completed = true
+        summary = "أكملت برج السماء ذي الطوابق الخمسين! %s" % reward_message
     _save_progress()
-    return "مكافأة الطابق %d: بطاقة %s %s." % [cleared_floor, reward["icon"], reward["name"]]
+    _start_tower_battle()
+    status_label.text = summary
+    _refresh()
+
 
 func _spend_tower_point() -> void:
     if tower_points <= 0:
@@ -515,6 +637,11 @@ func _build_interface() -> void:
     challenge_bot_button.custom_minimum_size.y = 42
     challenge_bot_button.pressed.connect(_challenge_virtual_bot)
     bot_controls.add_child(challenge_bot_button)
+    deck_button = Button.new()
+    deck_button.text = "🃏 تشكيلتي"
+    deck_button.custom_minimum_size.y = 42
+    deck_button.pressed.connect(_open_deck_builder)
+    bot_controls.add_child(deck_button)
 
     duel_timer = Timer.new()
     duel_timer.wait_time = 0.9
@@ -567,6 +694,65 @@ func _build_interface() -> void:
     retreat.pressed.connect(_close_duel)
     duel_box.add_child(retreat)
 
+    deck_panel = PanelContainer.new()
+    deck_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    deck_panel.visible = false
+    add_child(deck_panel)
+    var deck_box := VBoxContainer.new()
+    deck_box.add_theme_constant_override("separation", 8)
+    deck_panel.add_child(deck_box)
+    var deck_title := Label.new()
+    deck_title.text = "تشكيلة البرج والخصوم الافتراضيين — اختر 5 بطاقات"
+    deck_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    deck_title.add_theme_font_size_override("font_size", 20)
+    deck_box.add_child(deck_title)
+    deck_status = Label.new()
+    deck_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    deck_box.add_child(deck_status)
+    var deck_scroll := ScrollContainer.new()
+    deck_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    deck_box.add_child(deck_scroll)
+    deck_grid = GridContainer.new()
+    deck_grid.columns = 2
+    deck_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    deck_scroll.add_child(deck_grid)
+    var deck_actions := HBoxContainer.new()
+    deck_box.add_child(deck_actions)
+    var deck_save := Button.new()
+    deck_save.text = "حفظ التشكيلة"
+    deck_save.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    deck_save.custom_minimum_size.y = 48
+    deck_save.pressed.connect(_save_deck_builder)
+    deck_actions.add_child(deck_save)
+    var deck_close := Button.new()
+    deck_close.text = "إغلاق"
+    deck_close.custom_minimum_size.y = 48
+    deck_close.pressed.connect(func(): deck_panel.visible = false)
+    deck_actions.add_child(deck_close)
+
+    reward_panel = PanelContainer.new()
+    reward_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    reward_panel.visible = false
+    add_child(reward_panel)
+    var reward_box := VBoxContainer.new()
+    reward_box.alignment = BoxContainer.ALIGNMENT_CENTER
+    reward_box.add_theme_constant_override("separation", 16)
+    reward_panel.add_child(reward_box)
+    var reward_title := Label.new()
+    reward_title.text = "مكافأة برج السماء"
+    reward_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    reward_title.add_theme_font_size_override("font_size", 26)
+    reward_box.add_child(reward_title)
+    var reward_hint := Label.new()
+    reward_hint.text = "اختر بطاقة امتياز واحدة من البطاقات الثلاث المجهولة."
+    reward_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    reward_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    reward_box.add_child(reward_hint)
+    reward_grid = GridContainer.new()
+    reward_grid.columns = 3
+    reward_grid.add_theme_constant_override("h_separation", 8)
+    reward_box.add_child(reward_grid)
+
 func _fresh_card(source: Dictionary) -> Dictionary:
     var card := source.duplicate(true)
     card["hp"] = int(card["max"])
@@ -596,24 +782,18 @@ func _continue_match() -> void:
     if not battle_over:
         return
     if tower_mode:
-        var result_message := ""
         if tower_battle_won:
-            var cleared_floor := tower_floor
+            pending_cleared_floor = tower_floor
             tower_points += 2
-            if SKY_MILESTONES.has(cleared_floor):
-                result_message = _grant_tower_reward(cleared_floor)
-            if tower_floor < 50:
-                tower_floor += 1
-                result_message = "🏯 اجتزت الطابق %d! الطابق التالي %d — حصلت على نقطتي تطوير. %s" % [cleared_floor, tower_floor, result_message]
-            else:
-                tower_completed = true
-                result_message = "👑 أكملت برج السماء ذي الطوابق الخمسين! %s" % result_message
             _save_progress()
+            if SKY_MILESTONES.has(pending_cleared_floor):
+                _open_tower_reward(pending_cleared_floor)
+                return
+            _advance_tower_floor(pending_cleared_floor, "")
         else:
-            result_message = "لم تجتز الطابق %d. يمكنك المحاولة مرة أخرى." % tower_floor
-        _start_tower_battle()
-        status_label.text = result_message
-        _refresh()
+            _start_tower_battle()
+            status_label.text = "لم تجتز الطابق %d. يمكنك المحاولة مرة أخرى." % tower_floor
+            _refresh()
         return
     if player_wins >= 2 or enemy_wins >= 2 or match_number >= 3:
         _new_match()
@@ -903,10 +1083,10 @@ func _auto_resolve_duel() -> void:
                 damage += 8
             if str(attacker["id"]) == "c19" and int(sim_p["hp"]) < int(sim_p["max"]) * 0.55:
                 damage += 4
-            if str(attacker["id"]) == "c23" and int(sim_e["hp"]) <= _lowest_hp(_alive(enemy_team)):
+            if str(attacker["id"]) == "c23" and int(sim_e["hp"]) <= int(sim_p["hp"]):
                 damage += 3
             if str(attacker["id"]) == "c30":
-                damage += maxi(0, 5 - _alive(player_team).size()) * 2
+                damage += 8
         else:
             damage = maxi(0, damage - int(attacker.get("atk_debuff", 0)))
 
@@ -1033,7 +1213,7 @@ func _check_battle_result() -> void:
         battle_over = true
         if tower_mode:
             tower_battle_won = true
-            status_label.text = "🏆 انتصرت في الطابق %d! اضغط الطابق التالي لاستلام مكافأتك." % tower_floor
+            status_label.text = "🏆 انتصرت في الطابق %d! اضغط الطابق التالي للمتابعة." % tower_floor
         else:
             player_wins += 1
             status_label.text = "🏆 فزت بالمعركة! النتيجة %d - %d." % [player_wins, enemy_wins]
