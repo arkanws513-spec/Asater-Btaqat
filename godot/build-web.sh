@@ -46,12 +46,13 @@ fi
 
 "$GODOT_BIN" --headless --editor --path "$ROOT" --quit
 "$GODOT_BIN" --headless --path "$ROOT" --script res://tests/test_rules.gd
+rm -rf "$ROOT/build/web"
 mkdir -p "$ROOT/build/web"
 "$GODOT_BIN" --headless --path "$ROOT" --export-release Web "$ROOT/build/web/index.html"
 
 # Brotli-compress the WebAssembly payload and declare its encoding in vercel.json.
 # Vercel does not consume Netlify-style _headers files.
-node - "$ROOT/build/web/index.wasm" <<'NODE'
+VERCEL_CONFIG="$ROOT/vercel.json" node - "$ROOT/build/web/index.wasm" <<'NODE'
 const fs = require('node:fs');
 const zlib = require('node:zlib');
 const file = process.argv[2];
@@ -63,7 +64,17 @@ const compressed = zlib.brotliCompressSync(raw, {
   params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 }
 });
 fs.writeFileSync(file, compressed);
-console.log('WASM: ' + raw.length + ' -> ' + compressed.length + ' bytes (Brotli)');
+const restored = zlib.brotliDecompressSync(fs.readFileSync(file));
+if (restored.length !== raw.length || restored.subarray(0, 4).toString('hex') !== '0061736d') {
+  throw new Error('Brotli round-trip validation failed.');
+}
+const config = JSON.parse(fs.readFileSync(process.env.VERCEL_CONFIG, 'utf8'));
+const wasmRule = (config.headers || []).find(rule => rule.source === '/index.wasm');
+const values = Object.fromEntries((wasmRule?.headers || []).map(header => [header.key.toLowerCase(), header.value]));
+if (values['content-encoding'] !== 'br' || values['content-type'] !== 'application/wasm') {
+  throw new Error('Vercel WASM response headers are missing or incorrect.');
+}
+console.log('WASM: ' + raw.length + ' -> ' + compressed.length + ' bytes (Brotli); round-trip and Vercel headers OK');
 NODE
 
 find "$ROOT/build/web" -type f -printf '%f %s bytes\n' | sort
