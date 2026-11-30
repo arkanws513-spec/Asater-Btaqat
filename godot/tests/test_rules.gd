@@ -77,6 +77,15 @@ func _run_tests() -> void:
     assert(game.enemy_team[0]["max"] > game._card_by_id(str(game.enemy_team[0]["id"]))["max"], "tower enemy HP should scale with floor")
     assert(game.enemy_team[0]["_tower_bonus"] == 10, "tower floor bonus should be applied")
     assert(game._stats(game._card_by_id("t02"))["def"] == 34, "prestige card defense must match original tower stats")
+    game.pending_cleared_floor = 5
+    game._open_tower_reward(5)
+    assert(game.reward_panel.visible and game.reward_choices.size() == 3, "milestone floor should offer three reward choices")
+    var reward_ids: Array[String] = []
+    for reward in game.reward_choices:
+        assert(not game.tower_owned.has(str(reward.id)), "reward options must be unowned tower cards")
+        assert(not reward_ids.has(str(reward.id)), "reward choices must be unique")
+        reward_ids.append(str(reward.id))
+    game.reward_panel.visible = false
     game.free_stats["atk"] = 2
     assert(game._stats(game._card_by_id("t02"))["atk_bonus"] == 2, "free stat upgrades should affect card attack")
     game.free_stats["atk"] = 0
@@ -101,6 +110,23 @@ func _run_tests() -> void:
     var bot_action: Array[int] = game._choose_virtual_bot_action()
     assert(bot_action.size() == 2 and bot_action[0] >= 0 and bot_action[1] >= 0, "AI should select a living attacker and target")
 
-    print("RULE_TESTS_OK: legacy combat, tower mode, 15 prestige cards, 200 AI opponents, 5 styles, AI decks and targeting")
+    game.saved_deck_ids.clear()
+    for id in ["c01", "c02", "c03", "c04", "c05"]:
+        game.saved_deck_ids.append(id)
+    var selected_deck: Array[Dictionary] = game._get_player_deck(game.CARD_POOL)
+    assert(selected_deck.size() == 5 and str(selected_deck[0].id) == "c01", "saved five-card deck should load in saved order")
+    game.saved_deck_ids.clear()
+    game.saved_deck_ids.append("t01")
+    for id in ["c01", "c02", "c03", "c04"]:
+        game.saved_deck_ids.append(id)
+    var prestige_deck: Array[Dictionary] = game._get_player_deck(game.CARD_POOL)
+    assert(str(prestige_deck[0].id) == "t01", "owned tower card should be accepted into saved deck")
+    game._open_deck_builder()
+    assert(game.deck_panel.visible, "deck builder should open")
+    assert(game.deck_grid.get_child_count() == 45, "deck builder should display 30 base and 15 tower cards")
+    assert(not game.deck_grid.get_child(30).disabled and game.deck_grid.get_child(31).disabled, "owned tower card should be selectable and unowned tower card locked")
+    game.deck_panel.visible = false
+
+    print("RULE_TESTS_OK: legacy combat, tower, 3-choice rewards, 200 AI, 5 styles, saved decks and card unlocks")
     game.queue_free()
     quit(0)
