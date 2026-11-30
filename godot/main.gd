@@ -157,6 +157,12 @@ var enemy_hp_bar: ProgressBar
 var duel_panel: PanelContainer
 var duel_text: Label
 var duel_status: Label
+var duel_player_info: Label
+var duel_enemy_info: Label
+var duel_player_stats: Label
+var duel_enemy_stats: Label
+var duel_player_hpbar: ProgressBar
+var duel_enemy_hpbar: ProgressBar
 var duel_attack_button: Button
 var duel_pause_button: Button
 var duel_finish_button: Button
@@ -579,8 +585,8 @@ func _build_interface() -> void:
     var bg := ColorRect.new()
     bg.color = Color("#080d1b")
     bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(bg)
-
     var root := VBoxContainer.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     root.add_theme_constant_override("separation", 8)
@@ -738,10 +744,69 @@ func _build_interface() -> void:
     duel_title.add_theme_font_size_override("font_size", 26)
     duel_title.add_theme_color_override("font_color", Color("#ffd777"))
     duel_box.add_child(duel_title)
+    var duel_cards_row := HBoxContainer.new()
+    duel_cards_row.add_theme_constant_override("separation", 10)
+    duel_box.add_child(duel_cards_row)
+    var duel_player_card := PanelContainer.new()
+    duel_player_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var duel_player_style := StyleBoxFlat.new()
+    duel_player_style.bg_color = Color("#172b48")
+    duel_player_style.border_color = Color("#63baff")
+    duel_player_style.set_border_width_all(2)
+    duel_player_style.set_corner_radius_all(14)
+    duel_player_card.add_theme_stylebox_override("panel", duel_player_style)
+    duel_cards_row.add_child(duel_player_card)
+    var duel_player_box := VBoxContainer.new()
+    duel_player_box.add_theme_constant_override("separation", 6)
+    duel_player_card.add_child(duel_player_box)
+    duel_player_info = Label.new()
+    duel_player_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    duel_player_info.add_theme_color_override("font_color", Color("#a9ddff"))
+    duel_player_box.add_child(duel_player_info)
+    duel_player_hpbar = ProgressBar.new()
+    duel_player_hpbar.show_percentage = false
+    duel_player_hpbar.custom_minimum_size.y = 12
+    duel_player_box.add_child(duel_player_hpbar)
+    duel_player_stats = Label.new()
+    duel_player_stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    duel_player_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    duel_player_stats.add_theme_font_size_override("font_size", 11)
+    duel_player_box.add_child(duel_player_stats)
+    var versus_label := Label.new()
+    versus_label.text = "VS"
+    versus_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    versus_label.add_theme_color_override("font_color", Color("#ffd777"))
+    versus_label.add_theme_font_size_override("font_size", 18)
+    duel_cards_row.add_child(versus_label)
+    var duel_enemy_card := PanelContainer.new()
+    duel_enemy_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var duel_enemy_style := StyleBoxFlat.new()
+    duel_enemy_style.bg_color = Color("#2a1b31")
+    duel_enemy_style.border_color = Color("#ff778b")
+    duel_enemy_style.set_border_width_all(2)
+    duel_enemy_style.set_corner_radius_all(14)
+    duel_enemy_card.add_theme_stylebox_override("panel", duel_enemy_style)
+    duel_cards_row.add_child(duel_enemy_card)
+    var duel_enemy_box := VBoxContainer.new()
+    duel_enemy_box.add_theme_constant_override("separation", 6)
+    duel_enemy_card.add_child(duel_enemy_box)
+    duel_enemy_info = Label.new()
+    duel_enemy_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    duel_enemy_info.add_theme_color_override("font_color", Color("#ffadba"))
+    duel_enemy_box.add_child(duel_enemy_info)
+    duel_enemy_hpbar = ProgressBar.new()
+    duel_enemy_hpbar.show_percentage = false
+    duel_enemy_hpbar.custom_minimum_size.y = 12
+    duel_enemy_box.add_child(duel_enemy_hpbar)
+    duel_enemy_stats = Label.new()
+    duel_enemy_stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    duel_enemy_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    duel_enemy_stats.add_theme_font_size_override("font_size", 11)
+    duel_enemy_box.add_child(duel_enemy_stats)
     duel_text = Label.new()
     duel_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     duel_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    duel_text.custom_minimum_size.y = 220
+    duel_text.add_theme_color_override("font_color", Color("#d6dcef"))
     duel_box.add_child(duel_text)
     duel_status = Label.new()
     duel_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1180,10 +1245,16 @@ func _refresh_duel() -> void:
     var e: Dictionary = enemy_team[duel_enemy_index]
     var ps := _stats(p)
     var es := _stats(e)
-    duel_text.text = "%s\n%s  ·  %s\n%d / %d صحة  ·  ⚔️ %d  🛡️ %d  ⛨ %d%%  💨 %d%%\n\n                 VS\n\n%s\n%s  ·  %s\n%d / %d صحة  ·  ⚔️ %d  🛡️ %d  ⛨ %d%%  💨 %d%%" % [
-        p["icon"], p["name"], ps["rank"], p["hp"], p["max"], int(p["atk"])+int(ps["atk_bonus"]), ps["def"], ps["block"], ps["dodge"],
-        e["icon"], e["name"], es["rank"], e["hp"], e["max"], int(e["atk"])+int(es["atk_bonus"]), es["def"], es["block"], es["dodge"]
-    ]
+    duel_player_info.text = "%s %s · %s" % [p["icon"], p["name"], ps["rank"]]
+    duel_enemy_info.text = "%s %s · %s" % [e["icon"], e["name"], es["rank"]]
+    duel_player_hpbar.max_value = maxi(1, int(p["max"]))
+    duel_player_hpbar.value = clampi(int(p["hp"]), 0, int(p["max"]))
+    duel_enemy_hpbar.max_value = maxi(1, int(e["max"]))
+    duel_enemy_hpbar.value = clampi(int(e["hp"]), 0, int(e["max"]))
+    duel_player_stats.text = "صحة %d/%d\nهجوم %d · دفاع %d\nصد %d%% · مراوغة %d%%" % [p["hp"], p["max"], int(p["atk"])+int(ps["atk_bonus"]), ps["def"], ps["block"], ps["dodge"]]
+    duel_enemy_stats.text = "صحة %d/%d\nهجوم %d · دفاع %d\nصد %d%% · مراوغة %d%%" % [e["hp"], e["max"], int(e["atk"])+int(es["atk_bonus"]), es["def"], es["block"], es["dodge"]]
+    var turn_name := "دورك" if duel_step % 2 == 0 else "دور الخصم"
+    duel_text.text = "%s · الطاقة المتاحة %d / %d" % [turn_name, energy, MAX_ENERGY]
 
 func _duel_attack() -> void:
     if not duel_active or duel_paused:
