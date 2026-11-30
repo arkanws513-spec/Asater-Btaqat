@@ -105,6 +105,7 @@ var duel_text: Label
 var duel_status: Label
 var duel_attack_button: Button
 var duel_pause_button: Button
+var duel_finish_button: Button
 var player_count_label: Label
 var enemy_count_label: Label
 var end_turn_button: Button
@@ -241,6 +242,11 @@ func _build_interface() -> void:
     duel_pause_button.custom_minimum_size.y = 48
     duel_pause_button.pressed.connect(_toggle_duel_pause)
     duel_box.add_child(duel_pause_button)
+    duel_finish_button = Button.new()
+    duel_finish_button.text = "🏁 الحسم الفوري"
+    duel_finish_button.custom_minimum_size.y = 48
+    duel_finish_button.pressed.connect(_auto_resolve_duel)
+    duel_box.add_child(duel_finish_button)
     var retreat := Button.new()
     retreat.text = "إغلاق المواجهة"
     retreat.custom_minimum_size.y = 48
@@ -378,6 +384,7 @@ func _open_duel(player_index: int, enemy_index: int, starter: String) -> void:
     duel_active = true
     duel_panel.visible = true
     duel_pause_button.text = "⏸️ إيقاف"
+    duel_finish_button.disabled = false
     _refresh_duel()
     duel_status.text = "اختيار المقاتلين تم — كل ضربة ستأتي بالتناوب."
     duel_attack_button.disabled = false
@@ -514,6 +521,110 @@ func _toggle_duel_pause() -> void:
         duel_status.text = "استؤنفت المعركة — الهجمات بالتناوب."
         duel_timer.start()
 
+func _auto_resolve_duel() -> void:
+    if not duel_active:
+        return
+    duel_timer.stop()
+    var p: Dictionary = player_team[duel_player_index]
+    var e: Dictionary = enemy_team[duel_enemy_index]
+    var sim_p: Dictionary = p.duplicate(true)
+    var sim_e: Dictionary = e.duplicate(true)
+    sim_p["duel_used"] = false
+    sim_e["duel_used"] = false
+    var sim_energy := energy
+    var sim_step := duel_step
+    var turns := 0
+    var player_damage := 0
+    var enemy_damage := 0
+
+    while int(sim_p["hp"]) > 0 and int(sim_e["hp"]) > 0 and turns < 120:
+        var player_turn := sim_step % 2 == 0
+        var attacker: Dictionary = sim_p if player_turn else sim_e
+        var target: Dictionary = sim_e if player_turn else sim_p
+        var attack_stats := _stats(attacker)
+        var target_stats := _stats(target)
+        var damage := int(attacker["atk"]) + int(attack_stats["atk_bonus"])
+        if player_turn:
+            if sim_energy >= int(attacker["cost"]):
+                sim_energy -= int(attacker["cost"])
+            else:
+                damage = maxi(1, damage - 2)
+            if str(attacker["id"]) == "c12":
+                damage += 5
+            if str(attacker["id"]) == "c26":
+                damage += 8
+            if str(attacker["id"]) == "c19" and int(sim_p["hp"]) < int(sim_p["max"]) * 0.55:
+                damage += 4
+            if str(attacker["id"]) == "c23" and int(sim_e["hp"]) <= int(sim_p["hp"]):
+                damage += 3
+            if str(attacker["id"]) == "c30":
+                damage += 8
+        else:
+            damage = maxi(0, damage - int(attacker.get("atk_debuff", 0)))
+
+        var dodge := maxi(5, int(target_stats["dodge"]) - maxi(0, int(attacker["atk"]) - 5) * 2)
+        var hit := 0
+        if rng.randf() * 100.0 >= dodge:
+            var armor_pen := maxi(0, (int(attacker["atk"]) - 7) * 3)
+            var effective_def := maxi(0, int(target_stats["def"]) - armor_pen)
+            hit = maxi(1, int(round(float(damage) * (100.0 / (100.0 + float(effective_def))))))
+            if rng.randf() * 100.0 < float(target_stats["block"]):
+                hit = maxi(1, int(round(float(hit) * 0.35)))
+            if str(attacker["id"]) in ["c02", "c12", "c26"] and rng.randf() < 0.22:
+                hit *= 2
+            if str(target["id"]) == "c04" and not bool(target.get("duel_used", false)):
+                target["duel_used"] = true
+                hit = maxi(1, int(floor(hit * 0.5)))
+            if str(target["id"]) == "c22" and not bool(target.get("duel_used", false)):
+                target["duel_used"] = true
+                hit = maxi(1, int(floor(hit * 0.7)))
+            if str(attacker["id"]) == "c20" and rng.randf() < 0.2:
+                sim_energy = mini(MAX_ENERGY, sim_energy + 1)
+            if str(attacker["id"]) == "c13":
+                sim_energy = mini(MAX_ENERGY, sim_energy + 1)
+            if str(attacker["id"]) == "c03" or str(attacker["id"]) == "c16":
+                attacker["hp"] = mini(int(attacker["max"]), int(attacker["hp"]) + (3 if str(attacker["id"]) == "c16" else 2))
+            if str(attacker["id"]) == "c24":
+                attacker["hp"] = mini(int(attacker["max"]), int(attacker["hp"]) + 4)
+            if str(attacker["id"]) == "c28":
+                attacker["shield"] = maxi(int(attacker.get("shield", 0)), 5)
+            if str(attacker["id"]) == "c18" or str(attacker["id"]) == "c25" or str(attacker["id"]) == "c08":
+                target["atk_debuff"] = 3 if str(attacker["id"]) == "c25" else 2
+            if str(attacker["id"]) == "c29" and rng.randf() < 0.18:
+                sim_step += 1
+            if int(target.get("shield", 0)) > 0:
+                hit = maxi(0, hit - int(target["shield"]))
+                target["shield"] = 0
+            target["hp"] = maxi(0, int(target["hp"]) - hit)
+            if player_turn:
+                player_damage += hit
+            else:
+                enemy_damage += hit
+        sim_step += 1
+        turns += 1
+
+    var winner := "draw"
+    if int(sim_p["hp"]) > 0 and int(sim_e["hp"]) <= 0:
+        winner = "player"
+    elif int(sim_e["hp"]) > 0 and int(sim_p["hp"]) <= 0:
+        winner = "enemy"
+
+    p["hp"] = maxi(0, int(sim_p["hp"]))
+    e["hp"] = maxi(0, int(sim_e["hp"]))
+    p["shield"] = int(sim_p.get("shield", 0))
+    e["shield"] = int(sim_e.get("shield", 0))
+    p["atk_debuff"] = 0
+    e["atk_debuff"] = 0
+    energy = sim_energy
+    _close_duel()
+    if winner == "player":
+        status_label.text = "🏆 حسمت المحاكاة المواجهة لصالحك. ضررك %d · ضرر الخصم %d · %d ضربة." % [player_damage, enemy_damage, turns]
+    elif winner == "enemy":
+        status_label.text = "💥 حسمت المحاكاة المواجهة لصالح الخصم. ضررك %d · ضرر الخصم %d · %d ضربة." % [player_damage, enemy_damage, turns]
+    else:
+        status_label.text = "⚖️ انتهت المحاكاة بتعادل. ضررك %d · ضرر الخصم %d · %d ضربة." % [player_damage, enemy_damage, turns]
+    _refresh()
+
 func _close_duel() -> void:
     if not duel_active:
         return
@@ -578,5 +689,3 @@ func _check_battle_result() -> void:
             status_label.text += "\nاستعد للمعركة التالية ضمن المباراة نفسها."
             next_battle_button.text = "المعركة التالية"
     _refresh()
-
-[executed on device: GATE-PC (c43bd859-e0b5-4ab1-97c3-26370e7a2c2c)]
