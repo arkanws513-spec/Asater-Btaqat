@@ -8,21 +8,21 @@ const SKY_MILESTONES: Array[int] = [5, 10, 15, 20, 30, 40, 50]
 const PROGRESS_PATH := "user://asater_progress.cfg"
 
 const TOWER_CARDS: Array[Dictionary] = [
-    {"id":"t01","name":"نصل الفجر","icon":"🗡️","role":"هجوم","desc":"هجوم شديد وسرعة عالية.","atk":10,"hp":25,"max":25},
-    {"id":"t02","name":"درع العرش","icon":"👑","role":"دفاع","desc":"دفاع وصد مرتفعان.","atk":4,"hp":42,"max":42},
-    {"id":"t03","name":"طيف القمر","icon":"🌘","role":"مراوغة","desc":"مراوغ بشكل استثنائي.","atk":7,"hp":22,"max":22},
-    {"id":"t04","name":"سهم العاصفة","icon":"🏹","role":"هجوم","desc":"يضرب بقوة مع دقة عالية.","atk":9,"hp":24,"max":24},
-    {"id":"t05","name":"حارس السماء","icon":"🛡️","role":"دفاع","desc":"يتحمل الضربات الثقيلة.","atk":3,"hp":45,"max":45},
-    {"id":"t06","name":"روح السراب","icon":"🦋","role":"مراوغة","desc":"يصعب إصابته.","atk":6,"hp":23,"max":23},
-    {"id":"t07","name":"ملك البرق","icon":"⚡","role":"هجوم","desc":"ضربة انفجارية.","atk":11,"hp":20,"max":20},
-    {"id":"t08","name":"حصن النجوم","icon":"🏰","role":"دفاع","desc":"أعلى دفاع في بطاقات البرج.","atk":2,"hp":48,"max":48},
-    {"id":"t09","name":"عين الليل","icon":"🌌","role":"دقة","desc":"توازن بين الهجوم والمراوغة.","atk":8,"hp":27,"max":27},
-    {"id":"t10","name":"فارس الشهاب","icon":"☄️","role":"هجوم","desc":"هجوم قوي جدًا.","atk":12,"hp":19,"max":19},
-    {"id":"t11","name":"حارس البوابة العليا","icon":"🚧","role":"دفاع","desc":"صد مرتفع للغاية.","atk":3,"hp":46,"max":46},
-    {"id":"t12","name":"راقص الريح","icon":"🌬️","role":"مراوغة","desc":"مراوغة أسطورية.","atk":7,"hp":21,"max":21},
-    {"id":"t13","name":"قاهر العمالقة","icon":"🐉","role":"هجوم","desc":"هجوم هائل مقابل دفاع أقل.","atk":13,"hp":18,"max":18},
-    {"id":"t14","name":"حارس الأفق","icon":"🌠","role":"دفاع","desc":"توازن دفاعي نادر.","atk":5,"hp":40,"max":40},
-    {"id":"t15","name":"إمبراطور البرج","icon":"🔱","role":"أسطوري","desc":"بطاقة نادرة من الطابق الأخير.","atk":14,"hp":30,"max":30}
+    {"id":"t01","name":"نصل الفجر","icon":"◆","role":"هجوم","desc":"هجوم شديد وسرعة عالية.","atk":10,"hp":25,"max":25},
+    {"id":"t02","name":"درع العرش","icon":"◆","role":"دفاع","desc":"دفاع وصد مرتفعان.","atk":4,"hp":42,"max":42},
+    {"id":"t03","name":"طيف القمر","icon":"◆","role":"مراوغة","desc":"مراوغ بشكل استثنائي.","atk":7,"hp":22,"max":22},
+    {"id":"t04","name":"سهم العاصفة","icon":"◆","role":"هجوم","desc":"يضرب بقوة مع دقة عالية.","atk":9,"hp":24,"max":24},
+    {"id":"t05","name":"حارس السماء","icon":"◆","role":"دفاع","desc":"يتحمل الضربات الثقيلة.","atk":3,"hp":45,"max":45},
+    {"id":"t06","name":"روح السراب","icon":"◆","role":"مراوغة","desc":"يصعب إصابته.","atk":6,"hp":23,"max":23},
+    {"id":"t07","name":"ملك البرق","icon":"◆","role":"هجوم","desc":"ضربة انفجارية.","atk":11,"hp":20,"max":20},
+    {"id":"t08","name":"حصن النجوم","icon":"◆","role":"دفاع","desc":"أعلى دفاع في بطاقات البرج.","atk":2,"hp":48,"max":48},
+    {"id":"t09","name":"عين الليل","icon":"◆","role":"دقة","desc":"توازن بين الهجوم والمراوغة.","atk":8,"hp":27,"max":27},
+    {"id":"t10","name":"فارس الشهاب","icon":"◆","role":"هجوم","desc":"هجوم قوي جدًا.","atk":12,"hp":19,"max":19},
+    {"id":"t11","name":"حارس البوابة العليا","icon":"◆","role":"دفاع","desc":"صد مرتفع للغاية.","atk":3,"hp":46,"max":46},
+    {"id":"t12","name":"راقص الريح","icon":"◆","role":"مراوغة","desc":"مراوغة أسطورية.","atk":7,"hp":21,"max":21},
+    {"id":"t13","name":"قاهر العمالقة","icon":"◆","role":"هجوم","desc":"هجوم هائل مقابل دفاع أقل.","atk":13,"hp":18,"max":18},
+    {"id":"t14","name":"حارس الأفق","icon":"◆","role":"دفاع","desc":"توازن دفاعي نادر.","atk":5,"hp":40,"max":40},
+    {"id":"t15","name":"إمبراطور البرج","icon":"◆","role":"أسطوري","desc":"بطاقة نادرة من الطابق الأخير.","atk":14,"hp":30,"max":30}
 ]
 const TOWER_STATS := {
     "t01":{"rank":"امتياز البرج","def":8,"block":18,"dodge":24,"special":"نصل الفجر"},
@@ -48,36 +48,36 @@ const BOT_STYLE_IDS: Array[String] = ["aggressive","tactical","defensive","balan
 const BOT_STYLE_NAMES: Array[String] = ["هجومي","تكتيكي","دفاعي","متوازن","مفاجآت"]
 
 const CARD_POOL: Array[Dictionary] = [
-    {"id":"c01","name":"حارس الفجر","icon":"🌅","hp":28,"max":28,"atk":6,"cost":1,"role":"دفاع","desc":"يقلل أول ضرر يتلقاه كل دور."},
-    {"id":"c02","name":"شعلة زرقاء","icon":"🔥","hp":20,"max":20,"atk":9,"cost":2,"role":"سحر","desc":"ضرر مرتفع مقابل طاقة أكبر."},
-    {"id":"c03","name":"نسمة الشفاء","icon":"🌿","hp":24,"max":24,"atk":3,"cost":1,"role":"دعم","desc":"بعد الهجوم تعالج نفسها قليلًا."},
-    {"id":"c04","name":"مرآة الليل","icon":"🪞","hp":22,"max":22,"atk":5,"cost":1,"role":"مراوغة","desc":"أول هجوم يصيبها كل مباراة يضعف."},
-    {"id":"c05","name":"قلب الجبل","icon":"⛰️","hp":36,"max":36,"atk":4,"cost":2,"role":"ثبات","desc":"بطيئة لكنها تتحمل ضررًا كبيرًا."},
-    {"id":"c06","name":"برق خاطف","icon":"⚡","hp":19,"max":19,"atk":8,"cost":2,"role":"سرعة","desc":"إذا بقي الهدف وحيدًا تحصل على +2."},
-    {"id":"c07","name":"حارس البلور","icon":"💎","hp":30,"max":30,"atk":4,"cost":1,"role":"حماية","desc":"يمنح نفسه حماية مؤقتة بعد الهجوم."},
-    {"id":"c08","name":"دوامة الريح","icon":"🌪️","hp":23,"max":23,"atk":6,"cost":2,"role":"تحكم","desc":"يؤخر دور الهدف التالي."},
-    {"id":"c09","name":"نجمة الشفاء","icon":"⭐","hp":21,"max":21,"atk":2,"cost":1,"role":"دعم","desc":"تعيد 5 نقاط لأضعف حليف."},
-    {"id":"c10","name":"حكيم الرمال","icon":"🏜️","hp":25,"max":25,"atk":5,"cost":1,"role":"تكتيك","desc":"يكسب طاقة إضافية إذا لم يهزم هدفًا."},
-    {"id":"c11","name":"حارس الغابة","icon":"🌳","hp":32,"max":32,"atk":5,"cost":2,"role":"دفاع","desc":"يحمي أضعف حليف من جزء من الضرر."},
-    {"id":"c12","name":"طائر الرعد","icon":"🦅","hp":18,"max":18,"atk":10,"cost":3,"role":"قوة","desc":"أقوى ضربة في المجموعة."},
-    {"id":"c13","name":"قمر فضي","icon":"🌙","hp":24,"max":24,"atk":6,"cost":2,"role":"سحر","desc":"يستعيد نقطة طاقة عند إصابة هدف."},
-    {"id":"c14","name":"كتاب الأسرار","icon":"📖","hp":17,"max":17,"atk":7,"cost":2,"role":"معرفة","desc":"يتغير تأثيره كل دور."},
-    {"id":"c15","name":"حارس البوابة","icon":"🚪","hp":34,"max":34,"atk":3,"cost":1,"role":"تحصين","desc":"يمنح نفسه حماية قوية عند انخفاض صحته."},
-    {"id":"c16","name":"زهرة الربيع","icon":"🌸","hp":22,"max":22,"atk":4,"cost":1,"role":"شفاء","desc":"تعالج نفسها 4 بعد كل هجوم."},
-    {"id":"c17","name":"نجم الشمال","icon":"🧭","hp":26,"max":26,"atk":5,"cost":1,"role":"دقة","desc":"لا يتأثر بتأثيرات الإبطاء."},
-    {"id":"c18","name":"سحابة المطر","icon":"🌧️","hp":27,"max":27,"atk":4,"cost":2,"role":"دعم","desc":"تقلل هجوم الهدف في الدور القادم."},
-    {"id":"c19","name":"شعاع الشمس","icon":"☀️","hp":20,"max":20,"atk":8,"cost":2,"role":"نور","desc":"يزداد ضررها إذا كان حليف ضعيفًا."},
-    {"id":"c20","name":"حجر الحظ","icon":"🍀","hp":23,"max":23,"atk":5,"cost":1,"role":"حظ","desc":"فرصة لاستعادة الطاقة بعد اللعب."},
-    {"id":"c21","name":"حوت السحاب","icon":"🐋","hp":35,"max":35,"atk":4,"cost":2,"role":"عملاق","desc":"صحته مرتفعة وهجومه ثابت."},
-    {"id":"c22","name":"ثعلب الوهم","icon":"🦊","hp":19,"max":19,"atk":7,"cost":1,"role":"خداع","desc":"أول ضرر يتلقاه ينخفض بشدة."},
-    {"id":"c23","name":"عين الصقر","icon":"👁️","hp":21,"max":21,"atk":7,"cost":2,"role":"رصد","desc":"يستفيد من الهدف ذي الصحة الأقل."},
-    {"id":"c24","name":"نهر الحياة","icon":"💧","hp":29,"max":29,"atk":3,"cost":2,"role":"شفاء","desc":"يعالج أضعف حليف 7 نقاط."},
-    {"id":"c25","name":"حارس الثلج","icon":"❄️","hp":31,"max":31,"atk":4,"cost":1,"role":"تحكم","desc":"يخفض سرعة الخصم التالي."},
-    {"id":"c26","name":"شعلة النجوم","icon":"✨","hp":18,"max":18,"atk":9,"cost":3,"role":"أسطوري","desc":"ضرر ضخم لكن كلفته عالية."},
-    {"id":"c27","name":"فراشة الضوء","icon":"🦋","hp":16,"max":16,"atk":6,"cost":1,"role":"سرعة","desc":"تعيد نقطة طاقة مرة واحدة فقط في كل دور."},
-    {"id":"c28","name":"شجرة الحكمة","icon":"🌲","hp":33,"max":33,"atk":3,"cost":2,"role":"حكمة","desc":"تعطي أضعف حليف حماية مؤقتة."},
-    {"id":"c29","name":"بوابة الزمن","icon":"🌀","hp":20,"max":20,"atk":6,"cost":2,"role":"زمن","desc":"تؤخر رد الخصم في الدور التالي."},
-    {"id":"c30","name":"قلب النجمة","icon":"💫","hp":25,"max":25,"atk":7,"cost":2,"role":"أسطوري","desc":"تزداد قوتها قليلًا مع كل حليف ساقط."}
+    {"id":"c01","name":"حارس الفجر","icon":"◆","hp":28,"max":28,"atk":6,"cost":1,"role":"دفاع","desc":"يقلل أول ضرر يتلقاه كل دور."},
+    {"id":"c02","name":"شعلة زرقاء","icon":"◆","hp":20,"max":20,"atk":9,"cost":2,"role":"سحر","desc":"ضرر مرتفع مقابل طاقة أكبر."},
+    {"id":"c03","name":"نسمة الشفاء","icon":"◆","hp":24,"max":24,"atk":3,"cost":1,"role":"دعم","desc":"بعد الهجوم تعالج نفسها قليلًا."},
+    {"id":"c04","name":"مرآة الليل","icon":"◆","hp":22,"max":22,"atk":5,"cost":1,"role":"مراوغة","desc":"أول هجوم يصيبها كل مباراة يضعف."},
+    {"id":"c05","name":"قلب الجبل","icon":"◆","hp":36,"max":36,"atk":4,"cost":2,"role":"ثبات","desc":"بطيئة لكنها تتحمل ضررًا كبيرًا."},
+    {"id":"c06","name":"برق خاطف","icon":"◆","hp":19,"max":19,"atk":8,"cost":2,"role":"سرعة","desc":"إذا بقي الهدف وحيدًا تحصل على +2."},
+    {"id":"c07","name":"حارس البلور","icon":"◆","hp":30,"max":30,"atk":4,"cost":1,"role":"حماية","desc":"يمنح نفسه حماية مؤقتة بعد الهجوم."},
+    {"id":"c08","name":"دوامة الريح","icon":"◆","hp":23,"max":23,"atk":6,"cost":2,"role":"تحكم","desc":"يؤخر دور الهدف التالي."},
+    {"id":"c09","name":"نجمة الشفاء","icon":"◆","hp":21,"max":21,"atk":2,"cost":1,"role":"دعم","desc":"تعيد 5 نقاط لأضعف حليف."},
+    {"id":"c10","name":"حكيم الرمال","icon":"◆","hp":25,"max":25,"atk":5,"cost":1,"role":"تكتيك","desc":"يكسب طاقة إضافية إذا لم يهزم هدفًا."},
+    {"id":"c11","name":"حارس الغابة","icon":"◆","hp":32,"max":32,"atk":5,"cost":2,"role":"دفاع","desc":"يحمي أضعف حليف من جزء من الضرر."},
+    {"id":"c12","name":"طائر الرعد","icon":"◆","hp":18,"max":18,"atk":10,"cost":3,"role":"قوة","desc":"أقوى ضربة في المجموعة."},
+    {"id":"c13","name":"قمر فضي","icon":"◆","hp":24,"max":24,"atk":6,"cost":2,"role":"سحر","desc":"يستعيد نقطة طاقة عند إصابة هدف."},
+    {"id":"c14","name":"كتاب الأسرار","icon":"◆","hp":17,"max":17,"atk":7,"cost":2,"role":"معرفة","desc":"يتغير تأثيره كل دور."},
+    {"id":"c15","name":"حارس البوابة","icon":"◆","hp":34,"max":34,"atk":3,"cost":1,"role":"تحصين","desc":"يمنح نفسه حماية قوية عند انخفاض صحته."},
+    {"id":"c16","name":"زهرة الربيع","icon":"◆","hp":22,"max":22,"atk":4,"cost":1,"role":"شفاء","desc":"تعالج نفسها 4 بعد كل هجوم."},
+    {"id":"c17","name":"نجم الشمال","icon":"◆","hp":26,"max":26,"atk":5,"cost":1,"role":"دقة","desc":"لا يتأثر بتأثيرات الإبطاء."},
+    {"id":"c18","name":"سحابة المطر","icon":"◆","hp":27,"max":27,"atk":4,"cost":2,"role":"دعم","desc":"تقلل هجوم الهدف في الدور القادم."},
+    {"id":"c19","name":"شعاع الشمس","icon":"◆","hp":20,"max":20,"atk":8,"cost":2,"role":"نور","desc":"يزداد ضررها إذا كان حليف ضعيفًا."},
+    {"id":"c20","name":"حجر الحظ","icon":"◆","hp":23,"max":23,"atk":5,"cost":1,"role":"حظ","desc":"فرصة لاستعادة الطاقة بعد اللعب."},
+    {"id":"c21","name":"حوت السحاب","icon":"◆","hp":35,"max":35,"atk":4,"cost":2,"role":"عملاق","desc":"صحته مرتفعة وهجومه ثابت."},
+    {"id":"c22","name":"ثعلب الوهم","icon":"◆","hp":19,"max":19,"atk":7,"cost":1,"role":"خداع","desc":"أول ضرر يتلقاه ينخفض بشدة."},
+    {"id":"c23","name":"عين الصقر","icon":"◆","hp":21,"max":21,"atk":7,"cost":2,"role":"رصد","desc":"يستفيد من الهدف ذي الصحة الأقل."},
+    {"id":"c24","name":"نهر الحياة","icon":"◆","hp":29,"max":29,"atk":3,"cost":2,"role":"شفاء","desc":"يعالج أضعف حليف 7 نقاط."},
+    {"id":"c25","name":"حارس الثلج","icon":"◆","hp":31,"max":31,"atk":4,"cost":1,"role":"تحكم","desc":"يخفض سرعة الخصم التالي."},
+    {"id":"c26","name":"شعلة النجوم","icon":"◆","hp":18,"max":18,"atk":9,"cost":3,"role":"أسطوري","desc":"ضرر ضخم لكن كلفته عالية."},
+    {"id":"c27","name":"فراشة الضوء","icon":"◆","hp":16,"max":16,"atk":6,"cost":1,"role":"سرعة","desc":"تعيد نقطة طاقة مرة واحدة فقط في كل دور."},
+    {"id":"c28","name":"شجرة الحكمة","icon":"◆","hp":33,"max":33,"atk":3,"cost":2,"role":"حكمة","desc":"تعطي أضعف حليف حماية مؤقتة."},
+    {"id":"c29","name":"بوابة الزمن","icon":"◆","hp":20,"max":20,"atk":6,"cost":2,"role":"زمن","desc":"تؤخر رد الخصم في الدور التالي."},
+    {"id":"c30","name":"قلب النجمة","icon":"◆","hp":25,"max":25,"atk":7,"cost":2,"role":"أسطوري","desc":"تزداد قوتها قليلًا مع كل حليف ساقط."}
 ]
 
 const DUEL_STATS := {
@@ -202,6 +202,12 @@ var match_recorded := false
 func _ready() -> void:
     rng.randomize()
     layout_direction = Control.LAYOUT_DIRECTION_RTL
+    var arabic_font := load("res://fonts/NotoSansArabic.ttf") as Font
+    if arabic_font != null:
+        var ui_theme := Theme.new()
+        ui_theme.default_font = arabic_font
+        ui_theme.default_font_size = 24
+        theme = ui_theme
     _load_progress()
     virtual_players = _build_virtual_players()
     _build_interface()
@@ -490,7 +496,7 @@ func _render_deck_builder() -> void:
     for card in pool:
         var id := str(card["id"])
         var button := Button.new()
-        button.text = "%s\n%s\n%s · هجوم %d · صحة %d" % [card["icon"], card["name"], card["role"], card["atk"], card["max"]]
+        button.text = "%s\\n%s\\nالهجوم %d · الصحة %d" % [card["name"], card["role"], card["atk"], card["max"]]
         button.custom_minimum_size = Vector2(0, 76)
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         button.disabled = str(id).begins_with("t") and not tower_owned.has(id)
@@ -589,7 +595,7 @@ func _open_tower_reward(cleared_floor: int) -> void:
     for i in range(reward_choices.size()):
         var card: Dictionary = reward_choices[i]
         var choice := Button.new()
-        choice.text = "🎴\nامتياز مجهول %d\nاختر هذه البطاقة" % (i + 1)
+        choice.text = "امتياز مجهول %d\nاختر هذه البطاقة" % (i + 1)
         choice.custom_minimum_size = Vector2(0, 88)
         choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         choice.pressed.connect(_claim_tower_reward.bind(str(card["id"])))
@@ -638,24 +644,28 @@ func _build_interface() -> void:
     bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(bg)
+    var scroll := ScrollContainer.new()
+    scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    add_child(scroll)
     var root := VBoxContainer.new()
-    root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    root.add_theme_constant_override("separation", 8)
+    root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    root.add_theme_constant_override("separation", 6)
     root.add_theme_constant_override("margin_left", 14)
     root.add_theme_constant_override("margin_right", 14)
     root.add_theme_constant_override("margin_top", 14)
     root.add_theme_constant_override("margin_bottom", 14)
-    add_child(root)
+    scroll.add_child(root)
 
     title_label = Label.new()
-    title_label.text = "𓂀 أساطير البطاقات"
+    title_label.text = "أساطير البطاقات"
     title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     title_label.add_theme_font_size_override("font_size", 28)
     title_label.add_theme_color_override("font_color", Color("#ffd777"))
     root.add_child(title_label)
 
     menu_button = Button.new()
-    menu_button.text = '☰ القائمة الرئيسية'
+    menu_button.text = "القائمة الرئيسية"
     menu_button.custom_minimum_size.y = 36
     menu_button.pressed.connect(_open_home_menu)
     _style_home_button(menu_button)
@@ -681,7 +691,7 @@ func _build_interface() -> void:
     root.add_child(enemy_board)
 
     var versus := Label.new()
-    versus.text = "✦  ساحة المبارزة  ✦"
+    versus.text = "ساحة المبارزة"
     versus.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     versus.add_theme_color_override("font_color", Color("#ffd777"))
     root.add_child(versus)
@@ -732,7 +742,7 @@ func _build_interface() -> void:
     tower_controls.add_theme_constant_override("separation", 6)
     root.add_child(tower_controls)
     tower_button = Button.new()
-    tower_button.text = "🏯 برج السماء"
+    tower_button.text = "برج السماء"
     tower_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     tower_button.custom_minimum_size.y = 42
     tower_button.pressed.connect(_start_tower)
@@ -761,17 +771,17 @@ func _build_interface() -> void:
         bot_choice.add_item("%03d · %s · %s · م%d" % [bot["number"], bot["name"], bot["style_name"], bot["level"]])
     bot_controls.add_child(bot_choice)
     challenge_bot_button = Button.new()
-    challenge_bot_button.text = "🤖 تحدَّ"
+    challenge_bot_button.text = "تحدَّ"
     challenge_bot_button.custom_minimum_size.y = 42
     challenge_bot_button.pressed.connect(_challenge_virtual_bot)
     bot_controls.add_child(challenge_bot_button)
     deck_button = Button.new()
-    deck_button.text = "🃏 تشكيلتي"
+    deck_button.text = "تشكيلتي"
     deck_button.custom_minimum_size.y = 42
     deck_button.pressed.connect(_open_deck_builder)
     bot_controls.add_child(deck_button)
     profile_button = Button.new()
-    profile_button.text = "👤 ملفي"
+    profile_button.text = "ملفي"
     profile_button.custom_minimum_size.y = 42
     profile_button.pressed.connect(_open_profile)
     bot_controls.add_child(profile_button)
@@ -872,17 +882,17 @@ func _build_interface() -> void:
     duel_status.custom_minimum_size.y = 70
     duel_box.add_child(duel_status)
     duel_attack_button = Button.new()
-    duel_attack_button.text = "⚔️ بدء الهجوم"
+    duel_attack_button.text = "بدء الهجوم"
     duel_attack_button.custom_minimum_size.y = 52
     duel_attack_button.pressed.connect(_duel_attack)
     duel_box.add_child(duel_attack_button)
     duel_pause_button = Button.new()
-    duel_pause_button.text = "⏸️ إيقاف"
+    duel_pause_button.text = "إيقاف"
     duel_pause_button.custom_minimum_size.y = 48
     duel_pause_button.pressed.connect(_toggle_duel_pause)
     duel_box.add_child(duel_pause_button)
     duel_finish_button = Button.new()
-    duel_finish_button.text = "🏁 الحسم الفوري"
+    duel_finish_button.text = "الحسم الفوري"
     duel_finish_button.custom_minimum_size.y = 48
     duel_finish_button.pressed.connect(_auto_resolve_duel)
     duel_box.add_child(duel_finish_button)
@@ -1029,7 +1039,7 @@ func _build_interface() -> void:
     home_box.add_theme_constant_override("separation", 12)
     home_panel.add_child(home_box)
     var home_title := Label.new()
-    home_title.text = "𓂀 أساطير البطاقات"
+    home_title.text = "أساطير البطاقات"
     home_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     home_title.add_theme_font_size_override("font_size", 30)
     home_title.add_theme_color_override("font_color", Color("#ffd777"))
@@ -1040,37 +1050,37 @@ func _build_interface() -> void:
     home_subtitle.add_theme_color_override("font_color", Color("#aebbd4"))
     home_box.add_child(home_subtitle)
     var home_start := Button.new()
-    home_start.text = "⚔️ ابدأ مباراة جديدة"
+    home_start.text = "ابدأ مباراة جديدة"
     home_start.custom_minimum_size.y = 54
     home_start.pressed.connect(_menu_start_match)
     _style_home_button(home_start, true)
     home_box.add_child(home_start)
     var home_tower := Button.new()
-    home_tower.text = "🏯 برج السماء · 50 طابقًا"
+    home_tower.text = "برج السماء · 50 طابقًا"
     home_tower.custom_minimum_size.y = 50
     home_tower.pressed.connect(_menu_start_tower)
     _style_home_button(home_tower, false)
     home_box.add_child(home_tower)
     var home_bot := Button.new()
-    home_bot.text = "🤖 تحدي خصم افتراضي"
+    home_bot.text = "تحدي خصم افتراضي"
     home_bot.custom_minimum_size.y = 50
     home_bot.pressed.connect(_menu_challenge_bot)
     _style_home_button(home_bot, false)
     home_box.add_child(home_bot)
     var home_deck := Button.new()
-    home_deck.text = "🃏 تعديل تشكيلتي"
+    home_deck.text = "تعديل تشكيلتي"
     home_deck.custom_minimum_size.y = 46
     home_deck.pressed.connect(_menu_open_deck)
     _style_home_button(home_deck, false)
     home_box.add_child(home_deck)
     var home_profile := Button.new()
-    home_profile.text = "👤 ملف اللاعب والمجموعة"
+    home_profile.text = "ملف اللاعب والمجموعة"
     home_profile.custom_minimum_size.y = 46
     home_profile.pressed.connect(_menu_open_profile)
     _style_home_button(home_profile, false)
     home_box.add_child(home_profile)
     var home_encyclopedia := Button.new()
-    home_encyclopedia.text = "📖 موسوعة البطاقات"
+    home_encyclopedia.text = "موسوعة البطاقات"
     home_encyclopedia.custom_minimum_size.y = 46
     home_encyclopedia.pressed.connect(_menu_open_encyclopedia)
     _style_home_button(home_encyclopedia, false)
@@ -1116,21 +1126,21 @@ func _show_profile_tab(tab: String) -> void:
         for card in CARD_POOL:
             var id := str(card["id"])
             if unlocked_cards.has(id):
-                _profile_line("%s %s · %s" % [card["icon"], card["name"], card["role"]])
+                _profile_line("%s · %s" % [card["name"], card["role"]])
             else:
-                _profile_line("❔ بطاقة مقفلة · اكتشفها أثناء المباريات")
+                _profile_line(" بطاقة مقفلة · اكتشفها أثناء المباريات")
         _profile_line("بطاقات امتياز البرج المكتسبة: %d / 15" % tower_owned.size())
         for id in tower_owned:
             var tower_card := _card_by_id(id)
-            _profile_line("%s %s · %s" % [tower_card["icon"], tower_card["name"], tower_card["role"]])
+            _profile_line("%s · %s" % [tower_card["name"], tower_card["role"]])
     elif tab == "encyclopedia":
         for card in CARD_POOL:
             var id := str(card["id"])
             if unlocked_cards.has(id):
-                _profile_line("%s %s · صحة %d · هجوم %d · طاقة %d" % [card["icon"], card["name"], card["max"], card["atk"], card["cost"]])
+                _profile_line("%s · صحة %d · هجوم %d · طاقة %d" % [card["name"], card["max"], card["atk"], card["cost"]])
                 _profile_line("%s — %s" % [card["role"], card["desc"]])
             else:
-                _profile_line("❔ بطاقة غير مكتشفة — العب لاكتشافها.")
+                _profile_line(" بطاقة غير مكتشفة — العب لاكتشافها.")
 
 func _fresh_card(source: Dictionary) -> Dictionary:
     var card := source.duplicate(true)
@@ -1251,7 +1261,7 @@ func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool)
         button.add_theme_stylebox_override("hover", hover)
         button.add_theme_stylebox_override("pressed", pressed)
         button.add_theme_color_override("font_color", Color("#f7f5ff"))
-        button.custom_minimum_size = Vector2(0, 116)
+        button.custom_minimum_size = Vector2(0, 100)
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         button.disabled = hp <= 0 or battle_over
         if not is_enemy:
@@ -1270,9 +1280,9 @@ func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool)
         button.add_child(card_box)
 
         var name_label := Label.new()
-        name_label.text = "%s  %s" % [card["icon"], card["name"]]
+        name_label.text = str(card["name"])
         name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        name_label.add_theme_font_size_override("font_size", 12)
+        name_label.add_theme_font_size_override("font_size", 18)
         name_label.add_theme_color_override("font_color", Color("#ffe5a6") if selected else Color("#f7f5ff"))
         name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
         card_box.add_child(name_label)
@@ -1280,7 +1290,7 @@ func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool)
         var role_label := Label.new()
         role_label.text = "%s · %s" % [card["role"], stats["rank"]]
         role_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        role_label.add_theme_font_size_override("font_size", 9)
+        role_label.add_theme_font_size_override("font_size", 14)
         role_label.add_theme_color_override("font_color", Color("#ff9eac") if is_enemy else Color("#8fd4ff"))
         role_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
         card_box.add_child(role_label)
@@ -1303,9 +1313,9 @@ func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool)
         card_box.add_child(health)
 
         var stats_label := Label.new()
-        stats_label.text = "♥ %d/%d   ⚔ %d   🛡 %d   ⚡ %s" % [hp, max_hp, int(card["atk"]) + int(stats["atk_bonus"]), int(stats["def"]), str(card.get("cost", "—"))]
+        stats_label.text = "صحة %d/%d  |  هجوم %d  |  دفاع %d  |  طاقة %s" % [hp, max_hp, int(card["atk"]) + int(stats["atk_bonus"]), int(stats["def"]), str(card.get("cost", "—"))]
         stats_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        stats_label.add_theme_font_size_override("font_size", 9)
+        stats_label.add_theme_font_size_override("font_size", 13)
         stats_label.add_theme_color_override("font_color", Color("#d6dcef"))
         stats_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
         card_box.add_child(stats_label)
@@ -1324,9 +1334,9 @@ func _refresh() -> void:
         round_label.text = "المعركة %d من 3  ·  الدور %d  ·  النتيجة %d - %d" % [match_number, round_number, player_wins, enemy_wins]
     end_turn_button.disabled = battle_over or duel_active
     next_battle_button.text = "الطابق التالي" if tower_mode and tower_battle_won else ("إعادة المحاولة" if tower_mode else ("المعركة التالية" if battle_over and match_number < 3 else "مباراة جديدة"))
-    tower_button.text = "↩️ الوضع العادي" if tower_mode else "🏯 برج السماء · الطابق %d" % tower_floor
-    profile_button.text = "👤 ملفي · م%d" % profile_level
-    energy_label.text = "⚡ طاقة الهجوم: %d / %d" % [energy, MAX_ENERGY]
+    tower_button.text = "الوضع العادي" if tower_mode else "برج السماء · الطابق %d" % tower_floor
+    profile_button.text = "ملفي · المستوى %d" % profile_level
+    energy_label.text = "طاقة الهجوم: %d / %d" % [energy, MAX_ENERGY]
     enemy_count_label.text = "%d بطاقات باقية" % _alive(enemy_team).size()
     player_count_label.text = "%d بطاقات باقية" % _alive(player_team).size()
 
@@ -1372,7 +1382,7 @@ func _open_duel(player_index: int, enemy_index: int, starter: String) -> void:
     enemy_team[enemy_index]["duel_used"] = false
     duel_active = true
     duel_panel.visible = true
-    duel_pause_button.text = "⏸️ إيقاف"
+    duel_pause_button.text = "إيقاف"
     duel_finish_button.disabled = false
     _refresh_duel()
     duel_status.text = "اختيار المقاتلين تم — كل ضربة ستأتي بالتناوب."
@@ -1383,8 +1393,8 @@ func _refresh_duel() -> void:
     var e: Dictionary = enemy_team[duel_enemy_index]
     var ps := _stats(p)
     var es := _stats(e)
-    duel_player_info.text = "%s %s · %s" % [p["icon"], p["name"], ps["rank"]]
-    duel_enemy_info.text = "%s %s · %s" % [e["icon"], e["name"], es["rank"]]
+    duel_player_info.text = "%s · %s" % [p["name"], ps["rank"]]
+    duel_enemy_info.text = "%s · %s" % [e["name"], es["rank"]]
     duel_player_hpbar.max_value = maxi(1, int(p["max"]))
     duel_player_hpbar.value = clampi(int(p["hp"]), 0, int(p["max"]))
     duel_enemy_hpbar.max_value = maxi(1, int(e["max"]))
@@ -1513,11 +1523,11 @@ func _toggle_duel_pause() -> void:
     duel_paused = not duel_paused
     if duel_paused:
         duel_timer.stop()
-        duel_pause_button.text = "▶️ متابعة"
+        duel_pause_button.text = "إيقاف"
         duel_attack_button.disabled = true
         duel_status.text = "المعركة متوقفة مؤقتًا."
     else:
-        duel_pause_button.text = "⏸️ إيقاف"
+        duel_pause_button.text = "إيقاف"
         duel_attack_button.disabled = false
         duel_status.text = "استؤنفت المعركة — الهجمات بالتناوب."
         duel_timer.start()
@@ -1622,11 +1632,11 @@ func _auto_resolve_duel() -> void:
     if winner == "player":
         profile_kills += 1
         _save_progress()
-        status_label.text = "🏆 حسمت المحاكاة المواجهة لصالحك. ضررك %d · ضرر الخصم %d · %d ضربة." % [player_damage, enemy_damage, turns]
+        status_label.text = " حسمت المحاكاة المواجهة لصالحك. ضررك %d · ضرر الخصم %d · %d ضربة." % [player_damage, enemy_damage, turns]
     elif winner == "enemy":
-        status_label.text = "💥 حسمت المحاكاة المواجهة لصالح الخصم. ضررك %d · ضرر الخصم %d · %d ضربة." % [player_damage, enemy_damage, turns]
+        status_label.text = " حسمت المحاكاة المواجهة لصالح الخصم. ضررك %d · ضرر الخصم %d · %d ضربة." % [player_damage, enemy_damage, turns]
     else:
-        status_label.text = "⚖️ انتهت المحاكاة بتعادل. ضررك %d · ضرر الخصم %d · %d ضربة." % [player_damage, enemy_damage, turns]
+        status_label.text = " انتهت المحاكاة بتعادل. ضررك %d · ضرر الخصم %d · %d ضربة." % [player_damage, enemy_damage, turns]
     _refresh()
 
 func _close_duel() -> void:
@@ -1689,10 +1699,10 @@ func _check_battle_result() -> void:
         battle_over = true
         if tower_mode:
             tower_battle_won = true
-            status_label.text = "🏆 انتصرت في الطابق %d! اضغط الطابق التالي للمتابعة." % tower_floor
+            status_label.text = " انتصرت في الطابق %d! اضغط الطابق التالي للمتابعة." % tower_floor
         else:
             player_wins += 1
-            status_label.text = "🏆 فزت بالمعركة! النتيجة %d - %d." % [player_wins, enemy_wins]
+            status_label.text = " فزت بالمعركة! النتيجة %d - %d." % [player_wins, enemy_wins]
     elif _alive(player_team).is_empty():
         battle_over = true
         if tower_mode:
