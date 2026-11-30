@@ -539,7 +539,7 @@ func _open_tower_reward(cleared_floor: int) -> void:
         var card: Dictionary = reward_choices[i]
         var choice := Button.new()
         choice.text = "🎴\nامتياز مجهول %d\nاختر هذه البطاقة" % (i + 1)
-        choice.custom_minimum_size = Vector2(0, 120)
+        choice.custom_minimum_size = Vector2(0, 88)
         choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         choice.pressed.connect(_claim_tower_reward.bind(str(card["id"])))
         reward_grid.add_child(choice)
@@ -896,14 +896,20 @@ func _build_interface() -> void:
     reward_title.add_theme_font_size_override("font_size", 26)
     reward_box.add_child(reward_title)
     var reward_hint := Label.new()
-    reward_hint.text = "اختر بطاقة امتياز واحدة من البطاقات الثلاث المجهولة."
+    reward_hint.text = "اختر بطاقة واحدة من بين 15 بطاقة امتياز مخفية. كل بطاقة مكتسبة تُستبعد من الاختيارات القادمة."
     reward_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     reward_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     reward_box.add_child(reward_hint)
+    var reward_scroll := ScrollContainer.new()
+    reward_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    reward_scroll.custom_minimum_size.y = 280
+    reward_box.add_child(reward_scroll)
     reward_grid = GridContainer.new()
     reward_grid.columns = 3
+    reward_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     reward_grid.add_theme_constant_override("h_separation", 8)
-    reward_box.add_child(reward_grid)
+    reward_grid.add_theme_constant_override("v_separation", 8)
+    reward_scroll.add_child(reward_grid)
 
     profile_panel = PanelContainer.new()
     profile_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -1588,3 +1594,5 @@ func _check_battle_result() -> void:
             status_label.text += "\nاستعد للمعركة التالية ضمن المباراة نفسها."
             next_battle_button.text = "المعركة التالية"
     _refresh()
+
+[executed on device: GATE-PC (c43bd859-e0b5-4ab1-97c3-26370e7a2c2c)]
