@@ -49,7 +49,21 @@ fi
 mkdir -p "$ROOT/build/web"
 "$GODOT_BIN" --headless --path "$ROOT" --export-release Web "$ROOT/build/web/index.html"
 
-# Keep the WASM file uncompressed on disk. Vercel applies transport compression
-# automatically; storing Brotli bytes without a matching response header breaks Godot.
+# Brotli-compress the WebAssembly payload and declare its encoding in vercel.json.
+# Vercel does not consume Netlify-style _headers files.
+node - "$ROOT/build/web/index.wasm" <<'NODE'
+const fs = require('node:fs');
+const zlib = require('node:zlib');
+const file = process.argv[2];
+const raw = fs.readFileSync(file);
+if (raw.length < 8 || raw.subarray(0, 4).toString('hex') !== '0061736d') {
+  throw new Error('Exported WASM is invalid or was already compressed.');
+}
+const compressed = zlib.brotliCompressSync(raw, {
+  params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 }
+});
+fs.writeFileSync(file, compressed);
+console.log('WASM: ' + raw.length + ' -> ' + compressed.length + ' bytes (Brotli)');
+NODE
 
 find "$ROOT/build/web" -type f -printf '%f %s bytes\n' | sort
