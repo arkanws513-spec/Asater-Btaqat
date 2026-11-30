@@ -208,6 +208,23 @@ func _ready() -> void:
     _new_match()
     _open_home_menu()
 
+func _style_home_button(button: Button, primary: bool = false) -> void:
+    var normal := StyleBoxFlat.new()
+    normal.bg_color = Color("#e6b85d") if primary else Color("#17233d")
+    normal.border_color = Color("#f5d58c") if primary else Color("#52658c")
+    normal.set_border_width_all(1)
+    normal.set_corner_radius_all(12)
+    normal.content_margin_left = 12
+    normal.content_margin_right = 12
+    normal.content_margin_top = 8
+    normal.content_margin_bottom = 8
+    var hover := normal.duplicate() as StyleBoxFlat
+    hover.bg_color = Color("#f5d27e") if primary else Color("#24385b")
+    button.add_theme_stylebox_override("normal", normal)
+    button.add_theme_stylebox_override("hover", hover)
+    button.add_theme_stylebox_override("pressed", hover)
+    button.add_theme_color_override("font_color", Color("#17120a") if primary else Color("#e8edf8"))
+    button.add_theme_color_override("font_hover_color", Color("#17120a") if primary else Color("#ffffff"))
 func _open_home_menu() -> void:
     home_panel.visible = true
 
@@ -641,6 +658,7 @@ func _build_interface() -> void:
     menu_button.text = '☰ القائمة الرئيسية'
     menu_button.custom_minimum_size.y = 36
     menu_button.pressed.connect(_open_home_menu)
+    _style_home_button(menu_button)
     root.add_child(menu_button)
 
     round_label = Label.new()
@@ -1025,36 +1043,43 @@ func _build_interface() -> void:
     home_start.text = "⚔️ ابدأ مباراة جديدة"
     home_start.custom_minimum_size.y = 54
     home_start.pressed.connect(_menu_start_match)
+    _style_home_button(home_start, true)
     home_box.add_child(home_start)
     var home_tower := Button.new()
     home_tower.text = "🏯 برج السماء · 50 طابقًا"
     home_tower.custom_minimum_size.y = 50
     home_tower.pressed.connect(_menu_start_tower)
+    _style_home_button(home_tower, false)
     home_box.add_child(home_tower)
     var home_bot := Button.new()
     home_bot.text = "🤖 تحدي خصم افتراضي"
     home_bot.custom_minimum_size.y = 50
     home_bot.pressed.connect(_menu_challenge_bot)
+    _style_home_button(home_bot, false)
     home_box.add_child(home_bot)
     var home_deck := Button.new()
     home_deck.text = "🃏 تعديل تشكيلتي"
     home_deck.custom_minimum_size.y = 46
     home_deck.pressed.connect(_menu_open_deck)
+    _style_home_button(home_deck, false)
     home_box.add_child(home_deck)
     var home_profile := Button.new()
     home_profile.text = "👤 ملف اللاعب والمجموعة"
     home_profile.custom_minimum_size.y = 46
     home_profile.pressed.connect(_menu_open_profile)
+    _style_home_button(home_profile, false)
     home_box.add_child(home_profile)
     var home_encyclopedia := Button.new()
     home_encyclopedia.text = "📖 موسوعة البطاقات"
     home_encyclopedia.custom_minimum_size.y = 46
     home_encyclopedia.pressed.connect(_menu_open_encyclopedia)
+    _style_home_button(home_encyclopedia, false)
     home_box.add_child(home_encyclopedia)
     var home_resume := Button.new()
     home_resume.text = "متابعة المعركة الحالية"
     home_resume.custom_minimum_size.y = 44
     home_resume.pressed.connect(_close_home_menu)
+    _style_home_button(home_resume, false)
     home_box.add_child(home_resume)
 
 func _profile_line(text_value: String) -> void:
