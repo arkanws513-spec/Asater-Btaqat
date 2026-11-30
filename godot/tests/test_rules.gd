@@ -26,6 +26,10 @@ func _run_tests() -> void:
     assert(game.player_team.size() == 5, "player team must contain 5 cards")
     assert(game.enemy_team.size() == 5, "enemy team must contain 5 cards")
     assert(game.energy == 3, "initial energy must be 3")
+    var visual_card: Button = game.player_board.get_child(0)
+    assert(visual_card.get_child_count() == 1, "battle cards should use a composed visual panel")
+    var visual_content: VBoxContainer = visual_card.get_child(0)
+    assert(visual_content.get_child_count() == 4 and visual_content.get_child(2) is ProgressBar, "battle card should show identity, role, health bar and combat stats")
 
     var ids: Array[String] = []
     for card in game.player_team + game.enemy_team:
