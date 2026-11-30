@@ -2,3 +2,5 @@
 .export/
 *.tmp
 /build/
+
+/fonts/NotoSansArabic.ttf
