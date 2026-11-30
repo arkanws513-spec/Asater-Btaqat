@@ -187,6 +187,8 @@ var profile_panel: PanelContainer
 var profile_content: VBoxContainer
 var profile_title: Label
 var profile_button: Button
+var menu_button: Button
+var home_panel: PanelContainer
 var profile_xp := 0
 var profile_level := 1
 var profile_wins := 0
@@ -204,7 +206,39 @@ func _ready() -> void:
     virtual_players = _build_virtual_players()
     _build_interface()
     _new_match()
+    _open_home_menu()
 
+func _open_home_menu() -> void:
+    home_panel.visible = true
+
+func _close_home_menu() -> void:
+    home_panel.visible = false
+
+func _menu_start_match() -> void:
+    _new_match()
+    _close_home_menu()
+
+func _menu_start_tower() -> void:
+    _start_tower()
+    _close_home_menu()
+
+func _menu_challenge_bot() -> void:
+    bot_choice.select(0)
+    _challenge_virtual_bot()
+    _close_home_menu()
+
+func _menu_open_deck() -> void:
+    _close_home_menu()
+    _open_deck_builder()
+
+func _menu_open_profile() -> void:
+    _close_home_menu()
+    _open_profile()
+
+func _menu_open_encyclopedia() -> void:
+    _close_home_menu()
+    profile_panel.visible = true
+    _show_profile_tab("encyclopedia")
 func _build_virtual_players() -> Array[Dictionary]:
     var bots: Array[Dictionary] = []
     for i in range(200):
@@ -603,6 +637,12 @@ func _build_interface() -> void:
     title_label.add_theme_color_override("font_color", Color("#ffd777"))
     root.add_child(title_label)
 
+    menu_button = Button.new()
+    menu_button.text = '☰ القائمة الرئيسية'
+    menu_button.custom_minimum_size.y = 36
+    menu_button.pressed.connect(_open_home_menu)
+    root.add_child(menu_button)
+
     round_label = Label.new()
     round_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     root.add_child(round_label)
@@ -956,6 +996,66 @@ func _build_interface() -> void:
     profile_close.custom_minimum_size.y = 48
     profile_close.pressed.connect(func(): profile_panel.visible = false)
     profile_box.add_child(profile_close)
+    home_panel = PanelContainer.new()
+    home_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    home_panel.visible = false
+    var home_style := StyleBoxFlat.new()
+    home_style.bg_color = Color("#080d1b")
+    home_style.border_color = Color("#d8b75f")
+    home_style.set_border_width_all(2)
+    home_style.set_corner_radius_all(22)
+    home_panel.add_theme_stylebox_override("panel", home_style)
+    add_child(home_panel)
+    var home_box := VBoxContainer.new()
+    home_box.alignment = BoxContainer.ALIGNMENT_CENTER
+    home_box.add_theme_constant_override("separation", 12)
+    home_panel.add_child(home_box)
+    var home_title := Label.new()
+    home_title.text = "𓂀 أساطير البطاقات"
+    home_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    home_title.add_theme_font_size_override("font_size", 30)
+    home_title.add_theme_color_override("font_color", Color("#ffd777"))
+    home_box.add_child(home_title)
+    var home_subtitle := Label.new()
+    home_subtitle.text = "اختر ساحة اللعب التي تريد دخولها"
+    home_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    home_subtitle.add_theme_color_override("font_color", Color("#aebbd4"))
+    home_box.add_child(home_subtitle)
+    var home_start := Button.new()
+    home_start.text = "⚔️ ابدأ مباراة جديدة"
+    home_start.custom_minimum_size.y = 54
+    home_start.pressed.connect(_menu_start_match)
+    home_box.add_child(home_start)
+    var home_tower := Button.new()
+    home_tower.text = "🏯 برج السماء · 50 طابقًا"
+    home_tower.custom_minimum_size.y = 50
+    home_tower.pressed.connect(_menu_start_tower)
+    home_box.add_child(home_tower)
+    var home_bot := Button.new()
+    home_bot.text = "🤖 تحدي خصم افتراضي"
+    home_bot.custom_minimum_size.y = 50
+    home_bot.pressed.connect(_menu_challenge_bot)
+    home_box.add_child(home_bot)
+    var home_deck := Button.new()
+    home_deck.text = "🃏 تعديل تشكيلتي"
+    home_deck.custom_minimum_size.y = 46
+    home_deck.pressed.connect(_menu_open_deck)
+    home_box.add_child(home_deck)
+    var home_profile := Button.new()
+    home_profile.text = "👤 ملف اللاعب والمجموعة"
+    home_profile.custom_minimum_size.y = 46
+    home_profile.pressed.connect(_menu_open_profile)
+    home_box.add_child(home_profile)
+    var home_encyclopedia := Button.new()
+    home_encyclopedia.text = "📖 موسوعة البطاقات"
+    home_encyclopedia.custom_minimum_size.y = 46
+    home_encyclopedia.pressed.connect(_menu_open_encyclopedia)
+    home_box.add_child(home_encyclopedia)
+    var home_resume := Button.new()
+    home_resume.text = "متابعة المعركة الحالية"
+    home_resume.custom_minimum_size.y = 44
+    home_resume.pressed.connect(_close_home_menu)
+    home_box.add_child(home_resume)
 
 func _profile_line(text_value: String) -> void:
     var line := Label.new()
