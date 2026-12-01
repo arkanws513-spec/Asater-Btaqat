@@ -33,6 +33,8 @@ assert.match(modes, /length:200/,
 for (const file of ["index.html", "modes.js", "duel.js", "game-visual.css", "modes.css", "duel.css"]) {
   assert.ok(readFileSync(file, "utf8").length > 0, `${file} must not be empty`);
 }
+assert.match(html, /const redirectTo=window\.location\.origin\+window\.location\.pathname/,
+  "Google OAuth must return to the site where the player started login");
 const supabaseSchema = readFileSync("supabase/migrations/20261201000000_card_legends_baseline.sql", "utf8");
 assert.match(supabaseSchema, /create table if not exists public\.card_legends_saves/,
   "Cloud profile save schema must be versioned");
