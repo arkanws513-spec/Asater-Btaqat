@@ -1445,6 +1445,37 @@ func _refresh_duel() -> void:
     var turn_name := "دورك" if duel_step % 2 == 0 else "دور الخصم"
     duel_text.text = "%s · الطاقة المتاحة %d / %d" % [turn_name, energy, MAX_ENERGY]
 
+func _animate_duel_dodge(target_side: String) -> void:
+    var art: Control = duel_player_art if target_side == "player" else duel_enemy_art
+    if not is_instance_valid(art):
+        return
+    art.pivot_offset = art.size * 0.5
+    var dodge_tween := art.create_tween()
+    dodge_tween.tween_property(art, "rotation", deg_to_rad(-7.0), 0.06)
+    dodge_tween.tween_property(art, "rotation", deg_to_rad(7.0), 0.06)
+    dodge_tween.tween_property(art, "rotation", 0.0, 0.08)
+    var flash_tween := art.create_tween()
+    flash_tween.tween_property(art, "modulate", Color("#86dfff"), 0.05)
+    flash_tween.tween_property(art, "modulate", Color.WHITE, 0.22)
+
+func _animate_duel_strike(attacker_side: String, target_side: String, hit_type: String, damage_amount: int) -> void:
+    var attacker_art: Control = duel_player_art if attacker_side == "player" else duel_enemy_art
+    var target_art: Control = duel_player_art if target_side == "player" else duel_enemy_art
+    if is_instance_valid(attacker_art):
+        attacker_art.pivot_offset = attacker_art.size * 0.5
+        var lunge_tween := attacker_art.create_tween()
+        lunge_tween.tween_property(attacker_art, "scale", Vector2(1.14, 1.14), 0.07).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+        lunge_tween.tween_property(attacker_art, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+    if is_instance_valid(target_art):
+        target_art.pivot_offset = target_art.size * 0.5
+        var impact_color := Color("#ffe29a") if hit_type == "ضربة حرجة" else Color("#86dfff") if hit_type == "صد" or damage_amount <= 0 else Color("#ff8290")
+        var impact_tween := target_art.create_tween()
+        impact_tween.tween_property(target_art, "scale", Vector2(0.88, 1.12), 0.06).set_trans(Tween.TRANS_BACK)
+        impact_tween.tween_property(target_art, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+        var flash_tween := target_art.create_tween()
+        flash_tween.tween_property(target_art, "modulate", impact_color, 0.05)
+        flash_tween.tween_property(target_art, "modulate", Color.WHITE, 0.24)
+
 func _duel_attack() -> void:
     if not duel_active or duel_paused:
         return
@@ -1461,6 +1492,7 @@ func _duel_attack() -> void:
     var damage := int(attacker["atk"]) + int(attack_stats["atk_bonus"])
     var effect_text := ""
     var attacker_side := "player" if player_turn else "enemy"
+    var target_side := "enemy" if player_turn else "player"
 
     if player_turn:
         profile_plays += 1
@@ -1486,6 +1518,7 @@ func _duel_attack() -> void:
     var effective_dodge: int = maxi(5, int(target_stats["dodge"]) - maxi(0, int(attacker["atk"]) - 5) * 2)
     if rng.randf() * 100.0 < effective_dodge:
         effect_text = "%s استخدم المراوغة وتفادى الضربة! (%d%%)" % [target["name"], effective_dodge]
+        _animate_duel_dodge(target_side)
         duel_step += 1
         duel_status.text = effect_text
         _refresh_duel()
@@ -1535,6 +1568,7 @@ func _duel_attack() -> void:
         reduced = max(0, reduced - int(target["shield"]))
         target["shield"] = 0
     target["hp"] = max(0, int(target["hp"]) - reduced)
+    _animate_duel_strike(attacker_side, target_side, hit_type, reduced)
     effect_text = "%s: %s تلقى %d ضرر." % [hit_type, target["name"], reduced] + effect_text
 
     duel_step += 1
