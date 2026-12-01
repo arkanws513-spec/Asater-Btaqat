@@ -229,7 +229,7 @@ function launchPvp(id,side,row){
  showScreen('battleScreen');render();msg('تمت مطابقتك مع لاعب حقيقي. تبدأ المواجهة الآن.');
 }
 window.openDeckBuilder=openDeckBuilder;window.toggleDeckCard=toggleDeckCard;window.saveDeckBuilder=saveDeckBuilder;window.enterTower=enterTower;window.enterPvp=enterPvp;window.startTower=startTower;window.spendTowerPoint=spendTowerPoint;window.openStatsUpgrade=openStatsUpgrade;window.openOwnedCards=openOwnedCards;window.claimTowerCard=claimTowerCard;window.nextTowerFloor=nextTowerFloor;
-window.startPvpQueue=startPvpQueue;window.renderPvp=renderPvp;window.chooseTowerReward=chooseTowerReward;window.renderTower=renderTower;window.renderVirtualBots=renderVirtualBots;window.challengeVirtualBot=challengeVirtualBot;
+window.startPvpQueue=startPvpQueue;window.renderPvp=renderPvp;window.chooseTowerReward=chooseTowerReward;window.renderTower=renderTower;window.renderVirtualBots=renderVirtualBots;window.challengeVirtualBot=challengeVirtualBot;window.getBattleDeck=getBattleDeck;
 document.getElementById('openTower').onclick=enterTower;
 document.getElementById('openPvp').onclick=enterPvp;
 ensure();
