@@ -24,6 +24,7 @@ func _run_tests() -> void:
     game.profile_kills = 0
 
     assert(game.home_panel.visible, 'main menu should open on launch')
+    assert(game.get_child(0).get_script().resource_path == "res://fantasy_backdrop.gd", "the game should mount the animated fantasy backdrop behind the interface")
     game._close_home_menu()
     assert(game.player_team.size() == 5, "player team must contain 5 cards")
     assert(game.enemy_team.size() == 5, "enemy team must contain 5 cards")
@@ -197,12 +198,13 @@ func _run_tests() -> void:
     assert(game.match_number == 1 and game.player_wins == 0 and game.enemy_wins == 0, "two battle wins should finish the series and start a clean new match")
     game._open_duel(0, 0, "player")
     game._animate_duel_strike("player", "enemy", "ضربة حرجة", 12)
+    assert(game.duel_enemy_art.get_child_count() > 0, "critical strike should spawn an arcane impact burst")
     await create_timer(0.32).timeout
     assert(is_equal_approx(game.duel_enemy_art.scale.x, 1.0), "hit animation should return target artwork to its resting scale")
     game._animate_duel_dodge("player")
     await create_timer(0.28).timeout
     assert(is_equal_approx(game.duel_player_art.rotation, 0.0), "dodge animation should return artwork to its resting angle")
     game._close_duel()
-    print("RULE_TESTS_OK: legacy combat, best-of-three series, tower rewards, 200 AI, deck builder, collection, profile and XP")
+    print("RULE_TESTS_OK: fantasy backdrop, arcane impact effects, combat, tower rewards, 200 AI, deck builder, collection, profile and XP")
     game.queue_free()
     quit(0)
