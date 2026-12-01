@@ -7,6 +7,8 @@ const START_ENERGY := 3
 const SKY_MILESTONES: Array[int] = [5, 10, 15, 20, 30, 40, 50]
 const PROGRESS_PATH := "user://asater_progress.cfg"
 const CARD_ART_SCRIPT := preload("res://card_art.gd")
+const FANTASY_BACKDROP_SCRIPT := preload("res://fantasy_backdrop.gd")
+const COMBAT_BURST_SCRIPT := preload("res://combat_burst.gd")
 
 const TOWER_CARDS: Array[Dictionary] = [
     {"id":"t01","name":"نصل الفجر","icon":"◆","role":"هجوم","desc":"هجوم شديد وسرعة عالية.","atk":10,"hp":25,"max":25},
@@ -658,8 +660,8 @@ func _spend_tower_point() -> void:
     _refresh()
 
 func _build_interface() -> void:
-    var bg := ColorRect.new()
-    bg.color = Color("#080d1b")
+    var bg := Control.new()
+    bg.set_script(FANTASY_BACKDROP_SCRIPT)
     bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(bg)
@@ -681,6 +683,9 @@ func _build_interface() -> void:
     title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     title_label.add_theme_font_size_override("font_size", 28)
     title_label.add_theme_color_override("font_color", Color("#ffd777"))
+    title_label.add_theme_color_override("font_shadow_color", Color("#8d4e20"))
+    title_label.add_theme_constant_override("shadow_offset_x", 1)
+    title_label.add_theme_constant_override("shadow_offset_y", 2)
     root.add_child(title_label)
 
     menu_button = Button.new()
@@ -1277,29 +1282,29 @@ func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool)
         var stats := _stats(card)
         var selected := not is_enemy and selected_player == i
         var normal := StyleBoxFlat.new()
-        normal.bg_color = Color("#2a1b31") if is_enemy else Color("#172b48")
+        normal.bg_color = Color("#21172f") if is_enemy else Color("#102744")
         normal.border_color = Color("#ff778b") if is_enemy else Color("#63baff")
         if selected:
             normal.border_color = Color("#ffd777")
-        normal.set_border_width_all(2 if selected else 1)
-        normal.set_corner_radius_all(13)
-        normal.shadow_color = Color(0, 0, 0, 0.35)
-        normal.shadow_size = 5
+        normal.set_border_width_all(3 if selected else 2)
+        normal.set_corner_radius_all(17)
+        normal.shadow_color = Color(0.01, 0.02, 0.08, 0.72)
+        normal.shadow_size = 9
         var hover := StyleBoxFlat.new()
         hover.bg_color = Color("#3b263d") if is_enemy else Color("#203c60")
         hover.border_color = Color("#ffd777")
         hover.set_border_width_all(2)
-        hover.set_corner_radius_all(13)
+        hover.set_corner_radius_all(17)
         var pressed := StyleBoxFlat.new()
         pressed.bg_color = Color("#251a2a") if is_enemy else Color("#12233b")
         pressed.border_color = Color("#ffd777")
         pressed.set_border_width_all(2)
-        pressed.set_corner_radius_all(13)
+        pressed.set_corner_radius_all(17)
         button.add_theme_stylebox_override("normal", normal)
         button.add_theme_stylebox_override("hover", hover)
         button.add_theme_stylebox_override("pressed", pressed)
         button.add_theme_color_override("font_color", Color("#f7f5ff"))
-        button.custom_minimum_size = Vector2(0, 184)
+        button.custom_minimum_size = Vector2(0, 198)
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         button.disabled = hp <= 0 or battle_over
         if not is_enemy:
@@ -1324,7 +1329,7 @@ func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool)
         name_label.add_theme_color_override("font_color", Color("#ffe5a6") if selected else Color("#f7f5ff"))
         name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
         card_box.add_child(name_label)
-        card_box.add_child(_card_art_holder(str(card["id"]), 72))
+        card_box.add_child(_card_art_holder(str(card["id"]), 82))
 
         var role_label := Label.new()
         role_label.text = "%s · %s" % [card["role"], stats["rank"]]
@@ -1445,6 +1450,47 @@ func _refresh_duel() -> void:
     var turn_name := "دورك" if duel_step % 2 == 0 else "دور الخصم"
     duel_text.text = "%s · الطاقة المتاحة %d / %d" % [turn_name, energy, MAX_ENERGY]
 
+func _spawn_combat_burst(target_art: Control, effect_color: Color, strength: float = 1.0) -> void:
+    if not is_instance_valid(target_art):
+        return
+    var burst: Control = Control.new()
+    burst.set_script(COMBAT_BURST_SCRIPT)
+    target_art.add_child(burst)
+    burst.call("setup", effect_color, strength)
+
+func _animate_duel_dodge(target_side: String) -> void:
+    var art: Control = duel_player_art if target_side == "player" else duel_enemy_art
+    if not is_instance_valid(art):
+        return
+    art.pivot_offset = art.size * 0.5
+    var dodge_tween := art.create_tween()
+    dodge_tween.tween_property(art, "rotation", deg_to_rad(-7.0), 0.06)
+    dodge_tween.tween_property(art, "rotation", deg_to_rad(7.0), 0.06)
+    dodge_tween.tween_property(art, "rotation", 0.0, 0.08)
+    var flash_tween := art.create_tween()
+    flash_tween.tween_property(art, "modulate", Color("#86dfff"), 0.05)
+    flash_tween.tween_property(art, "modulate", Color.WHITE, 0.22)
+    _spawn_combat_burst(art, Color("#73dfff"), 0.75)
+
+func _animate_duel_strike(attacker_side: String, target_side: String, hit_type: String, damage_amount: int) -> void:
+    var attacker_art: Control = duel_player_art if attacker_side == "player" else duel_enemy_art
+    var target_art: Control = duel_player_art if target_side == "player" else duel_enemy_art
+    if is_instance_valid(attacker_art):
+        attacker_art.pivot_offset = attacker_art.size * 0.5
+        var lunge_tween := attacker_art.create_tween()
+        lunge_tween.tween_property(attacker_art, "scale", Vector2(1.14, 1.14), 0.07).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+        lunge_tween.tween_property(attacker_art, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+    if is_instance_valid(target_art):
+        target_art.pivot_offset = target_art.size * 0.5
+        var impact_color := Color("#ffe29a") if hit_type == "ضربة حرجة" else Color("#86dfff") if hit_type == "صد" or damage_amount <= 0 else Color("#ff8290")
+        var impact_tween := target_art.create_tween()
+        impact_tween.tween_property(target_art, "scale", Vector2(0.88, 1.12), 0.06).set_trans(Tween.TRANS_BACK)
+        impact_tween.tween_property(target_art, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+        var flash_tween := target_art.create_tween()
+        flash_tween.tween_property(target_art, "modulate", impact_color, 0.05)
+        flash_tween.tween_property(target_art, "modulate", Color.WHITE, 0.24)
+        _spawn_combat_burst(target_art, impact_color, 1.0 if hit_type == "ضربة حرجة" else 0.82)
+
 func _duel_attack() -> void:
     if not duel_active or duel_paused:
         return
@@ -1461,6 +1507,7 @@ func _duel_attack() -> void:
     var damage := int(attacker["atk"]) + int(attack_stats["atk_bonus"])
     var effect_text := ""
     var attacker_side := "player" if player_turn else "enemy"
+    var target_side := "enemy" if player_turn else "player"
 
     if player_turn:
         profile_plays += 1
@@ -1486,6 +1533,7 @@ func _duel_attack() -> void:
     var effective_dodge: int = maxi(5, int(target_stats["dodge"]) - maxi(0, int(attacker["atk"]) - 5) * 2)
     if rng.randf() * 100.0 < effective_dodge:
         effect_text = "%s استخدم المراوغة وتفادى الضربة! (%d%%)" % [target["name"], effective_dodge]
+        _animate_duel_dodge(target_side)
         duel_step += 1
         duel_status.text = effect_text
         _refresh_duel()
@@ -1535,6 +1583,7 @@ func _duel_attack() -> void:
         reduced = max(0, reduced - int(target["shield"]))
         target["shield"] = 0
     target["hp"] = max(0, int(target["hp"]) - reduced)
+    _animate_duel_strike(attacker_side, target_side, hit_type, reduced)
     effect_text = "%s: %s تلقى %d ضرر." % [hit_type, target["name"], reduced] + effect_text
 
     duel_step += 1
