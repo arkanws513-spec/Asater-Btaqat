@@ -1450,13 +1450,28 @@ func _refresh_duel() -> void:
     var turn_name := "دورك" if duel_step % 2 == 0 else "دور الخصم"
     duel_text.text = "%s · الطاقة المتاحة %d / %d" % [turn_name, energy, MAX_ENERGY]
 
-func _spawn_combat_burst(target_art: Control, effect_color: Color, strength: float = 1.0) -> void:
+func _element_profile(card_id: String) -> Dictionary:
+    match card_id:
+        "c02", "c26", "t01", "t10", "t13":
+            return {"name":"نار","color":Color("#ff7043"),"style":1}
+        "c25", "t05", "t08":
+            return {"name":"جليد","color":Color("#82e6ff"),"style":2}
+        "c06", "c12", "t04", "t07":
+            return {"name":"برق","color":Color("#ffe36e"),"style":3}
+        "c04", "c14", "c22", "c29", "t03", "t06", "t09", "t12":
+            return {"name":"ظل","color":Color("#b58cff"),"style":4}
+        "c01", "c03", "c09", "c16", "c19", "c24", "c27", "c28", "t02", "t11", "t14", "t15":
+            return {"name":"نور","color":Color("#ffe8a1"),"style":5}
+        _:
+            return {"name":"أثير","color":Color("#77dcff"),"style":0}
+
+func _spawn_combat_burst(target_art: Control, effect_color: Color, strength: float = 1.0, effect_style: int = 0) -> void:
     if not is_instance_valid(target_art):
         return
     var burst: Control = Control.new()
     burst.set_script(COMBAT_BURST_SCRIPT)
     target_art.add_child(burst)
-    burst.call("setup", effect_color, strength)
+    burst.call("setup", effect_color, strength, effect_style)
 
 func _animate_duel_dodge(target_side: String) -> void:
     var art: Control = duel_player_art if target_side == "player" else duel_enemy_art
@@ -1482,14 +1497,16 @@ func _animate_duel_strike(attacker_side: String, target_side: String, hit_type: 
         lunge_tween.tween_property(attacker_art, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
     if is_instance_valid(target_art):
         target_art.pivot_offset = target_art.size * 0.5
-        var impact_color := Color("#ffe29a") if hit_type == "ضربة حرجة" else Color("#86dfff") if hit_type == "صد" or damage_amount <= 0 else Color("#ff8290")
+        var profile := _element_profile(str((player_team[duel_player_index] if attacker_side == "player" else enemy_team[duel_enemy_index])["id"]))
+        var impact_color: Color = Color("#ffe29a") if hit_type == "ضربة حرجة" else Color("#86dfff") if hit_type == "صد" or damage_amount <= 0 else profile["color"]
+        var impact_style := 5 if hit_type == "ضربة حرجة" else int(profile["style"])
         var impact_tween := target_art.create_tween()
         impact_tween.tween_property(target_art, "scale", Vector2(0.88, 1.12), 0.06).set_trans(Tween.TRANS_BACK)
         impact_tween.tween_property(target_art, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
         var flash_tween := target_art.create_tween()
         flash_tween.tween_property(target_art, "modulate", impact_color, 0.05)
         flash_tween.tween_property(target_art, "modulate", Color.WHITE, 0.24)
-        _spawn_combat_burst(target_art, impact_color, 1.0 if hit_type == "ضربة حرجة" else 0.82)
+        _spawn_combat_burst(target_art, impact_color, 1.0 if hit_type == "ضربة حرجة" else 0.82, impact_style)
 
 func _duel_attack() -> void:
     if not duel_active or duel_paused:

@@ -21,10 +21,10 @@ func _draw() -> void:
     var center := size * 0.5
     var radius := side * 0.36
     var index := _card_index()
-    var hue := fposmod(float(index) * 0.137, 1.0)
-    var accent := Color.from_hsv(hue, 0.58, 0.98)
-    var highlight := accent.lerp(Color("#ffe5a2"), 0.52)
-    var shadow := accent.darkened(0.55)
+    var profile := _art_profile(card_id)
+    var accent: Color = profile["color"]
+    var highlight := accent.lerp(Color("#fff0c2"), 0.52)
+    var shadow := accent.darkened(0.62)
 
     draw_rect(Rect2(Vector2.ZERO, size), Color("#081326"))
     draw_circle(center, radius * 1.34, Color(accent.r, accent.g, accent.b, 0.12))
@@ -56,6 +56,23 @@ func _card_index() -> int:
     if card_id.begins_with("t"):
         number += 15
     return number
+
+func _art_profile(id: String) -> Dictionary:
+    match id:
+        "c02", "c26", "t01", "t10", "t13":
+            return {"element":"نار","color":Color("#ff7043")}
+        "c25", "t05", "t08":
+            return {"element":"جليد","color":Color("#72dfff")}
+        "c06", "c12", "t04", "t07":
+            return {"element":"برق","color":Color("#ffe36e")}
+        "c04", "c14", "c22", "c29", "t03", "t06", "t09", "t12":
+            return {"element":"ظل","color":Color("#b58cff")}
+        "c01", "c03", "c09", "c16", "c19", "c24", "c27", "c28", "t02", "t11", "t14", "t15":
+            return {"element":"نور","color":Color("#ffe8a1")}
+        "c05", "c11", "c21":
+            return {"element":"أرض","color":Color("#9acb83")}
+        _:
+            return {"element":"أثير","color":Color("#77bfe8")}
 
 func _draw_hero_silhouette(kind: int, c: Vector2, r: float, accent: Color, hi: Color, dark: Color) -> void:
     var body := accent.darkened(0.48)
