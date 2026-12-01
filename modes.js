@@ -81,7 +81,11 @@ function toggleDeckCard(id){
 function saveDeckBuilder(){
  ensure();
  if((profile.deckIds||[]).length!==5){msg('يجب أن تحتوي التشكيلة على 5 بطاقات.');return}
- saveProfile();renderTower();openPanel('✅ تم حفظ التشكيلة','<div class="quest"><b>تم اعتماد البطاقات الخمس.</b><span>سيتم استخدامها في برج السماء، ويمكنك تعديلها متى شئت.</span></div>');
+ saveProfile();renderTower();closePanel();
+ const start=document.getElementById('startGame');
+ if(start)start.textContent='⚔️ ابدأ المباراة — تشكيلتك جاهزة';
+ const hint=document.getElementById('collectionCount');
+ if(hint)hint.textContent='تشكيلتك جاهزة · 5 بطاقات';
 }
 function openStatsUpgrade(){
  ensure();openPanel('تطوير صفاتك الشخصية','<div class="quest"><b>النقاط الحرة: '+profile.towerPoints+'</b><span>كل نقطة = +1 في الصفة التي تختارها، وتنتقل تلقائيًا إلى كل بطاقة في المعركة.</span></div><div class="freePointGrid">'+
