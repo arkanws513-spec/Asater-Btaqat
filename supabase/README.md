@@ -5,7 +5,7 @@ The browser client currently references one Supabase project and two public tabl
 - `card_legends_saves`: one row per authenticated user; stores `user_id`, `display_name`, and the JSON `profile`.
 - `card_legends_pvp`: waiting/matched queue rows; stores host/guest IDs and their five-card deck IDs.
 
-The browser client uses Supabase Auth with Google OAuth, Postgres table access, and a Realtime subscription to updates on `card_legends_pvp`.
+The browser client uses Supabase Auth with Google OAuth, Postgres table access, and a Realtime subscription to updates on `card_legends_pvp`. The OAuth callback is built from the current page origin and path, so both stable GitHub Pages and Vercel production URLs must be allowed in Supabase Auth URL configuration.
 
 ## Baseline migration
 
