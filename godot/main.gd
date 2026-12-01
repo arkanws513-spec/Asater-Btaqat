@@ -504,7 +504,7 @@ func _render_deck_builder() -> void:
         var id := str(card["id"])
         var button := Button.new()
         button.text = ""
-        button.custom_minimum_size = Vector2(0, 126)
+        button.custom_minimum_size = Vector2(0, 220)
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         var card_content := VBoxContainer.new()
         card_content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -515,7 +515,7 @@ func _render_deck_builder() -> void:
         card_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
         card_content.add_theme_constant_override("separation", 2)
         button.add_child(card_content)
-        card_content.add_child(_card_art_holder(id, 58))
+        card_content.add_child(_card_art_holder(id, 118))
         var card_label := Label.new()
         card_label.text = "%s · %s\\nهجوم %d · صحة %d" % [card["name"], card["role"], card["atk"], card["max"]]
         card_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -860,7 +860,7 @@ func _build_interface() -> void:
     duel_player_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     duel_player_info.add_theme_color_override("font_color", Color("#a9ddff"))
     duel_player_box.add_child(duel_player_info)
-    var player_art_holder := _card_art_holder("c01", 76)
+    var player_art_holder := _card_art_holder("c01", 136)
     duel_player_art = player_art_holder.get_child(0) as Control
     duel_player_box.add_child(player_art_holder)
     duel_player_hpbar = ProgressBar.new()
@@ -894,7 +894,7 @@ func _build_interface() -> void:
     duel_enemy_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     duel_enemy_info.add_theme_color_override("font_color", Color("#ffadba"))
     duel_enemy_box.add_child(duel_enemy_info)
-    var enemy_art_holder := _card_art_holder("c02", 76)
+    var enemy_art_holder := _card_art_holder("c02", 136)
     duel_enemy_art = enemy_art_holder.get_child(0) as Control
     duel_enemy_box.add_child(enemy_art_holder)
     duel_enemy_hpbar = ProgressBar.new()
@@ -1309,7 +1309,7 @@ func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool)
         button.add_theme_stylebox_override("hover", hover)
         button.add_theme_stylebox_override("pressed", pressed)
         button.add_theme_color_override("font_color", Color("#f7f5ff"))
-        button.custom_minimum_size = Vector2(0, 198)
+        button.custom_minimum_size = Vector2(0, 292)
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         button.disabled = hp <= 0 or battle_over
         if not is_enemy:
@@ -1334,7 +1334,7 @@ func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool)
         name_label.add_theme_color_override("font_color", Color("#ffe5a6") if selected else Color("#f7f5ff"))
         name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
         card_box.add_child(name_label)
-        card_box.add_child(_card_art_holder(str(card["id"]), 82))
+        card_box.add_child(_card_art_holder(str(card["id"]), 154))
 
         var role_label := Label.new()
         role_label.text = "%s · %s" % [card["role"], stats["rank"]]
