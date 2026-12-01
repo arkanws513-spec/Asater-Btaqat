@@ -34,6 +34,20 @@ func _draw() -> void:
     _draw_motif(index % 15, center, radius, accent, highlight, shadow)
     _draw_sparks(center, radius, highlight)
     draw_rect(Rect2(Vector2(1, 1), size - Vector2(2, 2)), Color("#d8b76a"), false, 1.4, true)
+    var inner_rect := Rect2(Vector2(4, 4), size - Vector2(8, 8))
+    draw_rect(inner_rect, Color(0.39, 0.68, 0.91, 0.32), false, 1.0, true)
+    var corner := minf(size.x, size.y) * 0.13
+    var gold := Color("#f5d58c")
+    draw_line(Vector2(3, corner), Vector2(3, 3), gold, 2.0, true)
+    draw_line(Vector2(3, 3), Vector2(corner, 3), gold, 2.0, true)
+    draw_line(Vector2(size.x - corner, 3), Vector2(size.x - 3, 3), gold, 2.0, true)
+    draw_line(Vector2(size.x - 3, 3), Vector2(size.x - 3, corner), gold, 2.0, true)
+    draw_line(Vector2(3, size.y - corner), Vector2(3, size.y - 3), gold, 2.0, true)
+    draw_line(Vector2(3, size.y - 3), Vector2(corner, size.y - 3), gold, 2.0, true)
+    draw_line(Vector2(size.x - corner, size.y - 3), Vector2(size.x - 3, size.y - 3), gold, 2.0, true)
+    draw_line(Vector2(size.x - 3, size.y - corner), Vector2(size.x - 3, size.y - 3), gold, 2.0, true)
+    draw_circle(Vector2(size.x * 0.5, 5), 2.0, highlight)
+    draw_circle(Vector2(size.x * 0.5, size.y - 5), 2.0, highlight)
 
 func _card_index() -> int:
     var suffix := card_id.substr(1) if card_id.length() > 1 else "1"
