@@ -13,3 +13,23 @@
 .virtualBotPages .pvpBtn{padding:10px;font-size:10px}
 .virtualBotPages .pvpBtn:disabled{opacity:.35}
 .realPvpBox{margin-top:12px}
+
+
+/* Premium mode and deck-builder cards */
+.towerCard{position:relative;overflow:hidden;min-height:118px;background:linear-gradient(155deg,#34476d,#131c32);border:1px solid #d8c17a55;box-shadow:inset 0 1px #fff3,0 8px 18px #0005;transition:transform .18s,border-color .18s}
+.towerCard:before{content:"";position:absolute;inset:5px;border:1px solid #ffffff25;border-radius:11px;pointer-events:none}
+.towerCard .tcIcon{position:relative;display:grid;place-items:center;height:58px;margin:-3px -2px 6px;border-radius:10px;background:radial-gradient(circle,#a8d5ff77,transparent 55%),linear-gradient(145deg,#506b91,#17233f);font-size:34px;filter:drop-shadow(0 5px 5px #0007)}
+.towerCard b{font-size:10px;color:#fff0ca}
+.towerCard small{font-size:8px;color:#c0cbe3}
+.towerCard.selected{border-color:#ffe18c;box-shadow:0 0 0 2px #ffe18c33,0 10px 20px #0007;transform:translateY(-3px)}
+.towerCard.back .tcIcon{background:radial-gradient(circle,#c5a4ff77,transparent 58%),linear-gradient(145deg,#55447c,#1a1b38)}
+.towerHero{position:relative;overflow:hidden}
+.towerHero:after{content:"✧  ✦  ✧";position:absolute;left:12px;top:12px;color:#ffe4a477;letter-spacing:9px;font-size:18px;pointer-events:none}
+.towerFloor{background:linear-gradient(110deg,#ffffff0b,#ffffff03);border-color:#d8c17a22}
+.pvpBox{position:relative;overflow:hidden;background:linear-gradient(145deg,#29395d,#11182d);border:1px solid #d8c17a44;box-shadow:0 12px 30px #0005}
+.virtualBotAvatar{background:radial-gradient(circle,#c9a8ff66,transparent 65%),#202746;border-color:#c9a8ff66}
+.virtualBotRow{border-color:#a9b9e333;background:linear-gradient(110deg,#ffffff0b,#ffffff04)}
+.challengeBotBtn{box-shadow:0 4px 0 #704a28}
+.realPvpBox{border-color:#6fc8ff55}
+.pvpStatus{border:1px solid #8dbbff25;background:#070d1c88}
+@media(max-width:390px){.towerCards{gap:6px}.towerCard{padding:9px 5px;min-height:108px}.towerCard .tcIcon{height:52px;font-size:29px}}
