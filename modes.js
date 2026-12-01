@@ -160,7 +160,7 @@ let virtualBotPage=1;
 function renderPvp(){
  document.getElementById('pvpContent').innerHTML=
  '<div class="pvpBox"><h2>🤖 تحدي 200 لاعب افتراضي</h2><p>اختر خصمًا يتحكم به الذكاء الاصطناعي داخل اللعبة. لكل لاعب مستوى وتقييم وأسلوب لعب وتشكيلة مختلفة. هؤلاء خصوم افتراضيون وليسوا لاعبين حقيقيين.</p><div class="virtualBotSummary"><b>200</b><span>خصم جاهز للتحدي</span><b>5</b><span>أساليب لعب</span></div><div id="virtualBotList"></div></div>'+
- '<div class="pvpBox realPvpBox"><h2>🌐 قتال ضد لاعب حقيقي</h2><p>يمكنك أيضًا البحث عن لاعب حقيقي عبر الحسابات.</p><div class="pvpStatus" id="pvpStatus">جاهز للبحث عن لاعب.</div><button class="pvpBtn" onclick="startPvpQueue()">🔎 البحث عن لاعب حقيقي</button><button class="pvpBtn secondary" onclick="openPanel(\'معلومات القتال ضد لاعب\',\'<div class=quest><b>كيف يعمل؟</b><span>يتم مطابقة اللاعبين المسجلين بحساباتهم عبر قائمة الانتظار المشتركة.</span></div>\')">ℹ️ التفاصيل</button></div>';
+ '<div class="pvpBox realPvpBox"><h2>🌐 قتال ضد لاعب حقيقي</h2><p>ميزة المطابقة موجودة كبنية أولية، لكن مزامنة الأدوار والهجمات بين الجهازين لم تكتمل بعد. نُبقيها مغلقة مؤقتًا حتى لا نعرض معركة محلية على أنها مواجهة مباشرة.</p><div class="pvpStatus" id="pvpStatus">🚧 قيد التطوير — القتال المتزامن غير متاح حاليًا.</div><button class="pvpBtn" type="button" disabled>المعارك المباشرة قيد التطوير</button></div>';
  renderVirtualBots(1);
 }
 function renderVirtualBots(page){
