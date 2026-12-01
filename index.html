@@ -175,14 +175,25 @@ function saveProfile(){
   localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));
   if(cloudUser&&cloudLoaded) saveCloud();
 }
+let cloudSavePending=false;
 async function saveCloud(){
-  if(!cloudUser||!cloudLoaded||cloudBusy)return;
+  if(!cloudUser||!cloudLoaded)return;
+  if(cloudBusy){cloudSavePending=true;return;}
   cloudBusy=true;
-  const displayName=(cloudUser.user_metadata?.full_name||cloudUser.user_metadata?.name||cloudUser.email||'لاعب').slice(0,80);
-  const payload={user_id:cloudUser.id,display_name:displayName,profile};
-  const {error}=await supabaseClient.from('card_legends_saves').upsert(payload,{onConflict:'user_id'});
-  cloudBusy=false;
-  if(error) console.error('Cloud save:',error.message);
+  try{
+    do{
+      cloudSavePending=false;
+      const displayName=(cloudUser.user_metadata?.full_name||cloudUser.user_metadata?.name||cloudUser.email||'لاعب').slice(0,80);
+      const snapshot=JSON.parse(JSON.stringify(profile));
+      const payload={user_id:cloudUser.id,display_name:displayName,profile:snapshot};
+      const {error}=await supabaseClient.from('card_legends_saves').upsert(payload,{onConflict:'user_id'});
+      if(error){console.error('Cloud save:',error.message);break;}
+    }while(cloudSavePending);
+  }catch(error){
+    console.error('Cloud save failed:',error?.message||error);
+  }finally{
+    cloudBusy=false;
+  }
 }
 function renderAuth(){
   const guest=document.getElementById('authGuest'),logged=document.getElementById('authLogged'),status=document.getElementById('authStatus'),userEl=document.getElementById('authUser');
@@ -345,9 +356,15 @@ function newState(){
     state={player:decks.player,enemy:decks.enemy,energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:"player",usedIds:[...decks.player,...decks.enemy].map(x=>x.id),mode:"bot",bot:virtualBot};
     discover(state.usedIds);
   }else{
-    const deck=shuffle(cardPool);
-    discover(deck.slice(0,10).map(x=>x.id));
-    state={player:deck.slice(0,5).map(freshCard),enemy:deck.slice(5,10).map(freshCard),energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:"player",usedIds:deck.slice(0,10).map(x=>x.id)};
+    // Use the player's saved five-card deck; the opponent receives five different cards.
+    const playerDeck=window.getBattleDeck
+      ? window.getBattleDeck()
+      : shuffle(cardPool).slice(0,5).map(freshCard);
+    const playerIds=new Set(playerDeck.map(card=>card.id));
+    const enemyDeck=shuffle(cardPool.filter(card=>!playerIds.has(card.id))).slice(0,5).map(freshCard);
+    const usedIds=[...playerDeck,...enemyDeck].map(card=>card.id);
+    discover(usedIds);
+    state={player:playerDeck,enemy:enemyDeck,energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:"player",usedIds};
   }
   state.player.forEach(u=>u.used=false);
   updateMatchHud();render();
