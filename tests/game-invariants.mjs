@@ -25,4 +25,18 @@ assert.match(modes, /length:200/,
 for (const file of ["index.html", "modes.js", "duel.js", "game-visual.css", "modes.css", "duel.css"]) {
   assert.ok(readFileSync(file, "utf8").length > 0, `${file} must not be empty`);
 }
+const supabaseSchema = readFileSync("supabase/migrations/20261201000000_card_legends_baseline.sql", "utf8");
+assert.match(supabaseSchema, /create table if not exists public\.card_legends_saves/,
+  "Cloud profile save schema must be versioned");
+assert.match(supabaseSchema, /create table if not exists public\.card_legends_pvp/,
+  "Matchmaking queue schema must be versioned");
+assert.match(supabaseSchema, /enable row level security/,
+  "Cloud tables must enable row-level security");
+assert.match(supabaseSchema, /card_legends_saves_select_own/,
+  "Users must only read their own saved profile");
+assert.match(supabaseSchema, /card_legends_pvp_claim_waiting/,
+  "Only an authenticated guest may claim a waiting PvP row");
+assert.match(supabaseSchema, /alter publication supabase_realtime add table public\.card_legends_pvp/,
+  "The matchmaking table must be eligible for Realtime updates");
+
 console.log("Asater gameplay invariants passed.");
