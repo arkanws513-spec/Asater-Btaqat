@@ -7,6 +7,13 @@ The browser client currently references one Supabase project and two public tabl
 
 The browser client uses Supabase Auth with Google OAuth, Postgres table access, and a Realtime subscription to updates on `card_legends_pvp`. The OAuth callback is built from the current page origin and path, so both stable GitHub Pages and Vercel production URLs must be allowed in Supabase Auth URL configuration.
 
+Allowed production redirect URLs to configure after the project is active:
+
+- `https://arkanws513-spec.github.io/Asater-Btaqat/`
+- `https://asater-btaqat-preview.vercel.app/`
+
+There is no Firebase or Firestore client integration in the current repository.
+
 ## Baseline migration
 
 `migrations/20261201000000_card_legends_baseline.sql` records the minimum table and RLS contract inferred from the current client code. It is a **baseline proposal**, not a verified copy of the existing database schema.
