@@ -19,7 +19,7 @@ func _draw() -> void:
     if side <= 2.0:
         return
     var center := size * 0.5
-    var radius := side * 0.34
+    var radius := side * 0.36
     var index := _card_index()
     var hue := fposmod(float(index) * 0.137, 1.0)
     var accent := Color.from_hsv(hue, 0.58, 0.98)
@@ -31,7 +31,8 @@ func _draw() -> void:
     for ring in range(3):
         var ring_radius := radius * (0.72 + float(ring) * 0.29)
         draw_arc(center, ring_radius, 0.0, TAU, 56, Color(highlight.r, highlight.g, highlight.b, 0.36 - ring * 0.08), 1.1, true)
-    _draw_motif(index % 15, center, radius, accent, highlight, shadow)
+    _draw_hero_silhouette(index % 15, center, radius, accent, highlight, shadow)
+    _draw_motif(index % 15, center, radius * 0.78, accent, highlight, shadow)
     _draw_sparks(center, radius, highlight)
     draw_rect(Rect2(Vector2(1, 1), size - Vector2(2, 2)), Color("#d8b76a"), false, 1.4, true)
     var inner_rect := Rect2(Vector2(4, 4), size - Vector2(8, 8))
@@ -55,6 +56,40 @@ func _card_index() -> int:
     if card_id.begins_with("t"):
         number += 15
     return number
+
+func _draw_hero_silhouette(kind: int, c: Vector2, r: float, accent: Color, hi: Color, dark: Color) -> void:
+    var body := accent.darkened(0.48)
+    body.a = 0.82
+    var metal := hi.darkened(0.18)
+    metal.a = 0.88
+    var shoulder := PackedVector2Array([
+        c + Vector2(-r * 0.92, r * 0.78), c + Vector2(-r * 0.76, r * 0.24),
+        c + Vector2(-r * 0.32, r * 0.02), c + Vector2(r * 0.32, r * 0.02),
+        c + Vector2(r * 0.76, r * 0.24), c + Vector2(r * 0.92, r * 0.78)
+    ])
+    draw_colored_polygon(shoulder, body)
+    draw_line(c + Vector2(-r * 0.76, r * 0.27), c + Vector2(-r * 0.28, r * 0.1), metal, 1.8, true)
+    draw_line(c + Vector2(r * 0.28, r * 0.1), c + Vector2(r * 0.76, r * 0.27), metal, 1.8, true)
+    draw_rect(Rect2(c + Vector2(-r * 0.22, -r * 0.06), Vector2(r * 0.44, r * 0.44)), dark)
+    draw_circle(c + Vector2(0, -r * 0.38), r * 0.32, body)
+    draw_arc(c + Vector2(0, -r * 0.39), r * 0.33, PI, TAU, 32, metal, 2.0, true)
+    var helm := PackedVector2Array([
+        c + Vector2(-r * 0.36, -r * 0.37), c + Vector2(-r * 0.22, -r * 0.72),
+        c + Vector2(0, -r * 0.88), c + Vector2(r * 0.22, -r * 0.72),
+        c + Vector2(r * 0.36, -r * 0.37), c + Vector2(0, -r * 0.2)
+    ])
+    draw_colored_polygon(helm, metal)
+    draw_line(c + Vector2(-r * 0.19, -r * 0.39), c + Vector2(r * 0.19, -r * 0.39), hi, 1.4, true)
+    draw_circle(c + Vector2(-r * 0.13, -r * 0.35), maxf(1.0, r * 0.045), hi)
+    draw_circle(c + Vector2(r * 0.13, -r * 0.35), maxf(1.0, r * 0.045), hi)
+    if kind % 3 == 0:
+        draw_line(c + Vector2(-r * 0.25, -r * 0.62), c + Vector2(-r * 0.56, -r * 0.96), metal, 2.2, true)
+        draw_line(c + Vector2(r * 0.25, -r * 0.62), c + Vector2(r * 0.56, -r * 0.96), metal, 2.2, true)
+    elif kind % 3 == 1:
+        draw_line(c + Vector2(0, -r * 0.82), c + Vector2(0, -r * 1.12), hi, 2.0, true)
+        draw_circle(c + Vector2(0, -r * 1.08), r * 0.07, hi)
+    else:
+        draw_arc(c + Vector2(0, -r * 0.42), r * 0.49, PI * 1.08, PI * 1.92, 28, hi, 2.0, true)
 
 func _draw_motif(kind: int, c: Vector2, r: float, a: Color, hi: Color, dark: Color) -> void:
     match kind:
