@@ -1,0 +1,66 @@
+name: Verify Nginx game image
+
+on:
+  push:
+    branches: [main, quality/docker-runtime-hardening]
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "nginx.conf"
+      - "index.html"
+      - "modes.css"
+      - "modes.js"
+      - "duel.css"
+      - "duel.js"
+      - "game-visual.css"
+      - "realtime.html"
+      - "realtime.css"
+      - "realtime.js"
+      - ".github/workflows/docker-image-check.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "nginx.conf"
+      - "index.html"
+      - "modes.css"
+      - "modes.js"
+      - "duel.css"
+      - "duel.js"
+      - "game-visual.css"
+      - "realtime.html"
+      - "realtime.css"
+      - "realtime.js"
+      - ".github/workflows/docker-image-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the production image
+        run: docker build --pull -t asater-btaqat-audit .
+
+      - name: Verify served assets and health endpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --rm --name asater-btaqat-audit -p 8080:80 asater-btaqat-audit
+          trap 'docker stop asater-btaqat-audit >/dev/null 2>&1 || true' EXIT
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:8080/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8080/health | grep -qx ok
+          for asset in index.html modes.css modes.js duel.css duel.js game-visual.css realtime.html realtime.css realtime.js; do
+            curl -fsS "http://127.0.0.1:8080/$asset" >/dev/null
+          done
+          actual="$(docker exec asater-btaqat-audit sh -c 'find /usr/share/nginx/html -maxdepth 1 -type f | sed "s|.*/||" | sort')"
+          expected="$(printf '%s\n' duel.css duel.js game-visual.css index.html modes.css modes.js realtime.css realtime.html realtime.js | sort)"
+          diff -u <(printf '%s\n' "$expected") <(printf '%s\n' "$actual")
