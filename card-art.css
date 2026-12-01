@@ -1,0 +1,503 @@
+/* AI-generated original character art: 30 base cards + 15 tower cards */
+.card-unit.c01 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c01.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c01 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c01 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c01.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c01 .handArtwork>b,.handCard.art-c01 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c01{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c01.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c01>span{opacity:0!important;}
+.cardDetail.c01 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c01.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c01 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c01{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c01.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c01 .duelIcon{opacity:0!important;}
+.towerCard.c01 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c01.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c02 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c02.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c02 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c02 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c02.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c02 .handArtwork>b,.handCard.art-c02 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c02{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c02.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c02>span{opacity:0!important;}
+.cardDetail.c02 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c02.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c02 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c02{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c02.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c02 .duelIcon{opacity:0!important;}
+.towerCard.c02 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c02.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c03 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c03.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c03 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c03 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c03.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c03 .handArtwork>b,.handCard.art-c03 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c03{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c03.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c03>span{opacity:0!important;}
+.cardDetail.c03 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c03.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c03 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c03{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c03.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c03 .duelIcon{opacity:0!important;}
+.towerCard.c03 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c03.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c04 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c04.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c04 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c04 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c04.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c04 .handArtwork>b,.handCard.art-c04 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c04{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c04.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c04>span{opacity:0!important;}
+.cardDetail.c04 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c04.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c04 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c04{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c04.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c04 .duelIcon{opacity:0!important;}
+.towerCard.c04 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c04.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c05 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c05.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c05 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c05 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c05.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c05 .handArtwork>b,.handCard.art-c05 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c05{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c05.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c05>span{opacity:0!important;}
+.cardDetail.c05 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c05.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c05 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c05{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c05.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c05 .duelIcon{opacity:0!important;}
+.towerCard.c05 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c05.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c06 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c06.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c06 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c06 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c06.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c06 .handArtwork>b,.handCard.art-c06 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c06{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c06.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c06>span{opacity:0!important;}
+.cardDetail.c06 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c06.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c06 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c06{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c06.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c06 .duelIcon{opacity:0!important;}
+.towerCard.c06 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c06.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c07 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c07.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c07 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c07 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c07.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c07 .handArtwork>b,.handCard.art-c07 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c07{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c07.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c07>span{opacity:0!important;}
+.cardDetail.c07 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c07.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c07 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c07{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c07.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c07 .duelIcon{opacity:0!important;}
+.towerCard.c07 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c07.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c08 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c08.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c08 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c08 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c08.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c08 .handArtwork>b,.handCard.art-c08 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c08{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c08.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c08>span{opacity:0!important;}
+.cardDetail.c08 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c08.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c08 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c08{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c08.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c08 .duelIcon{opacity:0!important;}
+.towerCard.c08 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c08.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c09 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c09.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c09 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c09 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c09.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c09 .handArtwork>b,.handCard.art-c09 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c09{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c09.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c09>span{opacity:0!important;}
+.cardDetail.c09 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c09.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c09 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c09{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c09.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c09 .duelIcon{opacity:0!important;}
+.towerCard.c09 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c09.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c10 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c10.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c10 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c10 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c10.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c10 .handArtwork>b,.handCard.art-c10 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c10{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c10.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c10>span{opacity:0!important;}
+.cardDetail.c10 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c10.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c10 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c10{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c10.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c10 .duelIcon{opacity:0!important;}
+.towerCard.c10 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c10.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c11 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c11.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c11 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c11 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c11.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c11 .handArtwork>b,.handCard.art-c11 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c11{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c11.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c11>span{opacity:0!important;}
+.cardDetail.c11 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c11.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c11 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c11{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c11.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c11 .duelIcon{opacity:0!important;}
+.towerCard.c11 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c11.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c12 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c12.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c12 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c12 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c12.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c12 .handArtwork>b,.handCard.art-c12 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c12{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c12.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c12>span{opacity:0!important;}
+.cardDetail.c12 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c12.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c12 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c12{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c12.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c12 .duelIcon{opacity:0!important;}
+.towerCard.c12 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c12.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c13 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c13.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c13 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c13 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c13.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c13 .handArtwork>b,.handCard.art-c13 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c13{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c13.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c13>span{opacity:0!important;}
+.cardDetail.c13 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c13.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c13 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c13{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c13.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c13 .duelIcon{opacity:0!important;}
+.towerCard.c13 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c13.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c14 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c14.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c14 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c14 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c14.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c14 .handArtwork>b,.handCard.art-c14 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c14{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c14.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c14>span{opacity:0!important;}
+.cardDetail.c14 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c14.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c14 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c14{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c14.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c14 .duelIcon{opacity:0!important;}
+.towerCard.c14 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c14.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c15 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c15.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c15 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c15 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c15.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c15 .handArtwork>b,.handCard.art-c15 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c15{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c15.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c15>span{opacity:0!important;}
+.cardDetail.c15 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c15.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c15 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c15{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c15.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c15 .duelIcon{opacity:0!important;}
+.towerCard.c15 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c15.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c16 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c16.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c16 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c16 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c16.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c16 .handArtwork>b,.handCard.art-c16 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c16{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c16.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c16>span{opacity:0!important;}
+.cardDetail.c16 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c16.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c16 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c16{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c16.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c16 .duelIcon{opacity:0!important;}
+.towerCard.c16 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c16.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c17 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c17.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c17 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c17 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c17.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c17 .handArtwork>b,.handCard.art-c17 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c17{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c17.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c17>span{opacity:0!important;}
+.cardDetail.c17 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c17.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c17 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c17{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c17.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c17 .duelIcon{opacity:0!important;}
+.towerCard.c17 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c17.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c18 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c18.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c18 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c18 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c18.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c18 .handArtwork>b,.handCard.art-c18 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c18{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c18.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c18>span{opacity:0!important;}
+.cardDetail.c18 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c18.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c18 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c18{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c18.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c18 .duelIcon{opacity:0!important;}
+.towerCard.c18 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c18.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c19 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c19.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c19 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c19 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c19.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c19 .handArtwork>b,.handCard.art-c19 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c19{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c19.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c19>span{opacity:0!important;}
+.cardDetail.c19 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c19.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c19 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c19{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c19.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c19 .duelIcon{opacity:0!important;}
+.towerCard.c19 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c19.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c20 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c20.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c20 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c20 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c20.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c20 .handArtwork>b,.handCard.art-c20 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c20{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c20.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c20>span{opacity:0!important;}
+.cardDetail.c20 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c20.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c20 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c20{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c20.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c20 .duelIcon{opacity:0!important;}
+.towerCard.c20 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c20.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c21 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c21.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c21 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c21 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c21.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c21 .handArtwork>b,.handCard.art-c21 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c21{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c21.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c21>span{opacity:0!important;}
+.cardDetail.c21 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c21.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c21 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c21{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c21.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c21 .duelIcon{opacity:0!important;}
+.towerCard.c21 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c21.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c22 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c22.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c22 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c22 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c22.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c22 .handArtwork>b,.handCard.art-c22 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c22{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c22.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c22>span{opacity:0!important;}
+.cardDetail.c22 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c22.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c22 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c22{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c22.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c22 .duelIcon{opacity:0!important;}
+.towerCard.c22 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c22.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c23 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c23.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c23 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c23 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c23.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c23 .handArtwork>b,.handCard.art-c23 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c23{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c23.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c23>span{opacity:0!important;}
+.cardDetail.c23 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c23.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c23 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c23{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c23.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c23 .duelIcon{opacity:0!important;}
+.towerCard.c23 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c23.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c24 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c24.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c24 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c24 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c24.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c24 .handArtwork>b,.handCard.art-c24 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c24{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c24.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c24>span{opacity:0!important;}
+.cardDetail.c24 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c24.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c24 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c24{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c24.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c24 .duelIcon{opacity:0!important;}
+.towerCard.c24 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c24.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c25 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c25.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c25 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c25 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c25.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c25 .handArtwork>b,.handCard.art-c25 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c25{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c25.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c25>span{opacity:0!important;}
+.cardDetail.c25 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c25.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c25 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c25{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c25.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c25 .duelIcon{opacity:0!important;}
+.towerCard.c25 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c25.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c26 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c26.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c26 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c26 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c26.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c26 .handArtwork>b,.handCard.art-c26 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c26{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c26.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c26>span{opacity:0!important;}
+.cardDetail.c26 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c26.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c26 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c26{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c26.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c26 .duelIcon{opacity:0!important;}
+.towerCard.c26 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c26.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c27 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c27.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c27 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c27 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c27.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c27 .handArtwork>b,.handCard.art-c27 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c27{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c27.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c27>span{opacity:0!important;}
+.cardDetail.c27 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c27.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c27 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c27{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c27.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c27 .duelIcon{opacity:0!important;}
+.towerCard.c27 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c27.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c28 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c28.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c28 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c28 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c28.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c28 .handArtwork>b,.handCard.art-c28 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c28{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c28.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c28>span{opacity:0!important;}
+.cardDetail.c28 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c28.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c28 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c28{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c28.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c28 .duelIcon{opacity:0!important;}
+.towerCard.c28 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c28.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c29 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c29.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c29 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c29 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c29.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c29 .handArtwork>b,.handCard.art-c29 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c29{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c29.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c29>span{opacity:0!important;}
+.cardDetail.c29 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c29.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c29 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c29{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c29.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c29 .duelIcon{opacity:0!important;}
+.towerCard.c29 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c29.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.c30 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/c30.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.c30 .unitArt .uicon{opacity:0!important;}
+.handCard.art-c30 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c30.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-c30 .handArtwork>b,.handCard.art-c30 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.c30{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c30.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.c30>span{opacity:0!important;}
+.cardDetail.c30 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/c30.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.c30 .cardDetailArt>span{opacity:0!important;}
+.duelArt.c30{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/c30.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.c30 .duelIcon{opacity:0!important;}
+.towerCard.c30 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/c30.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t01 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t01.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t01 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t01 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t01.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t01 .handArtwork>b,.handCard.art-t01 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t01{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t01.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t01>span{opacity:0!important;}
+.cardDetail.t01 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t01.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t01 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t01{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t01.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t01 .duelIcon{opacity:0!important;}
+.towerCard.t01 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t01.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t02 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t02.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t02 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t02 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t02.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t02 .handArtwork>b,.handCard.art-t02 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t02{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t02.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t02>span{opacity:0!important;}
+.cardDetail.t02 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t02.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t02 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t02{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t02.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t02 .duelIcon{opacity:0!important;}
+.towerCard.t02 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t02.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t03 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t03.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t03 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t03 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t03.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t03 .handArtwork>b,.handCard.art-t03 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t03{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t03.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t03>span{opacity:0!important;}
+.cardDetail.t03 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t03.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t03 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t03{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t03.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t03 .duelIcon{opacity:0!important;}
+.towerCard.t03 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t03.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t04 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t04.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t04 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t04 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t04.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t04 .handArtwork>b,.handCard.art-t04 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t04{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t04.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t04>span{opacity:0!important;}
+.cardDetail.t04 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t04.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t04 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t04{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t04.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t04 .duelIcon{opacity:0!important;}
+.towerCard.t04 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t04.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t05 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t05.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t05 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t05 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t05.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t05 .handArtwork>b,.handCard.art-t05 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t05{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t05.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t05>span{opacity:0!important;}
+.cardDetail.t05 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t05.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t05 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t05{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t05.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t05 .duelIcon{opacity:0!important;}
+.towerCard.t05 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t05.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t06 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t06.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t06 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t06 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t06.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t06 .handArtwork>b,.handCard.art-t06 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t06{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t06.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t06>span{opacity:0!important;}
+.cardDetail.t06 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t06.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t06 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t06{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t06.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t06 .duelIcon{opacity:0!important;}
+.towerCard.t06 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t06.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t07 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t07.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t07 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t07 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t07.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t07 .handArtwork>b,.handCard.art-t07 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t07{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t07.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t07>span{opacity:0!important;}
+.cardDetail.t07 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t07.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t07 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t07{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t07.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t07 .duelIcon{opacity:0!important;}
+.towerCard.t07 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t07.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t08 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t08.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t08 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t08 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t08.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t08 .handArtwork>b,.handCard.art-t08 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t08{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t08.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t08>span{opacity:0!important;}
+.cardDetail.t08 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t08.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t08 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t08{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t08.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t08 .duelIcon{opacity:0!important;}
+.towerCard.t08 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t08.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t09 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t09.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t09 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t09 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t09.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t09 .handArtwork>b,.handCard.art-t09 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t09{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t09.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t09>span{opacity:0!important;}
+.cardDetail.t09 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t09.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t09 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t09{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t09.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t09 .duelIcon{opacity:0!important;}
+.towerCard.t09 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t09.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t10 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t10.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t10 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t10 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t10.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t10 .handArtwork>b,.handCard.art-t10 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t10{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t10.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t10>span{opacity:0!important;}
+.cardDetail.t10 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t10.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t10 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t10{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t10.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t10 .duelIcon{opacity:0!important;}
+.towerCard.t10 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t10.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t11 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t11.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t11 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t11 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t11.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t11 .handArtwork>b,.handCard.art-t11 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t11{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t11.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t11>span{opacity:0!important;}
+.cardDetail.t11 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t11.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t11 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t11{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t11.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t11 .duelIcon{opacity:0!important;}
+.towerCard.t11 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t11.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t12 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t12.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t12 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t12 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t12.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t12 .handArtwork>b,.handCard.art-t12 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t12{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t12.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t12>span{opacity:0!important;}
+.cardDetail.t12 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t12.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t12 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t12{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t12.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t12 .duelIcon{opacity:0!important;}
+.towerCard.t12 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t12.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t13 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t13.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t13 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t13 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t13.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t13 .handArtwork>b,.handCard.art-t13 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t13{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t13.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t13>span{opacity:0!important;}
+.cardDetail.t13 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t13.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t13 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t13{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t13.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t13 .duelIcon{opacity:0!important;}
+.towerCard.t13 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t13.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t14 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t14.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t14 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t14 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t14.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t14 .handArtwork>b,.handCard.art-t14 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t14{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t14.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t14>span{opacity:0!important;}
+.cardDetail.t14 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t14.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t14 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t14{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t14.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t14 .duelIcon{opacity:0!important;}
+.towerCard.t14 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t14.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit.t15 .unitArt{background-image:linear-gradient(180deg,#07101a10 45%,#07101acc 100%),url('assets/cards/t15.webp')!important;background-size:cover!important;background-position:center 28%!important;background-repeat:no-repeat!important;}
+.card-unit.t15 .unitArt .uicon{opacity:0!important;}
+.handCard.art-t15 .handArtwork{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t15.webp')!important;background-size:cover!important;background-position:center 26%!important;background-repeat:no-repeat!important;}
+.handCard.art-t15 .handArtwork>b,.handCard.art-t15 .handArtwork .artGlow{opacity:0!important;}
+.collectionArt.t15{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t15.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;}
+.collectionArt.t15>span{opacity:0!important;}
+.cardDetail.t15 .cardDetailArt{background-image:linear-gradient(180deg,#07101a08 40%,#07101acc 100%),url('assets/cards/t15.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.cardDetail.t15 .cardDetailArt>span{opacity:0!important;}
+.duelArt.t15{background-image:linear-gradient(180deg,#07101a08 35%,#07101acc 100%),url('assets/cards/t15.webp')!important;background-size:cover!important;background-position:center 24%!important;background-repeat:no-repeat!important;}
+.duelArt.t15 .duelIcon{opacity:0!important;}
+.towerCard.t15 .tcIcon{background-image:linear-gradient(180deg,#07101a08 35%,#07101a55 100%),url('assets/cards/t15.webp')!important;background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important;}
+.card-unit .unitArt{height:86px!important;}
+.handArtwork{height:92px!important;}
+.collectionArt{width:78px!important;min-width:78px!important;height:112px!important;}
+.cardDetailArt{min-height:230px!important;}
+.duelArt{height:180px!important;}
+.towerCard .tcIcon{height:88px!important;}
+@media(max-width:430px){.card-unit .unitArt{height:62px!important}.handArtwork{height:74px!important}.collectionArt{width:68px!important;min-width:68px!important;height:98px!important}.cardDetailArt{min-height:210px!important}.duelArt{height:150px!important}.towerCard .tcIcon{height:76px!important}}
