@@ -1,0 +1,49 @@
+name: Validate Godot edition
+
+on:
+  push:
+    branches: [main, engine/godot-migration, quality/deep-audit-hardening]
+    paths:
+      - "godot/**"
+      - ".github/workflows/godot-tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "godot/**"
+      - ".github/workflows/godot-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  godot-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download Godot 4.7.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="4.7.2"
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/${VERSION}-stable/Godot_v${VERSION}-stable_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          GODOT_BIN="/tmp/godot/Godot_v${VERSION}-stable_linux.x86_64"
+          chmod +x "$GODOT_BIN"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+
+      - name: Prepare and verify Arabic font
+        shell: bash
+        run: |
+          set -euo pipefail
+          FONT="godot/fonts/NotoSansArabic.ttf"
+          curl -fL --retry 3 "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf" -o "$FONT"
+          echo "63111B5B2E074DD48CC67692E0A2726D86EE94C1C37FE8598257B7B4E87E869E  $FONT" | sha256sum -c -
+
+      - name: Import and validate Godot project
+        run: '"$GODOT_BIN" --headless --editor --path godot --quit'
+
+      - name: Run gameplay regression tests
+        run: '"$GODOT_BIN" --headless --path godot --script res://tests/test_rules.gd'
