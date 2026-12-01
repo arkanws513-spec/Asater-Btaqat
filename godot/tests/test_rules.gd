@@ -31,7 +31,7 @@ func _run_tests() -> void:
     var visual_card: Button = game.player_board.get_child(0)
     assert(visual_card.get_child_count() == 1, "battle cards should use a composed visual panel")
     var visual_content: VBoxContainer = visual_card.get_child(0)
-    assert(visual_content.get_child_count() == 4 and visual_content.get_child(2) is ProgressBar, "battle card should show identity, role, health bar and combat stats")
+    assert(visual_content.get_child_count() == 5 and visual_content.get_child(3) is ProgressBar, "battle card should show identity, artwork, role, health bar and combat stats")
 
     var ids: Array[String] = []
     for card in game.player_team + game.enemy_team:
@@ -49,6 +49,7 @@ func _run_tests() -> void:
     game.energy = 3
     game._open_duel(0, 0, "player")
     assert(game.duel_panel.visible, "duel overlay should open")
+    assert(game.duel_player_art.get("card_id") == "c12", "duel artwork should track the selected card identity")
     assert(game.duel_player_info.text.contains("نصل") or game.duel_player_info.text.length() > 3, "duel card identity should be visible")
     assert(game.duel_player_hpbar.value == game.player_team[0]["max"], "duel health bar should clamp to its maximum health")
     for _i in range(40):
