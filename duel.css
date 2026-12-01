@@ -9,3 +9,37 @@
 .duelPaused .duelCards{filter:saturate(.55) brightness(.72)}
 
 .duelFinish{padding:11px 13px;border-radius:12px;background:linear-gradient(135deg,#8f6cff,#5b4bb7);border:1px solid #c8b9ff66;color:#fff;font-weight:900;box-shadow:0 5px 16px #0004}.duelFinish:active{transform:translateY(1px)}.duelFinish:disabled{opacity:.45}.duelRetreat{font-weight:900}.duelPause:disabled{opacity:.45}
+
+
+/* Character portrait frames for the head-to-head duel */
+.duelCard{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(155deg,#293c64,#11182e 70%)}
+.duelCard:before{content:"";position:absolute;inset:7px;border:1px solid #ffffff2b;border-radius:20px;pointer-events:none;z-index:-1}
+.duelCard:after{content:"";position:absolute;left:-20%;right:-20%;top:24%;height:1px;background:#ffffff26;box-shadow:0 0 35px 16px #7cbcff18;pointer-events:none}
+.duelArt{height:120px;margin:18px 0 10px;border-radius:18px;display:grid;place-items:center;position:relative;overflow:hidden;
+ background:radial-gradient(circle at 50% 42%,#b7ddff99,transparent 48%),linear-gradient(145deg,#607fa8,#172541);
+ border:1px solid #ffffff55;box-shadow:inset 0 1px #fff5,0 12px 25px #0006}
+.duelArt:before{content:"";position:absolute;inset:8px;border:1px solid #ffffff66;border-radius:13px;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%)}
+.duelArt:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#ffffff22;filter:blur(22px)}
+.duelArt .duelIcon{position:relative;z-index:1;font-size:76px;margin:0;filter:drop-shadow(0 9px 7px #000b)}
+.duelArt i{position:absolute;bottom:2px;right:9px;z-index:2;color:#fff0b6;font-size:21px;font-style:normal}
+.enemyCard .duelArt{background:radial-gradient(circle at 50% 42%,#ffb3c399,transparent 48%),linear-gradient(145deg,#874b65,#28172e);border-color:#ffb6c366}
+.playerCard .duelArt{background:radial-gradient(circle at 50% 42%,#b7e7ff99,transparent 48%),linear-gradient(145deg,#426f9c,#172541)}
+.duelCard .duelName{position:relative;z-index:1;color:#fff0c7}
+.duelCard .duelRole{min-height:28px;line-height:1.45}
+.duelCard .rankBadge{z-index:3}
+.duelCard.attacker .duelArt{filter:brightness(1.6) saturate(1.3)}
+.duelCard.hit .duelArt{animation:portraitHit .4s ease}
+@keyframes portraitHit{25%{transform:scale(.9) rotate(-2deg);filter:brightness(2)}}
+@media(max-width:430px){
+ .duelArena{padding:12px 8px;gap:10px}
+ .duelCards{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:4px}
+ .duelCard{min-height:260px;padding:11px 6px;border-radius:19px}
+ .duelArt{height:95px;margin:15px 0 8px}
+ .duelArt .duelIcon{font-size:58px}
+ .duelName{font-size:14px}
+ .duelRole{font-size:8px}
+ .statStrip{gap:3px}
+ .statStrip span{font-size:8px;padding:4px 2px}
+ .duelControls{gap:5px;flex-wrap:wrap}
+ .duelControls button{padding:10px 8px;font-size:10px}
+}
