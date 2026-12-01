@@ -113,3 +113,97 @@
 .cardDetailStats small{display:block;font-size:8px;color:#aab8d6}
 .cardDetailStats b{display:block;font-size:14px;margin-top:4px;color:#fff0c7}
 .cardDetail p{font-size:12px;line-height:1.7;color:#d2dcf2;padding:10px;border-radius:12px;background:#ffffff08}
+
+
+/* 2026 visual quality pass — responsive fantasy arena, touch and accessibility */
+:root{
+ --gold:#f4d58a;--gold-bright:#fff0b5;--ice:#9edcff;--ink:#070b16;
+ --panel-glass:rgba(17,25,46,.88);--line-gold:rgba(226,195,119,.34);
+ color-scheme:dark;scrollbar-color:#78613b #0a1020
+}
+html{min-height:100%;background:var(--ink);scroll-behavior:smooth}
+body{background:
+ radial-gradient(ellipse at 50% -12%,rgba(86,111,164,.32),transparent 43%),
+ radial-gradient(ellipse at 0% 55%,rgba(47,75,123,.13),transparent 35%),
+ radial-gradient(ellipse at 100% 78%,rgba(111,66,115,.12),transparent 34%),
+ linear-gradient(180deg,#0c1427 0%,#080d1b 52%,#050811 100%)}
+.app{width:min(100%,760px);padding:clamp(10px,2.2vw,20px) clamp(9px,2vw,18px) calc(24px + env(safe-area-inset-bottom));gap:12px}
+.top{padding:8px 5px 10px;border-bottom:1px solid #ffffff12}
+.logo{letter-spacing:.2px;text-shadow:0 3px 18px #f4d58a30}
+.hero,.arena,.panelBox,.modal,.pvpBox,.towerHero{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hero{position:relative;overflow:hidden;background:
+ radial-gradient(ellipse at 88% 0%,#d8b66b25,transparent 38%),
+ linear-gradient(145deg,#26395f 0%,#172541 48%,#10172b 100%);border-color:var(--line-gold)}
+.hero:after{content:"✧     ✦     ✧";position:absolute;left:14px;top:14px;color:#ffe7a044;font-size:18px;letter-spacing:5px;pointer-events:none}
+.menuGrid{gap:10px}
+.menuBtn{position:relative;overflow:hidden;min-height:82px;border-color:#d7c17a2e;background:linear-gradient(145deg,#263656,#141e34 72%);box-shadow:inset 0 1px #ffffff12,0 8px 18px #0003;transition:transform .18s,border-color .18s,filter .18s}
+.menuBtn:before{content:"";position:absolute;inset:5px;border:1px solid #ffffff0c;border-radius:12px;pointer-events:none}
+.menuBtn strong{font-size:15px}.menuBtn span{font-size:10px;line-height:1.45}
+.primaryWide,.mainbtn,.towerBtn{box-shadow:0 5px 0 #805b2b,0 10px 22px #0004,inset 0 1px #fff7;transition:transform .15s,filter .15s}
+.primaryWide:active,.mainbtn:active,.towerBtn:active{transform:translateY(2px);filter:brightness(1.08);box-shadow:0 2px 0 #805b2b,0 5px 12px #0004}
+.ghost,.battleBack,.panelBox button:not(.towerBtn),.pvpBtn{transition:transform .15s,filter .15s,border-color .15s}
+.card-unit,.handCard,.collectionCard,.towerCard{transform:translateZ(0);backface-visibility:hidden}
+.card-unit{border-radius:13px!important}
+.card-unit .unitArt{box-shadow:inset 0 1px #fff4,0 5px 12px #0004}
+.handCard{border-radius:15px;box-shadow:inset 0 1px #fff6,0 9px 20px #0006}
+.handCard.picked{z-index:3}
+.collectionCard{min-height:104px}
+.collectionArt{box-shadow:inset 0 1px #fff7,0 5px 13px #0006}
+.cardDetailArt{position:relative;overflow:hidden}
+.cardDetailArt:after{content:"";position:absolute;inset:10px;border:1px solid #fff3;border-radius:12px;pointer-events:none}
+.towerHero{background:
+ radial-gradient(ellipse at 84% 12%,#d9b45c40,transparent 36%),
+ radial-gradient(ellipse at 12% 100%,#8c79cf22,transparent 45%),
+ linear-gradient(145deg,#29395f,#111a31 76%);border-color:#e0c47a55}
+.towerCard{border-radius:16px}
+.pvpBox{border-radius:20px}
+.panelBox{border-color:#d8c17a55;box-shadow:0 28px 90px #000c,inset 0 1px #ffffff12}
+button:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--gold-bright)!important;outline-offset:3px}
+button:disabled{cursor:not-allowed;filter:saturate(.55)}
+::selection{background:#d9b86655;color:#fff}
+/* Full card-family art palettes: distinct identities without external image dependencies */
+.c01 .unitArt,.c01 .duelArt,.c01.handCard .handArtwork{background:radial-gradient(circle at 50% 34%,#fff0b5bb,transparent 47%),linear-gradient(145deg,#a77b3f,#252b42)}
+.c02 .unitArt,.c12 .unitArt,.c26 .unitArt{background:radial-gradient(circle at 50% 34%,#ffb178bb,transparent 47%),linear-gradient(145deg,#a74d3c,#28182c)}
+.c03 .unitArt,.c09 .unitArt,.c16 .unitArt,.c24 .unitArt{background:radial-gradient(circle at 50% 34%,#a9ffd0bb,transparent 47%),linear-gradient(145deg,#367e68,#172c39)}
+.c04 .unitArt,.c14 .unitArt,.c29 .unitArt{background:radial-gradient(circle at 50% 34%,#d6baffbb,transparent 47%),linear-gradient(145deg,#70549a,#211d3d)}
+.c05 .unitArt,.c11 .unitArt,.c15 .unitArt,.c21 .unitArt,.c28 .unitArt{background:radial-gradient(circle at 50% 34%,#ffe6a5bb,transparent 47%),linear-gradient(145deg,#8b7049,#283047)}
+.c06 .unitArt,.c08 .unitArt,.c13 .unitArt,.c17 .unitArt,.c23 .unitArt{background:radial-gradient(circle at 50% 34%,#a5e7ffbb,transparent 47%),linear-gradient(145deg,#3979a5,#1a2544)}
+.c07 .unitArt,.c25 .unitArt{background:radial-gradient(circle at 50% 34%,#a7d4ffbb,transparent 47%),linear-gradient(145deg,#526b9c,#1a2340)}
+.c10 .unitArt,.c18 .unitArt,.c20 .unitArt{background:radial-gradient(circle at 50% 34%,#ffe6b5bb,transparent 47%),linear-gradient(145deg,#8a704d,#27233b)}
+.c19 .unitArt,.c30 .unitArt{background:radial-gradient(circle at 50% 34%,#ffb8a0bb,transparent 47%),linear-gradient(145deg,#a34b54,#2a1a32)}
+@media(hover:hover){
+ .menuBtn:hover,.towerCard:hover,.collectionCard:hover{transform:translateY(-2px);border-color:#f4d58a88;filter:brightness(1.08)}
+ .handCard:not(:disabled):hover{transform:translateY(-4px);filter:brightness(1.08)}
+ .challengeBotBtn:hover,.pvpBtn:not(:disabled):hover{filter:brightness(1.12)}
+}
+@media(max-width:430px){
+ .app{gap:9px}
+ .hero{padding:17px 13px}
+ .hero h1{font-size:24px}
+ .profile{gap:6px}
+ .profileBox{padding:8px}
+ .menuGrid{gap:7px}
+ .menuBtn{min-height:76px;padding:13px 8px}
+ .board{gap:4px!important}
+ .card-unit{padding:4px 2px 6px!important;min-height:108px}
+ .card-unit .uname{font-size:8px}
+ .handCard{min-height:154px}
+ .handAbility{font-size:6.5px}
+ .collectionCard{min-height:94px}
+}
+@media(min-width:600px){
+ .menuGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .menuGrid .primaryWide{grid-column:1/-1}
+ .hero{padding:25px 23px}
+ .hero h1{font-size:32px}
+ .profileBox{padding:12px}
+ .card-unit{min-height:156px}
+ .card-unit .unitArt{height:86px}
+ .handCard{min-height:210px;padding:9px}
+ .handArtwork{height:88px}
+ .handName{font-size:11px}
+ .handAbility{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
