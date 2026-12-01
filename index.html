@@ -67,7 +67,8 @@ button{cursor:pointer;touch-action:manipulation}
 .googleBtn{position:relative;z-index:100;width:100%;margin-top:8px;padding:11px;border-radius:13px;border:1px solid #ffffff18;background:linear-gradient(135deg,#fff,#dfe8ff);color:#101525;font-weight:900;position:relative;z-index:30;pointer-events:auto;cursor:pointer}
 .logoutBtn{padding:9px 12px;border-radius:11px;background:#ffffff09;border:1px solid #ffffff12;color:#fff}
 </style>
-<link rel="stylesheet" href="game-visual.css?v=1">\n</head>
+<link rel="stylesheet" href="game-visual.css?v=2">
+</head>
 <body>
 <div class="app">
 <section class="home screen show" id="homeScreen">
@@ -113,6 +114,7 @@ button{cursor:pointer;touch-action:manipulation}
 <div class="vs">🎴 30 بطاقة مختلفة — 5 لك و5 للخصم — توزيع عشوائي<br><b id="matchScore" style="color:var(--gold);font-size:12px">المباراة: 0 — 0</b></div>
 <div class="teamTitle"><b>فريقك</b><span id="playerCount">5 بطاقات</span></div>
 <div class="board" id="playerBoard"></div>
+<div class="handTitle battleHandTitle"><b>قواتك الجاهزة</b><span>اضغط بطاقة ثم اختر هدفًا من الخصم</span></div><div class="battleHand" id="playerHand" aria-label="بطاقات فريقك"></div>
 <div class="energyBar"><div class="energyHead"><span>طاقة الهجوم</span><b id="energyLabel">3 / 5</b></div><div class="energyTrack"><div class="energyFill" id="energyFill"></div></div><div class="energyDots" id="energyDots"></div></div>
 <div class="status"><div class="pill">الطاقة<b id="energy">3</b></div><div class="pill">الدور<b id="turn">أنت</b></div><div class="pill">سلسلة<b id="combo">0</b></div></div>
 <div class="message" id="message">يتم توزيع 5 بطاقات عشوائيًا لكل طرف.</div>
@@ -309,7 +311,10 @@ function renderQuests(){
   '<div class="small">الأهداف تتقدم تلقائيًا أثناء اللعب.</div>');
 }
 function renderCollection(){
-  openPanel("مجموعتي",'<div class="collection">'+cardPool.map(c=>{const on=profile.unlocked.includes(c.id);return '<div class="collectCard '+(on?"":"locked")+'"><div class="ci">'+(on?c.icon:"❔")+'</div><b>'+(on?c.name:"بطاقة مقفلة")+'</b><span style="font-size:8px;color:var(--muted)">'+(on?c.role:"اكتشفها في مباراة")+'</span></div>';}).join("")+'</div>');
+  openPanel("مجموعتي",'<div class="collection">'+cardPool.map(c=>{
+    const on=profile.unlocked.includes(c.id);
+    return '<article class="collectionCard '+(on?'':'locked')+'"><div class="collectionArt '+c.id+'"><span>'+(on?c.icon:'?')+'</span><i>✦</i></div><div class="collectionInfo"><b>'+(on?c.name:'بطاقة مقفلة')+'</b><small>'+(on?c.role:'اكتشفها في مباراة')+'</small><div class="collectionStats"><span>⚔ '+(on?c.atk:'—')+'</span><span>♥ '+(on?c.max:'—')+'</span><span>⚡ '+(on?c.cost:'—')+'</span></div></div></article>';
+  }).join("")+'</div>');
 }
 function renderEncyclopedia(){
   openPanel("موسوعة البطاقات",'<div>'+cardPool.map(c=>{const on=profile.unlocked.includes(c.id);return '<div class="quest"><b>'+c.icon+" "+(on?c.name:"بطاقة غير مكتشفة")+'</b><span>'+(on?("HP "+c.max+" · هجوم "+c.atk+" · طاقة "+c.cost+" · "+c.role+" — "+c.desc):"العب مباريات لاكتشاف هذه البطاقة.")+'</span></div>';}).join("")+'</div>');
@@ -354,11 +359,26 @@ function unitHtml(u,i,enemy){
     '<div class="mini"><i style="width:'+pct+'%"></i></div><div class="uhp">'+u.hp+' / '+u.max+'</div>'+
     '<div class="uhp">⚡ '+u.cost+' · '+u.role+'</div></button>';
 }
+function handCardHtml(u,i){
+  const pct=Math.max(0,u.hp/u.max*100);
+  const selected=state.selected===i;
+  const artClass='art-'+u.id;
+  return '<button class="handCard '+artClass+' '+(selected?'picked ':'')+(u.hp<=0?'fallen':'')+'" '+(u.hp<=0?'disabled':'')+'>'+
+    '<span class="handCost">⚡ '+u.cost+'</span><span class="handRarity">'+(u.role==='أسطوري'?'أسطوري':u.role)+'</span>'+
+    '<span class="handArtwork"><i class="artGlow"></i><b>'+u.icon+'</b><i class="artRune">✧</i></span>'+
+    '<b class="handName">'+u.name+'</b><span class="handStats"><i>⚔ '+u.atk+'</i><i>♥ '+u.hp+'/'+u.max+'</i></span>'+
+    '<span class="handHealth"><i style="width:'+pct+'%"></i></span><span class="handAbility">'+(u.desc||u.side||'قدرة قتالية')+'</span></button>';
+}
 function render(){
   const pb=document.getElementById("playerBoard"),eb=document.getElementById("enemyBoard");
   pb.innerHTML=state.player.map((u,i)=>unitHtml(u,i,false)).join("");
   eb.innerHTML=state.enemy.map((u,i)=>unitHtml(u,i,true)).join("");
   state.player.forEach((u,i)=>{if(u.hp>0)pb.children[i].onclick=()=>selectPlayer(i);});
+  const hand=document.getElementById("playerHand");
+  if(hand){
+    hand.innerHTML=state.player.map((u,i)=>handCardHtml(u,i)).join("");
+    state.player.forEach((u,i)=>{if(u.hp>0)hand.children[i].onclick=()=>selectPlayer(i);});
+  }
   state.enemy.forEach((u,i)=>{if(u.hp>0)eb.children[i].onclick=()=>selectTarget(i);});
   document.getElementById("energy").textContent=state.energy;
   document.getElementById("energyLabel").textContent=state.energy+" / 5";
