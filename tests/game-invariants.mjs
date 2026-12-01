@@ -18,6 +18,14 @@ assert.match(modes, /window\.getBattleDeck=getBattleDeck/,
   "The deck builder must expose the saved deck to the match engine");
 assert.match(modes, /مزامنة الأدوار والهجمات بين الجهازين لم تكتمل/,
   "Real multiplayer must not be advertised as ready before turn synchronization exists");
+assert.match(modes, /error:lookupError/,
+  "Matchmaking lookup errors must be handled");
+assert.match(modes, /if\(lookupError\)/,
+  "Lookup failures must return instead of leaving matchmaking pending");
+assert.match(modes, /if\(matched\)/,
+  "A guest may only launch after winning the atomic waiting-row update");
+assert.match(modes, /سبق لاعب آخر إلى هذا الخصم/,
+  "A matchmaking race must provide retry feedback");
 
 assert.match(modes, /length:200/,
   "The 200 virtual opponents must remain available");
