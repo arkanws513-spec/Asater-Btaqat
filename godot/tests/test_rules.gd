@@ -195,6 +195,14 @@ func _run_tests() -> void:
     game.enemy_wins = 0
     game._continue_match()
     assert(game.match_number == 1 and game.player_wins == 0 and game.enemy_wins == 0, "two battle wins should finish the series and start a clean new match")
+    game._open_duel(0, 0, "player")
+    game._animate_duel_strike("player", "enemy", "ضربة حرجة", 12)
+    await create_timer(0.32).timeout
+    assert(is_equal_approx(game.duel_enemy_art.scale.x, 1.0), "hit animation should return target artwork to its resting scale")
+    game._animate_duel_dodge("player")
+    await create_timer(0.28).timeout
+    assert(is_equal_approx(game.duel_player_art.rotation, 0.0), "dodge animation should return artwork to its resting angle")
+    game._close_duel()
     print("RULE_TESTS_OK: legacy combat, best-of-three series, tower rewards, 200 AI, deck builder, collection, profile and XP")
     game.queue_free()
     quit(0)
