@@ -1282,29 +1282,29 @@ func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool)
         var stats := _stats(card)
         var selected := not is_enemy and selected_player == i
         var normal := StyleBoxFlat.new()
-        normal.bg_color = Color("#2a1b31") if is_enemy else Color("#172b48")
+        normal.bg_color = Color("#21172f") if is_enemy else Color("#102744")
         normal.border_color = Color("#ff778b") if is_enemy else Color("#63baff")
         if selected:
             normal.border_color = Color("#ffd777")
-        normal.set_border_width_all(2 if selected else 1)
-        normal.set_corner_radius_all(13)
-        normal.shadow_color = Color(0, 0, 0, 0.35)
-        normal.shadow_size = 5
+        normal.set_border_width_all(3 if selected else 2)
+        normal.set_corner_radius_all(17)
+        normal.shadow_color = Color(0.01, 0.02, 0.08, 0.72)
+        normal.shadow_size = 9
         var hover := StyleBoxFlat.new()
         hover.bg_color = Color("#3b263d") if is_enemy else Color("#203c60")
         hover.border_color = Color("#ffd777")
         hover.set_border_width_all(2)
-        hover.set_corner_radius_all(13)
+        hover.set_corner_radius_all(17)
         var pressed := StyleBoxFlat.new()
         pressed.bg_color = Color("#251a2a") if is_enemy else Color("#12233b")
         pressed.border_color = Color("#ffd777")
         pressed.set_border_width_all(2)
-        pressed.set_corner_radius_all(13)
+        pressed.set_corner_radius_all(17)
         button.add_theme_stylebox_override("normal", normal)
         button.add_theme_stylebox_override("hover", hover)
         button.add_theme_stylebox_override("pressed", pressed)
         button.add_theme_color_override("font_color", Color("#f7f5ff"))
-        button.custom_minimum_size = Vector2(0, 184)
+        button.custom_minimum_size = Vector2(0, 198)
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         button.disabled = hp <= 0 or battle_over
         if not is_enemy:
@@ -1329,7 +1329,7 @@ func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool)
         name_label.add_theme_color_override("font_color", Color("#ffe5a6") if selected else Color("#f7f5ff"))
         name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
         card_box.add_child(name_label)
-        card_box.add_child(_card_art_holder(str(card["id"]), 72))
+        card_box.add_child(_card_art_holder(str(card["id"]), 82))
 
         var role_label := Label.new()
         role_label.text = "%s · %s" % [card["role"], stats["rank"]]
