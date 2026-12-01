@@ -7,6 +7,8 @@ const START_ENERGY := 3
 const SKY_MILESTONES: Array[int] = [5, 10, 15, 20, 30, 40, 50]
 const PROGRESS_PATH := "user://asater_progress.cfg"
 const CARD_ART_SCRIPT := preload("res://card_art.gd")
+const FANTASY_BACKDROP_SCRIPT := preload("res://fantasy_backdrop.gd")
+const COMBAT_BURST_SCRIPT := preload("res://combat_burst.gd")
 
 const TOWER_CARDS: Array[Dictionary] = [
     {"id":"t01","name":"نصل الفجر","icon":"◆","role":"هجوم","desc":"هجوم شديد وسرعة عالية.","atk":10,"hp":25,"max":25},
@@ -658,8 +660,8 @@ func _spend_tower_point() -> void:
     _refresh()
 
 func _build_interface() -> void:
-    var bg := ColorRect.new()
-    bg.color = Color("#080d1b")
+    var bg := Control.new()
+    bg.set_script(FANTASY_BACKDROP_SCRIPT)
     bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(bg)
@@ -681,6 +683,9 @@ func _build_interface() -> void:
     title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     title_label.add_theme_font_size_override("font_size", 28)
     title_label.add_theme_color_override("font_color", Color("#ffd777"))
+    title_label.add_theme_color_override("font_shadow_color", Color("#8d4e20"))
+    title_label.add_theme_constant_override("shadow_offset_x", 1)
+    title_label.add_theme_constant_override("shadow_offset_y", 2)
     root.add_child(title_label)
 
     menu_button = Button.new()
@@ -1445,6 +1450,14 @@ func _refresh_duel() -> void:
     var turn_name := "دورك" if duel_step % 2 == 0 else "دور الخصم"
     duel_text.text = "%s · الطاقة المتاحة %d / %d" % [turn_name, energy, MAX_ENERGY]
 
+func _spawn_combat_burst(target_art: Control, effect_color: Color, strength: float = 1.0) -> void:
+    if not is_instance_valid(target_art):
+        return
+    var burst: Control = Control.new()
+    burst.set_script(COMBAT_BURST_SCRIPT)
+    target_art.add_child(burst)
+    burst.call("setup", effect_color, strength)
+
 func _animate_duel_dodge(target_side: String) -> void:
     var art: Control = duel_player_art if target_side == "player" else duel_enemy_art
     if not is_instance_valid(art):
@@ -1457,6 +1470,7 @@ func _animate_duel_dodge(target_side: String) -> void:
     var flash_tween := art.create_tween()
     flash_tween.tween_property(art, "modulate", Color("#86dfff"), 0.05)
     flash_tween.tween_property(art, "modulate", Color.WHITE, 0.22)
+    _spawn_combat_burst(art, Color("#73dfff"), 0.75)
 
 func _animate_duel_strike(attacker_side: String, target_side: String, hit_type: String, damage_amount: int) -> void:
     var attacker_art: Control = duel_player_art if attacker_side == "player" else duel_enemy_art
@@ -1475,6 +1489,7 @@ func _animate_duel_strike(attacker_side: String, target_side: String, hit_type: 
         var flash_tween := target_art.create_tween()
         flash_tween.tween_property(target_art, "modulate", impact_color, 0.05)
         flash_tween.tween_property(target_art, "modulate", Color.WHITE, 0.24)
+        _spawn_combat_burst(target_art, impact_color, 1.0 if hit_type == "ضربة حرجة" else 0.82)
 
 func _duel_attack() -> void:
     if not duel_active or duel_paused:
