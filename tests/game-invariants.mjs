@@ -16,6 +16,8 @@ assert.match(html, /cardPool\.filter\(card=>!playerIds\.has\(card\.id\)\)/,
   "The opponent deck must exclude the player's cards");
 assert.match(modes, /window\.getBattleDeck=getBattleDeck/,
   "The deck builder must expose the saved deck to the match engine");
+assert.match(modes, /مزامنة الأدوار والهجمات بين الجهازين لم تكتمل/,
+  "Real multiplayer must not be advertised as ready before turn synchronization exists");
 
 assert.match(modes, /length:200/,
   "The 200 virtual opponents must remain available");
