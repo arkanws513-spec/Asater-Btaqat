@@ -6,6 +6,7 @@ const MAX_ENERGY := 5
 const START_ENERGY := 3
 const SKY_MILESTONES: Array[int] = [5, 10, 15, 20, 30, 40, 50]
 const PROGRESS_PATH := "user://asater_progress.cfg"
+const CARD_ART_SCRIPT := preload("res://card_art.gd")
 
 const TOWER_CARDS: Array[Dictionary] = [
     {"id":"t01","name":"نصل الفجر","icon":"◆","role":"هجوم","desc":"هجوم شديد وسرعة عالية.","atk":10,"hp":25,"max":25},
@@ -159,6 +160,8 @@ var duel_text: Label
 var duel_status: Label
 var duel_player_info: Label
 var duel_enemy_info: Label
+var duel_player_art: Control
+var duel_enemy_art: Control
 var duel_player_stats: Label
 var duel_enemy_stats: Label
 var duel_player_hpbar: ProgressBar
@@ -496,9 +499,25 @@ func _render_deck_builder() -> void:
     for card in pool:
         var id := str(card["id"])
         var button := Button.new()
-        button.text = "%s\\n%s\\nالهجوم %d · الصحة %d" % [card["name"], card["role"], card["atk"], card["max"]]
-        button.custom_minimum_size = Vector2(0, 76)
+        button.text = ""
+        button.custom_minimum_size = Vector2(0, 126)
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        var card_content := VBoxContainer.new()
+        card_content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+        card_content.offset_left = 4
+        card_content.offset_top = 3
+        card_content.offset_right = -4
+        card_content.offset_bottom = -3
+        card_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        card_content.add_theme_constant_override("separation", 2)
+        button.add_child(card_content)
+        card_content.add_child(_card_art_holder(id, 58))
+        var card_label := Label.new()
+        card_label.text = "%s · %s\\nهجوم %d · صحة %d" % [card["name"], card["role"], card["atk"], card["max"]]
+        card_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        card_label.add_theme_font_size_override("font_size", 12)
+        card_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        card_content.add_child(card_label)
         button.disabled = str(id).begins_with("t") and not tower_owned.has(id)
         if deck_selection.has(id):
             button.modulate = Color("#ffd777")
@@ -831,6 +850,9 @@ func _build_interface() -> void:
     duel_player_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     duel_player_info.add_theme_color_override("font_color", Color("#a9ddff"))
     duel_player_box.add_child(duel_player_info)
+    var player_art_holder := _card_art_holder("c01", 76)
+    duel_player_art = player_art_holder.get_child(0) as Control
+    duel_player_box.add_child(player_art_holder)
     duel_player_hpbar = ProgressBar.new()
     duel_player_hpbar.show_percentage = false
     duel_player_hpbar.custom_minimum_size.y = 12
@@ -862,6 +884,9 @@ func _build_interface() -> void:
     duel_enemy_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     duel_enemy_info.add_theme_color_override("font_color", Color("#ffadba"))
     duel_enemy_box.add_child(duel_enemy_info)
+    var enemy_art_holder := _card_art_holder("c02", 76)
+    duel_enemy_art = enemy_art_holder.get_child(0) as Control
+    duel_enemy_box.add_child(enemy_art_holder)
     duel_enemy_hpbar = ProgressBar.new()
     duel_enemy_hpbar.show_percentage = false
     duel_enemy_hpbar.custom_minimum_size.y = 12
@@ -1227,6 +1252,19 @@ func _alive(team: Array[Dictionary]) -> Array[Dictionary]:
             result.append(card)
     return result
 
+func _card_art_holder(card_id: String, art_size: float) -> CenterContainer:
+    var holder := CenterContainer.new()
+    holder.custom_minimum_size.y = art_size
+    holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    var art := Control.new()
+    art.set_script(CARD_ART_SCRIPT)
+    art.set("card_id", card_id)
+    art.name = "CardArtwork"
+    art.custom_minimum_size = Vector2(art_size, art_size)
+    art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    holder.add_child(art)
+    return holder
+
 func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool) -> void:
     for child in board.get_children():
         child.queue_free()
@@ -1261,7 +1299,7 @@ func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool)
         button.add_theme_stylebox_override("hover", hover)
         button.add_theme_stylebox_override("pressed", pressed)
         button.add_theme_color_override("font_color", Color("#f7f5ff"))
-        button.custom_minimum_size = Vector2(0, 100)
+        button.custom_minimum_size = Vector2(0, 184)
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         button.disabled = hp <= 0 or battle_over
         if not is_enemy:
@@ -1286,6 +1324,7 @@ func _render_team(board: GridContainer, team: Array[Dictionary], is_enemy: bool)
         name_label.add_theme_color_override("font_color", Color("#ffe5a6") if selected else Color("#f7f5ff"))
         name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
         card_box.add_child(name_label)
+        card_box.add_child(_card_art_holder(str(card["id"]), 72))
 
         var role_label := Label.new()
         role_label.text = "%s · %s" % [card["role"], stats["rank"]]
@@ -1393,6 +1432,8 @@ func _refresh_duel() -> void:
     var e: Dictionary = enemy_team[duel_enemy_index]
     var ps := _stats(p)
     var es := _stats(e)
+    duel_player_art.set("card_id", str(p["id"]))
+    duel_enemy_art.set("card_id", str(e["id"]))
     duel_player_info.text = "%s · %s" % [p["name"], ps["rank"]]
     duel_enemy_info.text = "%s · %s" % [e["name"], es["rank"]]
     duel_player_hpbar.max_value = maxi(1, int(p["max"]))
