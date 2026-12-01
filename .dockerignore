@@ -1,0 +1,12 @@
+# Only ship public runtime assets in the Nginx image.
+**
+!index.html
+!modes.css
+!modes.js
+!duel.css
+!duel.js
+!game-visual.css
+!realtime.html
+!realtime.css
+!realtime.js
+!nginx.conf
