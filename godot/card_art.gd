@@ -32,11 +32,8 @@ func _draw() -> void:
     draw_rect(Rect2(Vector2(1, 1), size - Vector2(2, 2)), Color("#d8b76a"), false, 1.4, true)
 
 func _card_index() -> int:
-    var digits := ""
-    for character in card_id:
-        if character.is_valid_int():
-            digits += character
-    var number := maxi(1, int(digits) if not digits.is_empty() else 1) - 1
+    var suffix := card_id.substr(1) if card_id.length() > 1 else "1"
+    var number := maxi(0, int(suffix) - 1)
     if card_id.begins_with("t"):
         number += 15
     return number
