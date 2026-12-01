@@ -230,7 +230,7 @@ window.startGoogleLogin=async function(){
   return signInWithGoogle();
 };
 async function signInWithGoogle(){
-  const redirectTo='https://arkanws513-spec.github.io/Asater-Btaqat/';
+  const redirectTo=window.location.origin+window.location.pathname;
   const {data,error}=await supabaseClient.auth.signInWithOAuth({
     provider:'google',
     options:{redirectTo,queryParams:{access_type:'offline',prompt:'consent'}}
