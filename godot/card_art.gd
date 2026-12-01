@@ -10,6 +10,10 @@ func _ready() -> void:
     custom_minimum_size = Vector2(72, 72)
     queue_redraw()
 
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_RESIZED:
+        pivot_offset = size * 0.5
+
 func _draw() -> void:
     var side := minf(size.x, size.y)
     if side <= 2.0:
