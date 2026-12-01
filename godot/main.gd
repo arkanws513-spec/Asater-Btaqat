@@ -9,6 +9,8 @@ const PROGRESS_PATH := "user://asater_progress.cfg"
 const CARD_ART_SCRIPT := preload("res://card_art.gd")
 const FANTASY_BACKDROP_SCRIPT := preload("res://fantasy_backdrop.gd")
 const COMBAT_BURST_SCRIPT := preload("res://combat_burst.gd")
+const COMBAT_ARENA_SCRIPT := preload("res://combat_arena.gd")
+var duel_arena: Control
 
 const TOWER_CARDS: Array[Dictionary] = [
     {"id":"t01","name":"نصل الفجر","icon":"◆","role":"هجوم","desc":"هجوم شديد وسرعة عالية.","atk":10,"hp":25,"max":25},
@@ -836,6 +838,9 @@ func _build_interface() -> void:
     duel_title.add_theme_font_size_override("font_size", 26)
     duel_title.add_theme_color_override("font_color", Color("#ffd777"))
     duel_box.add_child(duel_title)
+    duel_arena = Control.new()
+    duel_arena.set_script(COMBAT_ARENA_SCRIPT)
+    duel_box.add_child(duel_arena)
     var duel_cards_row := HBoxContainer.new()
     duel_cards_row.add_theme_constant_override("separation", 10)
     duel_box.add_child(duel_cards_row)

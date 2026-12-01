@@ -24,6 +24,7 @@ func _run_tests() -> void:
     game.profile_kills = 0
 
     assert(game.home_panel.visible, 'main menu should open on launch')
+    assert(game.duel_arena != null and game.duel_arena.get_script().resource_path == "res://combat_arena.gd", "duel should include an animated arcane battle arena")
     assert(game.get_child(0).get_script().resource_path == "res://fantasy_backdrop.gd", "the game should mount the animated fantasy backdrop behind the interface")
     game._close_home_menu()
     assert(game.player_team.size() == 5, "player team must contain 5 cards")
