@@ -1,7 +1,7 @@
 name: Validate turn-based game source
 on:
   push:
-    branches: [main, restore/turn-based-system]
+    branches: [main, restore/turn-based-system, quality/dec-2026]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -16,6 +16,17 @@ jobs:
         run: |
           node --check modes.js
           node --check duel.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", html, re.I)
+          inline = [s for s in scripts if s.strip()]
+          if len(inline) != 1:
+              raise SystemExit(f"Expected one inline game script, found {len(inline)}")
+          Path("/tmp/asater-inline.js").write_text(inline[0], encoding="utf-8")
+          PY
+          node --check /tmp/asater-inline.js
       - name: Check required game files
         run: |
           test -s index.html
@@ -29,3 +40,5 @@ jobs:
           grep -q 'duel.js' index.html
           grep -q 'duel.css' index.html
           grep -q 'VIRTUAL_PLAYERS' modes.js
+      - name: Check gameplay invariants
+        run: node tests/game-invariants.mjs

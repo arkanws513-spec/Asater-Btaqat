@@ -1,0 +1,28 @@
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+
+const html = readFileSync("index.html", "utf8");
+const modes = readFileSync("modes.js", "utf8");
+
+const pool = html.match(/const cardPool=\[([\s\S]*?)\n\];/);
+assert.ok(pool, "cardPool must exist");
+const ids = [...pool[1].matchAll(/id:"(c\d+)"/g)].map((m) => m[1]);
+assert.equal(ids.length, 30, "The base collection must contain 30 cards");
+assert.equal(new Set(ids).size, 30, "Base card IDs must be unique");
+
+assert.match(html, /window\.getBattleDeck\s*\?\s*window\.getBattleDeck\(\)/,
+  "Normal matches must use the saved player deck");
+assert.match(html, /cardPool\.filter\(card=>!playerIds\.has\(card\.id\)\)/,
+  "The opponent deck must exclude the player's cards");
+assert.match(modes, /window\.getBattleDeck=getBattleDeck/,
+  "The deck builder must expose the saved deck to the match engine");
+assert.match(modes, /مزامنة الأدوار والهجمات بين الجهازين لم تكتمل/,
+  "Real multiplayer must not be advertised as ready before turn synchronization exists");
+
+assert.match(modes, /length:200/,
+  "The 200 virtual opponents must remain available");
+
+for (const file of ["index.html", "modes.js", "duel.js", "game-visual.css", "modes.css", "duel.css"]) {
+  assert.ok(readFileSync(file, "utf8").length > 0, `${file} must not be empty`);
+}
+console.log("Asater gameplay invariants passed.");
