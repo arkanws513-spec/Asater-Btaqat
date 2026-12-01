@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 
 const html = readFileSync("index.html", "utf8");
@@ -30,9 +31,30 @@ assert.match(modes, /سبق لاعب آخر إلى هذا الخصم/,
 assert.match(modes, /length:200/,
   "The 200 virtual opponents must remain available");
 
-for (const file of ["index.html", "modes.js", "duel.js", "game-visual.css", "modes.css", "duel.css"]) {
+for (const file of ["index.html", "modes.js", "duel.js", "game-visual.css", "modes.css", "duel.css", "card-art.css"]) {
   assert.ok(readFileSync(file, "utf8").length > 0, `${file} must not be empty`);
 }
+assert.match(html, /card-art\.css/, "The game must load the generated card artwork stylesheet");
+const artCss = readFileSync("card-art.css", "utf8");
+const towerCode = readFileSync("modes.js", "utf8");
+assert.match(towerCode, /class="towerCard '\+c\.id\+'/,
+  "Tower and deck-builder cards must carry their artwork IDs");
+const artManifest = JSON.parse(readFileSync("assets/cards/prompts.json", "utf8"));
+assert.equal(artManifest.length, 45, "The artwork manifest must cover 30 base cards and 15 tower cards");
+const artHashes = new Set();
+for (const [prefix, count] of [["c", 30], ["t", 15]]) {
+  for (let i = 1; i <= count; i++) {
+    const id = `${prefix}${String(i).padStart(2, "0")}`;
+    const path = `assets/cards/${id}.webp`;
+    const image = readFileSync(path);
+    assert.ok(image.length > 20000, `${path} must contain optimized generated artwork`);
+    assert.equal(image.toString("ascii", 0, 4), "RIFF", `${path} must be a WebP file`);
+    assert.equal(image.toString("ascii", 8, 12), "WEBP", `${path} must be a WebP file`);
+    assert.match(artCss, new RegExp(`assets/cards/${id}\\.webp`), `${id} must be linked to the game art stylesheet`);
+    artHashes.add(createHash("sha256").update(image).digest("hex"));
+  }
+}
+assert.equal(artHashes.size, 45, "Every card must have a distinct image file");
 assert.match(html, /const redirectTo=window\.location\.origin\+window\.location\.pathname/,
   "Google OAuth must return to the site where the player started login");
 const supabaseSchema = readFileSync("supabase/migrations/20261201000000_card_legends_baseline.sql", "utf8");

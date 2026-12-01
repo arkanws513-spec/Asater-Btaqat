@@ -34,11 +34,13 @@ jobs:
           test -s modes.css
           test -s duel.js
           test -s duel.css
+          test -s card-art.css
       - name: Check restored game references
         run: |
           grep -q 'modes.js' index.html
           grep -q 'duel.js' index.html
           grep -q 'duel.css' index.html
+          grep -q 'card-art.css' index.html
           grep -q 'VIRTUAL_PLAYERS' modes.js
       - name: Check gameplay invariants
         run: node tests/game-invariants.mjs
