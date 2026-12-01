@@ -97,3 +97,19 @@
  @keyframes cardPulse{to{filter:brightness(1.35)}}
  @keyframes targetPulse{to{box-shadow:0 0 0 2px #ff6878,0 0 28px #ff536aaa}}
 }
+
+
+/* Interactive collection and card inspection */
+.collectionCard{width:100%;color:inherit;text-align:right;cursor:pointer;transition:transform .18s,border-color .18s}
+.collectionCard:active{transform:scale(.97)}
+.collectionCard:hover{border-color:#ffe39a}
+.cardDetail{padding:4px 2px 10px}
+.cardDetailArt{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px solid #e4c77e;border-radius:18px;
+ background:radial-gradient(circle at 50% 42%,#a7d7ff88,transparent 55%),linear-gradient(145deg,#536d96,#141d35);box-shadow:inset 0 1px #fff6,0 12px 28px #0006}
+.cardDetailArt span{font-size:72px;filter:drop-shadow(0 8px 8px #000b)}
+.cardDetailArt b{font-size:11px;color:#ffe8ad}
+.cardDetailStats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.cardDetailStats div{padding:9px 4px;text-align:center;border-radius:11px;background:#ffffff0b;border:1px solid #ffffff13}
+.cardDetailStats small{display:block;font-size:8px;color:#aab8d6}
+.cardDetailStats b{display:block;font-size:14px;margin-top:4px;color:#fff0c7}
+.cardDetail p{font-size:12px;line-height:1.7;color:#d2dcf2;padding:10px;border-radius:12px;background:#ffffff08}
