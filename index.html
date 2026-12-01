@@ -309,10 +309,15 @@ function renderQuests(){
   openPanel("الأهداف",qs.map(q=>'<div class="quest"><b>'+q[0]+'</b><span>'+Math.min(q[1],q[2])+' / '+q[2]+'</span><div class="questBar"><i style="width:'+Math.min(100,q[1]/q[2]*100)+'%"></i></div></div>').join("")+
   '<div class="small">الأهداف تتقدم تلقائيًا أثناء اللعب.</div>');
 }
+function inspectCard(id){
+  const c=cardPool.find(x=>x.id===id);if(!c)return;
+  if(!profile.unlocked.includes(id)){openPanel('بطاقة غير مكتشفة','<div class="quest"><b>هذه البطاقة لم تنضم إلى مجموعتك بعد.</b><span>اكتشفها أثناء المباريات لتظهر تفاصيلها وقدراتها.</span></div>');return;}
+  openPanel(c.icon+' '+c.name,'<div class="cardDetail '+c.id+'"><div class="cardDetailArt"><span>'+c.icon+'</span><b>✦ '+c.side+' ✦</b></div><div class="cardDetailStats"><div><small>الصحة</small><b>'+c.max+'</b></div><div><small>الهجوم</small><b>'+c.atk+'</b></div><div><small>الطاقة</small><b>'+c.cost+'</b></div><div><small>الفئة</small><b>'+c.role+'</b></div></div><p>'+c.desc+'</p></div>');
+}
 function renderCollection(){
   openPanel("مجموعتي",'<div class="collection">'+cardPool.map(c=>{
     const on=profile.unlocked.includes(c.id);
-    return '<article class="collectionCard '+(on?'':'locked')+'"><div class="collectionArt '+c.id+'"><span>'+(on?c.icon:'?')+'</span><i>✦</i></div><div class="collectionInfo"><b>'+(on?c.name:'بطاقة مقفلة')+'</b><small>'+(on?c.role:'اكتشفها في مباراة')+'</small><div class="collectionStats"><span>⚔ '+(on?c.atk:'—')+'</span><span>♥ '+(on?c.max:'—')+'</span><span>⚡ '+(on?c.cost:'—')+'</span></div></div></article>';
+    return '<button type="button" onclick="inspectCard(\''+c.id+'\')" class="collectionCard '+(on?'':'locked')+'"><div class="collectionArt '+c.id+'"><span>'+(on?c.icon:'?')+'</span><i>✦</i></div><div class="collectionInfo"><b>'+(on?c.name:'بطاقة مقفلة')+'</b><small>'+(on?c.role:'اكتشفها في مباراة')+'</small><div class="collectionStats"><span>⚔ '+(on?c.atk:'—')+'</span><span>♥ '+(on?c.max:'—')+'</span><span>⚡ '+(on?c.cost:'—')+'</span></div></div></button>';
   }).join("")+'</div>');
 }
 function renderEncyclopedia(){
