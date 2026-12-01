@@ -74,11 +74,59 @@ func _art_profile(id: String) -> Dictionary:
         _:
             return {"element":"أثير","color":Color("#77bfe8")}
 
+func _draw_cape(kind: int, c: Vector2, r: float, accent: Color, dark: Color) -> void:
+    var cape_color := dark
+    cape_color.a = 0.88
+    var cape := PackedVector2Array()
+    match kind % 5:
+        0:
+            cape = PackedVector2Array([c + Vector2(-r * 0.55, r * 0.08), c + Vector2(r * 0.55, r * 0.08), c + Vector2(r * 0.72, r * 1.08), c + Vector2(0, r * 0.82), c + Vector2(-r * 0.72, r * 1.08)])
+        1:
+            cape = PackedVector2Array([c + Vector2(-r * 0.5, r * 0.12), c + Vector2(r * 0.5, r * 0.12), c + Vector2(r * 0.94, r * 0.92), c + Vector2(r * 0.12, r * 0.7), c + Vector2(-r * 0.9, r * 0.88)])
+        2:
+            cape = PackedVector2Array([c + Vector2(-r * 0.5, r * 0.1), c + Vector2(r * 0.5, r * 0.1), c + Vector2(r * 0.52, r * 1.12), c + Vector2(0, r * 0.72), c + Vector2(-r * 0.52, r * 1.12)])
+        3:
+            cape = PackedVector2Array([c + Vector2(-r * 0.52, r * 0.1), c + Vector2(r * 0.52, r * 0.1), c + Vector2(r * 1.0, r * 0.72), c + Vector2(0, r * 0.98), c + Vector2(-r * 1.0, r * 0.72)])
+        _:
+            cape = PackedVector2Array([c + Vector2(-r * 0.48, r * 0.1), c + Vector2(r * 0.48, r * 0.1), c + Vector2(r * 0.64, r * 0.9), c + Vector2(0, r * 1.18), c + Vector2(-r * 0.64, r * 0.9)])
+    draw_colored_polygon(cape, cape_color)
+    draw_line(cape[0], cape[4], Color(accent.r, accent.g, accent.b, 0.68), 1.6, true)
+    draw_line(cape[1], cape[2], Color(accent.r, accent.g, accent.b, 0.68), 1.6, true)
+
+func _draw_weapon(kind: int, c: Vector2, r: float, metal: Color, glow: Color) -> void:
+    var hand := c + Vector2(r * 0.7, r * 0.36)
+    var tip := c + Vector2(r * 1.12, -r * 0.9)
+    match kind % 6:
+        0:
+            draw_line(hand, tip, metal, maxf(2.0, r * 0.07), true)
+            draw_line(hand.lerp(tip, 0.24), tip, glow, 1.4, true)
+            draw_line(hand + Vector2(-r * 0.13, r * 0.12), hand + Vector2(r * 0.13, -r * 0.12), metal, 2.2, true)
+        1:
+            draw_line(c + Vector2(-r * 0.78, r * 0.34), c + Vector2(-r * 1.08, -r * 0.68), metal, 3.0, true)
+            draw_arc(c + Vector2(-r * 1.08, -r * 0.72), r * 0.18, PI, TAU, 24, glow, 2.0, true)
+        2:
+            draw_line(c + Vector2(r * 0.72, r * 0.2), c + Vector2(r * 1.18, -r * 0.64), metal, 3.0, true)
+            draw_line(c + Vector2(r * 1.18, -r * 0.64), c + Vector2(r * 1.34, -r * 0.98), glow, 2.0, true)
+            draw_circle(c + Vector2(r * 1.18, -r * 0.64), r * 0.09, glow)
+        3:
+            draw_line(c + Vector2(-r * 0.7, r * 0.28), c + Vector2(-r * 1.18, -r * 0.68), metal, 3.0, true)
+            draw_line(c + Vector2(-r * 1.18, -r * 0.68), c + Vector2(-r * 0.9, -r * 0.48), glow, 2.0, true)
+            draw_line(c + Vector2(-r * 1.18, -r * 0.68), c + Vector2(-r * 1.28, -r * 0.34), glow, 2.0, true)
+        4:
+            draw_arc(c + Vector2(r * 0.92, -r * 0.15), r * 0.32, -PI * 0.72, PI * 0.72, 32, metal, 3.0, true)
+            draw_line(c + Vector2(r * 0.72, r * 0.2), c + Vector2(r * 0.82, -r * 0.02), glow, 2.0, true)
+        _:
+            draw_line(c + Vector2(-r * 0.72, r * 0.2), c + Vector2(-r * 1.08, -r * 0.72), metal, 3.2, true)
+            draw_circle(c + Vector2(-r * 1.08, -r * 0.72), r * 0.13, glow)
+            draw_arc(c + Vector2(-r * 1.08, -r * 0.72), r * 0.22, 0.0, TAU, 24, metal, 1.5, true)
+
 func _draw_hero_silhouette(kind: int, c: Vector2, r: float, accent: Color, hi: Color, dark: Color) -> void:
     var body := accent.darkened(0.48)
     body.a = 0.82
     var metal := hi.darkened(0.18)
     metal.a = 0.88
+    _draw_cape(kind, c, r, accent, dark)
+    _draw_weapon(kind, c, r, metal, hi)
     var shoulder := PackedVector2Array([
         c + Vector2(-r * 0.92, r * 0.78), c + Vector2(-r * 0.76, r * 0.24),
         c + Vector2(-r * 0.32, r * 0.02), c + Vector2(r * 0.32, r * 0.02),
@@ -88,6 +136,15 @@ func _draw_hero_silhouette(kind: int, c: Vector2, r: float, accent: Color, hi: C
     draw_line(c + Vector2(-r * 0.76, r * 0.27), c + Vector2(-r * 0.28, r * 0.1), metal, 1.8, true)
     draw_line(c + Vector2(r * 0.28, r * 0.1), c + Vector2(r * 0.76, r * 0.27), metal, 1.8, true)
     draw_rect(Rect2(c + Vector2(-r * 0.22, -r * 0.06), Vector2(r * 0.44, r * 0.44)), dark)
+    var chest := PackedVector2Array([
+        c + Vector2(-r * 0.27, r * 0.08), c + Vector2(0, r * 0.18),
+        c + Vector2(r * 0.27, r * 0.08), c + Vector2(r * 0.2, r * 0.58),
+        c + Vector2(0, r * 0.7), c + Vector2(-r * 0.2, r * 0.58)
+    ])
+    draw_colored_polygon(chest, body.lightened(0.12))
+    draw_line(c + Vector2(0, r * 0.2), c + Vector2(0, r * 0.62), metal, 1.6, true)
+    draw_line(c + Vector2(-r * 0.17, r * 0.34), c + Vector2(r * 0.17, r * 0.34), metal, 1.2, true)
+    draw_circle(c + Vector2(0, r * 0.43), r * 0.07, hi)
     draw_circle(c + Vector2(0, -r * 0.38), r * 0.32, body)
     draw_arc(c + Vector2(0, -r * 0.39), r * 0.33, PI, TAU, 32, metal, 2.0, true)
     var helm := PackedVector2Array([
