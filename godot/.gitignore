@@ -1,8 +1,7 @@
 .godot/
 .export/
 *.tmp
-/build/
-
+/build/.godot/
 /fonts/NotoSansArabic.ttf
 *.import
 /combat_burst.gd.uid
