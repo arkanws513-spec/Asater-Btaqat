@@ -67,7 +67,8 @@ button{cursor:pointer;touch-action:manipulation}
 .googleBtn{position:relative;z-index:100;width:100%;margin-top:8px;padding:11px;border-radius:13px;border:1px solid #ffffff18;background:linear-gradient(135deg,#fff,#dfe8ff);color:#101525;font-weight:900;position:relative;z-index:30;pointer-events:auto;cursor:pointer}
 .logoutBtn{padding:9px 12px;border-radius:11px;background:#ffffff09;border:1px solid #ffffff12;color:#fff}
 </style>
-<link rel="stylesheet" href="game-visual.css?v=8">
+<link rel="stylesheet" href="game-visual.css?v=9">
+<link rel="stylesheet" href="battle-cinematic.css?v=1">
 <link rel="stylesheet" href="modes.css">
 <link rel="stylesheet" href="duel.css?v=5">
 <link rel="stylesheet" href="card-art.css?v=1">
@@ -450,7 +451,8 @@ function playCard(pi,ei){
  const a=state.player[pi],t=state.enemy[ei];if(!a||!t||a.hp<=0||t.hp<=0||a.usedThisRound||state.energy<a.cost)return;
  const result=window.resolveArenaAttack(a,t,"player");if(!result)return;a.usedThisRound=true;
  state.lastAttack={side:"player",attacker:a.id,target:t.id,damage:result.damage,type:result.type};state.selected=null;state.target=null;state.turn="enemy";render();msg(result.message);
- if(result.killed){profile.kills++;state.combo++;saveProfile();}if(alive(state.enemy).length===0){checkWin();return;}window.setTimeout(enemyAction,650);
+ if(result.killed){profile.kills++;state.combo++;saveProfile();}
+ window.showBattleCinematic(a,t,result,"player",state,()=>{if(alive(state.enemy).length===0)checkWin();else enemyAction();});
 }
 function readyCards(team){for(const u of team){if(u.hp>0&&u.skip>0&&!u.usedThisRound){u.skip--;u.usedThisRound=true;}}return team.filter(u=>u.hp>0&&!u.usedThisRound);}
 function resetCombatRound(){
@@ -471,7 +473,7 @@ function enemyAction(){
  let a=choice&&attackers.includes(choice.enemy)?choice.enemy:null,t=choice&&targets.includes(choice.target)?choice.target:null;
  if(!a)a=attackers.slice().sort((x,y)=>y.atk-x.atk)[0];if(!t)t=targets.slice().sort((x,y)=>(x.hp/x.max)-(y.hp/y.max))[0];
  const result=window.resolveArenaAttack(a,t,"enemy");a.usedThisRound=true;state.lastAttack={side:"enemy",attacker:a.id,target:t.id,damage:result.damage,type:result.type};render();msg(result.message);
- if(!alive(state.player).length){checkWin();return;}window.setTimeout(continueCombat,650);
+ window.showBattleCinematic(a,t,result,"enemy",state,()=>{if(!alive(state.player).length)checkWin();else continueCombat();});
 }
 function finishMatch(win){
   if(!matchOver)return;
@@ -565,5 +567,5 @@ showScreen("homeScreen");
 </script>
 <script src="intro-sequence.js?v=2"></script>
 <script src="modes.js?v=6"></script>
-<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="duel.js?v=8"></script></body>
+<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=1"></script><script src="duel.js?v=8"></script></body>
 </html>
