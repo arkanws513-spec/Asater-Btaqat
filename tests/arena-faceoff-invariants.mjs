@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const html=fs.readFileSync('index.html','utf8');
 const css=fs.readFileSync('arena-faceoff.css','utf8');
