@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync('index.html','utf8');
+const js=fs.readFileSync('battle-motion.js','utf8');
+const css=fs.readFileSync('battle-motion.css','utf8');
+assert.match(html,/battle-motion\.css\?v=1/);
+assert.match(html,/battle-motion\.js\?v=1/);
+assert.match(html,/if\(!state\._outcomeCinematic\).*showBattleOutcome/);
+assert.match(js,/heroDashRight|showBattleCinematic/);
+assert.match(js,/showBattleOutcome/);
+for(const skill of ['flame','lightning','radiant','illusion','beast','void','time','life'])assert.ok(css.includes('.skill-'+skill),'missing skill animation '+skill);
+for(const name of ['heroDashRight','heroDashLeft','targetImpact','heroEvade','heroBrace','arenaCameraHit','arenaRunePulse','outcomeBanner'])assert.ok(css.includes('@keyframes '+name),'missing '+name);
+assert.ok(css.includes('.enemyStrike .cinematicAction{flex-direction:row-reverse}'));
+assert.ok(css.includes('prefers-reduced-motion'));
+console.log('BATTLE_MOTION_INVARIANTS_PASS: directional lunges, target reactions, eight skill styles, camera impact, victory/defeat choreography');

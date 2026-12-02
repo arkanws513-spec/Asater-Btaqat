@@ -81,3 +81,9 @@ Generated game assets are stored under `assets/battle/`; original PNG masters an
 - `node tests/arena-stage-invariants.mjs`
 - `node tests/project-integrity.mjs`
 - `python tests/validate_battle_images.py`
+
+## Cinematic fighter motion
+
+The attack camera now animates full-body fighters lunging from opposite sides, with target recoil, dodge and block reactions, camera shake, and eight distinct visual skill signatures (flame, lightning, radiant, illusion, beast, void, time, and life). Match victories and defeats receive a short formation-and-banner sequence before the existing result screen. Motion respects reduced-motion preferences. The implementation is CSS-first and uses the existing locally generated transparent fighter art and impact effects.
+
+Run `node tests/battle-motion-invariants.mjs` for motion/outcome checks.
