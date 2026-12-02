@@ -1,51 +1,120 @@
-/* Character movement, unique skill language, camera response and match outcome */
-.cinematicAction{perspective:900px}
-.enemyStrike .cinematicAction{flex-direction:row-reverse}
-.playerStrike .cinematicAttacker{transform-origin:70% 80%;animation:heroDashRight .82s cubic-bezier(.18,.78,.2,1) both}
-.enemyStrike .cinematicAttacker{transform-origin:30% 80%;animation:heroDashLeft .82s cubic-bezier(.18,.78,.2,1) both}
-.playerStrike .cinematicTarget{animation:targetImpact .58s .7s ease-out both}
-.enemyStrike .cinematicTarget{animation:targetImpact .58s .7s ease-out both}
-.impact .cinematicCircle{animation:arenaCameraHit .55s .62s ease-out}
-.impact .cinematicPedestal{animation:arenaRunePulse .9s .55s ease-out}
-.cinematicCircle.motionReset{will-change:transform,filter}
-.skill-flame .cinematicAttacker{filter:drop-shadow(0 0 15px #ff7138)}
-.skill-flame .cinematicFx{filter:drop-shadow(0 0 24px #ff572e) saturate(1.5)}
-.skill-lightning .cinematicAttacker{filter:drop-shadow(0 0 18px #8deaff)}
-.skill-lightning .cinematicFx{filter:drop-shadow(0 0 25px #7beaff) hue-rotate(165deg) brightness(1.5)}
-.skill-radiant .cinematicAttacker{filter:drop-shadow(0 0 20px #ffe28a) brightness(1.12)}
-.skill-radiant .cinematicFx{filter:drop-shadow(0 0 28px #fff2a8) brightness(1.7)}
-.skill-illusion .cinematicAttacker{filter:drop-shadow(0 0 18px #b38aff)}
-.skill-illusion .cinematicFx{filter:drop-shadow(0 0 24px #a978ff) hue-rotate(55deg)}
-.skill-beast .cinematicAttacker{animation-duration:.95s;filter:drop-shadow(0 0 18px #b8ff85)}
-.skill-beast .cinematicFx{filter:drop-shadow(0 0 24px #b8ff85) saturate(1.3)}
-.skill-ice .cinematicAttacker{filter:drop-shadow(0 0 20px #8deaff)} .skill-ice .cinematicFx{filter:drop-shadow(0 0 26px #8deaff) hue-rotate(145deg) saturate(1.5)} .skill-void .cinematicAttacker{filter:drop-shadow(0 0 20px #d49aff)}
-.skill-void .cinematicFx{filter:drop-shadow(0 0 26px #b17aff) hue-rotate(220deg)}
-.skill-time .cinematicAttacker{filter:drop-shadow(0 0 20px #76e9ff)}
-.skill-time .cinematicFx{filter:drop-shadow(0 0 25px #76e9ff) hue-rotate(130deg)}
-.skill-life .cinematicAttacker{filter:drop-shadow(0 0 18px #8cffb5)}
-.skill-life .cinematicFx{filter:drop-shadow(0 0 24px #8cffb5) hue-rotate(80deg)}
-.miss .cinematicTarget{animation:heroEvade .65s .48s ease-out both}
-.blocked .cinematicTarget{animation:heroBrace .55s .5s ease-out both}
+/* Clear, unmistakably circular arena and readable full-body combatants */
+.cinematicCircle{
+  width:min(72vw,620px);
+  height:auto;
+  aspect-ratio:1 / 1;
+  min-height:0;
+  flex:0 0 auto;
+  margin:10px auto;
+  border-radius:50%;
+  overflow:hidden;
+}
+.cinematicFrame{justify-content:space-evenly;min-height:min(94dvh,900px)}
+.cinematicTeams{position:absolute;inset:0;z-index:4;display:block;pointer-events:none}
+.cinematicSide{position:absolute;left:3%;width:94%;display:flex;justify-content:space-around;gap:3px}
+.enemySide{top:3%}.playerSide{bottom:3%}
+.stageMini{width:18%;max-width:78px;font-size:clamp(7px,1.8vw,10px)}
+.stageMini img{height:clamp(38px,10vw,70px);object-fit:contain;background:#071020bb}
+.cinematicAction{position:absolute;z-index:5;inset:20% 0;display:flex;align-items:center;justify-content:space-evenly;pointer-events:none}
+.cinematicAttacker,.cinematicTarget{width:38%;max-width:190px}
+.stageFighter{position:relative;padding:5px;border:1px solid #f2d78a;background:linear-gradient(145deg,#1b3154dd,#080f20dd);box-shadow:0 10px 30px #000e,0 0 24px #f4d78b55}
+.stageFighter .stageHero{display:block;width:100%;height:clamp(115px,27vw,190px);object-fit:contain;object-position:center bottom;border-radius:12px;background:radial-gradient(ellipse at 50% 85%,#a7c9ff22,transparent 70%);filter:drop-shadow(0 0 9px #c5dfff66)}
+.stageFighter .stageCardFace{display:none!important}
+.stageFighter span{display:block;padding:5px 2px 1px;font-size:clamp(10px,2.5vw,14px)}
+.cinematicFx{z-index:7;width:min(92%,440px);height:min(92%,440px)}
+.cinematicImpact{z-index:8}
+.cinematicWord,.cinematicDamage{z-index:9}
+.playerStrike .cinematicAttacker{animation:heroDashRight 1.2s cubic-bezier(.12,.84,.18,1) both!important}
+.enemyStrike .cinematicAttacker{animation:heroDashLeft 1.2s cubic-bezier(.12,.84,.18,1) both!important}
+.playerStrike .cinematicTarget,.enemyStrike .cinematicTarget{animation:targetImpact .72s .72s ease-out both}
+.impact .cinematicCircle{animation:arenaCameraHit .58s .66s ease-out}
+.skill-flame .cinematicFx{filter:drop-shadow(0 0 28px #ff572e) saturate(1.8)}
+.skill-lightning .cinematicFx{filter:drop-shadow(0 0 28px #7beaff) hue-rotate(165deg) brightness(1.65)}
+.skill-radiant .cinematicFx{filter:drop-shadow(0 0 30px #fff2a8) brightness(1.8)}
+.skill-illusion .cinematicFx{filter:drop-shadow(0 0 28px #a978ff) hue-rotate(55deg)}
+.skill-beast .cinematicFx{filter:drop-shadow(0 0 28px #b8ff85) saturate(1.5)}
+.skill-void .cinematicFx{filter:drop-shadow(0 0 30px #b17aff) hue-rotate(220deg)}
+.skill-time .cinematicFx{filter:drop-shadow(0 0 30px #76e9ff) hue-rotate(130deg)}
+.skill-life .cinematicFx{filter:drop-shadow(0 0 28px #8cffb5) hue-rotate(80deg)}
+.skill-ice .cinematicFx{filter:drop-shadow(0 0 28px #8deaff) hue-rotate(145deg) saturate(1.5)}
+@keyframes heroDashRight{
+  0%{transform:translate3d(0,12px,0) scale(.78) rotate(-5deg)}
+  22%{transform:translate3d(18px,-12px,0) scale(1.05) rotate(2deg)}
+  55%{transform:translate3d(92px,-8px,0) scale(1.18) rotate(0)}
+  72%{transform:translate3d(78px,-5px,0) scale(1.12)}
+  100%{transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes heroDashLeft{
+  0%{transform:translate3d(0,12px,0) scale(.78) rotate(5deg)}
+  22%{transform:translate3d(-18px,-12px,0) scale(1.05) rotate(-2deg)}
+  55%{transform:translate3d(-92px,-8px,0) scale(1.18) rotate(0)}
+  72%{transform:translate3d(-78px,-5px,0) scale(1.12)}
+  100%{transform:translate3d(0,0,0) scale(1)}
+}
+@media(max-width:520px){
+ .cinematicFrame{min-height:91dvh;padding:9px 6px;justify-content:space-evenly}
+ .cinematicCircle{width:min(88vw,58dvh);height:auto;aspect-ratio:1/1;min-height:0;flex:0 0 auto;margin:8px auto}
+ .cinematicAction{inset:22% 0}
+ .cinematicAttacker,.cinematicTarget{width:39%}
+ .stageFighter .stageHero{height:clamp(112px,31vw,150px)}
+ .stageMini img{height:clamp(36px,10vw,44px)}
+ .cinematicWord{top:19%}
+ @keyframes heroDashRight{0%{transform:translateY(8px) scale(.78)}22%{transform:translate(12px,-10px) scale(1.05)}55%{transform:translate(56px,-8px) scale(1.18)}72%{transform:translate(48px,-4px) scale(1.12)}100%{transform:translate(0) scale(1)}}
+ @keyframes heroDashLeft{0%{transform:translateY(8px) scale(.78)}22%{transform:translate(-12px,-10px) scale(1.05)}55%{transform:translate(-56px,-8px) scale(1.18)}72%{transform:translate(-48px,-4px) scale(1.12)}100%{transform:translate(0) scale(1)}}
+}
+@media(prefers-reduced-motion:reduce){
+ .playerStrike .cinematicAttacker,.enemyStrike .cinematicAttacker{animation-duration:1.2s!important}
+ .impact .cinematicCircle{animation-duration:.58s!important}
+}/* Present fighters as living arena characters, not portrait cards */
+.cinematicAttacker .stageFighter,.cinematicTarget .stageFighter{
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  overflow:visible;
+}
+.cinematicAttacker .stageFighter .stageHero,.cinematicTarget .stageFighter .stageHero{
+  width:100%;
+  height:clamp(160px,42vw,230px);
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 8px 10px #000c) drop-shadow(0 0 13px #8fcaff77);
+}
+.cinematicAttacker .stageFighter span,.cinematicTarget .stageFighter span{
+  display:inline-block;
+  min-width:78%;
+  margin-top:-4px;
+  padding:5px 9px;
+  border:1px solid #e8cf8a88;
+  border-radius:10px;
+  background:linear-gradient(90deg,#0a1020ee,#273b5eee,#0a1020ee);
+  box-shadow:0 4px 12px #000a;
+}
+.cinematicAttacker .stageFighter i,.cinematicTarget .stageFighter i{display:block;color:#dff6ff;font-style:normal;font-size:10px;text-align:center}
+@media(max-width:520px){
+ .cinematicAttacker .stageFighter .stageHero,.cinematicTarget .stageFighter .stageHero{height:clamp(155px,45vw,190px)}
+ .cinematicAttacker .stageFighter span,.cinematicTarget .stageFighter span{font-size:11px}
+}/* Keep the impact readable and clip square VFX canvases to the round arena */
+.cinematicFx{clip-path:circle(49% at 50% 50%)}
+.cinematicImpact{font-size:clamp(34px,10vw,54px)}
+.cinematicWord{font-size:clamp(22px,6vw,34px);top:13%}
 .battleOutcome .cinematicTeams{animation:outcomeFormation .75s ease-out both}
 .battleOutcome .cinematicSide{filter:drop-shadow(0 0 12px #f6d98c)}
 .battleOutcome.outcomeLoss .playerSide{filter:grayscale(1) brightness(.48)}
 .battleOutcome.outcomeWin .enemySide{filter:grayscale(.7) brightness(.42)}
 .battleOutcome .cinematicPedestal{animation:outcomePulse 1.6s ease-in-out infinite}
 .battleOutcome .cinematicDivider{opacity:.25}
-.battleOutcomeBanner{position:absolute;z-index:12;left:5%;right:5%;top:37%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 10px;border:2px solid #f2d98f;border-radius:20px;background:linear-gradient(120deg,#08101deb,#24395bed,#08101deb);box-shadow:0 0 45px #e8c56b66;text-align:center;color:#fff1bd;animation:outcomeBanner .7s cubic-bezier(.12,.8,.2,1) both}
-.battleOutcomeBanner strong{font-size:clamp(25px,7vw,42px);text-shadow:0 0 18px #ffdf88}
+.battleOutcomeBanner{position:absolute;z-index:12;left:5%;right:5%;top:37%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;border:2px solid #f2d98f;border-radius:20px;background:linear-gradient(120deg,#08101df2,#24395bf2,#08101df2);box-shadow:0 0 45px #e8c56b88;text-align:center;color:#fff1bd;animation:outcomeBanner .7s cubic-bezier(.12,.8,.2,1) both}
+.battleOutcomeBanner strong{font-size:clamp(25px,7vw,40px);text-shadow:0 0 18px #ffdf88}
 .battleOutcomeBanner span{font-size:13px;color:#e7edff}
-.outcomeEmblem{font-size:52px;line-height:1;text-shadow:0 0 22px #ffdf88}
+.outcomeEmblem{font-size:48px;line-height:1;text-shadow:0 0 22px #ffdf88}
 .outcomeLoss .battleOutcomeBanner{border-color:#a9b1c5;color:#e2e7f2;filter:saturate(.65)}
-@keyframes heroDashRight{0%{transform:translate3d(0,12px,0) scale(.82) rotate(-5deg)}35%{transform:translate3d(18px,-16px,40px) scale(1.16) rotate(3deg)}72%{transform:translate3d(68px,-7px,65px) scale(1.23) rotate(0)}100%{transform:translate3d(0,0,0) scale(1)}}
-@keyframes heroDashLeft{0%{transform:translate3d(0,12px,0) scale(.82) rotate(5deg)}35%{transform:translate3d(-18px,-16px,40px) scale(1.16) rotate(-3deg)}72%{transform:translate3d(-68px,-7px,65px) scale(1.23) rotate(0)}100%{transform:translate3d(0,0,0) scale(1)}}
-@keyframes targetImpact{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(13px) rotate(5deg);filter:brightness(1.8)}55%{transform:translateX(-8px) rotate(-4deg)}}
-@keyframes heroEvade{0%{transform:translateX(0)}45%{transform:translate(-30px,-8px) rotate(-9deg);filter:brightness(1.4)}100%{transform:translateX(0)}}
+@keyframes targetImpact{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(10px) rotate(4deg);filter:brightness(1.8)}55%{transform:translateX(-7px) rotate(-3deg)}}
+@keyframes heroEvade{0%{transform:translateX(0)}45%{transform:translate(-24px,-8px) rotate(-8deg);filter:brightness(1.4)}100%{transform:translateX(0)}}
 @keyframes heroBrace{0%,100%{transform:translateX(0)}35%{transform:translateX(7px) scale(.94);filter:brightness(1.8)}}
-@keyframes arenaCameraHit{0%,100%{transform:translate(0,0) scale(1)}20%{transform:translate(-5px,2px) scale(1.015)}40%{transform:translate(4px,-2px) scale(1.01)}60%{transform:translate(-2px,1px)}}
+@keyframes arenaCameraHit{0%,100%{transform:translate(0,0) scale(1)}20%{transform:translate(-4px,2px) scale(1.012)}40%{transform:translate(4px,-2px) scale(1.008)}60%{transform:translate(-2px,1px)}}
 @keyframes arenaRunePulse{0%,100%{filter:brightness(1);box-shadow:0 0 0 8px #d4b46b14,0 0 32px #9ccfff22}45%{filter:brightness(2);box-shadow:0 0 0 18px #f7d77b22,0 0 55px #f7d77b99}}
 @keyframes outcomeFormation{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1);opacity:1}}
 @keyframes outcomeBanner{0%{opacity:0;transform:translateY(35px) scale(.65)}65%{opacity:1;transform:translateY(-5px) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes outcomePulse{50%{filter:brightness(1.7);transform:scale(1.035)}}
-@media(max-width:520px){@keyframes heroDashRight{0%{transform:translateY(8px) scale(.82)}35%{transform:translate(8px,-12px) scale(1.14)}72%{transform:translate(30px,-5px) scale(1.2)}100%{transform:translate(0) scale(1)}}@keyframes heroDashLeft{0%{transform:translateY(8px) scale(.82)}35%{transform:translate(-8px,-12px) scale(1.14)}72%{transform:translate(-30px,-5px) scale(1.2)}100%{transform:translate(0) scale(1)}}}
-@media(prefers-reduced-motion:reduce){.playerStrike .cinematicAttacker,.enemyStrike .cinematicAttacker,.battleOutcomeBanner{animation-duration:.01ms!important}.impact .cinematicCircle{animation:none!important}}
+@media(max-width:520px){.cinematicImpact{font-size:42px}.cinematicWord{font-size:24px;top:15%}}

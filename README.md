@@ -87,3 +87,7 @@ Generated game assets are stored under `assets/battle/`; original PNG masters an
 The attack camera now animates full-body fighters lunging from opposite sides, with target recoil, dodge and block reactions, camera shake, and eight distinct visual skill signatures (flame, lightning, radiant, illusion, beast, void, time, and life). Match victories and defeats receive a short formation-and-banner sequence before the existing result screen. Motion respects reduced-motion preferences. The implementation is CSS-first and uses the existing locally generated transparent fighter art and impact effects.
 
 Run `node tests/battle-motion-invariants.mjs` for motion/outcome checks.
+
+### Mobile battle readability correction
+
+The battle camera uses a true 1:1 circular arena at phone widths. Full-body transparent fighter renders are shown without the overlapping card-face thumbnail; the player and opponent use opposite, longer dash animations. Impact art is clipped to the circular stage, impact lettering is scaled to preserve character visibility, and the win/loss banner has its own entrance animation. Verified in headless Chromium at 390×844: arena ratio 1.00, fighter/effect assets loaded, player dash `heroDashRight`, enemy dash `heroDashLeft`, victory banner shown and cleared, with no page errors.
