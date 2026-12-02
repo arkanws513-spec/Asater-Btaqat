@@ -281,6 +281,12 @@ function showScreen(id){
   const target=document.getElementById(id);
   if(!target)return;
   target.classList.add("show");
+  // Switching screens must reset the document scroll position.
+  // Otherwise a long home screen can leave short screens (like Sky Tower)
+  // opening halfway down, with a misleading empty area above their content.
+  window.scrollTo(0,0);
+  document.documentElement.scrollTop=0;
+  document.body.scrollTop=0;
   updateHome();
 }
 function goHome(){
