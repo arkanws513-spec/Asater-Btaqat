@@ -20,6 +20,9 @@ const modes=readFileSync(join(root,"modes.js"),"utf8");
 assert.match(html,/world-art\.css/);
 assert.match(html,/cinematicIntro/);
 assert.match(html,/introEnter/);
+assert.match(html,/assets\/cards\/'\+u\.id\+'\.webp/,"Battlefield must load generated card art");
+assert.match(html,/unitPortrait/,"Missing battlefield card portraits");
+assert.match(html,/handPortrait/,"Missing hand card portraits");
 for(const n of ["opening","home","arena","tower","menu"])assert.ok(worldCss.includes("assets/world/"+n+".webp"),"Missing screen art: "+n);
 for(let i=1;i<=10;i++)assert.ok(worldCss.includes("realm-"+String(i).padStart(2,"0")+"-"),"Missing realm CSS: "+i);
 for(const e of ["fire","ice","lightning","shadow","finisher"]){
