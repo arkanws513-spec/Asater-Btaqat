@@ -71,41 +71,43 @@ button{cursor:pointer;touch-action:manipulation}
 <link rel="stylesheet" href="modes.css">
 <link rel="stylesheet" href="duel.css?v=5">
 <link rel="stylesheet" href="card-art.css?v=1">
-<link rel="stylesheet" href="world-art.css?v=2">
+<link rel="stylesheet" href="world-art.css?v=5">
 </head>
 <body>
 <div id="cinematicIntro" aria-label="مقدمة أساطير البطاقات"><div class="introContent"><div class="introEyebrow">A LEGEND AWAKENS</div><div class="introTitle">أساطير البطاقات</div><p class="introSubtitle">عالمٌ من الأساطير ينتظر أبطاله… اصنع مجدك، واجتز برج السماء.</p><button id="introEnter" type="button">ادخل العالم</button><div class="introFoot">THE LEGENDS BEGIN</div></div></div>
 <div class="app">
 <section class="home screen show" id="homeScreen">
-  <div class="hero">
-    <h1>أساطير <span style="color:var(--gold)">البطاقات</span></h1>
-    <p>ابنِ سجلك، اجمع البطاقات، وادخل مباريات 5 ضد 5 بتوزيع مختلف في كل مرة.</p>
-    <div class="profile">
-      <div class="profileBox"><span>مستواك</span><b id="homeLevel">1</b><div class="xpTrack"><div class="xpFill" id="xpFill"></div></div></div>
-      <div class="profileBox"><span>الخبرة</span><b id="homeXp">0 / 100</b></div>
+  <header class="homeMasthead">
+    <div class="mastBrand"><span class="mastSigil">✦</span><div><small>REALMS OF LEGENDS</small><h1>أساطير <em>البطاقات</em></h1></div></div>
+    <div class="mastSeason"><i></i> الموسم الأول</div>
+  </header>
+  <div class="hero homeHero">
+    <div class="heroShade"></div>
+    <div class="heroCopy"><span class="heroKicker">YOUR LEGEND STARTS HERE</span><h2>اصنع <b>أسطورتك</b></h2><p>اجمع أبطالك، ابنِ تشكيلتك، واكتب حكايتك في ساحات القتال.</p></div>
+    <div class="profile homeProfile">
+      <div class="profileBox levelBox"><span>مستوى البطل</span><b id="homeLevel">1</b><div class="xpTrack"><div class="xpFill" id="xpFill"></div></div></div>
+      <div class="profileBox xpBox"><span>نقاط الخبرة</span><b id="homeXp">0 / 100</b><small>الخبرة نحو المستوى التالي</small></div>
     </div>
   </div>
-  <div class="menuGrid">
-    <button class="primaryWide" id="startGame">⚔️ ابدأ مباراة</button>
-    <button class="menuBtn" id="openCollection"><strong>🃏 مجموعتي</strong><span id="collectionCount">0 / 30 بطاقة</span></button>
-<button class="menuBtn modeCard sky" id="openTower"><strong>🏯 برج السماء</strong><span>50 طابقًا · نقطتان حرتان · بطاقات امتياز</span></button>
-<button class="menuBtn modeCard pvp" id="openPvp"><strong>🌐 قتال ضد لاعب</strong><span>ابحث عن لاعب حقيقي وواجهه</span></button>
-    <button class="menuBtn" id="openStats"><strong>📊 إحصائياتي</strong><span>الانتصارات والخسائر والخبرة</span></button>
-    <button class="menuBtn" id="openQuests"><strong>🎯 الأهداف</strong><span>تحديات قصيرة تكافئك بالخبرة</span></button>
-    <button class="menuBtn" id="openEncyclopedia"><strong>📖 موسوعة البطاقات</strong><span>شاهد تفاصيل البطاقات المكتشفة</span></button>
+  <div class="homeSectionHead"><div><small>ENTER THE ARENA</small><h2>اختر طريقك</h2></div><span>عوالم تنتظر تحديك</span></div>
+  <div class="menuGrid homeModes">
+    <button class="primaryWide homePlay" id="startGame"><span class="modeGlyph">⚔</span><span class="playCopy"><b>ابدأ مباراة</b><small>واجه خصمك في معركة تكتيكية 5 ضد 5</small></span><span class="playArrow">‹</span></button>
+    <button class="menuBtn modeCard sky" id="openTower"><span class="menuGlyph">♜</span><strong>برج السماء</strong><span>50 طابقًا · تحديات ومكافآت نادرة</span></button>
+    <button class="menuBtn modeCard pvp" id="openPvp"><span class="menuGlyph">✧</span><strong>مواجهة لاعب</strong><span>اتصل بساحة القتال وتحدَّ لاعبًا</span></button>
   </div>
-  <div class="authBox">
-  <div class="authRow"><b>🔐 حساب اللاعب</b><span id="authStatus" class="authUser">غير مسجل</span></div>
-  <div id="authGuest">
-    <div class="authUser">سجّل بحساب Google لحفظ مستواك ومجموعتك وتقدمك على السحابة.</div>
-    <button type="button" class="googleBtn" id="googleLogin" onclick="window.startGoogleLogin&&window.startGoogleLogin()">🔵 المتابعة بحساب Google</button>
+  <div class="homeSectionHead toolsHead"><div><small>YOUR COLLECTION & RECORD</small><h2>مملكتك</h2></div><span>إدارة وتطوير</span></div>
+  <div class="homeTools">
+    <button class="toolTile" id="openCollection"><span>▧</span><b>مجموعتي</b><small id="collectionCount">0 / 30 بطاقة</small></button>
+    <button class="toolTile" id="openStats"><span>◈</span><b>إحصائياتي</b><small>سجل انتصاراتك</small></button>
+    <button class="toolTile" id="openQuests"><span>✧</span><b>الأهداف</b><small>مهام ومكافآت</small></button>
+    <button class="toolTile" id="openEncyclopedia"><span>۞</span><b>الموسوعة</b><small>دليل عالم البطاقات</small></button>
   </div>
-  <div id="authLogged" style="display:none">
-    <div id="authUser" class="authUser"></div>
-    <button class="logoutBtn" id="googleLogout">تسجيل الخروج</button>
+  <div class="authBox homeAccount">
+    <div class="authRow"><b>◉ حساب اللاعب</b><span id="authStatus" class="authUser">غير مسجل</span></div>
+    <div id="authGuest"><div class="authUser">اربط حسابك لحفظ تقدمك ومجموعتك على السحابة.</div><button type="button" class="googleBtn" id="googleLogin" onclick="window.startGoogleLogin&&window.startGoogleLogin()">المتابعة بحساب Google</button></div>
+    <div id="authLogged" style="display:none"><div id="authUser" class="authUser"></div><button class="logoutBtn" id="googleLogout">تسجيل الخروج</button></div>
   </div>
-</div>
-<div class="small">3 أنظمة لعب · 30 بطاقة أساسية · 15 بطاقة امتياز للبرج · تقدمك يُحفظ تلقائيًا عند تسجيل الدخول</div>
+  <footer class="homeFooter"><span>ASATER · LEGENDS NEVER FALL</span><span>30 بطاقة أساسية · 15 بطاقة برج</span></footer>
 </section>
 <section class="screen" id="battleScreen" style="flex-direction:column;gap:9px">
 <div style="display:flex;gap:7px">
