@@ -71,10 +71,10 @@ button{cursor:pointer;touch-action:manipulation}
 <link rel="stylesheet" href="modes.css">
 <link rel="stylesheet" href="duel.css?v=5">
 <link rel="stylesheet" href="card-art.css?v=1">
-<link rel="stylesheet" href="world-art.css?v=5">
+<link rel="stylesheet" href="world-art.css?v=7">
 </head>
 <body>
-<div id="cinematicIntro" aria-label="مقدمة أساطير البطاقات"><div class="introContent"><div class="introEyebrow">A LEGEND AWAKENS</div><div class="introTitle">أساطير البطاقات</div><p class="introSubtitle">عالمٌ من الأساطير ينتظر أبطاله… اصنع مجدك، واجتز برج السماء.</p><button id="introEnter" type="button">ادخل العالم</button><div class="introFoot">THE LEGENDS BEGIN</div></div></div>
+<div id="cinematicIntro" aria-label="مقدمة أساطير البطاقات"><div class="introBackdrop"></div><div class="introStarfield"></div><div class="introPortal"></div><div class="introBeam"></div><button class="introSkip" id="introSkip" type="button">تخطي المقدمة »</button><div class="introContent"><div class="introEyebrow">A LEGEND AWAKENS</div><div class="introSigil">✦</div><div class="introTitle">أساطير البطاقات</div><p class="introSubtitle">عالمٌ من الأساطير ينتظر أبطاله… اصنع مجدك، واجتز برج السماء.</p><button id="introEnter" type="button">ادخل العالم</button><div class="introFoot">THE LEGENDS BEGIN</div></div></div>
 <div class="app">
 <section class="home screen show" id="homeScreen">
   <header class="homeMasthead">
@@ -572,7 +572,7 @@ document.getElementById("googleLogout")?.addEventListener("click",async()=>{awai
 bootAuth();
 updateHome();
 showScreen("homeScreen");
-(()=>{const intro=document.getElementById("cinematicIntro"),enter=document.getElementById("introEnter");if(!intro||!enter)return;let seen=false;try{seen=sessionStorage.getItem("asater-intro-seen")==="1"}catch(e){}if(!seen&&new URLSearchParams(location.search).get("skipIntro")!=="1")intro.classList.add("show");enter.addEventListener("click",()=>{intro.classList.remove("show");try{sessionStorage.setItem("asater-intro-seen","1")}catch(e){}})})();
+(()=>{const intro=document.getElementById("cinematicIntro"),enter=document.getElementById("introEnter"),skip=document.getElementById("introSkip");if(!intro||!enter)return;let seen=false;try{seen=sessionStorage.getItem("asater-intro-seen")==="1"}catch(e){}const leave=()=>{intro.classList.add("leaving");try{sessionStorage.setItem("asater-intro-seen","1")}catch(e){}setTimeout(()=>{intro.classList.remove("show","leaving")},850)};if(!seen&&new URLSearchParams(location.search).get("skipIntro")!=="1"){intro.classList.add("show");intro.setAttribute("aria-hidden","false")}else{intro.setAttribute("aria-hidden","true")}enter.addEventListener("click",leave);if(skip)skip.addEventListener("click",leave)})();
 </script>
-<script src="modes.js?v=5"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="duel.js?v=4"></script></body>
+<script src="modes.js?v=6"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="duel.js?v=4"></script></body>
 </html>

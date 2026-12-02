@@ -53,15 +53,24 @@ function renderTower(){
  const deck=profile.deckIds&&profile.deckIds.length?profile.deckIds:[];
  profile.deckIds=deck.length?deck:shuffle(cardPool).slice(0,5).map(x=>x.id);
  const current=profile.deckIds.map(id=>cardById(id)).filter(Boolean);
-
+ const floorInRealm=((f-1)%5)+1,progress=((f-1)/50)*100;
+ const realms=REALM_NAMES.map((name,i)=>{
+  const status=i<realmIndex?"cleared":i===realmIndex?"current":"locked";
+  const floorStart=i*5+1,floorEnd=floorStart+4;
+  const marker=status==="cleared"?"✓":status==="current"?"✦":"🔒";
+  return '<article class="towerRealmNode '+status+'" data-realm="'+String(i+1).padStart(2,"0")+'"><div class="realmNodeTop"><span>'+marker+'</span><small>العالم '+String(i+1).padStart(2,"0")+'</small></div><b>'+name+'</b><small>الطوابق '+floorStart+'–'+floorEnd+'</small><div class="realmNodeTrack"><i style="width:'+(status==="cleared"?100:status==="current"?(floorInRealm/5)*100:0)+'%"></i></div></article>';
+ }).join("");
+ const rewards=SKY_MILESTONES.map(n=>'<span class="towerRewardMark '+(f>n?"claimed":f===n?"ready":"")+'">'+(f>n?"✓":"✦")+' الطابق '+n+'</span>').join("");
  document.getElementById('towerContent').innerHTML=
- '<div class="towerHero"><h2>🏯 برج السماء — '+realmName+'</h2><p>50 طابقًا. كل طابق أقوى من السابق. الفوز يمنحك نقطتين حرتين لتطوير صفاتك الشخصية، والطوابق الخاصة تمنحك فرصة اختيار بطاقة امتياز من 15 بطاقة لا تظهر عشوائيًا في المعارك.</p>'+
- '<div class="towerStats"><div class="towerStat"><span>الطابق الحالي</span><b>'+f+'/50</b></div><div class="towerStat"><span>النقاط الحرة</span><b>'+profile.towerPoints+'</b></div><div class="towerStat"><span>بطاقات الامتياز</span><b>'+owned.length+'</b></div></div></div>'+
- '<div class="towerFloor"><div><b>الطابق '+f+'</b><span> قوة الخصم: '+(100+f*8)+'%</span></div><button class="towerBtn" onclick="startTower()">⚔️ دخول</button></div>'+
+ '<div class="towerHero"><div class="towerHeroKicker">THE CELESTIAL ASCENSION · 50 FLOORS</div><h2>برج السماء — '+realmName+'</h2><p>عشرة عوالم، خمسون طابقًا، وخصوم تزداد قوتهم كلما صعدت. اصعد من ممالك الفجر حتى عرش إمبراطور التنانين.</p>'+
+ '<div class="towerStats"><div class="towerStat"><span>تقدم الرحلة</span><b>'+f+'/50</b></div><div class="towerStat"><span>النقاط الحرة</span><b>'+profile.towerPoints+'</b></div><div class="towerStat"><span>بطاقات الامتياز</span><b>'+owned.length+'/15</b></div></div><div class="towerOverallTrack"><i style="width:'+progress+'%"></i></div></div>'+
+ '<section class="towerCurrentMission"><div class="missionEyebrow">CURRENT CHALLENGE · '+realmName+'</div><div class="missionMain"><div><small>مهمتك التالية</small><h3>الطابق '+f+' <span>/ 50</span></h3><p>المرحلة '+floorInRealm+' من 5 · قوة الخصم التقديرية '+(100+f*8)+'%</p></div><button class="towerBtn towerEnterBtn" onclick="startTower()">ابدأ الصعود <span>⚔</span></button></div><div class="missionReward">✦ مكافأة الفوز: نقطتان حرتان'+(SKY_MILESTONES.includes(f)?" + اختيار بطاقة امتياز":"")+'</div></section>'+
+ '<section class="towerMapSection"><div class="towerSectionTitle"><div><small>THE TEN REALMS</small><h3>خريطة الصعود</h3></div><span>العالم '+(realmIndex+1)+' من 10</span></div><div class="towerRealmMap">'+realms+'</div></section>'+
+ '<section class="towerRewardsSection"><div class="towerSectionTitle"><div><small>RELIC REWARDS</small><h3>محطات المكافآت</h3></div><span>'+owned.length+' بطاقة مكتسبة</span></div><div class="towerRewardRail">'+rewards+'</div></section>'+
+ '<section class="towerManagement"><div class="towerSectionTitle"><div><small>HERO PREPARATION</small><h3>استعد للصعود</h3></div></div>'+
  '<div class="towerFloor"><div><b>🃏 تشكيلتك الحالية</b><span>'+current.map(c=>c.name).join(' · ')+'</span></div><button class="towerBtn" onclick="openDeckBuilder()">تعديل</button></div>'+
- '<div class="towerFloor"><div><b>📈 صفاتك الشخصية</b><span>تضاف تلقائيًا لكل بطاقة تستخدمها</span></div><button class="towerBtn" onclick="openStatsUpgrade()">تطوير</button></div>'+
- '<div class="towerFloor"><div><b>🃏 بطاقات البرج الخاصة</b><span>'+owned.length+' / 15 مكتسبة</span></div><button class="towerBtn" onclick="openOwnedCards()">عرض</button></div>'+
- '<div class="small">الطوابق الخاصة: '+SKY_MILESTONES.join(' · ')+'</div>';
+ '<div class="towerFloor"><div><b>📈 تطوير صفاتك</b><span>نقاطك تضاف إلى بطاقات فريقك</span></div><button class="towerBtn" onclick="openStatsUpgrade()">تطوير</button></div>'+
+ '<div class="towerFloor"><div><b>🏆 بطاقات الامتياز</b><span>'+owned.length+' / 15 بطاقة مكتسبة</span></div><button class="towerBtn" onclick="openOwnedCards()">عرض</button></div></section>';
 }
 function openDeckBuilder(){
  ensure();
