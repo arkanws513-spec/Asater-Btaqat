@@ -36,5 +36,8 @@ assert.match(duelCss,/attackingPlayer/,"Missing player attack motion");
 assert.match(duelCss,/attackingEnemy/,"Missing enemy attack motion");
 assert.match(duelCss,/impactHeavy/,"Missing cinematic impact camera");
 assert.match(modes,/REALM_NAMES/);
+assert.match(modes,/towerPortrait/,"Deck builder must show generated portraits");
+assert.match(html,/collectionPortrait/,"Collection must show generated portraits");
+assert.match(html,/detailPortrait/,"Card inspection must show full artwork");
 assert.match(modes,/towerScreen\.dataset\.realm/);
 console.log("World art integration passed: "+names.length+" optimized images, intro, home, menu, arena, 10 tower realms and 5 combat effects.");

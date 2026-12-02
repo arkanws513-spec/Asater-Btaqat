@@ -223,3 +223,16 @@ button:disabled{cursor:not-allowed;filter:saturate(.55)}
 .handCard.picked .handPortrait{transform:scale(1.12);filter:brightness(1.22) saturate(1.2)}
 .handCard.fallen .handPortrait{filter:grayscale(1) brightness(.55)}
 @media(prefers-reduced-motion:reduce){.card-unit .unitPortrait,.handPortrait{transition:none}}
+
+/* Card art in deck builder, tower rewards and collection inspection */
+.towerCard .tcIcon{position:relative;overflow:hidden;isolation:isolate}
+.towerPortrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%;z-index:1;filter:saturate(1.08) contrast(1.05)}
+.towerCard .tcIcon:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 16px #050a18aa,inset 0 0 0 1px #fff3}
+.collectionArt{position:relative;overflow:hidden;isolation:isolate}
+.collectionPortrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%;z-index:1}
+.collectionArt:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 18px #050a18aa,inset 0 0 0 1px #fff3}
+.cardDetailArt{position:relative;overflow:hidden;isolation:isolate;min-height:210px}
+.detailPortrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;z-index:0}
+.cardDetailArt:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#060b1920 30%,#060b19c9 100%);pointer-events:none}
+.cardDetailArt b,.cardDetailArt span{position:relative;z-index:2}
+@media(max-width:430px){.cardDetailArt{min-height:185px}}
