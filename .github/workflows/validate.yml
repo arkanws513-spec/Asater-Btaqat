@@ -16,6 +16,7 @@ jobs:
         run: |
           node --check modes.js
           node --check duel.js
+          node --check intro-sequence.js
           python3 - <<'PY'
           from pathlib import Path
           import re
@@ -36,6 +37,7 @@ jobs:
           test -s duel.css
           test -s card-art.css
           test -s world-art.css
+          test -s intro-sequence.js
           test -s assets/world/README.md
       - name: Check restored game references
         run: |
@@ -44,8 +46,11 @@ jobs:
           grep -q 'duel.css' index.html
           grep -q 'card-art.css' index.html
           grep -q 'world-art.css' index.html
+          grep -q 'intro-sequence.js' index.html
           grep -q 'VIRTUAL_PLAYERS' modes.js
       - name: Check gameplay invariants
         run: node tests/game-invariants.mjs
       - name: Check cinematic world art
         run: node tests/world-art-invariants.mjs
+      - name: Check intro sequence
+        run: node tests/intro-sequence-invariants.mjs
