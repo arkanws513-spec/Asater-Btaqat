@@ -67,7 +67,7 @@ button{cursor:pointer;touch-action:manipulation}
 .googleBtn{position:relative;z-index:100;width:100%;margin-top:8px;padding:11px;border-radius:13px;border:1px solid #ffffff18;background:linear-gradient(135deg,#fff,#dfe8ff);color:#101525;font-weight:900;position:relative;z-index:30;pointer-events:auto;cursor:pointer}
 .logoutBtn{padding:9px 12px;border-radius:11px;background:#ffffff09;border:1px solid #ffffff12;color:#fff}
 </style>
-<link rel="stylesheet" href="game-visual.css?v=4">
+<link rel="stylesheet" href="game-visual.css?v=5">
 <link rel="stylesheet" href="modes.css">
 <link rel="stylesheet" href="duel.css?v=5">
 <link rel="stylesheet" href="card-art.css?v=1">
@@ -118,10 +118,10 @@ button{cursor:pointer;touch-action:manipulation}
 </div>
 <div class="top"><div class="logo">أساطير <span>البطاقات</span></div><div class="round" id="round">المعركة 1 من 3 · الدور 1</div></div>
 <section class="arena">
-<div class="teamTitle"><b>فريق الخصم</b><span id="enemyCount">5 بطاقات</span></div>
+<div class="teamTitle" id="enemyTeamTitle"><b>فريق الخصم</b><span id="enemyCount">5 بطاقات</span></div>
 <div class="board enemy" id="enemyBoard"></div>
 <div class="vs">🎴 30 بطاقة مختلفة — 5 لك و5 للخصم — توزيع عشوائي<br><b id="matchScore" style="color:var(--gold);font-size:12px">المباراة: 0 — 0</b></div>
-<div class="teamTitle"><b>فريقك</b><span id="playerCount">5 بطاقات</span></div>
+<div class="teamTitle" id="playerTeamTitle"><b>فريقك</b><span id="playerCount">5 بطاقات</span></div>
 <div class="board" id="playerBoard"></div>
 <div class="handTitle battleHandTitle"><b>قواتك الجاهزة</b><span>اضغط بطاقة ثم اختر هدفًا من الخصم</span></div><div class="battleHand" id="playerHand" aria-label="بطاقات فريقك"></div>
 <div class="energyBar"><div class="energyHead"><span>طاقة الهجوم</span><b id="energyLabel">3 / 5</b></div><div class="energyTrack"><div class="energyFill" id="energyFill"></div></div><div class="energyDots" id="energyDots"></div></div>
@@ -352,7 +352,7 @@ function renderEncyclopedia(){
 }
 
 let state;
-function freshCard(x){return {...x,hp:x.max,shield:0,skip:0,used:false};}
+function freshCard(x){return {...x,hp:x.max,shield:0,skip:0,used:false,usedThisRound:false};}
 function shuffle(arr){
   const a=[...arr];
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
@@ -398,29 +398,21 @@ function newState(){
     discover(usedIds);
     state={player:playerDeck,enemy:enemyDeck,energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:"player",usedIds,mode:"normal"};
   }
-  state.player.forEach(u=>u.used=false);
+  state.player.forEach(u=>{u.used=false;u.usedThisRound=false;});state.enemy.forEach(u=>{u.usedThisRound=false;});
   updateMatchHud();render();
   msg(state.mode==="bot"?"تحدي "+state.bot.name+" — اختر أفضل تحركاتك.":"تم توزيع تشكيلتك المحفوظة، واختير للخصم فريق جديد عشوائيًا دون تكرار آخر 8 تشكيلات.");
 }
 function alive(arr){return arr.filter(x=>x.hp>0);}
 function msg(t){document.getElementById("message").textContent=t;}
 function unitHtml(u,i,enemy){
-  const pct=Math.max(0,u.hp/u.max*100);
-  const status=(u.shield>0?"🛡️ ":"")+(u.skip>0?"💫":"");
-  return '<button class="unit card-unit '+u.id+' '+(enemy?'foe-unit ':'ally-unit ')+(u.hp<=0?"dead ":"")+(state.selected===i&&!enemy?"selected ":"")+(state.target===i&&enemy?"target ":"")+'" '+(u.hp<=0?"disabled":"")+'>'+
-    '<span class="effect">'+status+'</span><div class="unitArt"><img class="unitPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><span class="uicon" style="display:none">'+u.icon+'</span><span class="artSigil">✦</span></div><div class="uname">'+u.name+'</div>'+
-    '<div class="mini"><i style="width:'+pct+'%"></i></div><div class="uhp">'+u.hp+' / '+u.max+'</div>'+
-    '<div class="uhp">⚡ '+u.cost+' · '+u.role+'</div></button>';
+ const pct=Math.max(0,u.hp/u.max*100),attack=state.lastAttack||{};
+ const attacking=attack.attacker===u.id&&attack.side===(enemy?"enemy":"player"),hit=attack.target===u.id,spent=!enemy&&u.usedThisRound;
+ const status=(u.shield>0?"درع ":"")+(u.skip>0?"مُعطّل":"");
+ return '<button class="unit card-unit '+u.id+' '+(enemy?"foe-unit ":"ally-unit ")+(u.hp<=0?"dead ":"")+(spent?"exhausted ":"")+(attacking?"arena-attacking ":"")+(hit?"arena-hit ":"")+(state.selected===i&&!enemy?"selected ":"")+(state.target===i&&enemy?"target ":"")+'" '+(u.hp<=0||spent?"disabled":"")+'><span class="effect">'+status+'</span><div class="unitArt"><img class="unitPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><span class="uicon" style="display:none">'+u.icon+'</span><span class="artSigil">✦</span></div><div class="uname">'+u.name+'</div><div class="mini"><i style="width:'+pct+'%"></i></div><div class="uhp">'+Math.max(0,u.hp)+' / '+u.max+'</div><div class="uhp">⚔ '+u.atk+' · '+u.role+'</div>'+(hit&&attack.damage>0?'<span class="arenaDamage">-'+attack.damage+'</span>':'')+'</button>';
 }
 function handCardHtml(u,i){
-  const pct=Math.max(0,u.hp/u.max*100);
-  const selected=state.selected===i;
-  const artClass='art-'+u.id;
-  return '<button class="handCard '+artClass+' '+(selected?'picked ':'')+(u.hp<=0?'fallen':'')+'" '+(u.hp<=0?'disabled':'')+'>'+
-    '<span class="handCost">⚡ '+u.cost+'</span><span class="handRarity">'+(u.role==='أسطوري'?'أسطوري':u.role)+'</span>'+
-    '<span class="handArtwork"><i class="artGlow"></i><img class="handPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><b style="display:none">'+u.icon+'</b><i class="artRune">✧</i></span>'+
-    '<b class="handName">'+u.name+'</b><span class="handStats"><i>⚔ '+u.atk+'</i><i>♥ '+u.hp+'/'+u.max+'</i></span>'+
-    '<span class="handHealth"><i style="width:'+pct+'%"></i></span><span class="handAbility">'+(u.desc||u.side||'قدرة قتالية')+'</span></button>';
+ const pct=Math.max(0,u.hp/u.max*100),selected=state.selected===i,artClass="art-"+u.id;
+ return '<button class="handCard '+artClass+' '+(selected?"picked ":"")+(u.hp<=0?"fallen ":"")+(u.usedThisRound?"spent ":"")+'" '+(u.hp<=0||u.usedThisRound?"disabled":"")+'><span class="handCost">⚡ '+u.cost+'</span><span class="handRarity">'+(u.role||"مقاتل")+'</span><span class="handArtwork"><i class="artGlow"></i><img class="handPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><b style="display:none">'+u.icon+'</b><i class="artRune">✦</i></span><b class="handName">'+u.name+'</b><span class="handStats"><i>⚔ '+u.atk+'</i><i>♥ '+u.hp+'/'+u.max+'</i></span><span class="handHealth"><i style="width:'+pct+'%"></i></span><span class="handAbility">'+(u.desc||u.side||"قدرة قتالية")+'</span></button>';
 }
 function render(){
   const arena=document.querySelector("#battleScreen .arena");
@@ -445,68 +437,40 @@ function render(){
   document.getElementById("combo").textContent=state.combo;
   document.getElementById("playerCount").textContent=alive(state.player).length+" بطاقات";
   document.getElementById("enemyCount").textContent=alive(state.enemy).length+" بطاقات";
-  document.getElementById("endTurn").disabled=state.over||state.turn!=="player";
+  document.getElementById("endTurn").disabled=state.over||state.turn!=="player";document.getElementById("endTurn").textContent=state.turn==="player"?"تخطي الهجوم":"دور الخصم";
 }
 function selectPlayer(i){
-  if(state.over||state.turn!=="player"||state.player[i].hp<=0)return;
-  state.selected=i;state.target=null;
-  msg("اختر هدفًا من بطاقات الخصم.");
-  render();
+ if(state.over||state.turn!=="player"||!state.player[i]||state.player[i].hp<=0||state.player[i].usedThisRound)return;
+ if(state.energy<state.player[i].cost){msg("طاقة غير كافية لهذه البطاقة. اختر بطاقة أقل تكلفة أو تخطَّ الهجوم.");return;}
+ state.selected=i;state.target=null;msg("اختر بطاقة حية من الخصم لتكون هدف الهجوم.");render();
 }
-function selectTarget(i){
-  if(state.selected===null||state.over||state.turn!=="player")return;
-  state.target=i;playCard(state.selected,i);
-}
+function selectTarget(i){if(state.selected===null||state.over||state.turn!=="player"||!state.enemy[i]||state.enemy[i].hp<=0)return;state.target=i;playCard(state.selected,i);}
 function playCard(pi,ei){
-  const p=state.player[pi],e=state.enemy[ei];
-  if(!p||!e||p.hp<=0||e.hp<=0)return;
-  if(state.energy<p.cost){msg("هذه البطاقة تحتاج طاقة أكثر.");return;}
-  // كل الضرر والتأثيرات أصبحت داخل نظام المبارزة الجديد حتى لا يحدث هجوم قديم قبل صفحة المعركة.
-  openDuel(pi,ei,'player');
+ const a=state.player[pi],t=state.enemy[ei];if(!a||!t||a.hp<=0||t.hp<=0||a.usedThisRound||state.energy<a.cost)return;
+ const result=window.resolveArenaAttack(a,t,"player");if(!result)return;a.usedThisRound=true;
+ state.lastAttack={side:"player",attacker:a.id,target:t.id,damage:result.damage,type:result.type};state.selected=null;state.target=null;state.turn="enemy";render();msg(result.message);
+ if(result.killed){profile.kills++;state.combo++;saveProfile();}if(alive(state.enemy).length===0){checkWin();return;}window.setTimeout(enemyAction,650);
 }
-
-function endTurn(){
-  if(state.over||state.turn!=="player")return;
-  const foes=alive(state.enemy), attackers=alive(state.player);
-  if(!foes.length||!attackers.length){checkWin();return;}
-  state.turn="enemy";state.selected=null;state.target=null;render();
-  let enemy,target;
-  if(state.mode==="bot"&&window.chooseVirtualBotAction){
-    const action=window.chooseVirtualBotAction(foes,attackers,state.bot);
-    enemy=action.enemy;target=action.target;
-  }else{
-    enemy=foes[Math.floor(Math.random()*foes.length)];
-    target=attackers[Math.floor(Math.random()*attackers.length)];
-  }
-  const ei=state.enemy.indexOf(enemy), pi=state.player.indexOf(target);
-  if(ei<0||pi<0){state.turn="player";render();return;}
-  msg(enemy.name+" اختار "+target.name+" — تبدأ المواجهة!");
-  openDuel(pi,ei,'enemy');
+function readyCards(team){for(const u of team){if(u.hp>0&&u.skip>0&&!u.usedThisRound){u.skip--;u.usedThisRound=true;}}return team.filter(u=>u.hp>0&&!u.usedThisRound);}
+function resetCombatRound(){
+ [...state.player,...state.enemy].forEach(u=>{u.usedThisRound=false;u.duelUsed=false;u.atkDebuff=0;});state.round++;state.energy=Math.min(5,state.energy+2);state.turn="player";state.selected=null;state.target=null;state.lastAttack=null;msg("بدأت جولة جديدة! عادت البطاقات القادرة إلى القتال.");render();
 }
-
-function enemyTurn(){
-  if(state.over)return;
-  const attackers=alive(state.enemy);
-  for(const e of attackers){
-    if(e.skip>0){e.skip--;continue;}
-    const foes=alive(state.player);
-    if(!foes.length)break;
-    const target=foes[Math.floor(Math.random()*foes.length)];
-    let dmg=Math.max(0,e.atk-(e.atkDebuff||0));
-    e.atkDebuff=0;
-    if(e.shield>0)e.shield=Math.max(0,e.shield-1);
-    if(target.shield>0){dmg=Math.max(0,dmg-target.shield);target.shield=0;}
-    if(target.id==="c04"&&!target.used){dmg=Math.floor(dmg/2);target.used=true;}
-    if(target.id==="c22"&&!target.used){dmg=Math.floor(dmg/3);target.used=true;}
-    target.hp=Math.max(0,target.hp-dmg);
-  }
-  if(alive(state.player).length===0){finishBattle(false);return;}
-  state.player.forEach(u=>{u.atkDebuff=0;u.used=false;});
-  state.round++;
-  state.energy=Math.min(5,state.energy+2);
-  state.turn="player";
-  msg("انتهى دور الخصم. بطاقاتك بقيت كما هي، والطاقة استعادت نقطتين.");
-  render();
+function readyPlayerCards(){return readyCards(state.player).filter(u=>u.cost<=state.energy);}
+function continueCombat(){
+ if(!alive(state.enemy).length||!alive(state.player).length){checkWin();return;}
+ const pr=readyPlayerCards(),er=readyCards(state.enemy);
+ if(pr.length){state.turn="player";state.selected=null;state.target=null;render();return;}
+ if(er.length){state.turn="enemy";render();window.setTimeout(enemyAction,550);return;}resetCombatRound();
+}
+function endTurn(){if(state.over||state.turn!=="player")return;state.selected=null;state.target=null;state.turn="enemy";render();msg("تخطيت الهجوم؛ الخصم ينفذ هجومه الآن.");window.setTimeout(enemyAction,350);}
+function enemyAction(){
+ if(state.over||state.turn!=="enemy")return;if(!alive(state.player).length||!alive(state.enemy).length){checkWin();return;}
+ const attackers=readyCards(state.enemy),targets=alive(state.player);if(!attackers.length){continueCombat();return;}
+ let choice=null;if(state.mode==="bot"&&window.chooseVirtualBotAction)choice=window.chooseVirtualBotAction(attackers,targets,state.bot);
+ let a=choice&&attackers.includes(choice.enemy)?choice.enemy:null,t=choice&&targets.includes(choice.target)?choice.target:null;
+ if(!a)a=attackers.slice().sort((x,y)=>y.atk-x.atk)[0];if(!t)t=targets.slice().sort((x,y)=>(x.hp/x.max)-(y.hp/y.max))[0];
+ const result=window.resolveArenaAttack(a,t,"enemy");a.usedThisRound=true;state.lastAttack={side:"enemy",attacker:a.id,target:t.id,damage:result.damage,type:result.type};render();msg(result.message);
+ if(!alive(state.player).length){checkWin();return;}window.setTimeout(continueCombat,650);
 }
 function finishMatch(win){
   if(!matchOver)return;
@@ -600,5 +564,5 @@ showScreen("homeScreen");
 </script>
 <script src="intro-sequence.js?v=2"></script>
 <script src="modes.js?v=6"></script>
-<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="duel.js?v=4"></script></body>
+<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="duel.js?v=5"></script></body>
 </html>

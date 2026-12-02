@@ -138,5 +138,16 @@ function retreat(){
 }
 
 function close(){const wasEnemyTurn=duel&&duel.starter==='enemy';if(duel&&duel.timer)clearTimeout(duel.timer);document.getElementById('duelOverlay').classList.remove('show','duelPaused','finisherScene','impactShake','impactHeavy');document.getElementById('duelFx').innerHTML='';duel=null;state.selected=null;state.target=null;if(wasEnemyTurn&&!state.over){state.player.forEach(u=>{u.atkDebuff=0;u.used=false});state.round++;state.energy=Math.min(5,state.energy+2);state.turn='player';msg('انتهت مواجهة الخصم. حان دورك الآن.');}render()}
+function resolveArenaAttack(a,t,side){
+ if(!a||!t||a.hp<=0||t.hp<=0)return null;const ps=side==="player",as=stats(a),ts=stats(t);let dmg=ps?a.atk+as.atkBonus:Math.max(0,a.atk-(a.atkDebuff||0)),type="normal";
+ if(ps){if(state.energy>=a.cost)state.energy-=a.cost;else dmg=Math.max(1,dmg-2);profile.plays++;saveProfile();if(a.id==="c12")dmg+=5;if(a.id==="c26")dmg+=8;if(a.id==="c19"&&a.hp<a.max*.55)dmg+=4;if(a.id==="c23"&&t.hp<=Math.min(...alive(state.enemy).map(x=>x.hp)))dmg+=3;if(a.id==="c30")dmg+=Math.max(0,5-alive(state.player).length)*2;}
+ const dodge=Math.max(5,ts.dodge-Math.max(0,a.atk-5)*2);if(Math.random()*100<dodge){a.atkDebuff=0;return {damage:0,type:"dodge",killed:false,message:a.name+" هاجم "+t.name+" لكن الهدف تفادى الضربة!"};}
+ const pen=Math.max(0,(a.atk-7)*3),def=Math.max(0,ts.def-pen);let hit=Math.max(1,Math.round(dmg*(100/(100+def))));if(Math.random()*100<ts.block){hit=Math.max(1,Math.round(hit*.35));type="block";}if(["c02","c12","c26"].includes(a.id)&&Math.random()<.22){hit*=2;type="crit";}
+ if(t.id==="c04"&&!t.duelUsed){t.duelUsed=true;hit=Math.max(1,Math.floor(hit*.5));}if(t.id==="c22"&&!t.duelUsed){t.duelUsed=true;hit=Math.max(1,Math.floor(hit*.7));}
+ if(a.id==="c20"&&Math.random()<.2)state.energy=Math.min(5,state.energy+1);if(a.id==="c03"||a.id==="c16")a.hp=Math.min(a.max,a.hp+(a.id==="c16"?3:2));if(a.id==="c24")a.hp=Math.min(a.max,a.hp+4);if(a.id==="c28")a.shield=Math.max(a.shield||0,5);if(a.id==="c18")t.atkDebuff=2;if(a.id==="c25")t.atkDebuff=3;if(a.id==="c08")t.atkDebuff=2;if(a.id==="c13")state.energy=Math.min(5,state.energy+1);if(a.id==="c10"&&hit<a.atk)state.energy=Math.min(5,state.energy+1);if(a.id==="c29"&&Math.random()<.18)t.skip=1;
+ if(t.shield>0){hit=Math.max(0,hit-t.shield);t.shield=0;}t.hp=Math.max(0,t.hp-hit);a.atkDebuff=0;const killed=t.hp<=0;
+ return {damage:hit,type,killed,message:(type==="block"?t.name+" صدّ جزءًا من الضربة!":a.name+" هاجم "+t.name+" وألحق "+hit+" ضرر.")+(killed?" سقطت البطاقة!":"")};
+}
+window.resolveArenaAttack=resolveArenaAttack;
 window.getCardBattleProfile=function(id){const b=R[id]||(window.TOWER_STATS&&window.TOWER_STATS[id]);return b?{...b}:null;};window.openDuel=openDuel;window.selectTarget=function(i){if(state.selected===null||state.over||state.turn!=='player')return;state.target=i;openDuel(state.selected,i,'player')};document.getElementById('duelAction').onclick=attack;document.getElementById('duelPause').onclick=togglePause;document.getElementById('duelFinish').onclick=autoResolve;document.getElementById('duelRetreat').onclick=retreat;
 })();

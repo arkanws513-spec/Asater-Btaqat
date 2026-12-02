@@ -236,3 +236,16 @@ button:disabled{cursor:not-allowed;filter:saturate(.55)}
 .cardDetailArt:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#060b1920 30%,#060b19c9 100%);pointer-events:none}
 .cardDetailArt b,.cardDetailArt span{position:relative;z-index:2}
 @media(max-width:430px){.cardDetailArt{min-height:185px}}
+
+/* 5v5 free-target arena combat */
+#duelOverlay{display:none!important}
+.card-unit.exhausted,.handCard.spent{opacity:.43;filter:grayscale(.72);cursor:not-allowed}
+.card-unit.exhausted:after{content:"تم الهجوم";position:absolute;inset:auto 2px 3px;background:#10182bdc;color:#ffe3a0;border-radius:6px;font-size:8px;font-weight:900;padding:3px 1px}
+.card-unit.arena-attacking{z-index:4;animation:arenaLunge .48s cubic-bezier(.18,.8,.2,1)}
+.card-unit.arena-hit{z-index:3;animation:arenaImpact .46s ease}
+.arenaDamage{position:absolute;z-index:8;top:12%;left:50%;transform:translateX(-50%);font-size:22px;font-weight:1000;color:#fff1a8;text-shadow:0 2px 8px #ff365c,0 0 18px #ff536a;pointer-events:none;animation:arenaDamagePop .85s ease-out forwards}
+@keyframes arenaLunge{35%{transform:translateY(-9px) scale(1.07);filter:brightness(1.5)}}
+@keyframes arenaImpact{20%{transform:translateX(3px) rotate(2deg);filter:brightness(1.8)}55%{transform:translateX(-3px) rotate(-2deg)}}
+@keyframes arenaDamagePop{0%{opacity:0;top:35%;transform:translate(-50%,10px) scale(.6)}25%{opacity:1;transform:translate(-50%,0) scale(1.25)}100%{opacity:0;top:0;transform:translate(-50%,-18px) scale(1)}}
+@media(min-width:900px){.app{max-width:1100px}.arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;align-items:start}#enemyTeamTitle{grid-column:2;grid-row:1}#enemyBoard{grid-column:2;grid-row:2}#playerTeamTitle{grid-column:1;grid-row:1}#playerBoard{grid-column:1;grid-row:2}.arena>.vs{grid-column:1/-1;grid-row:3;text-align:center}.arena>.battleHandTitle{grid-column:1/-1;grid-row:4}.arena>.battleHand{grid-column:1/-1;grid-row:5}.arena>.energyBar{grid-column:1/-1;grid-row:6}.arena>.status{grid-column:1/-1;grid-row:7}.arena>.message{grid-column:1/-1;grid-row:8}}
+@media(prefers-reduced-motion:reduce){.card-unit.arena-attacking,.card-unit.arena-hit,.arenaDamage{animation:none}}
