@@ -27,6 +27,11 @@ for(const e of ["fire","ice","lightning","shadow","finisher"]){
  assert.ok(duelCss.includes("assets/world/fx-"+e+".webp"),"Missing combat VFX CSS: "+e);
 }
 assert.match(duelJs,/t\.hp<=0\?'finisher'/);
+assert.match(duelJs,/assets\/cards\/.*u\.id/,"Duel must render real card portraits");
+assert.match(duelCss,/\.duelPortrait/,"Missing portrait presentation");
+assert.match(duelCss,/attackingPlayer/,"Missing player attack motion");
+assert.match(duelCss,/attackingEnemy/,"Missing enemy attack motion");
+assert.match(duelCss,/impactHeavy/,"Missing cinematic impact camera");
 assert.match(modes,/REALM_NAMES/);
 assert.match(modes,/towerScreen\.dataset\.realm/);
 console.log("World art integration passed: "+names.length+" optimized images, intro, home, menu, arena, 10 tower realms and 5 combat effects.");
