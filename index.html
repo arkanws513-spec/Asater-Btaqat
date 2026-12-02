@@ -69,10 +69,12 @@ button{cursor:pointer;touch-action:manipulation}
 </style>
 <link rel="stylesheet" href="game-visual.css?v=3">
 <link rel="stylesheet" href="modes.css">
-<link rel="stylesheet" href="duel.css">
+<link rel="stylesheet" href="duel.css?v=3">
 <link rel="stylesheet" href="card-art.css?v=1">
+<link rel="stylesheet" href="world-art.css?v=2">
 </head>
 <body>
+<div id="cinematicIntro" aria-label="مقدمة أساطير البطاقات"><div class="introContent"><div class="introEyebrow">A LEGEND AWAKENS</div><div class="introTitle">أساطير البطاقات</div><p class="introSubtitle">عالمٌ من الأساطير ينتظر أبطاله… اصنع مجدك، واجتز برج السماء.</p><button id="introEnter" type="button">ادخل العالم</button><div class="introFoot">THE LEGENDS BEGIN</div></div></div>
 <div class="app">
 <section class="home screen show" id="homeScreen">
   <div class="hero">
@@ -394,6 +396,8 @@ function handCardHtml(u,i){
     '<span class="handHealth"><i style="width:'+pct+'%"></i></span><span class="handAbility">'+(u.desc||u.side||'قدرة قتالية')+'</span></button>';
 }
 function render(){
+  const arena=document.querySelector("#battleScreen .arena");
+  if(arena){if(state&&state.mode==="tower")arena.dataset.realm=String(Math.min(10,Math.ceil((state.towerFloor||profile.towerFloor||1)/5))).padStart(2,"0");else delete arena.dataset.realm;}
   const pb=document.getElementById("playerBoard"),eb=document.getElementById("enemyBoard");
   pb.innerHTML=state.player.map((u,i)=>unitHtml(u,i,false)).join("");
   eb.innerHTML=state.enemy.map((u,i)=>unitHtml(u,i,true)).join("");
@@ -566,6 +570,7 @@ document.getElementById("googleLogout")?.addEventListener("click",async()=>{awai
 bootAuth();
 updateHome();
 showScreen("homeScreen");
+(()=>{const intro=document.getElementById("cinematicIntro"),enter=document.getElementById("introEnter");if(!intro||!enter)return;let seen=false;try{seen=sessionStorage.getItem("asater-intro-seen")==="1"}catch(e){}if(!seen&&new URLSearchParams(location.search).get("skipIntro")!=="1")intro.classList.add("show");enter.addEventListener("click",()=>{intro.classList.remove("show");try{sessionStorage.setItem("asater-intro-seen","1")}catch(e){}})})();
 </script>
-<script src="modes.js?v=3"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="duel.js?v=2"></script></body>
+<script src="modes.js?v=4"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="duel.js?v=3"></script></body>
 </html>

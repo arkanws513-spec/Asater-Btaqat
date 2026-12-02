@@ -43,3 +43,33 @@
  .duelControls{gap:5px;flex-wrap:wrap}
  .duelControls button{padding:10px 8px;font-size:10px}
 }
+
+/* Locally generated magical impact artwork */
+.duelFx:after{content:"";position:absolute;left:50%;top:50%;width:min(92vw,520px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.55);opacity:0;pointer-events:none;background-position:center;background-repeat:no-repeat;background-size:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 24px #fff8)}
+.duelFx[data-element="fire"]:after{background-image:url("assets/world/fx-fire.webp")}
+.duelFx[data-element="ice"]:after{background-image:url("assets/world/fx-ice.webp")}
+.duelFx[data-element="lightning"]:after{background-image:url("assets/world/fx-lightning.webp")}
+.duelFx[data-element="shadow"]:after{background-image:url("assets/world/fx-shadow.webp")}
+.duelFx[data-element="finisher"]:after{background-image:url("assets/world/fx-finisher.webp")}
+.duelFx.fxActive:after{animation:worldImpact .72s cubic-bezier(.15,.7,.2,1) forwards}
+@keyframes worldImpact{0%{opacity:0;transform:translate(-50%,-50%) scale(.28) rotate(-12deg)}22%{opacity:.98}100%{opacity:0;transform:translate(-50%,-50%) scale(1.18) rotate(8deg)}}
+
+/* Cinematic duel backdrop */
+.duelOverlay{
+ background:
+  linear-gradient(180deg,rgba(4,8,19,.48),rgba(4,8,19,.78)),
+  url("assets/world/arena.webp") center/cover no-repeat!important;
+}
+.duelArena{background:linear-gradient(180deg,rgba(5,9,20,.08),rgba(5,9,20,.26));}
+.duelCard{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+
+/* Ultimate finishing strike */
+.duelFx[data-element="finisher"]{z-index:8}
+.duelFx[data-element="finisher"]:after{width:min(110vw,720px);filter:drop-shadow(0 0 34px #ffe8a8)}
+.duelFx[data-element="finisher"].fxActive:after{animation:worldFinisher 1.15s cubic-bezier(.12,.78,.16,1) forwards}
+@keyframes worldFinisher{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.08) rotate(-32deg)}
+ 18%{opacity:1;transform:translate(-50%,-50%) scale(.62) rotate(-12deg)}
+ 42%{opacity:1;transform:translate(-50%,-50%) scale(1.18) rotate(5deg)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(1.55) rotate(14deg)}
+}
