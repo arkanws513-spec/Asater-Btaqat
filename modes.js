@@ -70,7 +70,7 @@ function openDeckBuilder(){
  openPanel('🃏 تشكيلتك — 5 بطاقات','<div class="quest"><b>يمكنك إدخال بطاقات امتياز البرج بدل بطاقاتك الأساسية.</b><span>الحد الأقصى 5 بطاقات. بطاقات البرج تظهر بعلامة 🏯.</span></div><div class="towerCards">'+pool.map(c=>{
    const on=current.includes(c.id);
    const special=TOWER_CARDS.some(x=>x.id===c.id);
-   return '<button class="towerCard '+c.id+' pickChoice '+(on?'selected':'')+'" onclick="toggleDeckCard(\''+c.id+'\')"><div class="tcIcon">'+c.icon+'</div><b>'+c.name+'</b><small>'+(special?'🏯 امتياز':'أساسية')+' · ⚔️ '+c.atk+'</small></button>';
+   return '<button class="towerCard '+c.id+' pickChoice '+(on?'selected':'')+'" onclick="toggleDeckCard(\''+c.id+'\')"><div class="tcIcon"><img class="towerPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" loading="lazy" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span></div><b>'+c.name+'</b><small>'+(special?'🏯 امتياز':'أساسية')+' · ⚔️ '+c.atk+'</small></button>';
  }).join('')+'</div><button class="towerBtn" style="margin-top:10px" onclick="saveDeckBuilder()">💾 حفظ التشكيلة</button>');
 }
 function toggleDeckCard(id){
@@ -100,7 +100,7 @@ function openOwnedCards(){
 }
 function ownedHtml(){
  if(!profile.towerOwned.length)return '<div class="small">لم تحصل على بطاقة من البرج بعد.</div>';
- return '<div class="towerCards">'+profile.towerOwned.map(id=>{const c=cardById(id);return '<div class="towerCard '+c.id+'"><div class="tcIcon">'+c.icon+'</div><b>'+c.name+'</b><small>'+c.role+' · ⚔️ '+c.atk+'</small></div>'}).join('')+'</div><div class="small" style="margin-top:10px">يمكنك استبدال بطاقتين من تشكيلتك الأساسية ببطاقتين من هذه المجموعة.</div>';
+ return '<div class="towerCards">'+profile.towerOwned.map(id=>{const c=cardById(id);return '<div class="towerCard '+c.id+'"><div class="tcIcon"><img class="towerPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" loading="lazy" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span></div><b>'+c.name+'</b><small>'+c.role+' · ⚔️ '+c.atk+'</small></div>'}).join('')+'</div><div class="small" style="margin-top:10px">يمكنك استبدال بطاقتين من تشكيلتك الأساسية ببطاقتين من هذه المجموعة.</div>';
 }
 function chooseTowerReward(){
  const available=TOWER_CARDS.filter(c=>!profile.towerOwned.includes(c.id));
@@ -111,7 +111,7 @@ function claimTowerCard(id){
  ensure();
  if(!TOWER_CARDS.some(c=>c.id===id)||profile.towerOwned.includes(id)){openPanel('ℹ️ البطاقة غير متاحة','<div class="small">هذه البطاقة حصلت عليها بالفعل أو لم تعد متاحة للاختيار.</div>');return;}
  profile.towerOwned.push(id);saveProfile();const c=cardById(id);
- openPanel('🏆 تم الحصول على بطاقة','<div class="towerCard '+c.id+'" style="max-width:160px;margin:auto"><div class="tcIcon">'+c.icon+'</div><b>'+c.name+'</b><small>'+c.role+' · ⚔️ '+c.atk+'</small></div><p class="small">أصبحت هذه البطاقة ملكك ويمكنك استخدامها بدل أي بطاقة من تشكيلتك الأساسية.</p>');
+ openPanel('🏆 تم الحصول على بطاقة','<div class="towerCard '+c.id+'" style="max-width:160px;margin:auto"><div class="tcIcon"><img class="towerPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span></div><b>'+c.name+'</b><small>'+c.role+' · ⚔️ '+c.atk+'</small></div><p class="small">أصبحت هذه البطاقة ملكك ويمكنك استخدامها بدل أي بطاقة من تشكيلتك الأساسية.</p>');
  renderTower();
 }
 function startTower(){

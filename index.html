@@ -328,12 +328,12 @@ function renderQuests(){
 function inspectCard(id){
   const c=cardPool.find(x=>x.id===id);if(!c)return;
   if(!profile.unlocked.includes(id)){openPanel('بطاقة غير مكتشفة','<div class="quest"><b>هذه البطاقة لم تنضم إلى مجموعتك بعد.</b><span>اكتشفها أثناء المباريات لتظهر تفاصيلها وقدراتها.</span></div>');return;}
-  openPanel(c.icon+' '+c.name,'<div class="cardDetail '+c.id+'"><div class="cardDetailArt"><span>'+c.icon+'</span><b>✦ '+c.side+' ✦</b></div><div class="cardDetailStats"><div><small>الصحة</small><b>'+c.max+'</b></div><div><small>الهجوم</small><b>'+c.atk+'</b></div><div><small>الطاقة</small><b>'+c.cost+'</b></div><div><small>الفئة</small><b>'+c.role+'</b></div></div><p>'+c.desc+'</p></div>');
+  openPanel(c.icon+' '+c.name,'<div class="cardDetail '+c.id+'"><div class="cardDetailArt"><img class="detailPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span><b>✦ '+c.side+' ✦</b></div><div class="cardDetailStats"><div><small>الصحة</small><b>'+c.max+'</b></div><div><small>الهجوم</small><b>'+c.atk+'</b></div><div><small>الطاقة</small><b>'+c.cost+'</b></div><div><small>الفئة</small><b>'+c.role+'</b></div></div><p>'+c.desc+'</p></div>');
 }
 function renderCollection(){
   openPanel("مجموعتي",'<div class="collection">'+cardPool.map(c=>{
     const on=profile.unlocked.includes(c.id);
-    return '<button type="button" onclick="inspectCard(\''+c.id+'\')" class="collectionCard '+(on?'':'locked')+'"><div class="collectionArt '+c.id+'"><span>'+(on?c.icon:'?')+'</span><i>✦</i></div><div class="collectionInfo"><b>'+(on?c.name:'بطاقة مقفلة')+'</b><small>'+(on?c.role:'اكتشفها في مباراة')+'</small><div class="collectionStats"><span>⚔ '+(on?c.atk:'—')+'</span><span>♥ '+(on?c.max:'—')+'</span><span>⚡ '+(on?c.cost:'—')+'</span></div></div></button>';
+    return '<button type="button" onclick="inspectCard(\''+c.id+'\')" class="collectionCard '+(on?'':'locked')+'"><div class="collectionArt '+c.id+'">'+(on?'<img class="collectionPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" loading="lazy" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span>':'<span>?</span>')+'<i>✦</i></div><div class="collectionInfo"><b>'+(on?c.name:'بطاقة مقفلة')+'</b><small>'+(on?c.role:'اكتشفها في مباراة')+'</small><div class="collectionStats"><span>⚔ '+(on?c.atk:'—')+'</span><span>♥ '+(on?c.max:'—')+'</span><span>⚡ '+(on?c.cost:'—')+'</span></div></div></button>';
   }).join("")+'</div>');
 }
 function renderEncyclopedia(){
@@ -381,7 +381,7 @@ function unitHtml(u,i,enemy){
   const pct=Math.max(0,u.hp/u.max*100);
   const status=(u.shield>0?"🛡️ ":"")+(u.skip>0?"💫":"");
   return '<button class="unit card-unit '+u.id+' '+(enemy?'foe-unit ':'ally-unit ')+(u.hp<=0?"dead ":"")+(state.selected===i&&!enemy?"selected ":"")+(state.target===i&&enemy?"target ":"")+'" '+(u.hp<=0?"disabled":"")+'>'+
-    '<span class="effect">'+status+'</span><div class="unitArt"><img class="unitPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><span class="uicon" style="display:none">'+u.icon+'</span><span class="artSigil">✦</span></div><div class="uname">'+u.name+'</div>'+
+    '<span class="effect">'+status+'</span><div class="unitArt"><img class="unitPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><span class="uicon" style="display:none">'+u.icon+'</span><span class="artSigil">✦</span></div><div class="uname">'+u.name+'</div>'+
     '<div class="mini"><i style="width:'+pct+'%"></i></div><div class="uhp">'+u.hp+' / '+u.max+'</div>'+
     '<div class="uhp">⚡ '+u.cost+' · '+u.role+'</div></button>';
 }
@@ -391,7 +391,7 @@ function handCardHtml(u,i){
   const artClass='art-'+u.id;
   return '<button class="handCard '+artClass+' '+(selected?'picked ':'')+(u.hp<=0?'fallen':'')+'" '+(u.hp<=0?'disabled':'')+'>'+
     '<span class="handCost">⚡ '+u.cost+'</span><span class="handRarity">'+(u.role==='أسطوري'?'أسطوري':u.role)+'</span>'+
-    '<span class="handArtwork"><i class="artGlow"></i><img class="handPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><b style="display:none">'+u.icon+'</b><i class="artRune">✧</i></span>'+
+    '<span class="handArtwork"><i class="artGlow"></i><img class="handPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><b style="display:none">'+u.icon+'</b><i class="artRune">✧</i></span>'+
     '<b class="handName">'+u.name+'</b><span class="handStats"><i>⚔ '+u.atk+'</i><i>♥ '+u.hp+'/'+u.max+'</i></span>'+
     '<span class="handHealth"><i style="width:'+pct+'%"></i></span><span class="handAbility">'+(u.desc||u.side||'قدرة قتالية')+'</span></button>';
 }
@@ -572,5 +572,5 @@ updateHome();
 showScreen("homeScreen");
 (()=>{const intro=document.getElementById("cinematicIntro"),enter=document.getElementById("introEnter");if(!intro||!enter)return;let seen=false;try{seen=sessionStorage.getItem("asater-intro-seen")==="1"}catch(e){}if(!seen&&new URLSearchParams(location.search).get("skipIntro")!=="1")intro.classList.add("show");enter.addEventListener("click",()=>{intro.classList.remove("show");try{sessionStorage.setItem("asater-intro-seen","1")}catch(e){}})})();
 </script>
-<script src="modes.js?v=4"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="duel.js?v=4"></script></body>
+<script src="modes.js?v=5"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="duel.js?v=4"></script></body>
 </html>
