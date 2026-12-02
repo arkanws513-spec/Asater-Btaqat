@@ -34,3 +34,6 @@ All environments are optimized WebP files. Environment images are 768×512; VFX 
 Model source: https://huggingface.co/Yntec/Dreamshaper8
 
 Model license: CreativeML OpenRAIL-M. Review the model card and license restrictions before commercial distribution.
+
+## Full-screen cinematic intro sequence
+Ten original vertical 512x768 fantasy frames are stored in `intro/` and played as a full-screen story sequence. The first five frames hold for 2.5 seconds each; the remaining frames accelerate progressively (1.7s, 1.4s, 1.1s, 0.85s, 0.7s), then the Arabic title and `ابدأ الرحلة` button appear. Source PNG masters and the local generation scripts remain on Kamal-PC; optimized WebP files are included in the game.
