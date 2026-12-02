@@ -149,5 +149,5 @@ function resolveArenaAttack(a,t,side){
  return {damage:hit,type,killed,message:(type==="block"?t.name+" صدّ جزءًا من الضربة!":a.name+" هاجم "+t.name+" وألحق "+hit+" ضرر.")+(killed?" سقطت البطاقة!":"")};
 }
 window.resolveArenaAttack=resolveArenaAttack;
-window.getCardBattleProfile=function(id){const b=R[id]||(window.TOWER_STATS&&window.TOWER_STATS[id]);return b?{...b}:null;};window.openDuel=openDuel;window.selectTarget=function(i){if(state.selected===null||state.over||state.turn!=='player')return;state.target=i;openDuel(state.selected,i,'player')};document.getElementById('duelAction').onclick=attack;document.getElementById('duelPause').onclick=togglePause;document.getElementById('duelFinish').onclick=autoResolve;document.getElementById('duelRetreat').onclick=retreat;
+window.getCardBattleProfile=function(id){const b=R[id]||(window.TOWER_STATS&&window.TOWER_STATS[id]);return b?{...b}:null;};window.openDuel=openDuel;document.getElementById('duelAction').onclick=attack;document.getElementById('duelPause').onclick=togglePause;document.getElementById('duelFinish').onclick=autoResolve;document.getElementById('duelRetreat').onclick=retreat;
 })();
