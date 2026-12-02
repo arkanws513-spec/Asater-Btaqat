@@ -30,3 +30,14 @@
 @keyframes cinematicFade{from{opacity:0}to{opacity:1}}@keyframes cinematicPlayer{45%{transform:translate(40px,-18px) scale(1.14);filter:brightness(1.6)}}@keyframes cinematicEnemy{45%{transform:translate(-40px,-18px) scale(1.14);filter:brightness(1.6)}}@keyframes cinematicBoom{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}40%{opacity:1;transform:translate(-50%,-50%) scale(1.6) rotate(20deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}}@keyframes cinematicWord{0%{opacity:0;transform:translateX(-50%) rotate(-8deg) scale(.2)}30%{opacity:1;transform:translateX(-50%) rotate(5deg) scale(1.2)}100%{opacity:0;transform:translateX(-50%) rotate(-5deg) scale(1)}}@keyframes cinematicDamage{0%{opacity:0;bottom:4%}25%{opacity:1;bottom:15%}100%{opacity:0;bottom:28%}}@keyframes cinematicDodge{35%{transform:translateX(24px) rotate(8deg);filter:brightness(1.5)}}
 @media(max-width:520px){.cinematicFrame{min-height:88dvh;padding:10px 7px;border-radius:18px}.cinematicCircle{min-height:330px;margin:10px 0}.stageMini img{height:43px}.stageFighter img{height:145px}.cinematicAttacker,.cinematicTarget{width:39%}.stageFighter span{font-size:11px}.cinematicImpact{font-size:58px}.cinematicWord{top:17%}}
 @media(prefers-reduced-motion:reduce){.battleCinematic *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Locally generated artwork integration */
+.cinematicCircle{background-image:linear-gradient(90deg,#8d1e3d22,#10172a22 49%,#1c6ba522),url("assets/world/arena-duel.webp");background-position:center;background-size:cover;background-repeat:no-repeat}
+.cinematicPedestal{background:radial-gradient(ellipse,#6c789255,#1a274455 65%,#080e1c88);backdrop-filter:blur(1px)}
+.cinematicFx{position:absolute;z-index:4;left:50%;top:48%;width:min(86%,390px);height:min(86%,390px);object-fit:contain;transform:translate(-50%,-50%) scale(.35);opacity:0;pointer-events:none;mix-blend-mode:screen;filter:drop-shadow(0 0 18px #ffb44a)}
+.impact .cinematicFx{animation:cinematicFxBurst .9s .36s ease-out}.blocked .cinematicFx{animation:cinematicFxBurst .65s .3s ease-out;filter:grayscale(.6) brightness(1.6)}.miss .cinematicFx{opacity:0}
+@keyframes cinematicFxBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(-18deg)}30%{opacity:.98;transform:translate(-50%,-50%) scale(1.12) rotate(8deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.65) rotate(20deg)}}
+.stageFighter{background:linear-gradient(150deg,#273b60ee,#10172aee);backdrop-filter:blur(3px)}
+.stageFighter img{object-position:center 18%;filter:drop-shadow(0 0 8px #c5dfff44)}
+.stageMini img{object-position:center 18%}
+@media(max-width:520px){.cinematicFx{width:95%;height:80%}.cinematicCircle{background-position:center;background-size:cover}}
