@@ -1,0 +1,68 @@
+/* Persistent 5v5 face-off arena — replaces the stacked card-board presentation */
+#battleScreen .arena{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;gap:7px;
+  min-height:590px;padding:12px 9px 14px!important;overflow:hidden;
+  border:2px solid #d9bd79!important;border-radius:28px!important;
+  background:
+    linear-gradient(180deg,#07101a99 0%,#08132130 35%,#08132130 65%,#07101a99 100%),
+    url("assets/world/arena-duel.webp") center/cover no-repeat,
+    radial-gradient(ellipse,#344a6c,#09101d)!important;
+  box-shadow:0 0 0 5px #d9bd7920,0 16px 40px #000b,inset 0 0 45px #0009!important;
+}
+#battleScreen .arena:before{content:"";position:absolute;inset:8px;border:1px solid #f5dc9b88;border-radius:22px;pointer-events:none;opacity:.8;z-index:0;background:radial-gradient(ellipse at center,transparent 25%,#02061166 100%)}
+#battleScreen .arena:after{content:"";position:absolute;z-index:0;top:18%;bottom:18%;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(transparent,#f5df9b,#fff,#f5df9b,transparent);box-shadow:0 0 13px #ffe6a0;pointer-events:none}
+#battleScreen .arena>*{position:relative;z-index:1}
+#battleScreen .teamTitle{display:flex;justify-content:space-between;align-items:center;margin:0 4px;padding:2px 7px;color:#fff0c1;font-size:12px;text-shadow:0 2px 5px #000}
+#battleScreen .teamTitle b{font-size:14px;color:#fff}
+#battleScreen #enemyTeamTitle{order:1}
+#battleScreen #enemyBoard{order:2}
+#battleScreen .vs{order:3;min-height:120px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;margin:2px 0;padding:10px 4px;text-align:center;color:#ffe8a5;text-shadow:0 2px 6px #000;font-size:10px;background:radial-gradient(ellipse at center,#10213c66,transparent 72%)}
+#battleScreen #playerTeamTitle{order:4}
+#battleScreen #playerBoard{order:5}
+#battleScreen .board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px!important;align-items:end;min-height:132px;padding:3px 0;background:linear-gradient(90deg,transparent,#111c2b44 50%,transparent)}
+#battleScreen #enemyBoard{transform:perspective(500px) rotateX(-5deg)}
+#battleScreen #playerBoard{transform:perspective(500px) rotateX(5deg)}
+#battleScreen .card-unit{
+  position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+  min-width:0;min-height:0;height:128px;padding:0 2px 5px!important;overflow:visible;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  filter:drop-shadow(0 7px 5px #000b);transition:transform .22s,filter .22s;
+}
+#battleScreen .card-unit .unitArt{
+  position:relative;width:100%;height:94px!important;margin:0 0 2px!important;overflow:visible;
+  display:grid;place-items:end center;background:transparent!important;border:0!important;border-radius:0!important;
+  clip-path:none!important;filter:drop-shadow(0 0 7px #d7eaff55);
+}
+#battleScreen .card-unit .unitArt:before{content:"";position:absolute;inset:12% 8% 0;border:0;background:radial-gradient(ellipse at 50% 85%,#d7c27a55,transparent 68%);z-index:0}
+#battleScreen .card-unit .unitArt:after{display:none}
+#battleScreen .card-unit .unitPortrait{
+  position:relative;inset:auto;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(0 5px 4px #000c) saturate(1.12);z-index:1;
+}
+#battleScreen .card-unit .artSigil,#battleScreen .card-unit .uicon{display:none!important}
+#battleScreen .card-unit .uname{width:100%;min-height:0;margin:0;padding:2px 1px;border-radius:5px;background:#07101dcc;color:#fff2c8;font-size:8px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#battleScreen .card-unit .mini{width:90%;height:5px;margin:3px auto 0;background:#050914;border:1px solid #ffffff44}
+#battleScreen .card-unit .uhp{font-size:7px;line-height:1.1;margin-top:2px;color:#fff}
+#battleScreen .card-unit .uhp:last-of-type{display:none}
+#battleScreen .card-unit.foe-unit .unitArt{filter:drop-shadow(0 0 8px #ff6b7c66)}
+#battleScreen .card-unit.selected{transform:translateY(-8px) scale(1.08);filter:drop-shadow(0 0 10px #ffe28a)}
+#battleScreen .card-unit.target{transform:scale(1.07);filter:drop-shadow(0 0 12px #ff536b)}
+#battleScreen .card-unit.dead{opacity:.25;filter:grayscale(1)}
+#battleScreen .combatPrompt{order:1;max-width:100%;margin:0;padding:8px 7px;font-size:11px;background:#142440eF;border-color:#e8cc83;color:#fff2c5}
+#battleScreen .vs #matchScore{order:2;display:block;padding:5px 14px;border-radius:999px;background:#050b17bb;border:1px solid #e8cc8355}
+#battleScreen .battleHandTitle,#battleScreen .battleHand{display:none!important}
+#battleScreen .energyBar{order:6;margin-top:4px}
+#battleScreen .status{order:7}
+#battleScreen .message{order:8}
+#battleScreen .arena.targetMode .foe-unit:not(.dead){animation:targetPulse .8s ease-in-out infinite alternate;filter:drop-shadow(0 0 11px #ff6377)}
+#battleScreen .card-unit.arena-attacking{z-index:5;animation:faceOffLunge .65s ease}
+@keyframes faceOffLunge{35%{transform:translateY(-18px) scale(1.2);filter:brightness(1.8) drop-shadow(0 0 15px #ffe08a)}}
+@media(max-width:430px){
+ #battleScreen .arena{min-height:550px;padding:9px 6px 11px!important;gap:5px}
+ #battleScreen .board{min-height:118px}
+ #battleScreen .card-unit{height:116px}
+ #battleScreen .card-unit .unitArt{height:82px!important}
+ #battleScreen .vs{min-height:104px}
+ #battleScreen .card-unit .uname{font-size:7px}
+ #battleScreen .card-unit .uhp{font-size:6px}
+}
