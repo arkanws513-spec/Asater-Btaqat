@@ -65,7 +65,7 @@ function renderTower(){
  '<div class="towerHero"><div class="towerHeroKicker">THE CELESTIAL ASCENSION · 50 FLOORS</div><h2>برج السماء — '+realmName+'</h2><p>عشرة عوالم، خمسون طابقًا، وخصوم تزداد قوتهم كلما صعدت. اصعد من ممالك الفجر حتى عرش إمبراطور التنانين.</p>'+
  '<div class="towerStats"><div class="towerStat"><span>تقدم الرحلة</span><b>'+f+'/50</b></div><div class="towerStat"><span>النقاط الحرة</span><b>'+profile.towerPoints+'</b></div><div class="towerStat"><span>بطاقات الامتياز</span><b>'+owned.length+'/15</b></div></div><div class="towerOverallTrack"><i style="width:'+progress+'%"></i></div></div>'+
  '<section class="towerCurrentMission"><div class="missionEyebrow">CURRENT CHALLENGE · '+realmName+'</div><div class="missionMain"><div><small>مهمتك التالية</small><h3>الطابق '+f+' <span>/ 50</span></h3><p>المرحلة '+floorInRealm+' من 5 · قوة الخصم التقديرية '+(100+f*8)+'%</p></div><button class="towerBtn towerEnterBtn" onclick="startTower()">ابدأ الصعود <span>⚔</span></button></div><div class="missionReward">✦ مكافأة الفوز: نقطتان حرتان'+(SKY_MILESTONES.includes(f)?" + اختيار بطاقة امتياز":"")+'</div></section>'+
- '<section class="towerMapSection"><div class="towerSectionTitle"><div><small>THE TEN REALMS</small><h3>خريطة الصعود</h3></div><span>العالم '+(realmIndex+1)+' من 10</span></div><div class="towerRealmMap">'+realms+'</div></section>'+
+ '<section class="towerQuickActions"><button onclick="openDeckBuilder()">🃏 التشكيلة</button><button onclick="openStatsUpgrade()">✦ تطوير الصفات</button><button onclick="openOwnedCards()">🏆 بطاقاتي</button></section>'+'<section class="towerMapSection"><div class="towerSectionTitle"><div><small>THE TEN REALMS</small><h3>خريطة الصعود</h3></div><span>العالم '+(realmIndex+1)+' من 10</span></div><div class="towerRealmMap">'+realms+'</div></section>'+
  '<section class="towerRewardsSection"><div class="towerSectionTitle"><div><small>RELIC REWARDS</small><h3>محطات المكافآت</h3></div><span>'+owned.length+' بطاقة مكتسبة</span></div><div class="towerRewardRail">'+rewards+'</div></section>'+
  '<section class="towerManagement"><div class="towerSectionTitle"><div><small>HERO PREPARATION</small><h3>استعد للصعود</h3></div></div>'+
  '<div class="towerFloor"><div><b>🃏 تشكيلتك الحالية</b><span>'+current.map(c=>c.name).join(' · ')+'</span></div><button class="towerBtn" onclick="openDeckBuilder()">تعديل</button></div>'+
@@ -151,7 +151,7 @@ function nextTowerFloor(){
  if(SKY_MILESTONES.includes(profile.towerFloor-1))chooseTowerReward();
  else {renderTower();showScreen('towerScreen');}
 }
-function enterTower(){ensure();renderTower();showScreen('towerScreen')}
+function enterTower(){ensure();renderTower();if(window.playTowerIntro){window.playTowerIntro();return;}showScreen('towerScreen')}
 function enterPvp(){showScreen('pvpScreen');renderPvp()}
 const BOT_FIRST_NAMES=["رعد","ليث","سيف","آسر","يزن","فارس","قيس","شاهين","نادر","مالك","جاسر","برق","آدم","كاسر","سادن","هاشم","نور","عاصف","تميم","زيد"];
 const BOT_EPITHETS=["الأسطوري","حارس الظلال","قاهر التنانين","سيد البرق","فارس الفجر","عين الصقر","ملك الرماد","سيف القمر","حامي العرش","صائد النجوم"];
