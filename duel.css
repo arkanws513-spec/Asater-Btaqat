@@ -73,3 +73,31 @@
  42%{opacity:1;transform:translate(-50%,-50%) scale(1.18) rotate(5deg)}
  100%{opacity:0;transform:translate(-50%,-50%) scale(1.55) rotate(14deg)}
 }
+
+/* Cinematic combat pass: real generated card portraits and directional impacts */
+.duelArt{isolation:isolate;transform:translateZ(0);background-size:cover!important}
+.duelPortrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;z-index:1;filter:saturate(1.08) contrast(1.04);transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .35s}
+.duelArt:before{z-index:2;pointer-events:none;box-shadow:inset 0 0 24px #050a18aa,inset 0 -22px 22px #050a1870}
+.duelArt:after{z-index:2;pointer-events:none;mix-blend-mode:screen}
+.duelArt .duelIcon{z-index:3}
+.duelArt i{z-index:4}
+.duelCard{transform:translateZ(0);transition:filter .25s,border-color .25s}
+.duelCard.attackingPlayer .duelArt .duelPortrait{transform:scale(1.16) translate(5%,-2%);filter:brightness(1.32) saturate(1.35)}
+.duelCard.attackingEnemy .duelArt .duelPortrait{transform:scale(1.16) translate(-5%,-2%);filter:brightness(1.32) saturate(1.35)}
+.duelCard.hit .duelArt .duelPortrait{filter:brightness(1.85) saturate(.65)}
+.duelCard.attackingPlayer{animation:heroLunge .52s cubic-bezier(.16,.8,.2,1)}
+.duelCard.attackingEnemy{animation:foeLunge .52s cubic-bezier(.16,.8,.2,1)}
+@keyframes heroLunge{0%,100%{transform:translateX(0) scale(1)}38%{transform:translateX(23px) scale(1.045);filter:brightness(1.35)}}
+@keyframes foeLunge{0%,100%{transform:translateX(0) scale(1)}38%{transform:translateX(-23px) scale(1.045);filter:brightness(1.35)}}
+.duelOverlay.impactShake .duelArena{animation:impactCamera .28s ease}
+.duelOverlay.impactHeavy .duelArena{animation:impactCameraHeavy .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes impactCamera{0%,100%{transform:translate(0)}25%{transform:translate(3px,-2px)}55%{transform:translate(-3px,2px)}}
+@keyframes impactCameraHeavy{0%,100%{transform:translate(0) scale(1)}18%{transform:translate(5px,-3px) scale(1.006)}38%{transform:translate(-5px,3px) scale(1.006)}62%{transform:translate(2px,-1px)}}
+.duelCard .duelHpFill{transition:width .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px currentColor}
+.duelCard.hit .duelHpTrack{box-shadow:0 0 0 2px #ff6878aa,0 0 18px #ff536a88}
+.duelFx[data-element="ice"] .fxShock{border-color:#9eeaff;box-shadow:0 0 22px #64d9ff}
+.duelFx[data-element="lightning"] .fxShock{border-color:#fff18a;box-shadow:0 0 25px #ffe35b}
+.duelFx[data-element="shadow"] .fxShock{border-color:#bd8aff;box-shadow:0 0 25px #9b5cff}
+.duelFx[data-element="finisher"] .damagePop{font-size:clamp(38px,9vw,64px);color:#fff1b7;text-shadow:0 0 28px #ffb93d,0 4px 18px #9b2e20}
+@media(max-width:430px){.duelPortrait{object-position:center 24%}.duelCard.attackingPlayer{animation:heroLungeMobile .48s ease}.duelCard.attackingEnemy{animation:foeLungeMobile .48s ease}@keyframes heroLungeMobile{38%{transform:translateX(10px) scale(1.025)}}@keyframes foeLungeMobile{38%{transform:translateX(-10px) scale(1.025)}}}
+@media(prefers-reduced-motion:reduce){.duelOverlay.impactShake .duelArena,.duelOverlay.impactHeavy .duelArena{animation:none}.duelCard.attackingPlayer,.duelCard.attackingEnemy{animation:none}}
