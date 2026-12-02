@@ -45,4 +45,11 @@ assert.match(modes,/towerPortrait/,"Deck builder must show generated portraits")
 assert.match(html,/collectionPortrait/,"Collection must show generated portraits");
 assert.match(html,/detailPortrait/,"Card inspection must show full artwork");
 assert.match(modes,/towerScreen\.dataset\.realm/);
+assert.match(modes,/towerRealmMap/,"Tower must render the ten-realm progression map");
+assert.match(modes,/towerCurrentMission/,"Tower must present a dedicated current-floor mission");
+assert.match(modes,/towerRewardRail/,"Tower must surface milestone rewards");
+assert.match(worldCss,/introWorldDrift/,"Opening needs cinematic camera drift");
+assert.match(worldCss,/introPortalOpen/,"Opening needs an animated magical portal");
+assert.match(worldCss,/introBeamPass/,"Opening needs a cinematic light sweep");
+assert.match(html,/introSkip/,"Opening needs a skip control");
 console.log("World art integration passed: "+names.length+" optimized images, intro, home, menu, arena, 10 tower realms and 5 combat effects.");
