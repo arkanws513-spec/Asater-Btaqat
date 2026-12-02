@@ -249,3 +249,12 @@ button:disabled{cursor:not-allowed;filter:saturate(.55)}
 @keyframes arenaDamagePop{0%{opacity:0;top:35%;transform:translate(-50%,10px) scale(.6)}25%{opacity:1;transform:translate(-50%,0) scale(1.25)}100%{opacity:0;top:0;transform:translate(-50%,-18px) scale(1)}}
 @media(min-width:900px){.app{max-width:1100px}.arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;align-items:start}#enemyTeamTitle{grid-column:2;grid-row:1}#enemyBoard{grid-column:2;grid-row:2}#playerTeamTitle{grid-column:1;grid-row:1}#playerBoard{grid-column:1;grid-row:2}.arena>.vs{grid-column:1/-1;grid-row:3;text-align:center}.arena>.battleHandTitle{grid-column:1/-1;grid-row:4}.arena>.battleHand{grid-column:1/-1;grid-row:5}.arena>.energyBar{grid-column:1/-1;grid-row:6}.arena>.status{grid-column:1/-1;grid-row:7}.arena>.message{grid-column:1/-1;grid-row:8}}
 @media(prefers-reduced-motion:reduce){.card-unit.arena-attacking,.card-unit.arena-hit,.arenaDamage{animation:none}}
+
+/* Clear mobile attack controls */
+.combatPrompt{display:block;margin:8px auto 4px;padding:10px 12px;max-width:620px;border:1px solid #e8cb7b99;border-radius:12px;background:linear-gradient(100deg,#14213b,#263654);color:#fff0bd;font-size:12px;font-weight:900;text-align:center;box-shadow:0 5px 18px #0005;pointer-events:none}
+.combatPrompt.targetMode{background:linear-gradient(100deg,#492333,#742f43);border-color:#ff8998;color:#fff}
+.arena .card-unit,.arena .handCard{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.arena .foe-unit:not(.dead){transition:box-shadow .2s,transform .2s}
+.arena.targetMode .foe-unit:not(.dead){box-shadow:0 0 0 2px #ff8796,0 0 16px #ff526b88!important;animation:targetPulse .8s ease-in-out infinite alternate}
+.arena .ally-unit:not(.dead):not(.exhausted),.arena .handCard:not(:disabled){cursor:pointer}
+@media(max-width:520px){.combatPrompt{font-size:11px;padding:9px 7px;margin:6px 0}}
