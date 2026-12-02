@@ -207,3 +207,19 @@ button:disabled{cursor:not-allowed;filter:saturate(.55)}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Real illustrated card faces in the battlefield and player hand */
+.card-unit .unitArt{position:relative;isolation:isolate}
+.card-unit .unitPortrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%;z-index:1;filter:saturate(1.08) contrast(1.05);transition:transform .35s,filter .3s}
+.card-unit .unitArt:before{z-index:2;pointer-events:none;background:linear-gradient(180deg,#050a1820 35%,#050a18aa 100%)}
+.card-unit .unitArt:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 18px #050a18aa,inset 0 0 0 1px #fff3}
+.card-unit.selected .unitPortrait{transform:scale(1.1);filter:brightness(1.22) saturate(1.2)}
+.card-unit.target .unitPortrait{transform:scale(1.08);filter:brightness(1.18) saturate(1.25)}
+.card-unit.dead .unitPortrait{filter:grayscale(1) brightness(.55)}
+.handArtwork{isolation:isolate}
+.handPortrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;z-index:1;filter:saturate(1.1) contrast(1.04);transition:transform .3s,filter .3s}
+.handArtwork:before{z-index:2;pointer-events:none;background:linear-gradient(180deg,#050a1810 30%,#050a18aa 100%)}
+.handArtwork:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 15px #050a1899,inset 0 0 0 1px #fff3}
+.handCard.picked .handPortrait{transform:scale(1.12);filter:brightness(1.22) saturate(1.2)}
+.handCard.fallen .handPortrait{filter:grayscale(1) brightness(.55)}
+@media(prefers-reduced-motion:reduce){.card-unit .unitPortrait,.handPortrait{transition:none}}
