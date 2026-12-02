@@ -101,3 +101,20 @@
 .duelFx[data-element="finisher"] .damagePop{font-size:clamp(38px,9vw,64px);color:#fff1b7;text-shadow:0 0 28px #ffb93d,0 4px 18px #9b2e20}
 @media(max-width:430px){.duelPortrait{object-position:center 24%}.duelCard.attackingPlayer{animation:heroLungeMobile .48s ease}.duelCard.attackingEnemy{animation:foeLungeMobile .48s ease}@keyframes heroLungeMobile{38%{transform:translateX(10px) scale(1.025)}}@keyframes foeLungeMobile{38%{transform:translateX(-10px) scale(1.025)}}}
 @media(prefers-reduced-motion:reduce){.duelOverlay.impactShake .duelArena,.duelOverlay.impactHeavy .duelArena{animation:none}.duelCard.attackingPlayer,.duelCard.attackingEnemy{animation:none}}
+
+/* Signature finisher scene: cinematic title, gold shockwave and final hit focus */
+.duelOverlay.finisherScene:before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#fff1c61c 0%,#ffba4b10 32%,#02040dcc 100%);animation:finisherVignette 1.25s ease-out both}
+.duelFx[data-element="finisher"] .finisherTitle{position:absolute;left:50%;top:17%;z-index:9;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:min(78vw,320px);padding:13px 24px 15px;transform:translate(-50%,-12px) scale(.82);opacity:0;border:1px solid #ffe6a7aa;border-radius:16px;background:linear-gradient(135deg,#11182bdc,#392541d9 55%,#17182bdc);box-shadow:0 0 32px #ffc65b66,inset 0 1px #fff5;backdrop-filter:blur(8px);animation:finisherTitleIn 1.35s cubic-bezier(.16,.82,.2,1) forwards}
+.finisherTitle span{font-size:10px;font-weight:1000;letter-spacing:5px;color:#ffe6a7;text-shadow:0 0 15px #ffb93d}
+.finisherTitle b{font-size:clamp(20px,5vw,30px);font-weight:1000;color:#fff4d6;text-shadow:0 2px 0 #805326,0 0 22px #ffce72;white-space:nowrap}
+.finisherTitle small{font-size:11px;color:#f7d99a;letter-spacing:2px}
+.duelFx[data-element="finisher"] .damagePop{top:55%;font-size:clamp(32px,8vw,58px);letter-spacing:1px;animation:finisherDamage 1.35s cubic-bezier(.15,.8,.2,1) forwards}
+.duelFx[data-element="finisher"] .fxSlash{height:9px;box-shadow:0 0 24px #ffdf91;animation:finisherSlash .9s ease-out forwards}
+.duelOverlay.finisherScene .duelRound{color:#fff0bd;text-shadow:0 0 25px #ffb93d}
+.duelOverlay.finisherScene .duelCard.hit{border-color:#ffe1a0;box-shadow:0 0 0 2px #ffd87977,0 0 36px #ffb64b88}
+@keyframes finisherVignette{0%{opacity:0}18%{opacity:1}100%{opacity:.72}}
+@keyframes finisherTitleIn{0%{opacity:0;transform:translate(-50%,-22px) scale(.72);filter:blur(8px)}22%{opacity:1;transform:translate(-50%,0) scale(1);filter:blur(0)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px) scale(1.04)}}
+@keyframes finisherDamage{0%{opacity:0;transform:translate(-50%,18px) scale(.55)}18%{opacity:1;transform:translate(-50%,0) scale(1.08)}72%{opacity:1}100%{opacity:0;transform:translate(-50%,-35px) scale(1.16)}}
+@keyframes finisherSlash{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.02) rotate(-12deg)}25%{opacity:1;transform:translate(-50%,-50%) scaleX(1.15) rotate(-12deg)}100%{opacity:0;transform:translate(-50%,-50%) scaleX(1.45) rotate(-12deg)}}
+@media(max-width:430px){.duelFx[data-element="finisher"] .finisherTitle{top:15%;min-width:76vw;padding:11px 14px}.finisherTitle b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.duelOverlay.finisherScene:before,.duelFx[data-element="finisher"] .finisherTitle{animation:none;opacity:1}}
