@@ -68,3 +68,16 @@ bash build-web.sh
 - تصدير Android؛ إعداد التصدير الحالي للويب فقط.
 - الرسوم الفنية النهائية للبطاقات والشخصيات، والتحريك والمؤثرات الصوتية.
 - اختبار اللعب الرسومي واللمس على أجهزة هاتف فعلية.
+
+## Persistent 5v5 battle stage
+
+The battle screen now uses a persistent circular arena with the opposing five-fighter teams standing on either side of a glowing center divider. Fighter art is generated locally on Kamal-PC using DreamShaper 8 and the GTX 1660 SUPER, then processed into transparent WebP sprites. Each fighter keeps its real card portrait, name, and health display. Selecting a friendly fighter and an enemy target launches a full-screen attack scene with locally generated fire, ice, lightning, and shadow impact effects.
+
+Generated game assets are stored under `assets/battle/`; original PNG masters and generation logs remain under `C:\Users\gate\sd.cpp\battle-art` and `C:\Users\gate\sd.cpp\world-logs`.
+
+### Additional integrity checks
+
+- `node tests/inline-script-syntax.mjs`
+- `node tests/arena-stage-invariants.mjs`
+- `node tests/project-integrity.mjs`
+- `python tests/validate_battle_images.py`

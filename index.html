@@ -75,6 +75,7 @@ button{cursor:pointer;touch-action:manipulation}
 <link rel="stylesheet" href="world-art.css?v=9">
 <link rel="stylesheet" href="tower-intro.css?v=1">
 <link rel="stylesheet" href="arena-faceoff.css?v=2">
+<link rel="stylesheet" href="battle-stage.css?v=4">
 </head>
 <body>
 <div id="cinematicIntro" aria-label="المقدمة السينمائية لأساطير البطاقات" aria-hidden="true"><div class="introSlides" id="introSlides"><img class="introFrame active" data-frame="0" src="assets/world/intro/01-awakening.webp" alt="" fetchpriority="high" decoding="async"><img class="introFrame" data-frame="1" src="assets/world/intro/02-lost-kingdom.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="2" src="assets/world/intro/03-the-call.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="3" src="assets/world/intro/04-dragon-awakens.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="4" src="assets/world/intro/05-the-portal.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="5" src="assets/world/intro/06-the-legendary-cards.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="6" src="assets/world/intro/07-war-of-realms.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="7" src="assets/world/intro/08-ascent.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="8" src="assets/world/intro/09-final-clash.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="9" src="assets/world/intro/10-the-throne.webp" alt="" fetchpriority="low" decoding="async"></div><div class="introShade"></div><div class="introStarfield"></div><div class="introPortal"></div><div class="introBeam"></div><button class="introSkip" id="introSkip" type="button">تخطي المقدمة »</button><div class="introFinal" id="introFinal"><div class="introFinalSigil">✦</div><h1>أساطير البطاقات</h1><p>رحلتك تبدأ الآن… اصنع أسطورتك</p><button id="introEnter" type="button">ابدأ الرحلة</button></div></div>
@@ -123,6 +124,7 @@ button{cursor:pointer;touch-action:manipulation}
 <div class="teamTitle" id="enemyTeamTitle"><b>فريق الخصم</b><span id="enemyCount">5 بطاقات</span></div>
 <div class="board enemy" id="enemyBoard"></div>
 <div class="vs"><div id="combatPrompt" class="combatPrompt" role="status">اختر بطاقة من فريقك، ثم اختر بطاقة من الخصم للهجوم</div>🎴 30 بطاقة مختلفة — 5 لك و5 للخصم — توزيع عشوائي<br><b id="matchScore" style="color:var(--gold);font-size:12px">المباراة: 0 — 0</b></div>
+<div class="arenaStage" id="arenaStage" aria-label="ساحة المواجهة"><div class="arenaStageHeader"><span class="enemyLabel">فريق الخصم</span><span id="arenaStageTurn">دورك</span><span class="playerLabel">فريقك</span></div><div class="arenaLineup" id="arenaEnemyLineup"></div><div class="arenaLineup" id="arenaPlayerLineup"></div><div class="arenaStageFooter"><div class="arenaStagePrompt" id="arenaStagePrompt">اختر بطلاً من فريقك ليبدأ الهجوم</div><div class="arenaStageScore" id="arenaStageScore"></div></div></div>
 <div class="teamTitle" id="playerTeamTitle"><b>فريقك</b><span id="playerCount">5 بطاقات</span></div>
 <div class="board" id="playerBoard"></div>
 <div class="handTitle battleHandTitle"><b>قواتك الجاهزة</b><span>اضغط بطاقة ثم اختر هدفًا من الخصم</span></div><div class="battleHand" id="playerHand" aria-label="بطاقات فريقك"></div>
@@ -422,6 +424,7 @@ function render(){
   const pb=document.getElementById("playerBoard"),eb=document.getElementById("enemyBoard");
   pb.innerHTML=state.player.map((u,i)=>unitHtml(u,i,false)).join("");
   eb.innerHTML=state.enemy.map((u,i)=>unitHtml(u,i,true)).join("");
+  if(window.renderArenaStage)window.renderArenaStage(state,selectPlayer,selectTarget);
   state.player.forEach((u,i)=>{const b=pb.children[i];if(b&&u.hp>0){b.type="button";b.setAttribute("aria-label","اختر المهاجم: "+u.name);b.onclick=()=>selectPlayer(i);b.addEventListener("pointerup",e=>{if(e.pointerType==="touch"){e.preventDefault();selectPlayer(i);}},{passive:false});}});
   const hand=document.getElementById("playerHand");
   if(hand){
@@ -444,12 +447,12 @@ function render(){
 }
 function selectPlayer(i){
  if(state.over||state.turn!=="player"||!state.player[i]||state.player[i].hp<=0||state.player[i].usedThisRound)return;
- if(state.energy<state.player[i].cost){msg("طاقة غير كافية لهذه البطاقة. اختر بطاقة أقل تكلفة أو تخطَّ الهجوم.");return;}
+
  state.selected=i;state.target=null;msg("تم اختيار "+state.player[i].name+". اضغط الآن على أي بطاقة حية من الخصم لتهاجمها.");render();
 }
 function selectTarget(i){if(state.selected===null||state.over||state.turn!=="player"||!state.enemy[i]||state.enemy[i].hp<=0)return;state.target=i;playCard(state.selected,i);}
 function playCard(pi,ei){
- const a=state.player[pi],t=state.enemy[ei];if(!a||!t||a.hp<=0||t.hp<=0||a.usedThisRound||state.energy<a.cost)return;
+ const a=state.player[pi],t=state.enemy[ei];if(!a||!t||a.hp<=0||t.hp<=0||a.usedThisRound)return;
  const result=window.resolveArenaAttack(a,t,"player");if(!result)return;a.usedThisRound=true;
  state.lastAttack={side:"player",attacker:a.id,target:t.id,damage:result.damage,type:result.type};state.selected=null;state.target=null;state.turn="enemy";render();msg(result.message);
  if(result.killed){profile.kills++;state.combo++;saveProfile();}
@@ -459,7 +462,7 @@ function readyCards(team){for(const u of team){if(u.hp>0&&u.skip>0&&!u.usedThisR
 function resetCombatRound(){
  [...state.player,...state.enemy].forEach(u=>{u.usedThisRound=false;u.duelUsed=false;u.atkDebuff=0;});state.round++;state.energy=Math.min(5,state.energy+2);state.turn="player";state.selected=null;state.target=null;state.lastAttack=null;msg("بدأت جولة جديدة! عادت البطاقات القادرة إلى القتال.");render();
 }
-function readyPlayerCards(){return readyCards(state.player).filter(u=>u.cost<=state.energy);}
+function readyPlayerCards(){return readyCards(state.player);}
 function continueCombat(){
  if(!alive(state.enemy).length||!alive(state.player).length){checkWin();return;}
  const pr=readyPlayerCards(),er=readyCards(state.enemy);
@@ -568,5 +571,5 @@ showScreen("homeScreen");
 </script>
 <script src="intro-sequence.js?v=2"></script>
 <script src="modes.js?v=6"></script>
-<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=3"></script><script src="duel.js?v=8"></script></body>
+<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=5"></script><script src="battle-stage.js?v=2"></script><script src="duel.js?v=9"></script></body>
 </html>
