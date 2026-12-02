@@ -1,5 +1,6 @@
 (function(){
 const SKY_MILESTONES=[5,10,15,20,30,40,50];
+const REALM_NAMES=["قلعة الفجر","مملكة الجمر","مملكة الصقيع","الغابة المسحورة","عرش العاصفة","حجاب الظلال","الأعماق الغامضة","الرمال الغارقة","الحرم السماوي","قمة إمبراطور التنانين"];
 const TOWER_CARDS=[
 {id:"t01",name:"نصل الفجر",icon:"🗡️",role:"هجوم",desc:"هجوم شديد وسرعة عالية.",atk:10,hp:25,max:25},
 {id:"t02",name:"درع العرش",icon:"👑",role:"دفاع",desc:"دفاع وصد مرتفعان.",atk:4,hp:42,max:42},
@@ -47,12 +48,14 @@ function cardById(id){return TOWER_CARDS.find(c=>c.id===id)||cardPool.find(c=>c.
 function towerCard(id){const c=cardById(id);return c?freshCard(c):null}
 function renderTower(){
  ensure();const f=profile.towerFloor,owned=profile.towerOwned;
+ const realmIndex=Math.min(9,Math.floor((f-1)/5)),realmName=REALM_NAMES[realmIndex];
+ const towerScreen=document.getElementById("towerScreen");if(towerScreen)towerScreen.dataset.realm=String(realmIndex+1).padStart(2,"0");
  const deck=profile.deckIds&&profile.deckIds.length?profile.deckIds:[];
  profile.deckIds=deck.length?deck:shuffle(cardPool).slice(0,5).map(x=>x.id);
  const current=profile.deckIds.map(id=>cardById(id)).filter(Boolean);
 
  document.getElementById('towerContent').innerHTML=
- '<div class="towerHero"><h2>🏯 برج السماء</h2><p>50 طابقًا. كل طابق أقوى من السابق. الفوز يمنحك نقطتين حرتين لتطوير صفاتك الشخصية، والطوابق الخاصة تمنحك فرصة اختيار بطاقة امتياز من 15 بطاقة لا تظهر عشوائيًا في المعارك.</p>'+
+ '<div class="towerHero"><h2>🏯 برج السماء — '+realmName+'</h2><p>50 طابقًا. كل طابق أقوى من السابق. الفوز يمنحك نقطتين حرتين لتطوير صفاتك الشخصية، والطوابق الخاصة تمنحك فرصة اختيار بطاقة امتياز من 15 بطاقة لا تظهر عشوائيًا في المعارك.</p>'+
  '<div class="towerStats"><div class="towerStat"><span>الطابق الحالي</span><b>'+f+'/50</b></div><div class="towerStat"><span>النقاط الحرة</span><b>'+profile.towerPoints+'</b></div><div class="towerStat"><span>بطاقات الامتياز</span><b>'+owned.length+'</b></div></div></div>'+
  '<div class="towerFloor"><div><b>الطابق '+f+'</b><span> قوة الخصم: '+(100+f*8)+'%</span></div><button class="towerBtn" onclick="startTower()">⚔️ دخول</button></div>'+
  '<div class="towerFloor"><div><b>🃏 تشكيلتك الحالية</b><span>'+current.map(c=>c.name).join(' · ')+'</span></div><button class="towerBtn" onclick="openDeckBuilder()">تعديل</button></div>'+
@@ -116,7 +119,7 @@ function startTower(){
  state={player:getBattleDeck(),enemy:buildTowerEnemy(floor),energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:'player',usedIds:[]};
  battleNumber=1;matchPlayerWins=0;matchEnemyWins=0;matchOver=false;battleEnding=false;
  state.mode='tower';state.towerFloor=floor;
- showScreen('battleScreen');render();msg('برج السماء — الطابق '+floor+'. خصم هذا الطابق أقوى من السابق.');
+ showScreen('battleScreen');render();msg('برج السماء — '+REALM_NAMES[Math.min(9,Math.floor((floor-1)/5))]+' — الطابق '+floor+'. خصم هذا الطابق أقوى من السابق.');
 }
 function getBattleDeck(){
  ensure();

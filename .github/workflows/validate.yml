@@ -35,12 +35,17 @@ jobs:
           test -s duel.js
           test -s duel.css
           test -s card-art.css
+          test -s world-art.css
+          test -s assets/world/README.md
       - name: Check restored game references
         run: |
           grep -q 'modes.js' index.html
           grep -q 'duel.js' index.html
           grep -q 'duel.css' index.html
           grep -q 'card-art.css' index.html
+          grep -q 'world-art.css' index.html
           grep -q 'VIRTUAL_PLAYERS' modes.js
       - name: Check gameplay invariants
         run: node tests/game-invariants.mjs
+      - name: Check cinematic world art
+        run: node tests/world-art-invariants.mjs
