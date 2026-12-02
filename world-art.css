@@ -108,3 +108,101 @@ body{
  border:1px solid rgba(244,213,138,.2);border-radius:50%;pointer-events:none;
  box-shadow:0 0 28px rgba(105,176,255,.12),inset 0 0 24px rgba(244,213,138,.08);
 }
+
+/* 2026 premium home command center */
+.home.screen.show{display:flex;gap:15px;padding:16px!important;overflow:hidden;position:relative;background:linear-gradient(180deg,#091225e8,#080d1df7),url("assets/world/home.webp") center/cover!important;border:1px solid #e8ca805c!important;border-radius:28px!important}
+.home.screen.show:before{content:"";position:absolute;inset:7px;border:1px solid #f2d99825;border-radius:22px;pointer-events:none}
+.homeMasthead,.homeHero,.homeSectionHead,.homeModes,.homeTools,.homeAccount,.homeFooter{position:relative;z-index:1}
+.homeMasthead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 4px 11px;border-bottom:1px solid #e7ca7933}
+.mastBrand{display:flex;align-items:center;gap:10px}
+.mastSigil{width:39px;height:39px;display:grid;place-items:center;border:1px solid #f2d48a88;border-radius:13px;color:#ffe5a3;background:linear-gradient(145deg,#f3d68b25,#121c34);font-size:23px;box-shadow:0 0 24px #eac76b22,inset 0 1px #fff4}
+.mastBrand small,.homeSectionHead small{display:block;font-size:8px;letter-spacing:2.3px;color:#c8b47e;font-weight:900}
+.mastBrand h1{font-size:19px;line-height:1.2;margin:3px 0 0;color:#fff0c9;text-shadow:0 2px 14px #000}
+.mastBrand h1 em{font-style:normal;color:#eac779}
+.mastSeason{font-size:9px;color:#e7d9b4;border:1px solid #e9cb8045;border-radius:999px;padding:7px 9px;background:#111a30c9;white-space:nowrap}
+.mastSeason i{display:inline-block;width:6px;height:6px;margin-left:5px;border-radius:50%;background:#6ce0a8;box-shadow:0 0 8px #6ce0a8}
+.homeHero{min-height:236px;display:flex;flex-direction:column;justify-content:flex-end;gap:15px;padding:20px 16px 14px!important;overflow:hidden;border-radius:21px!important;border:1px solid #e9ce8a66!important;background:linear-gradient(180deg,#07102018 0%,#08112655 42%,#080e20f2 100%),url("assets/world/home.webp") center 38%/cover!important;box-shadow:0 18px 38px #0008,inset 0 1px #fff3!important}
+.homeHero:after{content:"✧";position:absolute;top:15px;left:17px;color:#ffe5a5;font-size:21px;text-shadow:0 0 18px #ffd66c;opacity:.8}
+.heroCopy{position:relative;z-index:1;max-width:90%;text-shadow:0 2px 12px #000}
+.heroKicker{font-size:8px;letter-spacing:2.6px;color:#f5d996;font-weight:900}
+.heroCopy h2{font-size:29px;line-height:1.15;margin:7px 0;color:#fff5dc;font-weight:1000}
+.heroCopy h2 b{color:#ffdc8b;text-shadow:0 0 22px #e9ba5a66}
+.heroCopy p{font-size:11px;color:#e2e7f5;line-height:1.7;margin:0;max-width:310px}
+.homeProfile{position:relative;z-index:1;display:grid;grid-template-columns:.8fr 1.2fr;gap:8px;margin:0!important}
+.homeProfile .profileBox{background:linear-gradient(135deg,#101b31e8,#0a1224e8)!important;border:1px solid #e7ce8c45!important;border-radius:13px!important;padding:9px 11px!important;backdrop-filter:blur(9px)}
+.homeProfile .profileBox span{font-size:8px;color:#c5cce0}
+.homeProfile .profileBox b{font-size:19px;color:#ffe5a2;margin-top:2px}
+.homeProfile .xpBox b{font-size:16px}
+.homeProfile .xpBox small{display:block;font-size:8px;color:#9caac4;margin-top:3px}
+.homeProfile .xpTrack{height:5px;margin-top:6px;background:#060b17}
+.homeProfile .xpFill{background:linear-gradient(90deg,#e5b95c,#ffe6a2,#b6a4ff);box-shadow:0 0 10px #f0c66b88}
+.homeSectionHead{display:flex;align-items:end;justify-content:space-between;padding:0 3px 1px}
+.homeSectionHead h2{font-size:17px;margin:3px 0 0;color:#fff0c9}
+.homeSectionHead>span{font-size:9px;color:#a9b6d0;padding-bottom:3px}
+.homeModes{padding:0!important;display:grid;grid-template-columns:1fr 1fr;gap:10px!important;background:none!important;border:0!important;box-shadow:none!important}
+.homeModes .homePlay{grid-column:1/-1;min-height:76px;padding:12px 15px!important;display:flex;align-items:center;gap:13px;text-align:right;border-radius:17px!important;background:linear-gradient(110deg,#ffe8a7,#d8a64d 60%,#a96f31)!important;box-shadow:0 5px 0 #70451e,0 13px 28px #0007,inset 0 1px #fff9!important}
+.modeGlyph{width:47px;height:47px;display:grid;place-items:center;border-radius:14px;background:#33213b20;border:1px solid #6b481b55;font-size:27px}
+.playCopy{display:flex;flex:1;flex-direction:column;gap:4px}
+.playCopy b{font-size:17px}
+.playCopy small{font-size:9px;color:#49351f}
+.playArrow{font-size:28px;line-height:1}
+.homeModes .menuBtn{min-height:103px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:12px!important;border:1px solid #d9c17c55!important;border-radius:16px!important;background:linear-gradient(145deg,#1c2b4beF,#0b1428f2)!important;box-shadow:inset 0 1px #fff2,0 10px 20px #0005!important;text-align:right}
+.homeModes .menuBtn strong{font-size:13px;color:#fff0ce}
+.homeModes .menuBtn>span:last-child{font-size:8px;line-height:1.5;color:#b4c0d9}
+.menuGlyph{width:29px;height:29px;display:grid;place-items:center;border-radius:10px;background:#e9ca8a1c;border:1px solid #e9ca8a55;color:#ffdf96;font-size:18px}
+.homeModes .modeCard.pvp{border-color:#70b8e877!important;background:linear-gradient(145deg,#183451ed,#0b172bf5)!important}
+.homeModes .modeCard.pvp .menuGlyph{color:#8ed7ff;border-color:#70b8e877;background:#60bfff1b}
+.toolsHead{margin-top:1px}
+.homeTools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.toolTile{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px 10px;border-radius:14px;border:1px solid #d9c17c42;background:linear-gradient(155deg,#1b2945eF,#0b1427f5);box-shadow:inset 0 1px #fff2,0 8px 18px #0004}
+.toolTile>span{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:#e8c9791c;color:#f6d88f;border:1px solid #e8c9794a;font-size:18px}
+.toolTile b{font-size:10px;color:#fff0ce}
+.toolTile small{font-size:7px;color:#aab8d1;text-align:center;line-height:1.4}
+.homeAccount{margin-top:0!important;padding:11px 12px!important;border:1px solid #8ca6d344!important;border-radius:15px!important;background:linear-gradient(120deg,#101a30eF,#0a1121f5)!important}
+.homeAccount .authRow{font-size:10px}
+.homeAccount .authUser{font-size:9px}
+.homeAccount .googleBtn{margin-top:8px;width:100%;border-radius:11px!important}
+.homeFooter{display:flex;justify-content:space-between;gap:8px;padding:1px 3px 0;font-size:7px;letter-spacing:.7px;color:#8d9bb7}
+@media(max-width:390px){
+ .home.screen.show{padding:12px!important;gap:12px}
+ .homeHero{min-height:218px;padding:16px 12px 12px!important}
+ .heroCopy h2{font-size:25px}
+ .homeModes .menuBtn{min-height:96px}
+ .toolTile{padding:9px 2px}
+ .toolTile b{font-size:9px}
+ .mastBrand h1{font-size:17px}
+ .mastSeason{font-size:8px;padding:6px 7px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .homeModes button,.toolTile{transition:transform .18s ease,filter .18s ease,border-color .18s ease}
+ .homeModes button:active,.toolTile:active{transform:translateY(2px) scale(.985);filter:brightness(1.13)}
+}
+
+/* Keep the command center perfectly contained on narrow mobile viewports */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.app{width:100%;max-width:620px;min-width:0}
+.home.screen.show{width:100%;max-width:100%;min-width:0;flex:0 0 auto}
+.homeMasthead,.homeHero,.homeSectionHead,.homeModes,.homeTools,.homeAccount,.homeFooter{min-width:0;max-width:100%}
+.homeHero .heroCopy{min-width:0;max-width:100%}
+.homeSectionHead>span{white-space:nowrap}
+.homeModes .menuBtn{min-width:0;overflow:hidden}
+.homeModes .menuBtn>span:last-child{overflow-wrap:anywhere}
+.homeTools{grid-template-columns:repeat(4,minmax(0,1fr))}
+.homeAccount,.homeFooter{overflow-wrap:anywhere}
+@media(max-width:430px){
+ body{padding-left:8px!important;padding-right:8px!important}
+ .app{padding-left:0!important;padding-right:0!important}
+ .home.screen.show{padding:12px!important}
+ .homeMasthead{gap:6px}
+ .mastBrand{min-width:0}
+ .mastBrand h1{white-space:nowrap}
+ .homeHero{background-position:48% center!important}
+ .heroCopy h2{font-size:clamp(22px,6vw,27px)}
+ .homeSectionHead>span{font-size:8px}
+}
+
+@media(max-width:700px){
+ body{min-width:0!important;width:100vw!important;max-width:100vw!important}
+ .app{width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important}
+ .home.screen.show{width:100%!important;max-width:100%!important;min-width:0!important;flex-shrink:1!important}
+}
