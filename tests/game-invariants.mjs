@@ -71,4 +71,8 @@ assert.match(supabaseSchema, /card_legends_pvp_claim_waiting/,
 assert.match(supabaseSchema, /alter publication supabase_realtime add table public\.card_legends_pvp/,
   "The matchmaking table must be eligible for Realtime updates");
 
+assert.match(html, /function inspectCard\(id\)/, "Unlocked cards must have a detail view");
+assert.match(html, /فرصة الصد/, "Card details must expose defensive combat stats");
+assert.match(readFileSync("duel.js", "utf8"), /getCardBattleProfile/, "Card details must use the actual combat profile");
+assert.match(html, /آخر 8 تشكيلات/, "Normal matches must explain opponent lineup rotation");
 console.log("Asater gameplay invariants passed.");

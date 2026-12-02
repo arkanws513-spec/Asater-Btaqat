@@ -196,7 +196,7 @@ function challengeVirtualBot(id){
  const bot=VIRTUAL_PLAYERS.find(x=>x.id===id);if(!bot)return;
  state={player:[],enemy:[],energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:"player",usedIds:[],mode:"bot",bot};
  matchPlayerWins=0;matchEnemyWins=0;battleNumber=0;matchOver=false;battleEnding=false;
- showScreen("battleScreen");startMatch();
+ showScreen("battleScreen");startMatch("bot");
  msg("بدأت مواجهة "+bot.name+" — المستوى "+bot.level+" · "+bot.styleName+".");
 }
 function chooseVirtualBotAction(foes,attackers,bot){

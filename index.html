@@ -338,9 +338,10 @@ function renderQuests(){
 function inspectCard(id){
   const c=cardPool.find(x=>x.id===id);if(!c)return;
   if(!profile.unlocked.includes(id)){openPanel('بطاقة غير مكتشفة','<div class="quest"><b>هذه البطاقة لم تنضم إلى مجموعتك بعد.</b><span>اكتشفها أثناء المباريات لتظهر تفاصيلها وقدراتها.</span></div>');return;}
-  openPanel(c.icon+' '+c.name,'<div class="cardDetail '+c.id+'"><div class="cardDetailArt"><img class="detailPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span><b>✦ '+c.side+' ✦</b></div><div class="cardDetailStats"><div><small>الصحة</small><b>'+c.max+'</b></div><div><small>الهجوم</small><b>'+c.atk+'</b></div><div><small>الطاقة</small><b>'+c.cost+'</b></div><div><small>الفئة</small><b>'+c.role+'</b></div></div><p>'+c.desc+'</p></div>');
-}
-function renderCollection(){
+  const battle=window.getCardBattleProfile?window.getCardBattleProfile(id):null;
+  const battleHtml=battle?'<div class="cardDetailStats"><div><small>الدفاع</small><b>'+battle.def+'</b></div><div><small>فرصة الصد</small><b>'+battle.block+'%</b></div><div><small>المراوغة</small><b>'+battle.dodge+'%</b></div></div><div class="quest"><b>المهارة القتالية · '+battle.rank+'</b><span>'+battle.special+'</span></div>':'';
+  openPanel(c.icon+' '+c.name,'<div class="cardDetail '+c.id+'"><div class="cardDetailArt"><img class="detailPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span><b>✦ '+c.side+' ✦</b></div><div class="cardDetailStats"><div><small>الصحة</small><b>'+c.max+'</b></div><div><small>الهجوم</small><b>'+c.atk+'</b></div><div><small>الطاقة</small><b>'+c.cost+'</b></div><div><small>الفئة</small><b>'+c.role+'</b></div></div><p>'+c.desc+'</p>'+battleHtml+'</div>');
+}function renderCollection(){
   openPanel("مجموعتي",'<div class="collection">'+cardPool.map(c=>{
     const on=profile.unlocked.includes(c.id);
     return '<button type="button" onclick="inspectCard(\''+c.id+'\')" class="collectionCard '+(on?'':'locked')+'"><div class="collectionArt '+c.id+'">'+(on?'<img class="collectionPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" loading="lazy" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span>':'<span>?</span>')+'<i>✦</i></div><div class="collectionInfo"><b>'+(on?c.name:'بطاقة مقفلة')+'</b><small>'+(on?c.role:'اكتشفها في مباراة')+'</small><div class="collectionStats"><span>⚔ '+(on?c.atk:'—')+'</span><span>♥ '+(on?c.max:'—')+'</span><span>⚡ '+(on?c.cost:'—')+'</span></div></div></button>';
@@ -358,7 +359,23 @@ function shuffle(arr){
   return a;
 }
 let matchPlayerWins=0,matchEnemyWins=0,battleNumber=0,matchOver=false,battleEnding=false;
-function startMatch(){matchPlayerWins=0;matchEnemyWins=0;battleNumber=0;matchOver=false;battleEnding=false;newState();}
+const ENEMY_DECK_HISTORY_KEY="card_legends_recent_enemy_decks_v1";
+function enemyDeckKey(cards){return cards.map(c=>c.id).sort().join("|");}
+function getRecentEnemyDecks(){try{const value=JSON.parse(localStorage.getItem(ENEMY_DECK_HISTORY_KEY)||"[]");return Array.isArray(value)?value.filter(x=>typeof x==="string").slice(-8):[];}catch{return [];}}
+function buildFreshEnemyDeck(playerIds){
+  const available=cardPool.filter(card=>!playerIds.has(card.id));
+  const history=getRecentEnemyDecks();
+  let chosen=null,key="";
+  for(let attempt=0;attempt<40;attempt++){
+    const candidate=shuffle(available).slice(0,5);
+    const candidateKey=enemyDeckKey(candidate);
+    if(!history.includes(candidateKey)){chosen=candidate;key=candidateKey;break;}
+  }
+  if(!chosen){chosen=shuffle(available).slice(0,5);key=enemyDeckKey(chosen);}
+  try{localStorage.setItem(ENEMY_DECK_HISTORY_KEY,JSON.stringify([...history,key].slice(-8)));}catch{}
+  return chosen.map(freshCard);
+}
+function startMatch(mode="normal"){const bot=mode==="bot"&&state?state.bot:null;state=bot?{mode:"bot",bot}:{mode:"normal"};matchPlayerWins=0;matchEnemyWins=0;battleNumber=0;matchOver=false;battleEnding=false;newState();}
 function updateMatchHud(){
   const el=document.getElementById("matchScore");
   if(el)el.textContent="المباراة: "+matchPlayerWins+" — "+matchEnemyWins;
@@ -376,14 +393,14 @@ function newState(){
       ? window.getBattleDeck()
       : shuffle(cardPool).slice(0,5).map(freshCard);
     const playerIds=new Set(playerDeck.map(card=>card.id));
-    const enemyDeck=shuffle(cardPool.filter(card=>!playerIds.has(card.id))).slice(0,5).map(freshCard);
+    const enemyDeck=buildFreshEnemyDeck(playerIds);
     const usedIds=[...playerDeck,...enemyDeck].map(card=>card.id);
     discover(usedIds);
-    state={player:playerDeck,enemy:enemyDeck,energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:"player",usedIds};
+    state={player:playerDeck,enemy:enemyDeck,energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:"player",usedIds,mode:"normal"};
   }
   state.player.forEach(u=>u.used=false);
   updateMatchHud();render();
-  msg(state.mode==="bot"?"تحدي "+state.bot.name+" — اختر أفضل تحركاتك.":"تم توزيع 10 بطاقات عشوائيًا من أصل 30: 5 لك و5 للخصم.");
+  msg(state.mode==="bot"?"تحدي "+state.bot.name+" — اختر أفضل تحركاتك.":"تم توزيع تشكيلتك المحفوظة، واختير للخصم فريق جديد عشوائيًا دون تكرار آخر 8 تشكيلات.");
 }
 function alive(arr){return arr.filter(x=>x.hp>0);}
 function msg(t){document.getElementById("message").textContent=t;}
@@ -562,7 +579,7 @@ document.getElementById("playAgain").onclick=()=>{
     newState();
   }
 };
-document.getElementById("startGame").onclick=()=>{if(window.openDeckBuilder&&profile.deckIds&&profile.deckIds.length===5){showScreen("battleScreen");startMatch();}else{showScreen("homeScreen");if(window.openDeckBuilder)openDeckBuilder();}};
+document.getElementById("startGame").onclick=()=>{if(window.openDeckBuilder&&profile.deckIds&&profile.deckIds.length===5){showScreen("battleScreen");startMatch("normal");}else{showScreen("homeScreen");if(window.openDeckBuilder)openDeckBuilder();}};
 document.getElementById("backPrev").onclick=()=>{
   if(document.getElementById("overlay").classList.contains("show"))return;
   goHome();
