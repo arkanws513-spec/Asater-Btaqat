@@ -139,13 +139,55 @@ function retreat(){
 
 function close(){const wasEnemyTurn=duel&&duel.starter==='enemy';if(duel&&duel.timer)clearTimeout(duel.timer);document.getElementById('duelOverlay').classList.remove('show','duelPaused','finisherScene','impactShake','impactHeavy');document.getElementById('duelFx').innerHTML='';duel=null;state.selected=null;state.target=null;if(wasEnemyTurn&&!state.over){state.player.forEach(u=>{u.atkDebuff=0;u.used=false});state.round++;state.energy=Math.min(5,state.energy+2);state.turn='player';msg('انتهت مواجهة الخصم. حان دورك الآن.');}render()}
 function resolveArenaAttack(a,t,side){
- if(!a||!t||a.hp<=0||t.hp<=0)return null;const ps=side==="player",as=stats(a),ts=stats(t);let dmg=ps?a.atk+as.atkBonus:Math.max(0,a.atk-(a.atkDebuff||0)),type="normal";
- if(ps){state.energy=Math.max(0,state.energy-a.cost);profile.plays++;saveProfile();if(a.id==="c12")dmg+=5;if(a.id==="c26")dmg+=8;if(a.id==="c19"&&a.hp<a.max*.55)dmg+=4;if(a.id==="c23"&&t.hp<=Math.min(...alive(state.enemy).map(x=>x.hp)))dmg+=3;if(a.id==="c30")dmg+=Math.max(0,5-alive(state.player).length)*2;}
- const dodge=Math.max(5,ts.dodge-Math.max(0,a.atk-5)*2);if(Math.random()*100<dodge){a.atkDebuff=0;return {damage:0,type:"dodge",killed:false,message:a.name+" هاجم "+t.name+" لكن الهدف تفادى الضربة!"};}
- const pen=Math.max(0,(a.atk-7)*3),def=Math.max(0,ts.def-pen);let hit=Math.max(1,Math.round(dmg*(100/(100+def))));if(Math.random()*100<ts.block){hit=Math.max(1,Math.round(hit*.35));type="block";}if(["c02","c12","c26"].includes(a.id)&&Math.random()<.22){hit*=2;type="crit";}
- if(t.id==="c04"&&!t.duelUsed){t.duelUsed=true;hit=Math.max(1,Math.floor(hit*.5));}if(t.id==="c22"&&!t.duelUsed){t.duelUsed=true;hit=Math.max(1,Math.floor(hit*.7));}
- if(a.id==="c20"&&Math.random()<.2)state.energy=Math.min(5,state.energy+1);if(a.id==="c03"||a.id==="c16")a.hp=Math.min(a.max,a.hp+(a.id==="c16"?3:2));if(a.id==="c24")a.hp=Math.min(a.max,a.hp+4);if(a.id==="c28")a.shield=Math.max(a.shield||0,5);if(a.id==="c18")t.atkDebuff=2;if(a.id==="c25")t.atkDebuff=3;if(a.id==="c08")t.atkDebuff=2;if(a.id==="c13")state.energy=Math.min(5,state.energy+1);if(a.id==="c10"&&hit<a.atk)state.energy=Math.min(5,state.energy+1);if(a.id==="c29"&&Math.random()<.18)t.skip=1;
- if(t.shield>0){hit=Math.max(0,hit-t.shield);t.shield=0;}t.hp=Math.max(0,t.hp-hit);a.atkDebuff=0;const killed=t.hp<=0;
+ if(!a||!t||a.hp<=0||t.hp<=0)return null;
+ const ps=side==="player",as=stats(a),ts=stats(t),allies=ps?state.player:state.enemy;
+ let dmg=ps?a.atk+as.atkBonus:Math.max(0,a.atk-(a.atkDebuff||0)),type="normal";
+ const livingAllies=alive(allies),weakest=[...livingAllies].sort((x,y)=>(x.hp/Math.max(1,x.max))-(y.hp/Math.max(1,y.max)))[0]||a;
+ if(ps){
+  state.energy=Math.max(0,state.energy-a.cost);profile.plays++;saveProfile();
+ }
+ if(a.id==="c06"&&alive(ps?state.enemy:state.player).length===1)dmg+=2;
+ if(a.id==="c12")dmg+=5;
+ if(a.id==="c19"&&livingAllies.some(x=>x.hp<x.max*.55))dmg+=4;
+ if(a.id==="c23"&&t.hp<=Math.min(...alive(ps?state.enemy:state.player).map(x=>x.hp)))dmg+=3;
+ if(a.id==="c26")dmg+=8;
+ if(a.id==="c30")dmg+=Math.max(0,5-livingAllies.length)*2;
+ const secretRoll=a.id==="c14"?Math.random():null;
+ if(secretRoll!==null&&secretRoll<.25)dmg+=3;
+ const dodge=Math.max(5,ts.dodge-Math.max(0,a.atk-5)*2);
+ if(Math.random()*100<dodge){a.atkDebuff=0;return {damage:0,type:"dodge",killed:false,message:a.name+" هاجم "+t.name+" لكن الهدف تفادى الضربة!"};}
+ const pen=Math.max(0,(a.atk-7)*3),def=Math.max(0,ts.def-pen);
+ let hit=Math.max(1,Math.round(dmg*(100/(100+def))));
+ if(Math.random()*100<ts.block){hit=Math.max(1,Math.round(hit*.35));type="block";}
+ if(["c02","c12","c26"].includes(a.id)&&Math.random()<.22){hit*=2;type="crit";}
+ if(t.id==="c01"&&!t.duelUsed){t.duelUsed=true;hit=Math.max(1,Math.floor(hit*.75));}
+ if(t.id==="c04"&&!t.duelUsed){t.duelUsed=true;hit=Math.max(1,Math.floor(hit*.5));}
+ if(t.id==="c22"&&!t.duelUsed){t.duelUsed=true;hit=Math.max(1,Math.floor(hit*.7));}
+ if(t.shield>0){hit=Math.max(0,hit-t.shield);t.shield=0;}
+ t.hp=Math.max(0,t.hp-hit);
+ if(a.id==="c03")a.hp=Math.min(a.max,a.hp+2);
+ if(a.id==="c16")a.hp=Math.min(a.max,a.hp+4);
+ if(a.id==="c07")a.shield=Math.max(a.shield||0,4);
+ if(a.id==="c09")weakest.hp=Math.min(weakest.max,weakest.hp+5);
+ if(a.id==="c11"&&weakest.hp>0)weakest.shield=Math.max(weakest.shield||0,3);
+ if(a.id==="c15"&&a.hp<=a.max*.4)a.shield=Math.max(a.shield||0,6);
+ if(a.id==="c24")weakest.hp=Math.min(weakest.max,weakest.hp+7);
+ if(a.id==="c28")weakest.shield=Math.max(weakest.shield||0,5);
+ if(a.id==="c08"&&t.id!=="c17")t.skip=Math.max(t.skip||0,1);
+ if(a.id==="c18"&&t.id!=="c17")t.atkDebuff=Math.max(t.atkDebuff||0,2);
+ if(a.id==="c25"&&t.id!=="c17")t.atkDebuff=Math.max(t.atkDebuff||0,3);
+ if(a.id==="c29"&&t.id!=="c17"&&Math.random()<.18)t.skip=Math.max(t.skip||0,1);
+ if(a.id==="c14"){
+  if(secretRoll<.5)a.hp=Math.min(a.max,a.hp+3);
+  else if(secretRoll<.75)a.shield=Math.max(a.shield||0,4);
+  else t.atkDebuff=Math.max(t.atkDebuff||0,2);
+ }
+ if(ps&&a.id==="c13")state.energy=Math.min(5,state.energy+1);
+ if(ps&&a.id==="c20"&&Math.random()<.2)state.energy=Math.min(5,state.energy+1);
+ if(ps&&a.id==="c27"&&a.energySkillRound!==state.round){state.energy=Math.min(5,state.energy+1);a.energySkillRound=state.round;}
+ if(ps&&a.id==="c10"&&t.hp>0)state.energy=Math.min(5,state.energy+1);
+ a.atkDebuff=0;
+ const killed=t.hp<=0;
  return {damage:hit,type,killed,message:(type==="block"?t.name+" صدّ جزءًا من الضربة!":a.name+" هاجم "+t.name+" وألحق "+hit+" ضرر.")+(killed?" سقطت البطاقة!":"")};
 }
 window.resolveArenaAttack=resolveArenaAttack;

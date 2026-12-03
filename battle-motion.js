@@ -2,11 +2,12 @@
   const original=window.showBattleCinematic;
   const skillMap={
     c02:"flame",c26:"flame",c06:"lightning",c12:"lightning",c08:"lightning",
-    c19:"radiant",c09:"radiant",c27:"radiant",c13:"radiant",
+    c19:"radiant",c09:"radiant",c27:"radiant",c13:"radiant",c07:"radiant",
     c04:"illusion",c22:"illusion",c14:"illusion",c23:"illusion",c03:"illusion",
-    c16:"radiant",c24:"radiant",c28:"beast",c05:"void",c15:"void",c17:"void",
+    c16:"radiant",c24:"radiant",c28:"beast",c18:"life",c30:"beast",c05:"void",c15:"void",c17:"void",
     c21:"void",c01:"void",c25:"ice",c29:"time",c10:"time",c20:"time",c11:"life"
   };
+  window.getBattleSkillStyle=id=>skillMap[id]||"flame";
   window.showBattleCinematic=function(a,t,result,side,game,done){
     const oldBanner=document.getElementById("battleOutcomeBanner");if(oldBanner)oldBanner.remove();
     if(typeof original!=="function"){if(done)done();return;}
@@ -16,7 +17,7 @@
     const el=document.getElementById("battleCinematic");
     if(!el)return;
     el.classList.remove("skill-flame","skill-lightning","skill-radiant","skill-illusion","skill-beast","skill-void","skill-time","skill-life","skill-ice");
-    const skill=skillMap[a.id]||"flame";
+    const skill=window.getBattleSkillStyle(a.id);
     el.classList.add("skill-"+skill);
     el.dataset.skill=skill;
     el.dataset.attacker=side;

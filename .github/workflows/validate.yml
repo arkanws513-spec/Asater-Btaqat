@@ -45,6 +45,8 @@ jobs:
         run: node tests/battle-art-invariants.mjs
       - name: Regression — battle motion
         run: node tests/battle-motion-invariants.mjs
+      - name: Regression — card special skills
+        run: node tests/card-special-skills-invariants.mjs
       - name: Regression — enemy deck rotation
         run: node tests/enemy-deck-invariants.mjs
       - name: Regression — enemy AI tactics

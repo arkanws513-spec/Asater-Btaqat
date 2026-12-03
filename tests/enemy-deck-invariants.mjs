@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { runInNewContext } from "node:vm";
 
 const html = readFileSync("index.html", "utf8");
-const helper = html.match(/const ENEMY_DECK_HISTORY_KEY=[\s\S]*?return chosen\.map\(freshCard\);\n}/);
+const helper = html.match(/const ENEMY_DECK_HISTORY_KEY=[\s\S]*?return chosen\.map\(freshCard\);\r?\n}/);
 assert.ok(helper, "The fresh enemy-deck generator must exist");
 
 const cards = Array.from({ length: 30 }, (_, i) => ({
