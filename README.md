@@ -91,3 +91,13 @@ Run `node tests/battle-motion-invariants.mjs` for motion/outcome checks.
 ### Mobile battle readability correction
 
 The battle camera uses a true 1:1 circular arena at phone widths. Full-body transparent fighter renders are shown without the overlapping card-face thumbnail; the player and opponent use opposite, longer dash animations. Impact art is clipped to the circular stage, impact lettering is scaled to preserve character visibility, and the win/loss banner has its own entrance animation. Verified in headless Chromium at 390×844: arena ratio 1.00, fighter/effect assets loaded, player dash `heroDashRight`, enemy dash `heroDashLeft`, victory banner shown and cleared, with no page errors.
+
+## Classic sand arena — December 2026
+
+The browser battle stage now uses a locally generated, old-style oval stone-and-sand gladiator arena rather than the ornate floating platform. The generated 768×768 background is stored at `assets/battle/classic-sand-arena.webp` and was produced on Kamal-PC with DreamShaper 8 through stable-diffusion.cpp and the GTX 1660 SUPER.
+
+The 5v5 fighters stand directly on the sand in two opposing formations. Fighter portrait thumbnails, card frames, per-fighter panels, outer arena borders, and the old pedestal overlay have been removed from the persistent stage and attack cut-in. The attack camera reuses the same sand arena.
+
+The ten original full-body fighter PNG masters were reprocessed with edge-connected background segmentation (instead of the old green-channel key that damaged armor and limbs), converted to transparent WebP, and integrated under `assets/battle/characters/`. Their output dimensions remain 512×768 with alpha. The raw masters, clean cutouts, generation scripts, and logs are kept locally in `C:Usersgatesd.cppattle-art` and `C:Usersgatesd.cppworld-logs`.
+
+Browser checks at 390×844 verify: one borderless sand arena, five fighters on each side, all ten full-body assets load with transparency, selecting a player and target launches the cinematic attack, and the opponent responds after the player's attack without JavaScript errors.

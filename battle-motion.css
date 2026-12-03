@@ -118,3 +118,56 @@
 @keyframes outcomeBanner{0%{opacity:0;transform:translateY(35px) scale(.65)}65%{opacity:1;transform:translateY(-5px) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes outcomePulse{50%{filter:brightness(1.7);transform:scale(1.035)}}
 @media(max-width:520px){.cinematicImpact{font-size:42px}.cinematicWord{font-size:24px;top:15%}}
+
+/* Attack cut-in stays inside the same classic sand arena — no card frames or fantasy pedestal */
+.battleCinematic{padding:0!important;background:#17120dca!important;backdrop-filter:blur(2px)}
+.cinematicFrame{
+ width:100%!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;
+ padding:10px 7px!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;overflow:hidden;
+}
+.cinematicHeader,.cinematicFooter{color:#fff2d2;text-shadow:0 2px 5px #1c1008}
+.cinematicHeader{padding:4px 8px 6px}
+.cinematicFooter{padding:5px 4px;min-height:24px}
+.cinematicCircle{
+ width:100%!important;min-height:0!important;height:calc(100dvh - 92px)!important;
+ flex:1 1 auto!important;margin:0!important;border:0!important;border-radius:0!important;
+ background-color:#b99a69!important;
+ background-image:linear-gradient(180deg,#21170d44 0%,transparent 25%,transparent 75%,#21170d55 100%),url("assets/battle/classic-sand-arena.webp")!important;
+ background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;
+ box-shadow:none!important;clip-path:none!important;
+}
+.cinematicHalf,.cinematicDivider,.cinematicPedestal,.cinematicTeams{display:none!important}
+.cinematicAction{inset:16% 0 12%!important;justify-content:space-evenly}
+.cinematicAttacker,.cinematicTarget{width:40%!important;max-width:220px!important}
+.stageFighter{
+ display:flex!important;flex-direction:column;align-items:center;justify-content:flex-end;
+ min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+.stageFighter .stageHero{
+ display:block;width:100%!important;height:clamp(180px,42vw,310px)!important;
+ object-fit:contain!important;object-position:center bottom!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ filter:drop-shadow(0 8px 6px #24170eaa) drop-shadow(0 0 12px #f4e2b366)!important;
+}
+.stageFighter .stageCardFace{display:none!important}
+.stageFighter span{
+ display:inline-block!important;width:auto!important;max-width:100%;margin-top:0;
+ padding:4px 10px!important;border:0!important;border-radius:0!important;
+ background:#2b2116aa!important;color:#fff1d0!important;
+ font-size:clamp(12px,3vw,17px)!important;text-align:center;
+}
+.stageFighter i{display:block;color:#fff6dc!important;font-size:10px!important}
+.cinematicFx{width:min(90vw,440px)!important;height:min(90vw,440px)!important;clip-path:none!important}
+@media(max-width:520px){
+ .cinematicFrame{padding:8px 4px!important}
+ .cinematicCircle{height:calc(100dvh - 78px)!important}
+ .cinematicAction{inset:18% 0 12%!important}
+ .stageFighter .stageHero{height:clamp(170px,48vw,230px)!important}
+ .cinematicImpact{font-size:clamp(38px,11vw,58px)!important}
+}
+
+.battleCinematic{background:#17120df7!important;backdrop-filter:none!important}
+
+.stageFighter span{background:transparent!important;padding:3px 0!important;text-shadow:0 2px 5px #20150c,0 0 8px #20150c}

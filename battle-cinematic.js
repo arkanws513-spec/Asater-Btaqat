@@ -1,10 +1,16 @@
 (function(){
-const playerSprites={c02:"hero-blueflame",c26:"hero-blueflame",c06:"hero-lightning",c12:"hero-lightning",c08:"hero-lightning",c19:"hero-sun",c09:"hero-sun",c27:"hero-sun",c13:"hero-sun",c04:"hero-illusion",c22:"hero-illusion",c14:"hero-illusion",c23:"hero-illusion",c03:"hero-illusion",c16:"hero-sun",c24:"hero-sun",c28:"hero-stormbeast"};
-const enemySprites={c09:"foe-life",c03:"foe-life",c16:"foe-life",c24:"foe-life",c28:"foe-life",c11:"foe-life",c29:"foe-time",c10:"foe-time",c20:"foe-time",c04:"foe-night",c22:"foe-night",c14:"foe-night",c23:"foe-night",c02:"foe-star",c26:"foe-star",c30:"foe-star",c19:"foe-star",c05:"foe-void",c15:"foe-void",c17:"foe-void",c21:"foe-void",c01:"foe-void"};
+const playerRoster=["hero-blueflame","hero-lightning","hero-sun","hero-stormbeast","hero-illusion"];
+const enemyRoster=["foe-star","foe-time","foe-night","foe-life","foe-void"];
 const words={normal:["بووووم!","طااااخ!","ذوووش!","طراااخ!"],crit:["انفجااار!","ضربة ساحقة!","باااام!"],block:["دفاع فولاذي!","صدّ الهجوم!"],dodge:["مراااوغة!","أفلت من الضربة!"]};
 let timer=null;
 function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function spriteFor(u,game,side){const team=side==="enemy"?game.enemy:game.player;const i=Math.max(0,team.findIndex(x=>x.id===u.id));return "assets/battle/characters/"+((side==="enemy"?enemySprites:playerSprites)[u.id]||(side==="enemy"?"foe-void":"hero-stormbeast"))+".webp";}
+function spriteFor(u,game,side){
+ const team=side==="enemy"?game.enemy:game.player;
+ const roster=side==="enemy"?enemyRoster:playerRoster;
+ const i=Math.max(0,team.findIndex(x=>x.id===u.id));
+ const rotation=(parseInt(String(team[0]?.id||"c01").replace(/\D/g,""),10)||0)%roster.length;
+ return "assets/battle/characters/"+roster[(i+rotation)%roster.length]+".webp";
+}
 function portrait(u,small,game,side){
  const cls=small?"stageMini":"stageFighter";
  return '<div class="'+cls+'"><img class="stageHero" src="'+spriteFor(u,game,side)+'" alt="" onerror="this.hidden=true"><img class="stageCardFace" src="assets/cards/'+escapeHTML(u.id)+'.webp" alt="" onerror="this.hidden=true"><span>'+escapeHTML(u.name)+'</span><i>'+Math.max(0,u.hp)+'/'+(u.max||u.hp)+'</i></div>';

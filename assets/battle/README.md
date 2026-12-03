@@ -1,9 +1,9 @@
-# Generated 5v5 arena assets
+# أساطير البطاقات — أصول ساحة القتال
 
-All battle assets in this folder were generated locally on Kamal-PC using DreamShaper 8 via stable-diffusion.cpp and the NVIDIA GTX 1660 SUPER.
+تم توليد الخلفية الفنية للحلبة محليًا على Kamal-PC باستخدام DreamShaper 8 وstable-diffusion.cpp على بطاقة GTX 1660 SUPER.
 
-- arena-showdown.webp: circular arena floor and centre divider, 768x768.
-- characters/: ten original full-body fighter illustrations (five player archetypes and five opposing archetypes), 512x768 with transparency.
-- fx/: four original impact effects (fire, ice, lightning, shadow), optimized WebP.
+- `classic-sand-arena.webp`: حلبة مصارعة قديمة بيضاوية من الحجر والرمال، 768×768.
+- `characters/`: عشرة أبطال/خصوم برسوم كاملة الجسم وخلفية شفافة، 512×768.
+- `fx/`: أربعة مؤثرات ضربة منفصلة.
 
-Original PNG masters and generation logs are retained under C:\Users\gate\sd.cpp\battle-art and C:\Users\gate\sd.cpp\world-logs.
+تمت معالجة صور الشخصيات الخام بقناع خلفية متصل من زوايا الصورة بدل مفتاح اللون الأخضر القديم الذي كان يزيل أجزاء من الدروع والأجسام. أصول PNG الأصلية وملفات التوليد والمعالجة محفوظة محليًا في `C:Usersgatesd.cppattle-art`.
