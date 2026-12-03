@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const html=fs.readFileSync('index.html','utf8'),stage=fs.readFileSync('battle-stage.js','utf8'),css=fs.readFileSync('battle-stage.css','utf8'),cinematic=fs.readFileSync('battle-cinematic.js','utf8'),duel=fs.readFileSync('duel.js','utf8');
-assert.ok(html.includes('id="arenaStage"')&&html.includes('battle-stage.css?v=8')&&html.includes('battle-stage.js?v=5')&&html.includes('battle-cinematic.js?v=7'));
+assert.ok(html.includes('id="arenaStage"')&&html.includes('battle-stage.css?v=9')&&html.includes('battle-stage.js?v=5')&&html.includes('battle-cinematic.js?v=7'));
 assert.ok(html.includes('renderArenaStage(state,selectPlayer,selectTarget)'));
 assert.ok(stage.includes('playerRoster=[')&&stage.includes('enemyRoster=[')&&stage.includes('rotation='));
 assert.ok(cinematic.includes('playerRoster=[')&&cinematic.includes('enemyRoster=['));

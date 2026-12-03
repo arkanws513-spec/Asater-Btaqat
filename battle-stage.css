@@ -189,3 +189,79 @@
 #battleScreen .fighterHealth{width:62%;height:3px}
 #battleScreen .fighterHp{font-size:6px}
 @media(max-width:430px){#battleScreen .arenaLineup{top:34%!important;bottom:7%!important;width:49%;padding:0 1px}}
+
+/* 2.4 combat polish: layered arena atmosphere, fighter presence and readable hit feedback */
+#battleScreen .arenaStage{
+  background-color:#b99a69;
+  box-shadow:inset 0 -22px 34px #30201222;
+}
+#battleScreen .arenaFighter:not(:disabled) .fighterBody>img{
+  transform-origin:center bottom;
+  animation:arenaHeroIdle 3.8s ease-in-out infinite;
+  will-change:transform,filter;
+}
+#battleScreen .playerFighter:not(:disabled) .fighterBody>img{animation-delay:-1.9s}
+#battleScreen .arenaFighter.chosen .fighterBody>img{
+  animation:arenaHeroChosen .72s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 7px #ffe28a) drop-shadow(0 7px 4px #382714aa);
+}
+#battleScreen .arenaFighter.targeted .fighterBody>img{
+  animation:arenaHeroThreat .48s ease-in-out infinite alternate;
+}
+#battleScreen .arenaFighter.spent .fighterBody>img{animation:none;filter:saturate(.45) brightness(.72)}
+@keyframes arenaHeroIdle{0%,100%{translate:0 0;filter:drop-shadow(0 5px 3px #382714aa)}50%{translate:0 -3px;filter:drop-shadow(0 8px 5px #382714bb) brightness(1.035)}}
+@keyframes arenaHeroChosen{from{translate:0 0}to{translate:0 -7px}}
+@keyframes arenaHeroThreat{from{translate:0 0}to{translate:2px -2px}}
+/* Impact overlay is drawn with CSS; generated FX remain the main effect artwork. */
+#battleCinematic .cinematicCircle{isolation:isolate}
+#battleCinematic .cinematicCircle:before,
+#battleCinematic .cinematicCircle:after{
+  content:"";position:absolute;z-index:6;inset:0;pointer-events:none;opacity:0;
+}
+#battleCinematic .cinematicCircle:before{
+  background:radial-gradient(circle at 50% 49%,#fff8d9 0%,#ffcf6a88 9%,#ff7c3c33 23%,transparent 53%);
+  mix-blend-mode:screen;
+}
+#battleCinematic .cinematicCircle:after{
+  background:
+   radial-gradient(ellipse at 50% 52%,transparent 0 22%,#ffe6a966 23%,transparent 25%),
+   radial-gradient(circle at 50% 52%,transparent 0 35%,#fff0c455 36%,transparent 37%);
+  transform:scale(.35);
+}
+#battleCinematic.impact .cinematicCircle:before,
+#battleCinematic.blocked .cinematicCircle:before{animation:cinematicArenaFlash .62s .42s ease-out both}
+#battleCinematic.impact .cinematicCircle:after,
+#battleCinematic.blocked .cinematicCircle:after{animation:cinematicShockRing .82s .4s ease-out both}
+#battleCinematic .cinematicImpact{
+  font-weight:1000;letter-spacing:1px;
+  -webkit-text-stroke:1px #8d351f;
+  paint-order:stroke fill;
+  filter:drop-shadow(0 4px 0 #7c2b1d) drop-shadow(0 0 18px #ffb44a);
+}
+#battleCinematic .cinematicDamage{
+  padding:5px 12px;border:1px solid #ffe3a5aa;border-radius:999px;
+  background:linear-gradient(110deg,#5c1820e8,#17101beF);
+  box-shadow:0 5px 18px #0008,0 0 18px #ff7b4b66;
+}
+#battleCinematic .cinematicAttacker .stageHero{transform-origin:center bottom}
+#battleCinematic.playerStrike .cinematicAttacker .stageHero{animation:cinematicHeroCharge .95s cubic-bezier(.16,.8,.22,1) both}
+#battleCinematic.enemyStrike .cinematicAttacker .stageHero{animation:cinematicHeroChargeEnemy .95s cubic-bezier(.16,.8,.22,1) both}
+#battleCinematic.impact .cinematicTarget .stageHero{animation:cinematicHeroHit .52s .65s ease-out both}
+#battleCinematic.miss .cinematicTarget .stageHero{animation:cinematicHeroEvade .68s .3s ease-out both}
+#battleCinematic.blocked .cinematicTarget .stageHero{animation:cinematicHeroBlock .5s .55s ease-out both}
+@keyframes cinematicArenaFlash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
+@keyframes cinematicShockRing{0%{opacity:0;transform:scale(.25)}35%{opacity:.9}100%{opacity:0;transform:scale(1.5)}}
+@keyframes cinematicHeroCharge{0%{transform:translateX(0) scale(.92)}30%{transform:translate(9px,-10px) scale(1.08)}68%{transform:translate(28px,-3px) scale(1.13)}100%{transform:translate(0) scale(1)}}
+@keyframes cinematicHeroChargeEnemy{0%{transform:translateX(0) scale(.92)}30%{transform:translate(-9px,-10px) scale(1.08)}68%{transform:translate(-28px,-3px) scale(1.13)}100%{transform:translate(0) scale(1)}}
+@keyframes cinematicHeroHit{0%,100%{transform:translateX(0)}25%{transform:translateX(12px) rotate(3deg) brightness(1.6)}55%{transform:translateX(-8px) rotate(-2deg)}}
+@keyframes cinematicHeroEvade{45%{transform:translateX(24px) rotate(-7deg)}100%{transform:translateX(0)}}
+@keyframes cinematicHeroBlock{35%{transform:translateX(6px) scale(.96);filter:brightness(1.8) drop-shadow(0 0 12px #a8ddff)}}
+@media(max-width:520px){
+ #battleCinematic .cinematicDamage{font-size:clamp(17px,5vw,24px);padding:4px 10px}
+ #battleCinematic .cinematicImpact{font-size:clamp(38px,11vw,58px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #battleScreen .arenaFighter .fighterBody>img{animation:none!important;will-change:auto}
+ #battleCinematic .cinematicCircle:before,#battleCinematic .cinematicCircle:after{animation:none!important}
+ #battleCinematic .cinematicAttacker .stageHero,#battleCinematic .cinematicTarget .stageHero{animation:none!important}
+}

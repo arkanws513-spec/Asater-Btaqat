@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync('index.html','utf8');
+const stage=fs.readFileSync('battle-stage.css','utf8');
+const motion=fs.readFileSync('battle-motion.css','utf8');
+const cinematic=fs.readFileSync('battle-cinematic.css','utf8');
+assert.ok(html.includes('battle-stage.css?v=9'),'stage cache version');
+assert.ok(html.includes('battle-motion.css?v=6'),'motion cache version');
+assert.ok(html.includes('battle-cinematic.css?v=5'),'cinematic cache version');
+for(const rule of ['arenaHeroIdle','arenaHeroChosen','arenaHeroThreat','cinematicArenaFlash','cinematicShockRing','cinematicHeroCharge','cinematicHeroHit','cinematicHeroEvade','cinematicHeroBlock'])assert.ok(stage.includes('@keyframes '+rule)||motion.includes('@keyframes '+rule)||cinematic.includes('@keyframes '+rule),'missing '+rule);
+assert.ok(stage.includes('prefers-reduced-motion'));
+assert.ok(motion.includes('prefers-reduced-motion'));
+assert.ok(stage.includes('assets/battle/classic-sand-arena.webp'));
+console.log('COMBAT_VISUAL_POLISH_PASS: arena idle motion, selection aura, impact flash, shock ring, attack/evade/block feedback and reduced-motion support');

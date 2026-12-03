@@ -4,7 +4,7 @@ const html=fs.readFileSync('index.html','utf8');
 const js=fs.readFileSync('battle-motion.js','utf8');
 const css=fs.readFileSync('battle-motion.css','utf8');
 const duel=fs.readFileSync('duel.js','utf8');
-assert.ok(html.includes('battle-motion.css?v=5'));
+assert.ok(html.includes('battle-motion.css?v=6'));
 assert.ok(html.includes('battle-motion.js?v=5'));
 assert.match(html,/if\(!state\._outcomeCinematic\).*showBattleOutcome/);
 assert.match(js,/heroDashRight|showBattleCinematic/);
