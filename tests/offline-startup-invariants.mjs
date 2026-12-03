@@ -1,0 +1,15 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+const html=fs.readFileSync("index.html","utf8");
+assert.match(html,/window\.supabase\?\.createClient\?window\.supabase\.createClient/,"Supabase CDN absence must not abort the game");
+assert.match(html,/if\(!supabaseClient\).*continuing in local mode/,"auth boot must gracefully fall back to local mode");
+assert.match(html,/if\(supabaseClient\)supabaseClient\.auth\.onAuthStateChange/,"auth listener must be optional");
+assert.match(html,/try\{localStorage\.setItem\(PROFILE_KEY,JSON\.stringify\(profile\)\);\}catch/,"profile saves must tolerate unavailable local storage");
+assert.match(html,/function saveProfileLocalOnly\(\)\{try\{localStorage\.setItem/,"cloud profile hydration must tolerate storage failures");
+assert.doesNotMatch(html,/setInterval\(\(\)=>\{if\(cloudUser&&cloudLoaded\)saveCloud\(\)\},15000\)/,"cloud sync must not write unchanged profiles every 15 seconds");
+const login=(html.match(/id="googleLogin"/g)||[]).length;
+assert.equal(login,1,"Google login must have one button");
+const markup=html.match(/<button[^>]*id="googleLogin"[^>]*>/)?.[0]||"";
+assert.doesNotMatch(markup,/onclick=/,"Google login must not register duplicate inline and JavaScript handlers");
+assert.match(html,/getElementById\("googleLogin"\)\?\.addEventListener\("click",\(\)=>window\.startGoogleLogin\?\.\(\)\)/,"Google login must use the guarded handler");
+console.log("OFFLINE_STARTUP_INVARIANTS_PASS: optional cloud dependency, safe local saves, event-driven sync and one login handler");

@@ -8,15 +8,22 @@ on:
 permissions:
   contents: read
 jobs:
-  syntax:
+  syntax-and-regression:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Check JavaScript syntax
         run: |
-          node --check modes.js
-          node --check duel.js
-          node --check intro-sequence.js
+          set -euo pipefail
+          for file in modes.js duel.js intro-sequence.js tower-intro.js battle-cinematic.js battle-stage.js battle-motion.js realtime.js; do
+            node --check "$file"
+          done
           python3 - <<'PY'
           from pathlib import Path
           import re
@@ -28,6 +35,17 @@ jobs:
           Path("/tmp/asater-inline.js").write_text(inline[0], encoding="utf-8")
           PY
           node --check /tmp/asater-inline.js
+      - name: Run all browser-game regression and integrity tests
+        run: |
+          set -euo pipefail
+          for test in tests/*.mjs; do
+            echo "Running $test"
+            node "$test"
+          done
+      - name: Validate generated battle images
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          python tests/validate_battle_images.py
       - name: Check required game files
         run: |
           test -s index.html
@@ -38,19 +56,15 @@ jobs:
           test -s card-art.css
           test -s world-art.css
           test -s intro-sequence.js
+          test -s battle-stage.js
+          test -s battle-cinematic.js
+          test -s battle-motion.js
           test -s assets/world/README.md
       - name: Check restored game references
         run: |
           grep -q 'modes.js' index.html
           grep -q 'duel.js' index.html
-          grep -q 'duel.css' index.html
-          grep -q 'card-art.css' index.html
-          grep -q 'world-art.css' index.html
-          grep -q 'intro-sequence.js' index.html
+          grep -q 'battle-stage.js' index.html
+          grep -q 'battle-cinematic.js' index.html
+          grep -q 'battle-motion.js' index.html
           grep -q 'VIRTUAL_PLAYERS' modes.js
-      - name: Check gameplay invariants
-        run: node tests/game-invariants.mjs
-      - name: Check cinematic world art
-        run: node tests/world-art-invariants.mjs
-      - name: Check intro sequence
-        run: node tests/intro-sequence-invariants.mjs

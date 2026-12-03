@@ -101,3 +101,16 @@ The 5v5 fighters stand directly on the sand in two opposing formations. Fighter 
 The ten original full-body fighter PNG masters were reprocessed with edge-connected background segmentation (instead of the old green-channel key that damaged armor and limbs), converted to transparent WebP, and integrated under `assets/battle/characters/`. Their output dimensions remain 512×768 with alpha. The raw masters, clean cutouts, generation scripts, and logs are kept locally in `C:Usersgatesd.cppattle-art` and `C:Usersgatesd.cppworld-logs`.
 
 Browser checks at 390×844 verify: one borderless sand arena, five fighters on each side, all ten full-body assets load with transparency, selecting a player and target launches the cinematic attack, and the opponent responds after the player's attack without JavaScript errors.
+
+## Stability and accessibility hardening — December 2026
+
+- The browser game now remains playable in local mode if the optional Supabase CDN is unavailable; cloud sign-in is disabled gracefully instead of preventing the game from starting.
+- Local profile writes are guarded against browser storage errors. Cloud profile updates are event-driven by actual profile changes instead of an unnecessary 15-second write poll.
+- The Google sign-in button has one guarded event handler, avoiding duplicate OAuth requests.
+- Main and realtime game viewports allow pinch zoom and use viewport-fit=cover for modern phone safe areas.
+- The browser validation workflow now checks every tests/*.mjs regression suite, all game JavaScript entrypoints, and generated battle-image integrity.
+- Local regression coverage includes offline startup, unavailable storage, unique DOM IDs, local asset references, deck building, and mobile/desktop 5v5 attack cycles.
+
+Run the complete browser source checks with: for test in tests/*.mjs; do node "$test"; done
+
+Run the Godot checks separately using the commands above.

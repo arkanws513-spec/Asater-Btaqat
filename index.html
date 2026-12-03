@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b16">
 <title>أساطير البطاقات</title>
 <style>
@@ -110,7 +110,7 @@ button{cursor:pointer;touch-action:manipulation}
   </div>
   <div class="authBox homeAccount">
     <div class="authRow"><b>◉ حساب اللاعب</b><span id="authStatus" class="authUser">غير مسجل</span></div>
-    <div id="authGuest"><div class="authUser">اربط حسابك لحفظ تقدمك ومجموعتك على السحابة.</div><button type="button" class="googleBtn" id="googleLogin" onclick="window.startGoogleLogin&&window.startGoogleLogin()">المتابعة بحساب Google</button></div>
+    <div id="authGuest"><div class="authUser">اربط حسابك لحفظ تقدمك ومجموعتك على السحابة.</div><button type="button" class="googleBtn" id="googleLogin">المتابعة بحساب Google</button></div>
     <div id="authLogged" style="display:none"><div id="authUser" class="authUser"></div><button class="logoutBtn" id="googleLogout">تسجيل الخروج</button></div>
   </div>
   <footer class="homeFooter"><span>ASATER · LEGENDS NEVER FALL</span><span>30 بطاقة أساسية · 15 بطاقة برج</span></footer>
@@ -179,14 +179,14 @@ const cardPool=[
 
 const SUPABASE_URL='https://nhxybkkclzevsgrrgrjo.supabase.co';
 const SUPABASE_KEY='sb_publishable_nM7yOvy6BgF-GeEJVGhU4w_VwJsDLDn';
-const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const supabaseClient=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 let cloudUser=null,cloudLoaded=false,cloudBusy=false,cloudLoginUserId=null;
 const PROFILE_KEY="card_legends_profile_v2";
 const defaultProfile={xp:0,level:1,wins:0,losses:0,matches:0,plays:0,kills:0,unlocked:[],questWins:0,questKills:0};
 function loadProfile(){try{return {...defaultProfile,...JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}")};}catch{return {...defaultProfile};}}
 let profile=loadProfile();
 function saveProfile(){
-  localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));
+  try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));}catch(error){console.warn("Local save unavailable:",error?.message||error);}
   if(cloudUser&&cloudLoaded) saveCloud();
 }
 let cloudSavePending=false;
@@ -238,7 +238,7 @@ async function finishCloudLogin(user){
   }
   cloudLoaded=true;renderAuth();updateHome();
 }
-function saveProfileLocalOnly(){localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));}
+function saveProfileLocalOnly(){try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));}catch(error){console.warn("Local save unavailable:",error?.message||error);}}
 window.startGoogleLogin=async function(){
   if(!window.supabase||!supabaseClient){alert('خدمة تسجيل Google لم تُحمّل بعد. أعد فتح اللعبة ثم جرّب مرة أخرى.');return;}
   return signInWithGoogle();
@@ -254,6 +254,7 @@ async function signInWithGoogle(){
 }
 async function bootAuth(){
   renderAuth();
+  if(!supabaseClient){console.warn("Cloud services unavailable; continuing in local mode.");return;}
   const params=new URLSearchParams(window.location.search);
   const hash=new URLSearchParams(window.location.hash.replace(/^#/,''));
   const err=params.get('error_description')||hash.get('error_description');
@@ -268,11 +269,11 @@ async function bootAuth(){
   if(data.session?.user)await finishCloudLogin(data.session.user);
   renderAuth();
 }
-supabaseClient.auth.onAuthStateChange((event,session)=>{
+if(supabaseClient)supabaseClient.auth.onAuthStateChange((event,session)=>{
   if(event==='SIGNED_IN'&&session?.user&&!cloudUser)setTimeout(()=>finishCloudLogin(session.user),0);
   if(event==='SIGNED_OUT'){cloudUser=null;cloudLoaded=false;cloudLoginUserId=null;renderAuth();updateHome();}
 });
-setInterval(()=>{if(cloudUser&&cloudLoaded)saveCloud()},15000);
+// Cloud writes are event-driven by saveProfile(); no periodic network polling.
 
 function xpNeed(){return 100+(profile.level-1)*50;}
 function addXP(amount){profile.xp+=amount;while(profile.xp>=xpNeed()){profile.xp-=xpNeed();profile.level++;}saveProfile();}
@@ -565,8 +566,8 @@ document.getElementById("openCollection")?.addEventListener("click",renderCollec
 document.getElementById("openEncyclopedia")?.addEventListener("click",renderEncyclopedia);
 
 document.getElementById("closePanel")?.addEventListener("click",closePanel);
-document.getElementById("googleLogin")?.addEventListener("click",signInWithGoogle);
-document.getElementById("googleLogout")?.addEventListener("click",async()=>{await supabaseClient.auth.signOut();});
+document.getElementById("googleLogin")?.addEventListener("click",()=>window.startGoogleLogin?.());
+document.getElementById("googleLogout")?.addEventListener("click",async()=>{if(supabaseClient)await supabaseClient.auth.signOut();});
 bootAuth();
 updateHome();
 showScreen("homeScreen");
