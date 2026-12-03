@@ -373,16 +373,31 @@ let matchPlayerWins=0,matchEnemyWins=0,battleNumber=0,matchOver=false,battleEndi
 const ENEMY_DECK_HISTORY_KEY="card_legends_recent_enemy_decks_v1";
 function enemyDeckKey(cards){return cards.map(c=>c.id).sort().join("|");}
 function getRecentEnemyDecks(){try{const value=JSON.parse(localStorage.getItem(ENEMY_DECK_HISTORY_KEY)||"[]");return Array.isArray(value)?value.filter(x=>typeof x==="string").slice(-8):[];}catch{return [];}}
-function buildFreshEnemyDeck(playerIds){
+function enemyDeckBalanceScore(cards,playerDeck=[]){
+  const roles=cards.map(c=>String(c.role||""));
+  const hasDefense=roles.some(r=>/دفاع|ثبات|حماية|تحصين|عملاق/.test(r));
+  const hasSupport=roles.some(r=>/دعم|شفاء|حكمة/.test(r));
+  const hasControl=roles.some(r=>/تحكم|زمن|خداع|مراوغة/.test(r));
+  const hasBurst=cards.some(c=>Number(c.atk)>=8);
+  const hasAgility=roles.some(r=>/مراوغة|سرعة|دقة/.test(r));
+  let score=[hasDefense,hasSupport,hasControl,hasBurst,hasAgility].filter(Boolean).length*4;
+  score-=roles.length-new Set(roles).size;
+  if(playerDeck.some(c=>Number(c.atk)>=9)&&hasDefense)score+=3;
+  if(playerDeck.some(c=>Number(c.max)>=34)&&hasBurst)score+=3;
+  if(playerDeck.some(c=>/دعم|شفاء/.test(c.role||""))&&hasControl)score+=3;
+  if(playerDeck.some(c=>/مراوغة/.test(c.role||""))&&hasBurst)score+=2;
+  return score;
+}
+function buildFreshEnemyDeck(playerIds,playerDeck=[]){
   const available=cardPool.filter(card=>!playerIds.has(card.id));
   const history=getRecentEnemyDecks();
-  let chosen=null,key="";
+  let chosen=null,key="",best=-Infinity;
   for(let attempt=0;attempt<40;attempt++){
     const candidate=shuffle(available).slice(0,5);
-    const candidateKey=enemyDeckKey(candidate);
-    if(!history.includes(candidateKey)){chosen=candidate;key=candidateKey;break;}
+    const candidateKey=enemyDeckKey(candidate),score=enemyDeckBalanceScore(candidate,playerDeck);
+    if(!history.includes(candidateKey)&&score>best){chosen=candidate;key=candidateKey;best=score;}
   }
-  if(!chosen){chosen=shuffle(available).slice(0,5);key=enemyDeckKey(chosen);}
+  if(!chosen){for(let attempt=0;attempt<40;attempt++){const candidate=shuffle(available).slice(0,5),score=enemyDeckBalanceScore(candidate,playerDeck);if(score>best){chosen=candidate;key=enemyDeckKey(candidate);best=score;}}}
   try{localStorage.setItem(ENEMY_DECK_HISTORY_KEY,JSON.stringify([...history,key].slice(-8)));}catch{}
   return chosen.map(freshCard);
 }
@@ -405,7 +420,7 @@ function newState(){
       ? window.getBattleDeck()
       : shuffle(cardPool).slice(0,5).map(freshCard);
     const playerIds=new Set(playerDeck.map(card=>card.id));
-    const enemyDeck=buildFreshEnemyDeck(playerIds);
+    const enemyDeck=buildFreshEnemyDeck(playerIds,playerDeck);
     const usedIds=[...playerDeck,...enemyDeck].map(card=>card.id);
     discover(usedIds);
     state={player:playerDeck,enemy:enemyDeck,energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:"player",usedIds,mode:"normal"};
@@ -589,5 +604,5 @@ showScreen("homeScreen");
 </script>
 <script src="intro-sequence.js?v=2"></script>
 <script src="modes.js?v=10"></script>
-<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=9"></script><script src="battle-stage.js?v=6"></script><script src="battle-motion.js?v=6"></script><script src="duel.js?v=12"></script><script src="battle-audio.js?v=1"></script></body>
+<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=9"></script><script src="battle-stage.js?v=6"></script><script src="battle-motion.js?v=6"></script><script src="duel.js?v=13"></script><script src="battle-audio.js?v=1"></script></body>
 </html>
