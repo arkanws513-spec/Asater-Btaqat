@@ -78,7 +78,7 @@ function renderTower(){
  '<section class="towerQuickActions"><button onclick="openDeckBuilder()">🃏 التشكيلة</button><button onclick="openStatsUpgrade()">✦ تطوير الصفات</button><button onclick="openOwnedCards()">🏆 بطاقاتي</button></section>'+'<section class="towerMapSection"><div class="towerSectionTitle"><div><small>THE TEN REALMS</small><h3>خريطة الصعود</h3></div><span>العالم '+(realmIndex+1)+' من 10</span></div><div class="towerRealmMap">'+realms+'</div></section>'+
  '<section class="towerRewardsSection"><div class="towerSectionTitle"><div><small>RELIC REWARDS</small><h3>محطات المكافآت</h3></div><span>'+owned.length+' بطاقة مكتسبة</span></div><div class="towerRewardRail">'+rewards+'</div></section>'+
  '<section class="towerManagement"><div class="towerSectionTitle"><div><small>HERO PREPARATION</small><h3>استعد للصعود</h3></div></div>'+
- '<div class="towerFloor"><div><b>🃏 تشكيلتك الحالية</b><span>'+String(profile.mainHero?.name||'بطلي')+' · '+current.map(c=>c.name).join(' · ')+'</span></div><button class="towerBtn" onclick="openDeckBuilder()">تعديل</button></div>'+
+ '<div class="towerFloor"><div><b>🃏 تشكيلتك الحالية</b><span>'+(window.escapeGameHTML?window.escapeGameHTML(profile.mainHero?.name||'بطلي'):String(profile.mainHero?.name||'بطلي'))+' · '+current.map(c=>c.name).join(' · ')+'</span></div><button class="towerBtn" onclick="openDeckBuilder()">تعديل</button></div>'+
  '<div class="towerFloor"><div><b>📈 تطوير صفاتك</b><span>نقاطك تضاف إلى بطاقات فريقك</span></div><button class="towerBtn" onclick="openStatsUpgrade()">تطوير</button></div>'+
  '<div class="towerFloor"><div><b>🏆 بطاقات الامتياز</b><span>'+owned.length+' / 15 بطاقة مكتسبة</span></div><button class="towerBtn" onclick="openOwnedCards()">عرض</button></div></section>';
 }
@@ -93,7 +93,7 @@ function openDeckBuilder(){
    return '<button class="towerCard '+c.id+' pickChoice '+(on?'selected':'')+'" onclick="toggleDeckCard(\''+c.id+'\')"><div class="tcIcon"><img class="towerPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" loading="lazy" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span></div><b>'+c.name+'</b><small>'+(special?'🏯 امتياز':'أساسية')+' · ⚔️ '+c.atk+'</small></button>';
  }).join('')+'</div><button class="towerBtn" style="margin-top:10px" onclick="saveDeckBuilder()">💾 حفظ التشكيلة</button>');
 }
-function saveMainHeroName(){const input=document.getElementById("mainHeroName"),name=String(input?.value||"").trim().slice(0,24);if(!name){msg("اكتب اسمًا للبطل الرئيسي.");return;}profile.mainHero={...profile.mainHero,name};saveProfile();openDeckBuilder();msg("تم حفظ اسم البطل الرئيسي.");}
+function saveMainHeroName(){const input=document.getElementById("mainHeroName"),name=String(input?.value||"").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,24);if(!name){msg("اكتب اسمًا للبطل الرئيسي.");return;}profile.mainHero={...profile.mainHero,name};saveProfile();openDeckBuilder();msg("تم حفظ اسم البطل الرئيسي.");}
 function toggleDeckCard(id){
  ensure();
  const current=profile.deckIds||[];
@@ -327,15 +327,10 @@ async function startPvpQueue(){
  const el=document.getElementById('pvpStatus');if(!cloudUser){el.textContent='سجّل الدخول بحساب Google أولًا حتى يمكن مطابقتك مع لاعب حقيقي.';return}
  el.textContent='جاري البحث عن خصم...';
  const me=cloudUser.id;
- const {data:wait,error:lookupError}=await supabaseClient.from('card_legends_pvp').select('*').eq('status','waiting').neq('host_id',me).limit(1).maybeSingle();
+ const {data:matches,error:lookupError}=await supabaseClient.rpc('card_legends_claim_waiting_match',{p_guest_deck:getBattleDeck().map(x=>x.id)});
  if(lookupError){el.textContent='تعذر البحث عن خصم. تحقق من اتصالك ثم حاول مرة أخرى.';console.error(lookupError);return}
- if(wait){
-   const {data:matched,error}=await supabaseClient.from('card_legends_pvp').update({guest_id:me,guest_deck:getBattleDeck().map(x=>x.id),status:'matched',updated_at:new Date().toISOString()}).eq('id',wait.id).eq('status','waiting').select('id').maybeSingle();
-   if(error){el.textContent='تعذر الانضمام إلى المواجهة. حاول البحث مرة أخرى.';console.error(error);return}
-   if(matched){el.textContent='تم العثور على خصم! جهّز تشكيلتك.';launchPvp(wait.id,'guest',wait);}
-   else el.textContent='سبق لاعب آخر إلى هذا الخصم. اضغط البحث مرة أخرى.';
-   return;
- }
+ const wait=Array.isArray(matches)?matches[0]:matches;
+ if(wait){el.textContent='تم العثور على خصم! جهّز تشكيلتك.';launchPvp(wait.id,'guest',wait);return;}
  const {data,error}=await supabaseClient.from('card_legends_pvp').insert({host_id:me,status:'waiting',host_deck:getBattleDeck().map(x=>x.id)}).select().single();
  if(error){el.textContent='تعذر بدء البحث. تأكد من تسجيل الدخول ثم حاول مرة أخرى.';console.error(error);return}
  el.textContent='أنت في قائمة الانتظار...';

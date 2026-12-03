@@ -23,10 +23,10 @@ assert.match(modes, /error:lookupError/,
   "Matchmaking lookup errors must be handled");
 assert.match(modes, /if\(lookupError\)/,
   "Lookup failures must return instead of leaving matchmaking pending");
-assert.match(modes, /if\(matched\)/,
-  "A guest may only launch after winning the atomic waiting-row update");
-assert.match(modes, /سبق لاعب آخر إلى هذا الخصم/,
-  "A matchmaking race must provide retry feedback");
+assert.match(modes, /rpc\('card_legends_claim_waiting_match'/,
+  "A guest must claim a waiting row through the atomic server-side RPC");
+assert.doesNotMatch(modes, /from\('card_legends_pvp'\)\.update\(\{guest_id:/,
+  "The browser must not update queue ownership directly");
 
 assert.match(modes, /length:200/,
   "The 200 virtual opponents must remain available");
@@ -66,8 +66,10 @@ assert.match(supabaseSchema, /enable row level security/,
   "Cloud tables must enable row-level security");
 assert.match(supabaseSchema, /card_legends_saves_select_own/,
   "Users must only read their own saved profile");
-assert.match(supabaseSchema, /card_legends_pvp_claim_waiting/,
-  "Only an authenticated guest may claim a waiting PvP row");
+assert.match(supabaseSchema, /private\.card_legends_claim_waiting_match/,
+  "Only the private atomic helper may claim a waiting PvP row");
+assert.match(supabaseSchema, /card_legends_pvp_select_participant/,
+  "Waiting queue rows must not be visible to unrelated players");
 assert.match(supabaseSchema, /alter publication supabase_realtime add table public\.card_legends_pvp/,
   "The matchmaking table must be eligible for Realtime updates");
 

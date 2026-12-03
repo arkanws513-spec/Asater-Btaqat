@@ -11,6 +11,10 @@ assert.match(html, /function selectTarget\(i\)[\s\S]*?playCard\(state\.selected,
 assert.match(html, /function playCard\(pi,ei\)[\s\S]*?resolveArenaAttack\(a,t,"player"\)/);
 assert.match(html, /function enemyAction\(\)[\s\S]*?resolveArenaAttack\(a,t,"enemy"\)/);
 assert.match(html, /function readyCards\(team\)/);
+assert.match(html, /const lowEnergy=!enemy&&state\.energy<Number\(u\.cost\|\|0\)/, "Cards beyond current energy must be visibly disabled");
+assert.match(html, /if\(state\.energy<Number\(state\.player\[i\]\.cost\|\|0\)\)/, "Selecting an unaffordable card must be blocked");
+assert.match(html, /energyHint/, "The player must be told why expensive cards are unavailable");
+assert.match(html, /state\.energy<Number\(u\.cost\|\|0\)\?"disabled"/, "The hand must disable cards that exceed available energy");
 assert.match(html, /function resetCombatRound\(\)[\s\S]*?u\.usedThisRound=false/);
 assert.match(html, /function continueCombat\(\)/);
 assert.doesNotMatch(html, /openDuel\(/, "The active game flow must not open the old one-on-one overlay");
@@ -42,6 +46,11 @@ assert.ok(playerHit && playerHit.damage > 0, "A player attack must resolve damag
 assert.ok(target.hp < 40, "The selected target must lose health");
 assert.equal(sandbox.state.energy, 4, "Player attacks must spend the card energy cost");
 assert.equal(sandbox.profile.plays, 1, "Player attacks must update play statistics");
+sandbox.state.energy = 0;
+const hpBeforeUnaffordable = target.hp;
+assert.equal(sandbox.resolveArenaAttack(attacker, target, "player"), null, "A player cannot attack without enough energy");
+assert.equal(target.hp, hpBeforeUnaffordable, "An unaffordable attack must not damage its target");
+assert.equal(sandbox.profile.plays, 1, "An unaffordable attack must not count as a play");
 
 const enemy = { id: "c05", atk: 9, cost: 1, hp: 25, max: 25, shield: 0 };
 const ally = { id: "c09", atk: 3, hp: 30, max: 30, shield: 0 };

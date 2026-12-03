@@ -258,3 +258,7 @@ button:disabled{cursor:not-allowed;filter:saturate(.55)}
 .arena.targetMode .foe-unit:not(.dead){box-shadow:0 0 0 2px #ff8796,0 0 16px #ff526b88!important;animation:targetPulse .8s ease-in-out infinite alternate}
 .arena .ally-unit:not(.dead):not(.exhausted),.arena .handCard:not(:disabled){cursor:pointer}
 @media(max-width:520px){.combatPrompt{font-size:11px;padding:9px 7px;margin:6px 0}}
+
+/* Clear energy feedback for tactical card selection. */
+.energyHint{display:block;margin:4px 2px 0;color:#b9c7da;font-size:10px;line-height:1.45;text-align:center;opacity:.86}
+#battleScreen .ally-unit:disabled:not(.dead):not(.exhausted),#battleScreen .handCard:disabled:not(.fallen):not(.spent){opacity:.46;filter:saturate(.38) brightness(.78);cursor:not-allowed}

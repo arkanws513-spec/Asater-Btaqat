@@ -67,7 +67,7 @@ button{cursor:pointer;touch-action:manipulation}
 .googleBtn{position:relative;z-index:100;width:100%;margin-top:8px;padding:11px;border-radius:13px;border:1px solid #ffffff18;background:linear-gradient(135deg,#fff,#dfe8ff);color:#101525;font-weight:900;position:relative;z-index:30;pointer-events:auto;cursor:pointer}
 .logoutBtn{padding:9px 12px;border-radius:11px;background:#ffffff09;border:1px solid #ffffff12;color:#fff}
 </style>
-<link rel="stylesheet" href="game-visual.css?v=9">
+<link rel="stylesheet" href="game-visual.css?v=10">
 <link rel="stylesheet" href="battle-cinematic.css?v=7">
 <link rel="stylesheet" href="modes.css">
 <link rel="stylesheet" href="duel.css?v=5">
@@ -129,7 +129,7 @@ button{cursor:pointer;touch-action:manipulation}
 <div class="teamTitle" id="playerTeamTitle"><b>فريقك</b><span id="playerCount">5 بطاقات</span></div>
 <div class="board" id="playerBoard"></div>
 <div class="handTitle battleHandTitle"><b>قواتك الجاهزة</b><span>اضغط بطاقة ثم اختر هدفًا من الخصم</span></div><div class="battleHand" id="playerHand" aria-label="بطاقات فريقك"></div>
-<div class="energyBar"><div class="energyHead"><span>طاقة الهجوم</span><b id="energyLabel">3 / 5</b></div><div class="energyTrack"><div class="energyFill" id="energyFill"></div></div><div class="energyDots" id="energyDots"></div></div>
+<div class="energyBar"><div class="energyHead"><span>طاقة الهجوم</span><b id="energyLabel">3 / 5</b></div><div class="energyTrack"><div class="energyFill" id="energyFill"></div></div><div class="energyDots" id="energyDots"></div><small class="energyHint">يمكنك لعب البطاقات التي لا تتجاوز تكلفتها طاقتك الحالية.</small></div>
 <button class="ultimateAction" id="ultimateAction" type="button" disabled>✦ الضربة النهائية · اختر بطلاً</button>
 <div class="audioControls" aria-label="إعدادات الصوت"><button type="button" id="audioMusicToggle">♫ تشغيل الموسيقى</button><label>الموسيقى <input id="musicVolume" type="range" min="0" max="100" value="18" aria-label="مستوى الموسيقى"></label><label>المؤثرات <input id="sfxVolume" type="range" min="0" max="100" value="55" aria-label="مستوى المؤثرات الصوتية"></label></div>
 <div class="status"><div class="pill">الطاقة<b id="energy">3</b></div><div class="pill">الدور<b id="turn">أنت</b></div><div class="pill">سلسلة<b id="combo">0</b></div></div>
@@ -187,7 +187,9 @@ const PROFILE_KEY="card_legends_profile_v2";
 const defaultProfile={xp:0,level:1,wins:0,losses:0,matches:0,plays:0,kills:0,unlocked:[],questWins:0,questKills:0,cardProgress:{},rpgProgress:{},mainHero:{name:"بطلي",xp:0,level:1}};
 function loadProfile(){try{return {...defaultProfile,...JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}")};}catch{return {...defaultProfile};}}
 let profile=loadProfile();
-profile.mainHero={name:String(profile.mainHero?.name||"بطلي").trim().slice(0,24)||"بطلي",xp:Math.max(0,Number(profile.mainHero?.xp)||0),level:Math.max(1,Number(profile.mainHero?.level)||1)};
+function escapeGameHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
+window.escapeGameHTML=escapeGameHTML;
+profile.mainHero={name:String(profile.mainHero?.name||"بطلي").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,24)||"بطلي",xp:Math.max(0,Number(profile.mainHero?.xp)||0),level:Math.max(1,Number(profile.mainHero?.level)||1)};
 profile.rpgProgress=profile.rpgProgress&&typeof profile.rpgProgress==="object"?profile.rpgProgress:{};
 cardPool.forEach(card=>{if(!profile.rpgProgress[card.id])profile.rpgProgress[card.id]={xp:0,level:1};});
 profile.unlocked=Array.isArray(profile.unlocked)?profile.unlocked.filter(id=>cardPool.some(card=>card.id===id)):[];
@@ -238,6 +240,7 @@ async function finishCloudLogin(user){
     const localMainHero=profile.mainHero||defaultProfile.mainHero,localRpgProgress=profile.rpgProgress||{};
     profile={...defaultProfile,...data.profile};
     profile.mainHero={...defaultProfile.mainHero,...localMainHero,...(data.profile.mainHero||{})};
+    profile.mainHero={name:String(profile.mainHero.name||"بطلي").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,24)||"بطلي",xp:Math.max(0,Number(profile.mainHero.xp)||0),level:Math.max(1,Number(profile.mainHero.level)||1)};
     profile.rpgProgress={...localRpgProgress,...(data.profile.rpgProgress||{})};
     cardPool.forEach(card=>{if(!profile.rpgProgress[card.id])profile.rpgProgress[card.id]={xp:0,level:1};});
     profile.unlocked=Array.isArray(profile.unlocked)?profile.unlocked.filter(id=>cardPool.some(card=>card.id===id)):[];
@@ -451,11 +454,12 @@ function unitHtml(u,i,enemy){
  const pct=Math.max(0,u.hp/u.max*100),attack=state.lastAttack||{};
  const attacking=attack.attacker===u.id&&attack.side===(enemy?"enemy":"player"),hit=attack.target===u.id,spent=!enemy&&u.usedThisRound;
  const status=(u.shield>0?"درع ":"")+(u.skip>0?"مُعطّل":"");
- return '<button class="unit card-unit '+u.id+' '+(enemy?"foe-unit ":"ally-unit ")+(u.hp<=0?"dead ":"")+(spent?"exhausted ":"")+(attacking?"arena-attacking ":"")+(hit?"arena-hit ":"")+(state.selected===i&&!enemy?"selected ":"")+(state.target===i&&enemy?"target ":"")+(!enemy?"evo-level-"+(u.evolutionLevel||1)+" ":"")+'" '+(u.hp<=0||spent?"disabled":"")+'><span class="effect">'+status+'</span><span class="rpgLevelTag">Lv '+(u.rpgLevel||1)+'</span><div class="unitArt"><img class="unitPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><span class="uicon" style="display:none">'+u.icon+'</span><span class="artSigil">✦</span></div><div class="uname">'+u.name+'</div><div class="mini"><i style="width:'+pct+'%"></i></div><div class="uhp">'+Math.max(0,u.hp)+' / '+u.max+'</div><div class="uhp">⚔ '+u.atk+' · '+u.role+'</div>'+(hit&&attack.damage>0?'<span class="arenaDamage">-'+attack.damage+'</span>':'')+'</button>';
+ const lowEnergy=!enemy&&state.energy<Number(u.cost||0);
+ return '<button class="unit card-unit '+u.id+' '+(enemy?"foe-unit ":"ally-unit ")+(u.hp<=0?"dead ":"")+(spent?"exhausted ":"")+(attacking?"arena-attacking ":"")+(hit?"arena-hit ":"")+(state.selected===i&&!enemy?"selected ":"")+(state.target===i&&enemy?"target ":"")+(!enemy?"evo-level-"+(u.evolutionLevel||1)+" ":"")+'" '+(u.hp<=0||spent||lowEnergy?"disabled":"")+'><span class="effect">'+status+'</span><span class="rpgLevelTag">Lv '+(u.rpgLevel||1)+'</span><div class="unitArt"><img class="unitPortrait" src="assets/cards/'+u.id+'.webp" alt="'+escapeGameHTML(u.name)+'" loading="lazy" onerror="this.hidden=true"><span class="uicon" style="display:none">'+u.icon+'</span><span class="artSigil">✦</span></div><div class="uname">'+escapeGameHTML(u.name)+'</div><div class="mini"><i style="width:'+pct+'%"></i></div><div class="uhp">'+Math.max(0,u.hp)+' / '+u.max+'</div><div class="uhp">⚔ '+u.atk+' · '+u.role+'</div>'+(hit&&attack.damage>0?'<span class="arenaDamage">-'+attack.damage+'</span>':'')+'</button>';
 }
 function handCardHtml(u,i){
  const pct=Math.max(0,u.hp/u.max*100),selected=state.selected===i,artClass="art-"+u.id+" evo-level-"+(u.evolutionLevel||1);
- return '<button class="handCard '+artClass+' '+(selected?"picked ":"")+(u.hp<=0?"fallen ":"")+(u.usedThisRound?"spent ":"")+'" '+(u.hp<=0||u.usedThisRound?"disabled":"")+'><span class="handCost">⚡ '+u.cost+'</span><span class="handRpgLevel">Lv '+(u.rpgLevel||1)+'</span><span class="handRarity">'+(u.role||"مقاتل")+'</span><span class="handArtwork"><i class="artGlow"></i><img class="handPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><b style="display:none">'+u.icon+'</b><i class="artRune">✦</i></span><b class="handName">'+u.name+'</b><span class="handStats"><i>⚔ '+u.atk+'</i><i>♥ '+u.hp+'/'+u.max+'</i></span><span class="handHealth"><i style="width:'+pct+'%"></i></span><span class="handAbility">'+(u.desc||u.side||"قدرة قتالية")+'</span></button>';
+ return '<button class="handCard '+artClass+' '+(selected?"picked ":"")+(u.hp<=0?"fallen ":"")+(u.usedThisRound?"spent ":"")+'" '+(u.hp<=0||u.usedThisRound||state.energy<Number(u.cost||0)?"disabled":"")+'><span class="handCost">⚡ '+u.cost+'</span><span class="handRpgLevel">Lv '+(u.rpgLevel||1)+'</span><span class="handRarity">'+(u.role||"مقاتل")+'</span><span class="handArtwork"><i class="artGlow"></i><img class="handPortrait" src="assets/cards/'+u.id+'.webp" alt="'+escapeGameHTML(u.name)+'" loading="lazy" onerror="this.hidden=true"><b style="display:none">'+u.icon+'</b><i class="artRune">✦</i></span><b class="handName">'+escapeGameHTML(u.name)+'</b><span class="handStats"><i>⚔ '+u.atk+'</i><i>♥ '+u.hp+'/'+u.max+'</i></span><span class="handHealth"><i style="width:'+pct+'%"></i></span><span class="handAbility">'+(u.desc||u.side||"قدرة قتالية")+'</span></button>';
 }
 function render(){
   const arena=document.querySelector("#battleScreen .arena");if(arena)arena.classList.toggle("targetMode",state.selected!==null&&state.turn==="player");
@@ -488,6 +492,7 @@ function render(){
 }
 function selectPlayer(i){
  if(state.over||state.turn!=="player"||!state.player[i]||state.player[i].hp<=0||state.player[i].usedThisRound)return;
+ if(state.energy<Number(state.player[i].cost||0)){msg("طاقة غير كافية لهذه البطاقة. اختر بطاقة أقل تكلفة أو أنهِ الهجوم.");return;}
 
  state.selected=i;state.ultimateMode=false;state.target=null;msg("تم اختيار "+state.player[i].name+". اضغط الآن على أي بطاقة حية من الخصم لتهاجمها.");render();
 }
@@ -620,6 +625,6 @@ updateHome();
 showScreen("homeScreen");
 </script>
 <script src="intro-sequence.js?v=2"></script>
-<script src="modes.js?v=11"></script>
-<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=9"></script><script src="battle-stage.js?v=6"></script><script src="battle-motion.js?v=6"></script><script src="duel.js?v=13"></script><script src="battle-audio.js?v=1"></script></body>
+<script src="modes.js?v=12"></script>
+<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=9"></script><script src="battle-stage.js?v=6"></script><script src="battle-motion.js?v=6"></script><script src="duel.js?v=14"></script><script src="battle-audio.js?v=1"></script></body>
 </html>

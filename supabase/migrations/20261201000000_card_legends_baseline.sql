@@ -73,23 +73,104 @@ using (user_id = auth.uid())
 with check (user_id = auth.uid());
 
 drop policy if exists card_legends_pvp_select_queue_or_participant on public.card_legends_pvp;
-create policy card_legends_pvp_select_queue_or_participant
+drop policy if exists card_legends_pvp_select_participant on public.card_legends_pvp;
+create policy card_legends_pvp_select_participant
 on public.card_legends_pvp for select to authenticated
-using (status = 'waiting' or host_id = auth.uid() or guest_id = auth.uid());
+using (host_id = (select auth.uid()) or guest_id = (select auth.uid()));
 
 drop policy if exists card_legends_pvp_insert_host on public.card_legends_pvp;
 create policy card_legends_pvp_insert_host
 on public.card_legends_pvp for insert to authenticated
 with check (host_id = auth.uid() and guest_id is null and status = 'waiting');
 
-drop policy if exists card_legends_pvp_claim_waiting on public.card_legends_pvp;
-create policy card_legends_pvp_claim_waiting
-on public.card_legends_pvp for update to authenticated
-using (status = 'waiting' and guest_id is null and host_id <> auth.uid())
-with check (guest_id = auth.uid() and host_id <> auth.uid() and status = 'matched');
+-- Keep privileged queue access in a non-exposed schema. The public RPC wrapper
+-- runs as invoker and can call this helper only after authentication.
+create schema if not exists private;
+revoke all on schema private from public;
+revoke all on schema private from anon;
+grant usage on schema private to authenticated;
+
+create or replace function private.card_legends_claim_waiting_match(p_guest_deck jsonb)
+returns setof public.card_legends_pvp
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+    v_match public.card_legends_pvp;
+begin
+    if auth.uid() is null then
+        raise exception 'Authentication required';
+    end if;
+
+    if jsonb_typeof(p_guest_deck) <> 'array'
+       or jsonb_array_length(p_guest_deck) <> 5 then
+        raise exception 'A five-card deck is required';
+    end if;
+
+    if exists (
+        select 1
+        from jsonb_array_elements(p_guest_deck) as item(value)
+        where jsonb_typeof(item.value) <> 'string'
+           or length(item.value #>> '{}') > 32
+           or (item.value #>> '{}') <> 'main-hero'
+              and (item.value #>> '{}') !~ '^(c(0[1-9]|[12][0-9]|30)|t(0[1-9]|1[0-5]))$'
+    ) or (
+        select count(distinct item.value #>> '{}')
+        from jsonb_array_elements(p_guest_deck) as item(value)
+    ) <> 5 or (
+        select count(*)
+        from jsonb_array_elements_text(p_guest_deck) as item(value)
+        where item.value = 'main-hero'
+    ) <> 1 then
+        raise exception 'Invalid or duplicate deck entries';
+    end if;
+
+    select p.*
+      into v_match
+      from public.card_legends_pvp as p
+     where p.status = 'waiting'
+       and p.guest_id is null
+       and p.host_id <> auth.uid()
+     order by p.created_at asc
+     for update skip locked
+     limit 1;
+
+    if not found then
+        return;
+    end if;
+
+    update public.card_legends_pvp
+       set guest_id = auth.uid(),
+           guest_deck = p_guest_deck,
+           status = 'matched'
+     where id = v_match.id
+     returning * into v_match;
+
+    return next v_match;
+end;
+$$;
+
+revoke all on function private.card_legends_claim_waiting_match(jsonb) from public;
+revoke all on function private.card_legends_claim_waiting_match(jsonb) from anon;
+grant execute on function private.card_legends_claim_waiting_match(jsonb) to authenticated;
+
+create or replace function public.card_legends_claim_waiting_match(p_guest_deck jsonb)
+returns setof public.card_legends_pvp
+language sql
+security invoker
+set search_path = public, private, pg_temp
+as $$
+    select * from private.card_legends_claim_waiting_match(p_guest_deck);
+$$;
+
+revoke all on function public.card_legends_claim_waiting_match(jsonb) from public;
+revoke all on function public.card_legends_claim_waiting_match(jsonb) from anon;
+grant execute on function public.card_legends_claim_waiting_match(jsonb) to authenticated;
 
 grant select, insert, update on public.card_legends_saves to authenticated;
-grant select, insert, update on public.card_legends_pvp to authenticated;
+grant select, insert on public.card_legends_pvp to authenticated;
+revoke update on public.card_legends_pvp from authenticated;
 
 -- Enable row-change broadcasts for the host's matchmaking subscription when available.
 do $$
