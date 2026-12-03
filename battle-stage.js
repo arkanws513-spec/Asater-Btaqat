@@ -11,14 +11,14 @@
   function fighter(unit,index,side,game,onPlayer,onEnemy){
     const enemy=side==="enemy",team=enemy?game.enemy:game.player;
     const sprite=spriteFor(unit,index,team,enemy?enemyRoster:playerRoster);
-    const dead=unit.hp<=0,selected=!enemy&&game.selected===index,target=enemy&&game.target===index;
+    const dead=unit.hp<=0,lowEnergy=!enemy&&game.energy<Number(unit.cost||0),selected=!enemy&&game.selected===index,target=enemy&&game.target===index;
     const pct=Math.max(0,Math.min(100,unit.hp/unit.max*100));
     const b=document.createElement("button");
     b.type="button";
     const evolution=Math.max(1,Math.min(5,Number(unit.evolutionLevel)||1));
-    b.className="arenaFighter "+(enemy?"enemyFighter ":"playerFighter ")+(unit.isBoss?"bossFighter ":"")+(enemy?"":"evo-level-"+evolution+" ")+(dead?"fallen ":"")+(selected?"chosen ":"")+(target?"targeted ":"")+(unit.usedThisRound&&!enemy?"spent ":"");
-    b.disabled=dead||(!enemy&&unit.usedThisRound);
-    b.setAttribute("aria-label",(enemy?"Opponent: ":"Your fighter: ")+unit.name+" "+Math.max(0,unit.hp)+" health");
+    b.className="arenaFighter "+(enemy?"enemyFighter ":"playerFighter ")+(unit.isBoss?"bossFighter ":"")+(enemy?"":"evo-level-"+evolution+" ")+(dead?"fallen ":"")+(selected?"chosen ":"")+(target?"targeted ":"")+(unit.usedThisRound&&!enemy?"spent ":"")+(lowEnergy?"energyLocked ":"");
+    b.disabled=dead||(!enemy&&(unit.usedThisRound||lowEnergy));
+    b.setAttribute("aria-label",(enemy?"Opponent: ":"Your fighter: ")+unit.name+" "+Math.max(0,unit.hp)+" health"+(lowEnergy?" — not enough energy":""));
     b.innerHTML='<span class="fighterBody"><img src="assets/battle/characters/'+sprite+'.webp?v=2" alt="" loading="eager" decoding="async"><i class="fighterGlow"></i></span><span class="fighterMeta"><b class="fighterName"></b><i class="fighterHealth"><i></i></i><small class="fighterHp"></small>'+(unit.isBoss?'<small class="fighterBossBadge">👑 زعيم</small>':(evolution>1?'<small class="fighterEvolution">✦ المستوى '+evolution+'</small>':''))+'</span>';
     b.querySelector(".fighterName").textContent=unit.name;
     b.querySelector(".fighterHealth i").style.width=pct+"%";
