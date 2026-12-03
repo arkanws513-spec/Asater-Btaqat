@@ -1,4 +1,12 @@
 (function(){
+const ULTIMATE_NAMES={
+c01:"حصن الشروق",c02:"اللهب الأزرق",c03:"نبض الحياة",c04:"انعكاس الظلال",c05:"زلزال الجبل",
+c06:"برق النهاية",c07:"قبة الكريستال",c08:"إعصار الصمت",c09:"شمس الشفاء",c10:"وعي الرمال",
+c11:"جذور الخلود",c12:"صاعقة الرعد",c13:"مدّ القمر",c14:"كتاب القدر",c15:"بوابة الحصن",
+c16:"زهرة الفجر",c17:"نجم الشمال",c18:"مطر السماء",c19:"وهج الشمس",c20:"مقامرة القدر",
+c21:"عملاق السحاب",c22:"سراب الليل",c23:"عين الصياد",c24:"نهر الخلود",c25:"شتاء الأبد",
+c26:"انفجار النجوم",c27:"جناح الفراشة",c28:"شجرة الحكمة",c29:"ثقب الزمن",c30:"قلب المجرة"
+};
 const R={
 c01:{rank:"نادر",def:14,block:42,dodge:6,special:"درع الفجر: صد إضافي في أول ضربة"},
 c02:{rank:"قوي جدًا",def:5,block:8,dodge:4,special:"لهيب أزرق: فرصة ضربة حرجة"},
@@ -138,10 +146,12 @@ function retreat(){
 }
 
 function close(){const wasEnemyTurn=duel&&duel.starter==='enemy';if(duel&&duel.timer)clearTimeout(duel.timer);document.getElementById('duelOverlay').classList.remove('show','duelPaused','finisherScene','impactShake','impactHeavy');document.getElementById('duelFx').innerHTML='';duel=null;state.selected=null;state.target=null;if(wasEnemyTurn&&!state.over){state.player.forEach(u=>{u.atkDebuff=0;u.used=false});state.round++;state.energy=Math.min(5,state.energy+2);state.turn='player';msg('انتهت مواجهة الخصم. حان دورك الآن.');}render()}
-function resolveArenaAttack(a,t,side){
+function resolveArenaAttack(a,t,side,options={}){
  if(!a||!t||a.hp<=0||t.hp<=0)return null;
- const ps=side==="player",as=stats(a),ts=stats(t),allies=ps?state.player:state.enemy;
+ const ps=side==="player",ultimate=!!options.ultimate,as=stats(a),ts=stats(t),allies=ps?state.player:state.enemy;
  let dmg=ps?a.atk+as.atkBonus:Math.max(0,a.atk-(a.atkDebuff||0)),type="normal";
+ if(ultimate){if((a.ultimateCharge||0)<100||a.ultimateUsed)return null;dmg=Math.round(dmg*1.7)+4;a.ultimateCharge=0;a.ultimateUsed=true;type="ultimate";}
+ else a.ultimateCharge=Math.min(100,(a.ultimateCharge||0)+35);
  const livingAllies=alive(allies),weakest=[...livingAllies].sort((x,y)=>(x.hp/Math.max(1,x.max))-(y.hp/Math.max(1,y.max)))[0]||a;
  if(ps){
   state.energy=Math.max(0,state.energy-a.cost);profile.plays++;saveProfile();
@@ -152,10 +162,18 @@ function resolveArenaAttack(a,t,side){
  if(a.id==="c23"&&t.hp<=Math.min(...alive(ps?state.enemy:state.player).map(x=>x.hp)))dmg+=3;
  if(a.id==="c26")dmg+=8;
  if(a.id==="c30")dmg+=Math.max(0,5-livingAllies.length)*2;
+ if(ultimate){
+  if(["c02","c19","c26"].includes(a.id))dmg+=5;
+  if(["c06","c12"].includes(a.id))dmg+=4;
+  if(a.id==="c25"&&t.id!=="c17")t.atkDebuff=Math.max(t.atkDebuff||0,4);
+  if(["c09","c16","c24"].includes(a.id))weakest.hp=Math.min(weakest.max,weakest.hp+8);
+  if(["c01","c05","c07","c11","c15","c21","c28"].includes(a.id))a.shield=Math.max(a.shield||0,8);
+  if(["c08","c18","c29"].includes(a.id)&&t.id!=="c17")t.atkDebuff=Math.max(t.atkDebuff||0,4);
+ }
  const secretRoll=a.id==="c14"?Math.random():null;
  if(secretRoll!==null&&secretRoll<.25)dmg+=3;
  const dodge=Math.max(5,ts.dodge-Math.max(0,a.atk-5)*2);
- if(Math.random()*100<dodge){a.atkDebuff=0;return {damage:0,type:"dodge",killed:false,message:a.name+" هاجم "+t.name+" لكن الهدف تفادى الضربة!"};}
+ if(Math.random()*100<dodge){a.atkDebuff=0;return {damage:0,type:"dodge",killed:false,ultimate,ultimateName:ultimate?ULTIMATE_NAMES[a.id]||"الضربة النهائية":null,message:(ultimate?(ULTIMATE_NAMES[a.id]||"الضربة النهائية")+" أخطأت الهدف! ":"")+a.name+" هاجم "+t.name+" لكن الهدف تفادى الضربة!"};}
  const pen=Math.max(0,(a.atk-7)*3),def=Math.max(0,ts.def-pen);
  let hit=Math.max(1,Math.round(dmg*(100/(100+def))));
  if(Math.random()*100<ts.block){hit=Math.max(1,Math.round(hit*.35));type="block";}
@@ -188,8 +206,9 @@ function resolveArenaAttack(a,t,side){
  if(ps&&a.id==="c10"&&t.hp>0)state.energy=Math.min(5,state.energy+1);
  a.atkDebuff=0;
  const killed=t.hp<=0;
- return {damage:hit,type,killed,message:(type==="block"?t.name+" صدّ جزءًا من الضربة!":a.name+" هاجم "+t.name+" وألحق "+hit+" ضرر.")+(killed?" سقطت البطاقة!":"")};
+ return {damage:hit,type,killed,ultimate,ultimateName:ultimate?ULTIMATE_NAMES[a.id]||"الضربة النهائية":null,message:(ultimate?"⚡ "+(ULTIMATE_NAMES[a.id]||"الضربة النهائية")+": ":"")+(type==="block"?t.name+" صدّ جزءًا من الضربة!":a.name+" هاجم "+t.name+" وألحق "+hit+" ضرر.")+(killed?" سقطت البطاقة!":"")};
 }
 window.resolveArenaAttack=resolveArenaAttack;
-window.getCardBattleProfile=function(id){const b=R[id]||(window.TOWER_STATS&&window.TOWER_STATS[id]);return b?{...b}:null;};window.openDuel=openDuel;document.getElementById('duelAction').onclick=attack;document.getElementById('duelPause').onclick=togglePause;document.getElementById('duelFinish').onclick=autoResolve;document.getElementById('duelRetreat').onclick=retreat;
+window.getCardUltimateName=id=>ULTIMATE_NAMES[id]||"الضربة النهائية";
+window.getCardBattleProfile=function(id){const b=R[id]||(window.TOWER_STATS&&window.TOWER_STATS[id]);return b?{...b,ultimateName:ULTIMATE_NAMES[id]||"الضربة النهائية"}:null;};window.openDuel=openDuel;document.getElementById('duelAction').onclick=attack;document.getElementById('duelPause').onclick=togglePause;document.getElementById('duelFinish').onclick=autoResolve;document.getElementById('duelRetreat').onclick=retreat;
 })();

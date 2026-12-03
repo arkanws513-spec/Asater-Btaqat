@@ -24,7 +24,7 @@ function ensure(){
 }
 window.showBattleCinematic=function(a,t,result,side,game,done){
  const el=ensure();if(timer)clearTimeout(timer);
- el.classList.remove("show","playerStrike","enemyStrike","impact","miss","blocked");void el.offsetWidth;
+ el.classList.remove("show","playerStrike","enemyStrike","impact","miss","blocked","ultimateScene");void el.offsetWidth;
  document.getElementById("cinematicEnemyTeam").innerHTML=game.enemy.map(x=>portrait(x,true,game,"enemy")).join("");
  document.getElementById("cinematicPlayerTeam").innerHTML=game.player.map(x=>portrait(x,true,game,"player")).join("");
  document.getElementById("cinematicAttacker").innerHTML=portrait(a,false,game,side);
@@ -37,7 +37,8 @@ window.showBattleCinematic=function(a,t,result,side,game,done){
  document.getElementById("cinematicDamage").textContent=type==="dodge"?"مراوغة ناجحة!":type==="block"?"تم صد الضربة":"-"+result.damage;
  document.getElementById("cinematicFooter").textContent=result.message||"ضربة قتالية!";
  el.classList.add("show",side==="player"?"playerStrike":"enemyStrike");
+ if(result.ultimate)el.classList.add("ultimateScene");
  if(type==="dodge")el.classList.add("miss");else if(type==="block")el.classList.add("blocked");else el.classList.add("impact");
- timer=setTimeout(()=>{el.classList.remove("show","playerStrike","enemyStrike","impact","miss","blocked");timer=null;if(typeof done==="function")done();},2300);
+ timer=setTimeout(()=>{el.classList.remove("show","playerStrike","enemyStrike","impact","miss","blocked","ultimateScene");timer=null;if(typeof done==="function")done();},result.ultimate?3200:2300);
 };
 })();

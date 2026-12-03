@@ -190,6 +190,8 @@
 #battleScreen .fighterHp{font-size:6px}
 @media(max-width:430px){#battleScreen .arenaLineup{top:34%!important;bottom:7%!important;width:49%;padding:0 1px}}
 
+.ultimateAction{width:100%;min-height:42px;margin:2px 0;padding:9px 12px;border:1px solid #a98b4b;border-radius:13px;background:linear-gradient(110deg,#1b2638,#101522);color:#aeb8c9;font-weight:1000;font-size:13px;letter-spacing:.2px;box-shadow:inset 0 1px #ffffff14;transition:filter .2s,box-shadow .2s,transform .2s}.ultimateAction:disabled{opacity:.72}.ultimateAction.ready{border-color:#ffe28a;color:#fff1b5;background:linear-gradient(110deg,#563d14,#21172a);box-shadow:0 0 14px #f6c85c55,inset 0 0 12px #ffe28a22}.ultimateAction.armed{animation:ultimateReadyPulse .65s ease-in-out infinite alternate;transform:translateY(-1px)}@keyframes ultimateReadyPulse{to{box-shadow:0 0 22px #ffe28a99,inset 0 0 18px #ffe28a44;filter:brightness(1.2)}}
+
 /* 2.4 combat polish: layered arena atmosphere, fighter presence and readable hit feedback */
 #battleScreen .arenaStage{
   background-color:#b99a69;
