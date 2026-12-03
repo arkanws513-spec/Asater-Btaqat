@@ -1,0 +1,15 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+const html=fs.readFileSync("index.html","utf8");
+const audio=fs.readFileSync("battle-audio.js","utf8");
+assert.match(html,/id="audioMusicToggle"/,"Music needs an explicit mobile toggle");
+assert.match(html,/id="musicVolume"/,"Music volume must be adjustable");
+assert.match(html,/id="sfxVolume"/,"Sound-effect volume must be adjustable");
+assert.match(html,/battle-audio.js\?v=1/,"The local audio engine must be loaded");
+assert.match(audio,/AudioContext\|\|window\.webkitAudioContext/,"Audio must use the browser-native Web Audio API");
+assert.match(audio,/localStorage\.setItem\(KEY/,"Audio preferences must persist locally");
+for(const kind of ["ultimate","dodge","block","crit"])assert.ok(audio.includes('kind==="'+kind+'"'),"Missing synthesized sound: "+kind);
+assert.match(audio,/progression=/,"The game needs original procedural background music");
+assert.match(html,/window\.playBattleSound\?\./,"Combat events must trigger the sound engine");
+assert.doesNotMatch(audio,/https?:\/\//,"Audio must not depend on remote paid services or external tracks");
+console.log("AUDIO_SYSTEM_INVARIANTS_PASS: local synthesized music and effects, independent volume controls, persistence and no external audio dependency");

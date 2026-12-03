@@ -75,7 +75,7 @@ button{cursor:pointer;touch-action:manipulation}
 <link rel="stylesheet" href="world-art.css?v=9">
 <link rel="stylesheet" href="tower-intro.css?v=1">
 <link rel="stylesheet" href="arena-faceoff.css?v=2">
-<link rel="stylesheet" href="battle-stage.css?v=10">
+<link rel="stylesheet" href="battle-stage.css?v=11">
 <link rel="stylesheet" href="battle-motion.css?v=6">
 </head>
 <body>
@@ -131,6 +131,7 @@ button{cursor:pointer;touch-action:manipulation}
 <div class="handTitle battleHandTitle"><b>قواتك الجاهزة</b><span>اضغط بطاقة ثم اختر هدفًا من الخصم</span></div><div class="battleHand" id="playerHand" aria-label="بطاقات فريقك"></div>
 <div class="energyBar"><div class="energyHead"><span>طاقة الهجوم</span><b id="energyLabel">3 / 5</b></div><div class="energyTrack"><div class="energyFill" id="energyFill"></div></div><div class="energyDots" id="energyDots"></div></div>
 <button class="ultimateAction" id="ultimateAction" type="button" disabled>✦ الضربة النهائية · اختر بطلاً</button>
+<div class="audioControls" aria-label="إعدادات الصوت"><button type="button" id="audioMusicToggle">♫ تشغيل الموسيقى</button><label>الموسيقى <input id="musicVolume" type="range" min="0" max="100" value="18" aria-label="مستوى الموسيقى"></label><label>المؤثرات <input id="sfxVolume" type="range" min="0" max="100" value="55" aria-label="مستوى المؤثرات الصوتية"></label></div>
 <div class="status"><div class="pill">الطاقة<b id="energy">3</b></div><div class="pill">الدور<b id="turn">أنت</b></div><div class="pill">سلسلة<b id="combo">0</b></div></div>
 <div class="message" id="message">يتم توزيع 5 بطاقات عشوائيًا لكل طرف.</div>
 </section>
@@ -462,13 +463,13 @@ function playCard(pi,ei){
  const result=window.resolveArenaAttack(a,t,"player");if(!result)return;a.usedThisRound=true;
  state.lastAttack={side:"player",attacker:a.id,target:t.id,damage:result.damage,type:result.type};state.selected=null;state.target=null;state.ultimateMode=false;state.turn="enemy";render();msg(result.message);
  if(result.killed){profile.kills++;state.combo++;saveProfile();}
- window.showBattleCinematic(a,t,result,"player",state,()=>{if(alive(state.enemy).length===0)checkWin();else enemyAction();});
+ window.playBattleSound?.(result.ultimate?"ultimate":result.type==="normal"?"attack":result.type);window.showBattleCinematic(a,t,result,"player",state,()=>{if(alive(state.enemy).length===0)checkWin();else enemyAction();});
 }
 function playUltimate(pi,ei){
  const a=state.player[pi],t=state.enemy[ei];if(!a||!t||a.hp<=0||t.hp<=0||a.usedThisRound||a.ultimateUsed||(a.ultimateCharge||0)<100)return;
  const result=window.resolveArenaAttack(a,t,"player",{ultimate:true});if(!result)return;a.usedThisRound=true;state.lastAttack={side:"player",attacker:a.id,target:t.id,damage:result.damage,type:result.type,ultimate:true};state.selected=null;state.target=null;state.ultimateMode=false;state.turn="enemy";render();msg(result.message);
  if(result.killed){profile.kills++;state.combo++;saveProfile();}
- window.showBattleCinematic(a,t,result,"player",state,()=>{if(alive(state.enemy).length===0)checkWin();else enemyAction();});
+ window.playBattleSound?.(result.ultimate?"ultimate":result.type==="normal"?"attack":result.type);window.showBattleCinematic(a,t,result,"player",state,()=>{if(alive(state.enemy).length===0)checkWin();else enemyAction();});
 }
 function readyCards(team){for(const u of team){if(u.hp>0&&u.skip>0&&!u.usedThisRound){u.skip--;u.usedThisRound=true;}}return team.filter(u=>u.hp>0&&!u.usedThisRound);}
 function resetCombatRound(){
@@ -489,7 +490,7 @@ function enemyAction(){
  let a=choice&&attackers.includes(choice.enemy)?choice.enemy:null,t=choice&&targets.includes(choice.target)?choice.target:null;
  if(!a)a=attackers.slice().sort((x,y)=>y.atk-x.atk)[0];if(!t)t=targets.slice().sort((x,y)=>(x.hp/x.max)-(y.hp/y.max))[0];
  const useUltimate=(a.ultimateCharge||0)>=100&&!a.ultimateUsed;const result=useUltimate?window.resolveArenaAttack(a,t,"enemy",{ultimate:true}):window.resolveArenaAttack(a,t,"enemy");a.usedThisRound=true;state.lastAttack={side:"enemy",attacker:a.id,target:t.id,damage:result.damage,type:result.type,ultimate:!!result.ultimate};render();msg(result.message);
- window.showBattleCinematic(a,t,result,"enemy",state,()=>{if(!alive(state.player).length)checkWin();else continueCombat();});
+ window.playBattleSound?.(result.ultimate?"ultimate":result.type==="normal"?"attack":result.type);window.showBattleCinematic(a,t,result,"enemy",state,()=>{if(!alive(state.player).length)checkWin();else continueCombat();});
 }
 function finishMatch(win){
   if(!matchOver)return;
@@ -585,5 +586,5 @@ showScreen("homeScreen");
 </script>
 <script src="intro-sequence.js?v=2"></script>
 <script src="modes.js?v=9"></script>
-<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=8"></script><script src="battle-stage.js?v=5"></script><script src="battle-motion.js?v=5"></script><script src="duel.js?v=11"></script></body>
+<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=8"></script><script src="battle-stage.js?v=5"></script><script src="battle-motion.js?v=5"></script><script src="duel.js?v=11"></script><script src="battle-audio.js?v=1"></script></body>
 </html>

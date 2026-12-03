@@ -4,7 +4,7 @@ const html=fs.readFileSync('index.html','utf8');
 const stage=fs.readFileSync('battle-stage.css','utf8');
 const motion=fs.readFileSync('battle-motion.css','utf8');
 const cinematic=fs.readFileSync('battle-cinematic.css','utf8');
-assert.ok(html.includes('battle-stage.css?v=10'),'stage cache version');
+assert.ok(html.includes('battle-stage.css?v=11'),'stage cache version');
 assert.ok(html.includes('battle-motion.css?v=6'),'motion cache version');
 assert.ok(html.includes('battle-cinematic.css?v=6'),'cinematic cache version');
 for(const rule of ['arenaHeroIdle','arenaHeroChosen','arenaHeroThreat','cinematicArenaFlash','cinematicShockRing','cinematicHeroCharge','cinematicHeroHit','cinematicHeroEvade','cinematicHeroBlock'])assert.ok(stage.includes('@keyframes '+rule)||motion.includes('@keyframes '+rule)||cinematic.includes('@keyframes '+rule),'missing '+rule);
