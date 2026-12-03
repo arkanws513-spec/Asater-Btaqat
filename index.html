@@ -475,7 +475,7 @@ function endTurn(){if(state.over||state.turn!=="player")return;state.selected=nu
 function enemyAction(){
  if(state.over||state.turn!=="enemy")return;if(!alive(state.player).length||!alive(state.enemy).length){checkWin();return;}
  const attackers=readyCards(state.enemy),targets=alive(state.player);if(!attackers.length){continueCombat();return;}
- let choice=null;if(window.chooseVirtualBotAction)choice=window.chooseVirtualBotAction(attackers,targets,state.bot||{style:state.mode==="tower"?"tactical":"balanced"});
+ let choice=null;if(window.chooseVirtualBotAction)choice=window.chooseVirtualBotAction(attackers,targets,state.bot||{style:state.mode==="tower"?"tactical":"balanced"},state);
  let a=choice&&attackers.includes(choice.enemy)?choice.enemy:null,t=choice&&targets.includes(choice.target)?choice.target:null;
  if(!a)a=attackers.slice().sort((x,y)=>y.atk-x.atk)[0];if(!t)t=targets.slice().sort((x,y)=>(x.hp/x.max)-(y.hp/y.max))[0];
  const result=window.resolveArenaAttack(a,t,"enemy");a.usedThisRound=true;state.lastAttack={side:"enemy",attacker:a.id,target:t.id,damage:result.damage,type:result.type};render();msg(result.message);

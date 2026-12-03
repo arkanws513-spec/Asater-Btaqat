@@ -211,30 +211,52 @@ function botSupportValue(unit){
  if(["c07","c28"].includes(id))return 2;
  return 0;
 }
+function botSkillUtility(unit,allies,targets){
+ const id=unit.id,aliveAllies=(allies||[]).filter(x=>x&&x.hp>0);
+ if(!aliveAllies.length)return 0;
+ const weakest=aliveAllies.slice().sort((a,b)=>(a.hp/Math.max(1,a.max))-(b.hp/Math.max(1,b.max)))[0];
+ const missing=ally=>Math.max(0,ally.max-ally.hp);
+ const unsupplied=aliveAllies.filter(x=>(x.shield||0)<3);
+ if(id==="c03")return Math.min(2,missing(unit))*1.5;
+ if(id==="c16")return Math.min(4,missing(unit))*1.5;
+ if(id==="c09")return Math.min(5,missing(weakest))*1.65;
+ if(id==="c24")return Math.min(7,missing(weakest))*1.7;
+ if(id==="c07")return Math.max(0,4-(unit.shield||0))*1.1;
+ if(id==="c11"||id==="c28")return unsupplied.length?Math.min(id==="c11"?3:5,Math.max(0,weakest.max-weakest.hp))*0.55+2:0;
+ if(id==="c15")return unit.hp<=unit.max*.4?Math.max(0,6-(unit.shield||0))*1.2:0;
+ if(id==="c08")return (targets||[]).some(x=>x.hp>0&&x.id!=="c17"&&!x.skip)?8:0;
+ if(id==="c18"||id==="c25")return (targets||[]).some(x=>x.hp>0&&x.id!=="c17"&&!(x.atkDebuff>=(id==="c18"?2:3)))?6:0;
+ if(id==="c29")return (targets||[]).some(x=>x.hp>0&&x.id!=="c17"&&!x.skip)?2:0;
+ if(id==="c14")return 3;
+ return 0;
+}
 function estimateBotDamage(attacker,target,targets){
  let raw=Math.max(0,Number(attacker.atk||0)-Number(attacker.atkDebuff||0));
+ if(attacker.id==="c06"&&targets.filter(x=>x.hp>0).length===1)raw+=2;
  if(attacker.id==="c12")raw+=5;
- if(attacker.id==="c26")raw+=8;
  if(attacker.id==="c19"&&attacker.hp<attacker.max*.55)raw+=4;
- if(attacker.id==="c23"&&target.hp<=Math.min(...targets.map(x=>x.hp)))raw+=3;
- if(attacker.id==="c30")raw+=Math.max(0,5-targets.length)*2;
+ if(attacker.id==="c23"&&target.hp<=Math.min(...targets.filter(x=>x.hp>0).map(x=>x.hp)))raw+=3;
+ if(attacker.id==="c26")raw+=8;
+ if(attacker.id==="c30")raw+=Math.max(0,5-targets.filter(x=>x.hp>0).length)*2;
  const defense=botCombatStats(target),armorPen=Math.max(0,(raw-7)*3);
  const effectiveDef=Math.max(0,Number(defense.def||0)-armorPen);
- let hit=Math.max(1,raw*(100/(100+effectiveDef)));
+ let hit=Math.max(1,Math.round(raw*(100/(100+effectiveDef))));
  const dodge=Math.max(5,Number(defense.dodge||10)-Math.max(0,raw-5)*2);
  const block=Math.max(0,Math.min(95,Number(defense.block||0)));
  hit*=1-dodge/100;
  hit*=1-block*.0065;
  if(["c02","c12","c26"].includes(attacker.id))hit*=1.22;
+ if(target.id==="c01"&&!target.duelUsed)hit*=.75;
  if(target.id==="c04"&&!target.duelUsed)hit*=.5;
  if(target.id==="c22"&&!target.duelUsed)hit*=.7;
  hit=Math.max(0,hit-Math.max(0,Number(target.shield||0)));
  return hit;
 }
-function chooseVirtualBotAction(foes,attackers,bot){
+function chooseVirtualBotAction(foes,attackers,bot,battleState){
  const style=bot?.style||"balanced";
  const ready=(Array.isArray(foes)?foes:[]).filter(x=>x&&x.hp>0);
  const living=(Array.isArray(attackers)?attackers:[]).filter(x=>x&&x.hp>0);
+ const botTeam=(battleState&&Array.isArray(battleState.enemy)?battleState.enemy:ready).filter(x=>x&&x.hp>0);
  if(!ready.length||!living.length)return {enemy:null,target:null};
  const weights={
   aggressive:{damage:2.05,kill:72,threat:.24,weak:18,support:2,survival:2},
@@ -252,9 +274,9 @@ function chooseVirtualBotAction(foes,attackers,bot){
    const threat=Math.max(0,Number(target.atk||0))+botSupportValue(target)*1.5;
    const weak=1-hp/max;
    const survival=Math.max(0,Number(enemy.hp||0)/Math.max(1,Number(enemy.max||enemy.hp||1)));
-   const attackerSkill=botSupportValue(enemy)*1.2;
+   const attackerSkill=botSkillUtility(enemy,botTeam,living);
    let score=damage*weights.damage+kill*weights.kill+threat*weights.threat+weak*weights.weak+botSupportValue(target)*weights.support+survival*weights.survival+attackerSkill;
-   if(style==="chaotic")score+=Math.random()*18;
+   if(style==="chaotic")score+=Math.random()*12;
    if(!best||score>best.score)best={enemy,target,score};
   }
  }
@@ -263,6 +285,7 @@ function chooseVirtualBotAction(foes,attackers,bot){
 }
 window.makeVirtualBattleDecks=makeVirtualBattleDecks;
 window.chooseVirtualBotAction=chooseVirtualBotAction;
+window.botSkillUtility=botSkillUtility;
 window.renderVirtualBots=renderVirtualBots;
 window.challengeVirtualBot=challengeVirtualBot;
 async function startPvpQueue(){

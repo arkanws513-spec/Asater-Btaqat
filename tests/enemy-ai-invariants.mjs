@@ -4,7 +4,7 @@ import { runInNewContext } from "node:vm";
 
 const source = readFileSync("modes.js", "utf8");
 const html = readFileSync("index.html", "utf8");
-assert.ok(html.includes('if(window.chooseVirtualBotAction)choice=window.chooseVirtualBotAction(attackers,targets,state.bot||{style:state.mode==="tower"?"tactical":"balanced"});'), "enemyAction must use tactical AI for every CPU mode");
+assert.ok(html.includes('if(window.chooseVirtualBotAction)choice=window.chooseVirtualBotAction(attackers,targets,state.bot||{style:state.mode==="tower"?"tactical":"balanced"},state);'), "enemyAction must use tactical AI for every CPU mode");
 const start = source.indexOf("function botCombatStats(");
 const end = source.indexOf("window.makeVirtualBattleDecks=");
 const strategy = start >= 0 && end > start ? source.slice(start, end) : "";
@@ -18,7 +18,7 @@ const profiles = {
   c26: { def: 1, block: 3, dodge: 9 }
 };
 const context = { window: { getCardBattleProfile: id => profiles[id] || { def: 8, block: 10, dodge: 10 } }, Math };
-runInNewContext(strategy + "\nthis.pick=chooseVirtualBotAction;", context);
+runInNewContext(strategy + "\nthis.pick=chooseVirtualBotAction; this.skill=botSkillUtility;", context);
 const card = (id, atk, hp, max = hp) => ({ id, atk, hp, max, shield: 0, cost: 1 });
 const bot = style => ({ style });
 
@@ -54,6 +54,28 @@ const target = card("c05", 5, 30);
 const aliveOnly = context.pick([dead, live], [target], bot("balanced"));
 assert.equal(aliveOnly.enemy, live, "AI must never select a defeated attacker");
 assert.equal(aliveOnly.target, target);
+
+const damagedAlly = card("c12", 12, 5, 25);
+const healthyAlly = card("c05", 5, 30, 30);
+const supportHealer = card("c24", 4, 20, 20);
+assert.ok(context.skill(supportHealer, [damagedAlly, healthyAlly], [target]) >= 10,
+  "AI must value healing when an ally is badly wounded");
+assert.equal(context.skill(supportHealer, [healthyAlly], [target]), 0,
+  "AI must not waste a healing skill when its team is already healthy");
+const shieldBearer = card("c28", 5, 20, 20);
+assert.ok(context.skill(shieldBearer, [damagedAlly, healthyAlly], [target]) > 0,
+  "AI must value defensive support when an ally needs protection");
+const controlHero = card("c08", 7, 20, 20);
+assert.ok(context.skill(controlHero, [controlHero], [card("c12", 20, 20), card("c17", 20, 20)]) > 0,
+  "AI must value control effects against vulnerable targets");
+
+const readyHealer = card("c24", 4, 20, 20);
+const alreadyUsedWounded = card("c12", 12, 5, 25);
+const stateAware = context.pick([readyHealer], [target], bot("tactical"), {enemy:[readyHealer, alreadyUsedWounded]});
+assert.equal(stateAware.enemy, readyHealer,
+  "AI must evaluate support skills using every living ally, including allies that already acted this round");
+assert.equal(context.skill(controlHero, [controlHero], [card("c17", 20, 20)]), 0,
+  "AI must not value control against an immune North Star");
 const empty = context.pick([], [target], bot("balanced"));
 assert.equal(empty.enemy, null);
 assert.equal(empty.target, null);
