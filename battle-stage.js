@@ -17,7 +17,7 @@
     b.className="arenaFighter "+(enemy?"enemyFighter ":"playerFighter ")+(dead?"fallen ":"")+(selected?"chosen ":"")+(target?"targeted ":"")+(unit.usedThisRound&&!enemy?"spent ":"");
     b.disabled=dead||(!enemy&&unit.usedThisRound);
     b.setAttribute("aria-label",(enemy?"Opponent: ":"Your fighter: ")+unit.name+" "+Math.max(0,unit.hp)+" health");
-    b.innerHTML='<span class="fighterBody"><img src="assets/battle/characters/'+sprite+'.webp" alt="" loading="eager" decoding="async"><i class="fighterGlow"></i></span><span class="fighterMeta"><b class="fighterName"></b><i class="fighterHealth"><i></i></i><small class="fighterHp"></small></span>';
+    b.innerHTML='<span class="fighterBody"><img src="assets/battle/characters/'+sprite+'.webp?v=2" alt="" loading="eager" decoding="async"><i class="fighterGlow"></i></span><span class="fighterMeta"><b class="fighterName"></b><i class="fighterHealth"><i></i></i><small class="fighterHp"></small></span>';
     b.querySelector(".fighterName").textContent=unit.name;
     b.querySelector(".fighterHealth i").style.width=pct+"%";
     b.querySelector(".fighterHp").textContent=Math.max(0,unit.hp)+" / "+unit.max;

@@ -67,3 +67,7 @@
 .playerStrike .cinematicAttacker{animation:cinematicPlayer 1.05s cubic-bezier(.2,.8,.2,1)}
 .enemyStrike .cinematicAttacker{animation:cinematicEnemy 1.05s cubic-bezier(.2,.8,.2,1)}
 @media(max-width:520px){.cinematicFrame{min-height:91dvh;padding:9px 6px}.cinematicCircle{min-height:64dvh;margin:7px 0 9px}.cinematicAction{inset:24% 0}.cinematicAttacker,.cinematicTarget{width:38%}.stageFighter img{height:clamp(118px,32vw,160px)}.cinematicWord{top:20%}.cinematicDamage{bottom:18%}}
+
+/* Keep full-body fighter artwork inside the cinematic portrait instead of cropping heads or feet. */
+.stageFighter .stageHero{object-fit:contain!important;object-position:center bottom!important;background:transparent;border:0;border-radius:0}
+.stageFighter .stageCardFace{object-fit:cover!important;object-position:center 20%}

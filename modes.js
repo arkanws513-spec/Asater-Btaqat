@@ -199,17 +199,67 @@ function challengeVirtualBot(id){
  showScreen("battleScreen");startMatch("bot");
  msg("بدأت مواجهة "+bot.name+" — المستوى "+bot.level+" · "+bot.styleName+".");
 }
+function botCombatStats(unit){
+ const p=window.getCardBattleProfile?window.getCardBattleProfile(unit.id):null;
+ return p||{def:8,block:10,dodge:10};
+}
+function botSupportValue(unit){
+ const id=unit.id;
+ if(["c03","c09","c16","c24"].includes(id))return 5;
+ if(["c18","c25","c08"].includes(id))return 4;
+ if(["c10","c13","c20","c29"].includes(id))return 3;
+ if(["c07","c28"].includes(id))return 2;
+ return 0;
+}
+function estimateBotDamage(attacker,target,targets){
+ let raw=Math.max(0,Number(attacker.atk||0)-Number(attacker.atkDebuff||0));
+ if(attacker.id==="c12")raw+=5;
+ if(attacker.id==="c26")raw+=8;
+ if(attacker.id==="c19"&&attacker.hp<attacker.max*.55)raw+=4;
+ if(attacker.id==="c23"&&target.hp<=Math.min(...targets.map(x=>x.hp)))raw+=3;
+ if(attacker.id==="c30")raw+=Math.max(0,5-targets.length)*2;
+ const defense=botCombatStats(target),armorPen=Math.max(0,(raw-7)*3);
+ const effectiveDef=Math.max(0,Number(defense.def||0)-armorPen);
+ let hit=Math.max(1,raw*(100/(100+effectiveDef)));
+ const dodge=Math.max(5,Number(defense.dodge||10)-Math.max(0,raw-5)*2);
+ const block=Math.max(0,Math.min(95,Number(defense.block||0)));
+ hit*=1-dodge/100;
+ hit*=1-block*.0065;
+ if(["c02","c12","c26"].includes(attacker.id))hit*=1.22;
+ if(target.id==="c04"&&!target.duelUsed)hit*=.5;
+ if(target.id==="c22"&&!target.duelUsed)hit*=.7;
+ hit=Math.max(0,hit-Math.max(0,Number(target.shield||0)));
+ return hit;
+}
 function chooseVirtualBotAction(foes,attackers,bot){
  const style=bot?.style||"balanced";
- const enemy=foes.slice().sort((a,b)=>{
-  const score=u=>style==="aggressive"?u.atk*2+u.hp*.08:style==="defensive"?u.hp*.35+u.atk:style==="tactical"?u.atk*1.4-u.hp*.08:style==="chaotic"?Math.random()*20+u.atk:u.atk+u.hp*.12;
-  return score(b)-score(a);
- })[0];
- const target=attackers.slice().sort((a,b)=>{
-  const score=u=>style==="aggressive"?u.hp*.8+u.atk*.25:style==="tactical"?u.hp*.65+u.atk*.7:style==="defensive"?u.hp*.4+u.atk*.3:style==="chaotic"?Math.random()*30+u.hp:u.hp*.55+u.atk*.45;
-  return score(a)-score(b);
- })[0];
- return {enemy,target};
+ const ready=(Array.isArray(foes)?foes:[]).filter(x=>x&&x.hp>0);
+ const living=(Array.isArray(attackers)?attackers:[]).filter(x=>x&&x.hp>0);
+ if(!ready.length||!living.length)return {enemy:null,target:null};
+ const weights={
+  aggressive:{damage:2.05,kill:72,threat:.24,weak:18,support:2,survival:2},
+  tactical:{damage:1.65,kill:96,threat:.72,weak:10,support:5,survival:2},
+  defensive:{damage:1.25,kill:62,threat:1.05,weak:8,support:3,survival:5},
+  balanced:{damage:1.7,kill:76,threat:.52,weak:12,support:3,survival:3},
+  chaotic:{damage:1.35,kill:50,threat:.25,weak:8,support:1.5,survival:2}
+ }[style]||{damage:1.7,kill:76,threat:.52,weak:12,support:3,survival:3};
+ let best=null;
+ for(const enemy of ready){
+  for(const target of living){
+   const damage=estimateBotDamage(enemy,target,living);
+   const hp=Math.max(1,Number(target.hp||1)),max=Math.max(hp,Number(target.max||hp));
+   const kill=damage>=hp?1:0;
+   const threat=Math.max(0,Number(target.atk||0))+botSupportValue(target)*1.5;
+   const weak=1-hp/max;
+   const survival=Math.max(0,Number(enemy.hp||0)/Math.max(1,Number(enemy.max||enemy.hp||1)));
+   const attackerSkill=botSupportValue(enemy)*1.2;
+   let score=damage*weights.damage+kill*weights.kill+threat*weights.threat+weak*weights.weak+botSupportValue(target)*weights.support+survival*weights.survival+attackerSkill;
+   if(style==="chaotic")score+=Math.random()*18;
+   if(!best||score>best.score)best={enemy,target,score};
+  }
+ }
+ return best?{enemy:best.enemy,target:best.target}:{enemy:ready[0],target:living[0]};
+
 }
 window.makeVirtualBattleDecks=makeVirtualBattleDecks;
 window.chooseVirtualBotAction=chooseVirtualBotAction;

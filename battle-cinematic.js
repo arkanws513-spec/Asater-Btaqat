@@ -9,7 +9,7 @@ function spriteFor(u,game,side){
  const roster=side==="enemy"?enemyRoster:playerRoster;
  const i=Math.max(0,team.findIndex(x=>x.id===u.id));
  const rotation=(parseInt(String(team[0]?.id||"c01").replace(/\D/g,""),10)||0)%roster.length;
- return "assets/battle/characters/"+roster[(i+rotation)%roster.length]+".webp";
+ return "assets/battle/characters/"+roster[(i+rotation)%roster.length]+".webp?v=2";
 }
 function portrait(u,small,game,side){
  const cls=small?"stageMini":"stageFighter";
