@@ -1,9 +1,10 @@
-import { readFileSync } from "node:fs";
+import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
-import { runInNewContext } from "node:vm";
+import {runInNewContext} from "node:vm";
 const html=readFileSync("index.html","utf8");
-const helper=html.match(/const ENEMY_DECK_HISTORY_KEY=[\s\S]*?return chosen\.map\(freshCard\);\r?\n}/);
-assert.ok(helper,"The balanced enemy-deck generator must exist");
+const start=html.indexOf("const ENEMY_DECK_HISTORY_KEY="),end=html.indexOf("function startMatch(",start);
+assert.ok(start>=0&&end>start,"Balanced enemy lineup generator must exist");
+const helper=html.slice(start,end);
 const roles=["دفاع","دعم","تحكم","هجوم","مراوغة","قوة"];
 const cards=Array.from({length:30},(_,i)=>({id:"c"+String(i+1).padStart(2,"0"),hp:20+i,max:20+i,atk:4+(i%8),cost:1+(i%3),role:roles[i%roles.length]}));
 const storage=new Map();let shuffleCount=0;
@@ -11,24 +12,25 @@ const context={
  cardPool:cards,
  localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)},
  shuffle:items=>{const shift=shuffleCount++%items.length;return [...items.slice(shift),...items.slice(0,shift)]},
- freshCard:card=>({...card,hp:card.max,shield:0,skip:0,used:false})
+ freshCard:card=>({...card,hp:card.max,shield:0,skip:0,used:false}),
+ freshBotRpgUnit:(card,level)=>({...card,hp:10+2*(level-1),max:10+2*(level-1),rpgLevel:level}),
+ window:{makeRandomArenaBotHero:()=>({id:"main-hero",name:"خصم تجريبي",hp:10,max:10})}
 };
-runInNewContext(helper[0],context);
-const playerDeck=cards.slice(0,5),playerIds=new Set(playerDeck.map(card=>card.id));
-const first=context.buildFreshEnemyDeck(playerIds,playerDeck);
-const second=context.buildFreshEnemyDeck(playerIds,playerDeck);
+runInNewContext(helper+"\nthis.build=buildFreshEnemyDeck;this.key=enemyDeckKey;",context);
+const playerDeck=[{id:"main-hero",atk:5,role:"البطل الرئيسي"},...cards.slice(0,4)],playerIds=new Set(playerDeck.slice(1).map(card=>card.id));
+const first=context.build(playerIds,playerDeck),second=context.build(playerIds,playerDeck);
 for(const deck of [first,second]){
- assert.equal(deck.length,5);
- assert.equal(new Set(deck.map(card=>card.id)).size,5);
- assert.ok(deck.every(card=>!playerIds.has(card.id)));
- assert.ok(deck.some(card=>/دفاع|ثبات|حماية|تحصين|عملاق/.test(card.role)),"Enemy formation should include a defensive answer");
- assert.ok(deck.some(card=>/دعم|شفاء|حكمة/.test(card.role)),"Enemy formation should include support diversity");
- assert.ok(deck.some(card=>Number(card.atk)>=8),"Enemy formation should retain a burst threat");
+ assert.equal(deck.length,5);assert.equal(deck[0].id,"main-hero");
+ const cardsOnly=deck.slice(1);
+ assert.equal(cardsOnly.length,4);assert.equal(new Set(cardsOnly.map(card=>card.id)).size,4);
+ assert.ok(cardsOnly.every(card=>!playerIds.has(card.id)));
+ assert.ok(cardsOnly.every(card=>card.hp===10&&card.max===10));
+ assert.ok(cardsOnly.some(card=>/دفاع|ثبات|حماية|تحصين|عملاق/.test(card.role)));
+ assert.ok(cardsOnly.some(card=>/دعم|شفاء|حكمة/.test(card.role)));
+ assert.ok(cardsOnly.some(card=>Number(card.atk)>=8));
 }
-assert.notEqual(context.enemyDeckKey(first),context.enemyDeckKey(second),"A new normal encounter must not repeat the previous opponent lineup");
-assert.match(html,/function enemyDeckBalanceScore\(/,"Enemy formation scoring must reward role diversity and counters");
-assert.match(html,/buildFreshEnemyDeck\(playerIds,playerDeck\)/,"Enemy selection must account for the player's formation");
-assert.match(html,/function startMatch\(mode="normal"\)/);
-assert.match(html,/startMatch\("normal"\)/);
-assert.match(readFileSync("modes.js","utf8"),/startMatch\("bot"\)/);
-console.log("Enemy deck balance invariants passed: role diversity, counter picks, unique cards and recent-lineup rotation.");
+assert.notEqual(context.key(first.slice(1)),context.key(second.slice(1)),"Normal opponents must rotate their four-card lineups");
+assert.match(html,/function enemyDeckBalanceScore\(/);assert.match(html,/buildFreshEnemyDeck\(playerIds,playerDeck\)/);
+assert.match(html,/freshBotMainHero/);assert.match(html,/freshBotRpgUnit/);
+assert.match(readFileSync("modes.js","utf8"),/makeRandomArenaBotHero/);
+console.log("Enemy lineup invariants passed: each CPU has a named main hero plus four unique level-1 cards, with role balance and rotation.");

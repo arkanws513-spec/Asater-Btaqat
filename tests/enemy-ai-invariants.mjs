@@ -5,7 +5,7 @@ import { runInNewContext } from "node:vm";
 const source = readFileSync("modes.js", "utf8");
 const html = readFileSync("index.html", "utf8");
 assert.ok(html.includes('if(window.chooseVirtualBotAction)choice=window.chooseVirtualBotAction(attackers,targets,state.bot||{style:state.mode==="tower"?"tactical":"balanced"},state);'), "enemyAction must use tactical AI for every CPU mode");
-assert.ok(html.includes("modes.js?v=10"), "tactical AI cache must be refreshed");
+assert.ok(html.includes("modes.js?v=11"), "tactical AI cache must be refreshed");
 assert.ok(html.includes("const botMemory=virtualBot&&state.botMemory?state.botMemory:null;"), "AI learning must carry across the three battles in one match");
 const start = source.indexOf("function botCombatStats(");
 const end = source.indexOf("window.makeVirtualBattleDecks=");

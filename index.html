@@ -75,7 +75,7 @@ button{cursor:pointer;touch-action:manipulation}
 <link rel="stylesheet" href="world-art.css?v=9">
 <link rel="stylesheet" href="tower-intro.css?v=1">
 <link rel="stylesheet" href="arena-faceoff.css?v=2">
-<link rel="stylesheet" href="battle-stage.css?v=13">
+<link rel="stylesheet" href="battle-stage.css?v=14">
 <link rel="stylesheet" href="battle-motion.css?v=8">
 </head>
 <body>
@@ -184,9 +184,13 @@ const SUPABASE_KEY='sb_publishable_nM7yOvy6BgF-GeEJVGhU4w_VwJsDLDn';
 const supabaseClient=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 let cloudUser=null,cloudLoaded=false,cloudBusy=false,cloudLoginUserId=null;
 const PROFILE_KEY="card_legends_profile_v2";
-const defaultProfile={xp:0,level:1,wins:0,losses:0,matches:0,plays:0,kills:0,unlocked:[],questWins:0,questKills:0,cardProgress:{}};
+const defaultProfile={xp:0,level:1,wins:0,losses:0,matches:0,plays:0,kills:0,unlocked:[],questWins:0,questKills:0,cardProgress:{},rpgProgress:{},mainHero:{name:"بطلي",xp:0,level:1}};
 function loadProfile(){try{return {...defaultProfile,...JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}")};}catch{return {...defaultProfile};}}
 let profile=loadProfile();
+profile.mainHero={name:String(profile.mainHero?.name||"بطلي").trim().slice(0,24)||"بطلي",xp:Math.max(0,Number(profile.mainHero?.xp)||0),level:Math.max(1,Number(profile.mainHero?.level)||1)};
+profile.rpgProgress=profile.rpgProgress&&typeof profile.rpgProgress==="object"?profile.rpgProgress:{};
+cardPool.forEach(card=>{if(!profile.rpgProgress[card.id])profile.rpgProgress[card.id]={xp:0,level:1};});
+profile.unlocked=Array.isArray(profile.unlocked)?profile.unlocked.filter(id=>cardPool.some(card=>card.id===id)):[];
 function saveProfile(){
   try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));}catch(error){console.warn("Local save unavailable:",error?.message||error);}
   if(cloudUser&&cloudLoaded) saveCloud();
@@ -231,7 +235,12 @@ async function finishCloudLogin(user){
   const {data,error}=await supabaseClient.from('card_legends_saves').select('profile,display_name').eq('user_id',user.id).maybeSingle();
   if(error){console.error('Cloud load:',error.message);cloudLoaded=true;renderAuth();return;}
   if(data?.profile && typeof data.profile==='object'){
+    const localMainHero=profile.mainHero||defaultProfile.mainHero,localRpgProgress=profile.rpgProgress||{};
     profile={...defaultProfile,...data.profile};
+    profile.mainHero={...defaultProfile.mainHero,...localMainHero,...(data.profile.mainHero||{})};
+    profile.rpgProgress={...localRpgProgress,...(data.profile.rpgProgress||{})};
+    cardPool.forEach(card=>{if(!profile.rpgProgress[card.id])profile.rpgProgress[card.id]={xp:0,level:1};});
+    profile.unlocked=Array.isArray(profile.unlocked)?profile.unlocked.filter(id=>cardPool.some(card=>card.id===id)):[];
     saveProfileLocalOnly();
   }else{
     cloudLoaded=true;
@@ -281,7 +290,10 @@ function xpNeed(){return 100+(profile.level-1)*50;}
 function addXP(amount){profile.xp+=amount;while(profile.xp>=xpNeed()){profile.xp-=xpNeed();profile.level++;}saveProfile();}
 function cardProgressInfo(id){if(!profile.cardProgress||typeof profile.cardProgress!=="object")profile.cardProgress={};const p=profile.cardProgress[id]||{xp:0};const xp=Math.max(0,Number(p.xp)||0),level=Math.min(5,1+Math.floor(xp/120));return {xp,level,next:level>=5?120:xp%120,needed:120};}
 function addCardXP(id,amount){const p=cardProgressInfo(id),xp=Math.min(480,p.xp+Math.max(0,amount)),level=Math.min(5,1+Math.floor(xp/120));profile.cardProgress[id]={xp,level};saveProfile();return {xp,level,leveled:level>p.level};}
-function discover(ids){profile.unlocked=[...new Set([...profile.unlocked,...ids])];saveProfile();}
+function rpgProgressInfo(id){if(id==="main-hero"){const p=profile.mainHero||{xp:0,level:1},xp=Math.max(0,Number(p.xp)||0),level=Math.max(1,Number(p.level)||1);return {xp,level,needed:100,next:xp%100,health:10+2*(level-1)};}if(!profile.rpgProgress||typeof profile.rpgProgress!=="object")profile.rpgProgress={};const p=profile.rpgProgress[id]||{xp:0,level:1},xp=Math.max(0,Number(p.xp)||0),level=Math.max(1,Number(p.level)||1);return {xp,level,needed:100,next:xp%100,health:10+2*(level-1)};}
+function addRpgXP(id,amount){const old=rpgProgressInfo(id),xp=old.xp+Math.max(0,Number(amount)||0),level=1+Math.floor(xp/100);if(id==="main-hero")profile.mainHero={...profile.mainHero,xp,level};else profile.rpgProgress[id]={xp,level};return {xp,level,leveled:level>old.level,health:10+2*(level-1)};}
+function grantBattleRpgXP(win){if(!state||state._rpgXpGranted)return;state._rpgXpGranted=true;const reward=win?30:20;(state.player||[]).forEach(unit=>addRpgXP(unit.id,reward));saveProfile();}
+function discover(ids){const valid=new Set(cardPool.map(card=>card.id));profile.unlocked=[...new Set([...profile.unlocked,...ids.filter(id=>valid.has(id))])];saveProfile();}
 function updateHome(){
   document.getElementById("homeLevel").textContent=profile.level;
   document.getElementById("homeXp").textContent=profile.xp+" / "+xpNeed();
@@ -348,8 +360,8 @@ function renderQuests(){
 function inspectCard(id){
   const c=cardPool.find(x=>x.id===id);if(!c)return;
   if(!profile.unlocked.includes(id)){openPanel('بطاقة غير مكتشفة','<div class="quest"><b>هذه البطاقة لم تنضم إلى مجموعتك بعد.</b><span>اكتشفها أثناء المباريات لتظهر تفاصيلها وقدراتها.</span></div>');return;}
-  const battle=window.getCardBattleProfile?window.getCardBattleProfile(id):null,evo=cardProgressInfo(id);
-  const evolutionHtml='<div class="quest evolutionInfo"><b>تطور البطل · المستوى '+evo.level+' / 5</b><span>'+(evo.level>=5?"وصل إلى أقصى تطور":(evo.xp%120)+' / 120 خبرة للمستوى التالي')+'</span><div class="questBar"><i style="width:'+(evo.level>=5?100:(evo.xp%120)/120*100)+'%"></i></div></div>';
+  const battle=window.getCardBattleProfile?window.getCardBattleProfile(id):null,evo=cardProgressInfo(id),rpg=rpgProgressInfo(id);
+  const evolutionHtml='<div class="quest evolutionInfo"><b>مستوى RPG · '+rpg.level+'</b><span>الصحة الأساسية '+rpg.health+' · '+rpg.next+' / 100 خبرة للمستوى التالي</span><div class="questBar"><i style="width:'+(rpg.next/100*100)+'%"></i></div></div><div class="quest"><b>التطور البصري · المستوى '+evo.level+' / 5</b><span>'+(evo.level>=5?"وصل إلى أقصى تطور":(evo.xp%120)+' / 120 خبرة للتطور التالي')+'</span></div>';
   const battleHtml=battle?'<div class="cardDetailStats"><div><small>الدفاع</small><b>'+battle.def+'</b></div><div><small>فرصة الصد</small><b>'+battle.block+'%</b></div><div><small>المراوغة</small><b>'+battle.dodge+'%</b></div></div><div class="quest"><b>المهارة القتالية · '+battle.rank+'</b><span>'+battle.special+'</span></div>':'';
   openPanel(c.icon+' '+c.name,'<div class="cardDetail '+c.id+'"><div class="cardDetailArt"><img class="detailPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span><b>✦ '+c.side+' ✦</b></div><div class="cardDetailStats"><div><small>الصحة</small><b>'+c.max+'</b></div><div><small>الهجوم</small><b>'+c.atk+'</b></div><div><small>الطاقة</small><b>'+c.cost+'</b></div><div><small>الفئة</small><b>'+c.role+'</b></div></div><p>'+c.desc+'</p>'+evolutionHtml+battleHtml+'</div>');
 }function renderCollection(){
@@ -364,6 +376,10 @@ function renderEncyclopedia(){
 
 let state;
 function freshCard(x){return {...x,hp:x.max,shield:0,skip:0,used:false,usedThisRound:false,ultimateCharge:0,ultimateUsed:false,evolutionLevel:1};}
+function freshRpgUnit(x){const unit=freshCard(x),progress=rpgProgressInfo(x.id);unit.baseMax=Number(x.max)||10;unit.rpgLevel=progress.level;unit.max=progress.health;unit.hp=unit.max;return unit;}
+function freshMainHero(){const progress=rpgProgressInfo("main-hero"),name=String(profile.mainHero?.name||"بطلي").trim().slice(0,24)||"بطلي";return {id:"main-hero",name,icon:"👑",hp:progress.health,max:progress.health,baseMax:10,atk:5,cost:0,role:"البطل الرئيسي",desc:"قائد تشكيلتك الثابت، يكتسب الخبرة مع كل معركة مكتملة.",side:"البطل الرئيسي",shield:0,skip:0,used:false,usedThisRound:false,ultimateCharge:0,ultimateUsed:false,evolutionLevel:1,rpgLevel:progress.level};}
+function freshBotMainHero(name,level=1){const lv=Math.max(1,Number(level)||1),health=10+2*(lv-1),unit=freshMainHero();return {...unit,name:String(name||"منافس الساحة").slice(0,24),hp:health,max:health,rpgLevel:lv,atk:5+Math.floor((lv-1)/15)};}
+function freshBotRpgUnit(x,level=1){const lv=Math.max(1,Number(level)||1),unit=freshCard(x);unit.baseMax=Number(x.max)||10;unit.rpgLevel=lv;unit.max=10+2*(lv-1);unit.hp=unit.max;unit.atk=x.atk+Math.floor((lv-1)/15);return unit;}
 function shuffle(arr){
   const a=[...arr];
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
@@ -383,7 +399,7 @@ function enemyDeckBalanceScore(cards,playerDeck=[]){
   let score=[hasDefense,hasSupport,hasControl,hasBurst,hasAgility].filter(Boolean).length*4;
   score-=roles.length-new Set(roles).size;
   if(playerDeck.some(c=>Number(c.atk)>=9)&&hasDefense)score+=3;
-  if(playerDeck.some(c=>Number(c.max)>=34)&&hasBurst)score+=3;
+  if(playerDeck.some(c=>Number(c.baseMax||c.max)>=34)&&hasBurst)score+=3;
   if(playerDeck.some(c=>/دعم|شفاء/.test(c.role||""))&&hasControl)score+=3;
   if(playerDeck.some(c=>/مراوغة/.test(c.role||""))&&hasBurst)score+=2;
   return score;
@@ -393,13 +409,13 @@ function buildFreshEnemyDeck(playerIds,playerDeck=[]){
   const history=getRecentEnemyDecks();
   let chosen=null,key="",best=-Infinity;
   for(let attempt=0;attempt<40;attempt++){
-    const candidate=shuffle(available).slice(0,5);
+    const candidate=shuffle(available).slice(0,4);
     const candidateKey=enemyDeckKey(candidate),score=enemyDeckBalanceScore(candidate,playerDeck);
     if(!history.includes(candidateKey)&&score>best){chosen=candidate;key=candidateKey;best=score;}
   }
-  if(!chosen){for(let attempt=0;attempt<40;attempt++){const candidate=shuffle(available).slice(0,5),score=enemyDeckBalanceScore(candidate,playerDeck);if(score>best){chosen=candidate;key=enemyDeckKey(candidate);best=score;}}}
+  if(!chosen){for(let attempt=0;attempt<40;attempt++){const candidate=shuffle(available).slice(0,4),score=enemyDeckBalanceScore(candidate,playerDeck);if(score>best){chosen=candidate;key=enemyDeckKey(candidate);best=score;}}}
   try{localStorage.setItem(ENEMY_DECK_HISTORY_KEY,JSON.stringify([...history,key].slice(-8)));}catch{}
-  return chosen.map(freshCard);
+  return [window.makeRandomArenaBotHero?window.makeRandomArenaBotHero():freshBotMainHero("منافس الساحة",1),...chosen.map(card=>freshBotRpgUnit(card,1))];
 }
 function startMatch(mode="normal"){const bot=mode==="bot"&&state?state.bot:null;state=bot?{mode:"bot",bot,botMemory:{playerAttackers:{},focusReceived:{},observations:0,lastObserved:""}}:{mode:"normal"};matchPlayerWins=0;matchEnemyWins=0;battleNumber=0;matchOver=false;battleEnding=false;newState();}
 function updateMatchHud(){
@@ -418,7 +434,7 @@ function newState(){
     // Use the player's saved five-card deck; the opponent receives five different cards.
     const playerDeck=window.getBattleDeck
       ? window.getBattleDeck()
-      : shuffle(cardPool).slice(0,5).map(freshCard);
+      : [freshMainHero(),...shuffle(cardPool).slice(0,4).map(freshRpgUnit)];
     const playerIds=new Set(playerDeck.map(card=>card.id));
     const enemyDeck=buildFreshEnemyDeck(playerIds,playerDeck);
     const usedIds=[...playerDeck,...enemyDeck].map(card=>card.id);
@@ -435,11 +451,11 @@ function unitHtml(u,i,enemy){
  const pct=Math.max(0,u.hp/u.max*100),attack=state.lastAttack||{};
  const attacking=attack.attacker===u.id&&attack.side===(enemy?"enemy":"player"),hit=attack.target===u.id,spent=!enemy&&u.usedThisRound;
  const status=(u.shield>0?"درع ":"")+(u.skip>0?"مُعطّل":"");
- return '<button class="unit card-unit '+u.id+' '+(enemy?"foe-unit ":"ally-unit ")+(u.hp<=0?"dead ":"")+(spent?"exhausted ":"")+(attacking?"arena-attacking ":"")+(hit?"arena-hit ":"")+(state.selected===i&&!enemy?"selected ":"")+(state.target===i&&enemy?"target ":"")+(!enemy?"evo-level-"+(u.evolutionLevel||1)+" ":"")+'" '+(u.hp<=0||spent?"disabled":"")+'><span class="effect">'+status+'</span><div class="unitArt"><img class="unitPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><span class="uicon" style="display:none">'+u.icon+'</span><span class="artSigil">✦</span></div><div class="uname">'+u.name+'</div><div class="mini"><i style="width:'+pct+'%"></i></div><div class="uhp">'+Math.max(0,u.hp)+' / '+u.max+'</div><div class="uhp">⚔ '+u.atk+' · '+u.role+'</div>'+(hit&&attack.damage>0?'<span class="arenaDamage">-'+attack.damage+'</span>':'')+'</button>';
+ return '<button class="unit card-unit '+u.id+' '+(enemy?"foe-unit ":"ally-unit ")+(u.hp<=0?"dead ":"")+(spent?"exhausted ":"")+(attacking?"arena-attacking ":"")+(hit?"arena-hit ":"")+(state.selected===i&&!enemy?"selected ":"")+(state.target===i&&enemy?"target ":"")+(!enemy?"evo-level-"+(u.evolutionLevel||1)+" ":"")+'" '+(u.hp<=0||spent?"disabled":"")+'><span class="effect">'+status+'</span><span class="rpgLevelTag">Lv '+(u.rpgLevel||1)+'</span><div class="unitArt"><img class="unitPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><span class="uicon" style="display:none">'+u.icon+'</span><span class="artSigil">✦</span></div><div class="uname">'+u.name+'</div><div class="mini"><i style="width:'+pct+'%"></i></div><div class="uhp">'+Math.max(0,u.hp)+' / '+u.max+'</div><div class="uhp">⚔ '+u.atk+' · '+u.role+'</div>'+(hit&&attack.damage>0?'<span class="arenaDamage">-'+attack.damage+'</span>':'')+'</button>';
 }
 function handCardHtml(u,i){
  const pct=Math.max(0,u.hp/u.max*100),selected=state.selected===i,artClass="art-"+u.id+" evo-level-"+(u.evolutionLevel||1);
- return '<button class="handCard '+artClass+' '+(selected?"picked ":"")+(u.hp<=0?"fallen ":"")+(u.usedThisRound?"spent ":"")+'" '+(u.hp<=0||u.usedThisRound?"disabled":"")+'><span class="handCost">⚡ '+u.cost+'</span><span class="handRarity">'+(u.role||"مقاتل")+'</span><span class="handArtwork"><i class="artGlow"></i><img class="handPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><b style="display:none">'+u.icon+'</b><i class="artRune">✦</i></span><b class="handName">'+u.name+'</b><span class="handStats"><i>⚔ '+u.atk+'</i><i>♥ '+u.hp+'/'+u.max+'</i></span><span class="handHealth"><i style="width:'+pct+'%"></i></span><span class="handAbility">'+(u.desc||u.side||"قدرة قتالية")+'</span></button>';
+ return '<button class="handCard '+artClass+' '+(selected?"picked ":"")+(u.hp<=0?"fallen ":"")+(u.usedThisRound?"spent ":"")+'" '+(u.hp<=0||u.usedThisRound?"disabled":"")+'><span class="handCost">⚡ '+u.cost+'</span><span class="handRpgLevel">Lv '+(u.rpgLevel||1)+'</span><span class="handRarity">'+(u.role||"مقاتل")+'</span><span class="handArtwork"><i class="artGlow"></i><img class="handPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><b style="display:none">'+u.icon+'</b><i class="artRune">✦</i></span><b class="handName">'+u.name+'</b><span class="handStats"><i>⚔ '+u.atk+'</i><i>♥ '+u.hp+'/'+u.max+'</i></span><span class="handHealth"><i style="width:'+pct+'%"></i></span><span class="handAbility">'+(u.desc||u.side||"قدرة قتالية")+'</span></button>';
 }
 function render(){
   const arena=document.querySelector("#battleScreen .arena");if(arena)arena.classList.toggle("targetMode",state.selected!==null&&state.turn==="player");
@@ -478,14 +494,14 @@ function selectPlayer(i){
 function selectTarget(i){if(state.selected===null||state.over||state.turn!=="player"||!state.enemy[i]||state.enemy[i].hp<=0)return;state.target=i;if(state.ultimateMode)playUltimate(state.selected,i);else playCard(state.selected,i);}
 function playCard(pi,ei){
  const a=state.player[pi],t=state.enemy[ei];if(!a||!t||a.hp<=0||t.hp<=0||a.usedThisRound)return;
- const result=window.resolveArenaAttack(a,t,"player");if(!result)return;a.usedThisRound=true;const evolution=addCardXP(a.id,40);a.evolutionLevel=evolution.level;if(result.killed){const bonus=addCardXP(a.id,20);a.evolutionLevel=bonus.level;evolution.leveled=evolution.leveled||bonus.leveled;}if(evolution.leveled)result.message+=" ✨ ارتقى "+a.name+" إلى المستوى "+a.evolutionLevel+"!";
+ const result=window.resolveArenaAttack(a,t,"player");if(!result)return;a.usedThisRound=true;const evolution=cardProgressInfo(a.id);a.evolutionLevel=evolution.level;if(evolution.leveled)result.message+=" ✨ ارتقى "+a.name+" إلى المستوى "+a.evolutionLevel+"!";
  state.lastAttack={side:"player",attacker:a.id,target:t.id,damage:result.damage,type:result.type};state.selected=null;state.target=null;state.ultimateMode=false;state.turn="enemy";render();msg(result.message);
  if(result.killed){profile.kills++;state.combo++;saveProfile();}
  window.playBattleSound?.(result.ultimate?"ultimate":result.type==="normal"?"attack":result.type);window.showBattleCinematic(a,t,result,"player",state,()=>{if(alive(state.enemy).length===0)checkWin();else enemyAction();});
 }
 function playUltimate(pi,ei){
  const a=state.player[pi],t=state.enemy[ei];if(!a||!t||a.hp<=0||t.hp<=0||a.usedThisRound||a.ultimateUsed||(a.ultimateCharge||0)<100)return;
- const result=window.resolveArenaAttack(a,t,"player",{ultimate:true});if(!result)return;a.usedThisRound=true;const evolution=addCardXP(a.id,60);a.evolutionLevel=evolution.level;if(result.killed){const bonus=addCardXP(a.id,20);a.evolutionLevel=bonus.level;evolution.leveled=evolution.leveled||bonus.leveled;}if(evolution.leveled)result.message+=" ✨ ارتقى "+a.name+" إلى المستوى "+a.evolutionLevel+"!";state.lastAttack={side:"player",attacker:a.id,target:t.id,damage:result.damage,type:result.type,ultimate:true};state.selected=null;state.target=null;state.ultimateMode=false;state.turn="enemy";render();msg(result.message);
+ const result=window.resolveArenaAttack(a,t,"player",{ultimate:true});if(!result)return;a.usedThisRound=true;const evolution=cardProgressInfo(a.id);a.evolutionLevel=evolution.level;if(evolution.leveled)result.message+=" ✨ ارتقى "+a.name+" إلى المستوى "+a.evolutionLevel+"!";state.lastAttack={side:"player",attacker:a.id,target:t.id,damage:result.damage,type:result.type,ultimate:true};state.selected=null;state.target=null;state.ultimateMode=false;state.turn="enemy";render();msg(result.message);
  if(result.killed){profile.kills++;state.combo++;saveProfile();}
  window.playBattleSound?.(result.ultimate?"ultimate":result.type==="normal"?"attack":result.type);window.showBattleCinematic(a,t,result,"player",state,()=>{if(alive(state.enemy).length===0)checkWin();else enemyAction();});
 }
@@ -525,6 +541,7 @@ function finishMatch(win){
 function finishBattle(win){
   if(state.over||battleEnding||matchOver)return;
   if(!state._outcomeCinematic){state._outcomeCinematic=true;window.showBattleOutcome(win,state,()=>{finishBattle(win);});return;}state._outcomeCinematic=false;
+  grantBattleRpgXP(win);
   if(state.mode==="tower"){
     battleEnding=true;state.over=true;
     if(win){
@@ -583,7 +600,7 @@ document.getElementById("playAgain").onclick=()=>{
     newState();
   }
 };
-document.getElementById("startGame").onclick=()=>{if(window.openDeckBuilder&&profile.deckIds&&profile.deckIds.length===5){showScreen("battleScreen");startMatch("normal");}else{showScreen("homeScreen");if(window.openDeckBuilder)openDeckBuilder();}};
+document.getElementById("startGame").onclick=()=>{if(window.openDeckBuilder&&profile.deckIds&&profile.deckIds.length===4){showScreen("battleScreen");startMatch("normal");}else{showScreen("homeScreen");if(window.openDeckBuilder)openDeckBuilder();}};
 document.getElementById("backPrev").onclick=()=>{
   if(document.getElementById("overlay").classList.contains("show"))return;
   goHome();
@@ -603,6 +620,6 @@ updateHome();
 showScreen("homeScreen");
 </script>
 <script src="intro-sequence.js?v=2"></script>
-<script src="modes.js?v=10"></script>
+<script src="modes.js?v=11"></script>
 <script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=9"></script><script src="battle-stage.js?v=6"></script><script src="battle-motion.js?v=6"></script><script src="duel.js?v=13"></script><script src="battle-audio.js?v=1"></script></body>
 </html>
