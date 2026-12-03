@@ -268,3 +268,22 @@
  #battleCinematic .cinematicCircle:before,#battleCinematic .cinematicCircle:after{animation:none!important}
  #battleCinematic .cinematicAttacker .stageHero,#battleCinematic .cinematicTarget .stageHero{animation:none!important}
 }
+
+/* Hero evolution tiers: visual-only upgrades keep combat stats balanced. */
+#battleScreen .unit.evo-level-2 .unitPortrait,.handCard.evo-level-2 .handPortrait{filter:drop-shadow(0 0 5px #5bdcff)}
+#battleScreen .unit.evo-level-3 .unitPortrait,.handCard.evo-level-3 .handPortrait{filter:drop-shadow(0 0 7px #ffd66c) saturate(1.16)}
+#battleScreen .unit.evo-level-4 .unitPortrait,.handCard.evo-level-4 .handPortrait{filter:drop-shadow(0 0 8px #b58aff) saturate(1.28)}
+#battleScreen .unit.evo-level-5 .unitPortrait,.handCard.evo-level-5 .handPortrait{filter:drop-shadow(0 0 11px #ffe88b) saturate(1.42) brightness(1.08);animation:evolutionPortraitPulse 2.2s ease-in-out infinite alternate}
+#battleScreen .unit.evo-level-2 .unitArt:after,#battleScreen .unit.evo-level-3 .unitArt:after,#battleScreen .unit.evo-level-4 .unitArt:after,#battleScreen .unit.evo-level-5 .unitArt:after,
+.handCard.evo-level-2 .handArtwork:after,.handCard.evo-level-3 .handArtwork:after,.handCard.evo-level-4 .handArtwork:after,.handCard.evo-level-5 .handArtwork:after{position:absolute;top:4px;right:4px;z-index:4;padding:2px 5px;border-radius:8px;font-size:8px;font-weight:1000;pointer-events:none;content:"✦ II";background:#0a1424dd;color:#77e4ff;border:1px solid currentColor}
+#battleScreen .unit.evo-level-3 .unitArt:after,.handCard.evo-level-3 .handArtwork:after{content:"✦ III";color:#ffe08a}
+#battleScreen .unit.evo-level-4 .unitArt:after,.handCard.evo-level-4 .handArtwork:after{content:"✦ IV";color:#d0a8ff}
+#battleScreen .unit.evo-level-5 .unitArt:after,.handCard.evo-level-5 .handArtwork:after{content:"✦ V";color:#fff0a6;box-shadow:0 0 10px #ffd66c88}
+#battleScreen .arenaFighter.evo-level-2 .fighterBody:after,#battleScreen .arenaFighter.evo-level-3 .fighterBody:after,#battleScreen .arenaFighter.evo-level-4 .fighterBody:after,#battleScreen .arenaFighter.evo-level-5 .fighterBody:after{content:"";position:absolute;inset:12% 7% 3%;border:1px solid #75dfff88;border-radius:48% 48% 35% 35%;box-shadow:0 0 10px #5bdcff66;pointer-events:none}
+#battleScreen .arenaFighter.evo-level-3 .fighterBody:after{border-color:#ffe08a;box-shadow:0 0 13px #ffd66c99}
+#battleScreen .arenaFighter.evo-level-4 .fighterBody:after{border-color:#c29aff;box-shadow:0 0 15px #a77bff99}
+#battleScreen .arenaFighter.evo-level-5 .fighterBody:after{border:2px solid #fff0a6;box-shadow:0 0 20px #ffd66c,0 0 34px #a77bff88;animation:evolutionPortraitPulse 1.8s ease-in-out infinite alternate}
+#battleScreen .fighterEvolution{color:#ffe8a1;font-size:7px;font-weight:1000;text-shadow:0 0 6px #9d5cff}
+.evolutionBadge{position:absolute;z-index:5;top:4px;right:4px;padding:2px 5px;border-radius:8px;background:#0a1424dd;color:#ffe08a;border:1px solid currentColor;font-size:8px;font-weight:1000}
+@keyframes evolutionPortraitPulse{to{filter:drop-shadow(0 0 14px #ffe08a) saturate(1.5) brightness(1.15)}}
+@media(prefers-reduced-motion:reduce){#battleScreen .unit.evo-level-5 .unitPortrait,.handCard.evo-level-5 .handPortrait,#battleScreen .arenaFighter.evo-level-5 .fighterBody:after{animation:none!important}}

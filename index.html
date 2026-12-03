@@ -75,7 +75,7 @@ button{cursor:pointer;touch-action:manipulation}
 <link rel="stylesheet" href="world-art.css?v=9">
 <link rel="stylesheet" href="tower-intro.css?v=1">
 <link rel="stylesheet" href="arena-faceoff.css?v=2">
-<link rel="stylesheet" href="battle-stage.css?v=11">
+<link rel="stylesheet" href="battle-stage.css?v=12">
 <link rel="stylesheet" href="battle-motion.css?v=6">
 </head>
 <body>
@@ -184,7 +184,7 @@ const SUPABASE_KEY='sb_publishable_nM7yOvy6BgF-GeEJVGhU4w_VwJsDLDn';
 const supabaseClient=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 let cloudUser=null,cloudLoaded=false,cloudBusy=false,cloudLoginUserId=null;
 const PROFILE_KEY="card_legends_profile_v2";
-const defaultProfile={xp:0,level:1,wins:0,losses:0,matches:0,plays:0,kills:0,unlocked:[],questWins:0,questKills:0};
+const defaultProfile={xp:0,level:1,wins:0,losses:0,matches:0,plays:0,kills:0,unlocked:[],questWins:0,questKills:0,cardProgress:{}};
 function loadProfile(){try{return {...defaultProfile,...JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}")};}catch{return {...defaultProfile};}}
 let profile=loadProfile();
 function saveProfile(){
@@ -279,6 +279,8 @@ if(supabaseClient)supabaseClient.auth.onAuthStateChange((event,session)=>{
 
 function xpNeed(){return 100+(profile.level-1)*50;}
 function addXP(amount){profile.xp+=amount;while(profile.xp>=xpNeed()){profile.xp-=xpNeed();profile.level++;}saveProfile();}
+function cardProgressInfo(id){if(!profile.cardProgress||typeof profile.cardProgress!=="object")profile.cardProgress={};const p=profile.cardProgress[id]||{xp:0};const xp=Math.max(0,Number(p.xp)||0),level=Math.min(5,1+Math.floor(xp/120));return {xp,level,next:level>=5?120:xp%120,needed:120};}
+function addCardXP(id,amount){const p=cardProgressInfo(id),xp=Math.min(480,p.xp+Math.max(0,amount)),level=Math.min(5,1+Math.floor(xp/120));profile.cardProgress[id]={xp,level};saveProfile();return {xp,level,leveled:level>p.level};}
 function discover(ids){profile.unlocked=[...new Set([...profile.unlocked,...ids])];saveProfile();}
 function updateHome(){
   document.getElementById("homeLevel").textContent=profile.level;
@@ -346,9 +348,10 @@ function renderQuests(){
 function inspectCard(id){
   const c=cardPool.find(x=>x.id===id);if(!c)return;
   if(!profile.unlocked.includes(id)){openPanel('بطاقة غير مكتشفة','<div class="quest"><b>هذه البطاقة لم تنضم إلى مجموعتك بعد.</b><span>اكتشفها أثناء المباريات لتظهر تفاصيلها وقدراتها.</span></div>');return;}
-  const battle=window.getCardBattleProfile?window.getCardBattleProfile(id):null;
+  const battle=window.getCardBattleProfile?window.getCardBattleProfile(id):null,evo=cardProgressInfo(id);
+  const evolutionHtml='<div class="quest evolutionInfo"><b>تطور البطل · المستوى '+evo.level+' / 5</b><span>'+(evo.level>=5?"وصل إلى أقصى تطور":(evo.xp%120)+' / 120 خبرة للمستوى التالي')+'</span><div class="questBar"><i style="width:'+(evo.level>=5?100:(evo.xp%120)/120*100)+'%"></i></div></div>';
   const battleHtml=battle?'<div class="cardDetailStats"><div><small>الدفاع</small><b>'+battle.def+'</b></div><div><small>فرصة الصد</small><b>'+battle.block+'%</b></div><div><small>المراوغة</small><b>'+battle.dodge+'%</b></div></div><div class="quest"><b>المهارة القتالية · '+battle.rank+'</b><span>'+battle.special+'</span></div>':'';
-  openPanel(c.icon+' '+c.name,'<div class="cardDetail '+c.id+'"><div class="cardDetailArt"><img class="detailPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span><b>✦ '+c.side+' ✦</b></div><div class="cardDetailStats"><div><small>الصحة</small><b>'+c.max+'</b></div><div><small>الهجوم</small><b>'+c.atk+'</b></div><div><small>الطاقة</small><b>'+c.cost+'</b></div><div><small>الفئة</small><b>'+c.role+'</b></div></div><p>'+c.desc+'</p>'+battleHtml+'</div>');
+  openPanel(c.icon+' '+c.name,'<div class="cardDetail '+c.id+'"><div class="cardDetailArt"><img class="detailPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span><b>✦ '+c.side+' ✦</b></div><div class="cardDetailStats"><div><small>الصحة</small><b>'+c.max+'</b></div><div><small>الهجوم</small><b>'+c.atk+'</b></div><div><small>الطاقة</small><b>'+c.cost+'</b></div><div><small>الفئة</small><b>'+c.role+'</b></div></div><p>'+c.desc+'</p>'+evolutionHtml+battleHtml+'</div>');
 }function renderCollection(){
   openPanel("مجموعتي",'<div class="collection">'+cardPool.map(c=>{
     const on=profile.unlocked.includes(c.id);
@@ -360,7 +363,7 @@ function renderEncyclopedia(){
 }
 
 let state;
-function freshCard(x){return {...x,hp:x.max,shield:0,skip:0,used:false,usedThisRound:false,ultimateCharge:0,ultimateUsed:false};}
+function freshCard(x){return {...x,hp:x.max,shield:0,skip:0,used:false,usedThisRound:false,ultimateCharge:0,ultimateUsed:false,evolutionLevel:1};}
 function shuffle(arr){
   const a=[...arr];
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
@@ -407,7 +410,7 @@ function newState(){
     discover(usedIds);
     state={player:playerDeck,enemy:enemyDeck,energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:"player",usedIds,mode:"normal"};
   }
-  state.player.forEach(u=>{u.used=false;u.usedThisRound=false;});state.enemy.forEach(u=>{u.usedThisRound=false;});
+  state.player.forEach(u=>{u.used=false;u.usedThisRound=false;u.evolutionLevel=cardProgressInfo(u.id).level;});state.enemy.forEach(u=>{u.usedThisRound=false;u.evolutionLevel=1;});
   updateMatchHud();render();
   msg(state.mode==="bot"?"تحدي "+state.bot.name+" — اختر أفضل تحركاتك.":"تم توزيع تشكيلتك المحفوظة، واختير للخصم فريق جديد عشوائيًا دون تكرار آخر 8 تشكيلات.");
 }
@@ -417,10 +420,10 @@ function unitHtml(u,i,enemy){
  const pct=Math.max(0,u.hp/u.max*100),attack=state.lastAttack||{};
  const attacking=attack.attacker===u.id&&attack.side===(enemy?"enemy":"player"),hit=attack.target===u.id,spent=!enemy&&u.usedThisRound;
  const status=(u.shield>0?"درع ":"")+(u.skip>0?"مُعطّل":"");
- return '<button class="unit card-unit '+u.id+' '+(enemy?"foe-unit ":"ally-unit ")+(u.hp<=0?"dead ":"")+(spent?"exhausted ":"")+(attacking?"arena-attacking ":"")+(hit?"arena-hit ":"")+(state.selected===i&&!enemy?"selected ":"")+(state.target===i&&enemy?"target ":"")+'" '+(u.hp<=0||spent?"disabled":"")+'><span class="effect">'+status+'</span><div class="unitArt"><img class="unitPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><span class="uicon" style="display:none">'+u.icon+'</span><span class="artSigil">✦</span></div><div class="uname">'+u.name+'</div><div class="mini"><i style="width:'+pct+'%"></i></div><div class="uhp">'+Math.max(0,u.hp)+' / '+u.max+'</div><div class="uhp">⚔ '+u.atk+' · '+u.role+'</div>'+(hit&&attack.damage>0?'<span class="arenaDamage">-'+attack.damage+'</span>':'')+'</button>';
+ return '<button class="unit card-unit '+u.id+' '+(enemy?"foe-unit ":"ally-unit ")+(u.hp<=0?"dead ":"")+(spent?"exhausted ":"")+(attacking?"arena-attacking ":"")+(hit?"arena-hit ":"")+(state.selected===i&&!enemy?"selected ":"")+(state.target===i&&enemy?"target ":"")+(!enemy?"evo-level-"+(u.evolutionLevel||1)+" ":"")+'" '+(u.hp<=0||spent?"disabled":"")+'><span class="effect">'+status+'</span><div class="unitArt"><img class="unitPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><span class="uicon" style="display:none">'+u.icon+'</span><span class="artSigil">✦</span></div><div class="uname">'+u.name+'</div><div class="mini"><i style="width:'+pct+'%"></i></div><div class="uhp">'+Math.max(0,u.hp)+' / '+u.max+'</div><div class="uhp">⚔ '+u.atk+' · '+u.role+'</div>'+(hit&&attack.damage>0?'<span class="arenaDamage">-'+attack.damage+'</span>':'')+'</button>';
 }
 function handCardHtml(u,i){
- const pct=Math.max(0,u.hp/u.max*100),selected=state.selected===i,artClass="art-"+u.id;
+ const pct=Math.max(0,u.hp/u.max*100),selected=state.selected===i,artClass="art-"+u.id+" evo-level-"+(u.evolutionLevel||1);
  return '<button class="handCard '+artClass+' '+(selected?"picked ":"")+(u.hp<=0?"fallen ":"")+(u.usedThisRound?"spent ":"")+'" '+(u.hp<=0||u.usedThisRound?"disabled":"")+'><span class="handCost">⚡ '+u.cost+'</span><span class="handRarity">'+(u.role||"مقاتل")+'</span><span class="handArtwork"><i class="artGlow"></i><img class="handPortrait" src="assets/cards/'+u.id+'.webp" alt="'+u.name+'" loading="lazy" onerror="this.hidden=true"><b style="display:none">'+u.icon+'</b><i class="artRune">✦</i></span><b class="handName">'+u.name+'</b><span class="handStats"><i>⚔ '+u.atk+'</i><i>♥ '+u.hp+'/'+u.max+'</i></span><span class="handHealth"><i style="width:'+pct+'%"></i></span><span class="handAbility">'+(u.desc||u.side||"قدرة قتالية")+'</span></button>';
 }
 function render(){
@@ -460,14 +463,14 @@ function selectPlayer(i){
 function selectTarget(i){if(state.selected===null||state.over||state.turn!=="player"||!state.enemy[i]||state.enemy[i].hp<=0)return;state.target=i;if(state.ultimateMode)playUltimate(state.selected,i);else playCard(state.selected,i);}
 function playCard(pi,ei){
  const a=state.player[pi],t=state.enemy[ei];if(!a||!t||a.hp<=0||t.hp<=0||a.usedThisRound)return;
- const result=window.resolveArenaAttack(a,t,"player");if(!result)return;a.usedThisRound=true;
+ const result=window.resolveArenaAttack(a,t,"player");if(!result)return;a.usedThisRound=true;const evolution=addCardXP(a.id,40);a.evolutionLevel=evolution.level;if(result.killed){const bonus=addCardXP(a.id,20);a.evolutionLevel=bonus.level;evolution.leveled=evolution.leveled||bonus.leveled;}if(evolution.leveled)result.message+=" ✨ ارتقى "+a.name+" إلى المستوى "+a.evolutionLevel+"!";
  state.lastAttack={side:"player",attacker:a.id,target:t.id,damage:result.damage,type:result.type};state.selected=null;state.target=null;state.ultimateMode=false;state.turn="enemy";render();msg(result.message);
  if(result.killed){profile.kills++;state.combo++;saveProfile();}
  window.playBattleSound?.(result.ultimate?"ultimate":result.type==="normal"?"attack":result.type);window.showBattleCinematic(a,t,result,"player",state,()=>{if(alive(state.enemy).length===0)checkWin();else enemyAction();});
 }
 function playUltimate(pi,ei){
  const a=state.player[pi],t=state.enemy[ei];if(!a||!t||a.hp<=0||t.hp<=0||a.usedThisRound||a.ultimateUsed||(a.ultimateCharge||0)<100)return;
- const result=window.resolveArenaAttack(a,t,"player",{ultimate:true});if(!result)return;a.usedThisRound=true;state.lastAttack={side:"player",attacker:a.id,target:t.id,damage:result.damage,type:result.type,ultimate:true};state.selected=null;state.target=null;state.ultimateMode=false;state.turn="enemy";render();msg(result.message);
+ const result=window.resolveArenaAttack(a,t,"player",{ultimate:true});if(!result)return;a.usedThisRound=true;const evolution=addCardXP(a.id,60);a.evolutionLevel=evolution.level;if(result.killed){const bonus=addCardXP(a.id,20);a.evolutionLevel=bonus.level;evolution.leveled=evolution.leveled||bonus.leveled;}if(evolution.leveled)result.message+=" ✨ ارتقى "+a.name+" إلى المستوى "+a.evolutionLevel+"!";state.lastAttack={side:"player",attacker:a.id,target:t.id,damage:result.damage,type:result.type,ultimate:true};state.selected=null;state.target=null;state.ultimateMode=false;state.turn="enemy";render();msg(result.message);
  if(result.killed){profile.kills++;state.combo++;saveProfile();}
  window.playBattleSound?.(result.ultimate?"ultimate":result.type==="normal"?"attack":result.type);window.showBattleCinematic(a,t,result,"player",state,()=>{if(alive(state.enemy).length===0)checkWin();else enemyAction();});
 }
