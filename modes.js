@@ -1,5 +1,15 @@
 (function(){
 const SKY_MILESTONES=[5,10,15,20,30,40,50];
+const TOWER_BOSSES={
+5:{name:"حارس بوابة الفجر",cardId:"t05",skill:"guardian",skillName:"حصن النور",style:"radiant",hp:1.75,atk:2,sprite:"foe-star"},
+10:{name:"ملك الجمر",cardId:"t07",skill:"flame",skillName:"جحيم التاج",style:"flame",hp:1.8,atk:3,sprite:"foe-night"},
+15:{name:"سيدة الصقيع",cardId:"t03",skill:"frost",skillName:"شتاء الصمت",style:"ice",hp:1.9,atk:3,sprite:"foe-time"},
+20:{name:"إمبراطور العاصفة",cardId:"t04",skill:"storm",skillName:"مطرقة الرعد",style:"lightning",hp:2,atk:4,sprite:"foe-star"},
+30:{name:"سيد الظلال",cardId:"t06",skill:"shadow",skillName:"ابتلاع الظل",style:"illusion",hp:2.1,atk:4,sprite:"foe-void"},
+40:{name:"تنين الهاوية",cardId:"t13",skill:"void",skillName:"نَفَس الهاوية",style:"void",hp:2.2,atk:5,sprite:"foe-void"},
+50:{name:"إمبراطور التنانين",cardId:"t15",skill:"dragon",skillName:"الانفجار الكوني",style:"beast",hp:2.6,atk:7,sprite:"foe-void"}
+};
+window.TOWER_BOSSES=TOWER_BOSSES;
 const REALM_NAMES=["قلعة الفجر","مملكة الجمر","مملكة الصقيع","الغابة المسحورة","عرش العاصفة","حجاب الظلال","الأعماق الغامضة","الرمال الغارقة","الحرم السماوي","قمة إمبراطور التنانين"];
 const TOWER_CARDS=[
 {id:"t01",name:"نصل الفجر",icon:"🗡️",role:"هجوم",desc:"هجوم شديد وسرعة عالية.",atk:10,hp:25,max:25},
@@ -125,10 +135,11 @@ function claimTowerCard(id){
 }
 function startTower(){
  ensure();const floor=profile.towerFloor;
- state={player:getBattleDeck(),enemy:buildTowerEnemy(floor),energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:'player',usedIds:[]};
+ const boss=TOWER_BOSSES[floor]||null;
+ state={player:getBattleDeck(),enemy:buildTowerEnemy(floor),energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:'player',usedIds:[],bossName:boss?.name||null,boss};
  battleNumber=1;matchPlayerWins=0;matchEnemyWins=0;matchOver=false;battleEnding=false;
- state.mode='tower';state.towerFloor=floor;
- showScreen('battleScreen');render();msg('برج السماء — '+REALM_NAMES[Math.min(9,Math.floor((floor-1)/5))]+' — الطابق '+floor+'. خصم هذا الطابق أقوى من السابق.');
+ state.mode='tower';state.towerFloor=floor;state.player.forEach(u=>{u.evolutionLevel=cardProgressInfo(u.id).level;});
+ showScreen('battleScreen');render();msg(boss?'⚔️ زعيم الطابق '+floor+': '+boss.name+' — احذر مهارته الخاصة: '+boss.skillName:'برج السماء — '+REALM_NAMES[Math.min(9,Math.floor((floor-1)/5))]+' — الطابق '+floor+'. خصم هذا الطابق أقوى من السابق.');
 }
 function getBattleDeck(){
  ensure();
@@ -140,9 +151,10 @@ function getBattleDeck(){
  return finalIds.map(id=>cardById(id)).filter(Boolean).map(freshCard);
 }
 function buildTowerEnemy(f){
- const base=shuffle(cardPool).slice(0,5);
+ const boss=TOWER_BOSSES[f]||null;
+ const base=boss?[cardById(boss.cardId),...shuffle(TOWER_CARDS.filter(x=>x.id!==boss.cardId)).slice(0,4)]:shuffle(cardPool).slice(0,5);
  const hpMul=1+f*.035,atkAdd=Math.floor(f*.18);
- return base.map(x=>{const c=freshCard(x);c.max=Math.round(x.max*hpMul);c.hp=c.max;c.atk=x.atk+atkAdd;c._towerBonus=f;return c});
+ return base.map((x,index)=>{const c=freshCard(x),isBoss=!!boss&&index===0;c.max=Math.round(x.max*hpMul*(isBoss?boss.hp:1));c.hp=c.max;c.atk=x.atk+atkAdd+(isBoss?boss.atk:0);c._towerBonus=f;if(isBoss){c.isBoss=true;c.bossTitle=boss.name;c.bossSkill=boss.skill;c.bossSkillName=boss.skillName;c.bossSkillStyle=boss.style;c.bossSprite=boss.sprite;c.bossSkillRound=0;}return c});
 }
 function nextTowerFloor(){
  const won=state&&alive(state.player).length>0&&alive(state.enemy).length===0;

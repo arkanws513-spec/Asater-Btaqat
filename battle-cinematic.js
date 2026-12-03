@@ -30,7 +30,7 @@ window.showBattleCinematic=function(a,t,result,side,game,done){
  document.getElementById("cinematicAttacker").innerHTML=portrait(a,false,game,side);
  document.getElementById("cinematicTarget").innerHTML=portrait(t,false,game,side==="player"?"enemy":"player");
  const fx=document.getElementById("cinematicFx");fx.src=effectFor(a,result);fx.alt="تأثير هجوم "+a.name;
- document.getElementById("cinematicTurn").textContent=side==="player"?"هجوم فريقك":"هجوم فريق الخصم";
+ document.getElementById("cinematicTurn").textContent=a.isBoss?"هجوم الزعيم: "+a.bossTitle:side==="player"?"هجوم فريقك":"هجوم فريق الخصم";
  document.getElementById("cinematicRound").textContent="الجولة "+game.round;
  const type=result.type||"normal",list=words[type]||words.normal;
  document.getElementById("cinematicWord").textContent=list[Math.floor(Math.random()*list.length)];

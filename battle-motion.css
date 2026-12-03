@@ -195,3 +195,10 @@
 @keyframes elementalBloom{0%{opacity:0;transform:scale(.5)}50%{opacity:.82}100%{opacity:0;transform:scale(1.3)}}
 @keyframes elementalTime{0%{opacity:0;transform:rotate(-35deg) scale(.6)}50%{opacity:.8}100%{opacity:0;transform:rotate(35deg) scale(1.35)}}
 @media(prefers-reduced-motion:reduce){.cinematicCircle:before,.cinematicCircle:after{animation-duration:.01ms!important}}
+
+/* Boss encounter atmosphere adds weight without obscuring the fighters. */
+.bossEncounter .cinematicHeader b{color:#fff0ae;text-shadow:0 0 14px #ffbd47,0 0 26px #8b50d4}
+.bossEncounter .cinematicCircle{box-shadow:inset 0 0 65px #ffb63c22,0 0 34px #9a5bff44}
+.bossEncounter .cinematicCircle:after{background:radial-gradient(ellipse at 50% 92%,#d59b4c66,transparent 48%),radial-gradient(ellipse at 50% 15%,#6f42a444,transparent 52%);animation:bossArenaPulse 2.4s ease-in-out infinite alternate}
+.bossEncounter .cinematicFooter{color:#ffe5a0;font-weight:900}
+@keyframes bossArenaPulse{to{opacity:.8;filter:brightness(1.25)}}

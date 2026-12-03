@@ -7,7 +7,7 @@
     c16:"radiant",c24:"radiant",c28:"beast",c18:"life",c30:"beast",c05:"void",c15:"void",c17:"void",
     c21:"void",c01:"void",c25:"ice",c29:"time",c10:"time",c20:"time",c11:"life"
   };
-  window.getBattleSkillStyle=id=>skillMap[id]||"flame";
+  window.getBattleSkillStyle=(id,unit)=>unit&&unit.bossSkillStyle||skillMap[id]||"flame";
   window.showBattleCinematic=function(a,t,result,side,game,done){
     const oldBanner=document.getElementById("battleOutcomeBanner");if(oldBanner)oldBanner.remove();
     if(typeof original!=="function"){if(done)done();return;}
@@ -17,7 +17,8 @@
     const el=document.getElementById("battleCinematic");
     if(!el)return;
     el.classList.remove("skill-flame","skill-lightning","skill-radiant","skill-illusion","skill-beast","skill-void","skill-time","skill-life","skill-ice");
-    const skill=window.getBattleSkillStyle(a.id);
+    el.classList.toggle("bossEncounter",!!game.bossName);
+    const skill=window.getBattleSkillStyle(a.id,a);
     el.classList.add("skill-"+skill);
     el.dataset.skill=skill;
     el.dataset.attacker=side;

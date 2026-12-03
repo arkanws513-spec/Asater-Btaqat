@@ -287,3 +287,10 @@
 .evolutionBadge{position:absolute;z-index:5;top:4px;right:4px;padding:2px 5px;border-radius:8px;background:#0a1424dd;color:#ffe08a;border:1px solid currentColor;font-size:8px;font-weight:1000}
 @keyframes evolutionPortraitPulse{to{filter:drop-shadow(0 0 14px #ffe08a) saturate(1.5) brightness(1.15)}}
 @media(prefers-reduced-motion:reduce){#battleScreen .unit.evo-level-5 .unitPortrait,.handCard.evo-level-5 .handPortrait,#battleScreen .arenaFighter.evo-level-5 .fighterBody:after{animation:none!important}}
+
+/* Tower bosses have a distinct silhouette and crown marker. */
+#battleScreen .bossFighter .fighterBody>img{transform:scale(1.12);filter:drop-shadow(0 0 10px #ffdf82) drop-shadow(0 0 24px #9a5bff88)!important}
+#battleScreen .bossFighter .fighterBody:before{content:"";position:absolute;inset:6% 2% 0;border:2px solid #ffdf82;border-radius:48% 48% 32% 32%;box-shadow:0 0 20px #ffd66c99,inset 0 0 16px #ffd66c44;pointer-events:none;animation:bossAura 2s ease-in-out infinite alternate}
+#battleScreen .fighterBossBadge{display:block;padding:3px 7px;border:1px solid #ffe08a;border-radius:8px;background:linear-gradient(90deg,#543710,#21172b);color:#fff0ad;font-size:8px;font-weight:1000;box-shadow:0 0 10px #ffcf5b88}
+@keyframes bossAura{to{filter:brightness(1.3);box-shadow:0 0 30px #ffd66ccc,inset 0 0 24px #ffd66c77}}
+@media(prefers-reduced-motion:reduce){#battleScreen .bossFighter .fighterBody:before{animation:none!important}}

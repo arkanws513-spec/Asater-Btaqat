@@ -150,6 +150,8 @@ function resolveArenaAttack(a,t,side,options={}){
  if(!a||!t||a.hp<=0||t.hp<=0)return null;
  const ps=side==="player",ultimate=!!options.ultimate,as=stats(a),ts=stats(t),allies=ps?state.player:state.enemy;
  let dmg=ps?a.atk+as.atkBonus:Math.max(0,a.atk-(a.atkDebuff||0)),type="normal";
+ const bossSkillReady=!!(a.isBoss&&a.bossSkill&&state.round%2===0&&a.bossSkillRound!==state.round);
+ if(bossSkillReady){if(a.bossSkill==="flame")dmg+=6;else if(a.bossSkill==="frost")dmg+=3;else if(a.bossSkill==="storm")dmg+=5;else if(a.bossSkill==="shadow")dmg+=3;else if(a.bossSkill==="guardian")dmg+=3;else if(a.bossSkill==="void")dmg+=8;else if(a.bossSkill==="dragon")dmg+=10;}
  if(ultimate){if((a.ultimateCharge||0)<100||a.ultimateUsed)return null;dmg=Math.round(dmg*1.7)+4;a.ultimateCharge=0;a.ultimateUsed=true;type="ultimate";}
  else a.ultimateCharge=Math.min(100,(a.ultimateCharge||0)+35);
  const livingAllies=alive(allies),weakest=[...livingAllies].sort((x,y)=>(x.hp/Math.max(1,x.max))-(y.hp/Math.max(1,y.max)))[0]||a;
@@ -174,7 +176,7 @@ function resolveArenaAttack(a,t,side,options={}){
  if(secretRoll!==null&&secretRoll<.25)dmg+=3;
  const dodge=Math.max(5,ts.dodge-Math.max(0,a.atk-5)*2);
  if(Math.random()*100<dodge){a.atkDebuff=0;return {damage:0,type:"dodge",killed:false,ultimate,ultimateName:ultimate?ULTIMATE_NAMES[a.id]||"الضربة النهائية":null,message:(ultimate?(ULTIMATE_NAMES[a.id]||"الضربة النهائية")+" أخطأت الهدف! ":"")+a.name+" هاجم "+t.name+" لكن الهدف تفادى الضربة!"};}
- const pen=Math.max(0,(a.atk-7)*3),def=Math.max(0,ts.def-pen);
+ const pen=bossSkillReady&&a.bossSkill==="void"?999:Math.max(0,(a.atk-7)*3),def=Math.max(0,ts.def-pen);
  let hit=Math.max(1,Math.round(dmg*(100/(100+def))));
  if(Math.random()*100<ts.block){hit=Math.max(1,Math.round(hit*.35));type="block";}
  if(["c02","c12","c26"].includes(a.id)&&Math.random()<.22){hit*=2;type="crit";}
@@ -183,6 +185,15 @@ function resolveArenaAttack(a,t,side,options={}){
  if(t.id==="c22"&&!t.duelUsed){t.duelUsed=true;hit=Math.max(1,Math.floor(hit*.7));}
  if(t.shield>0){hit=Math.max(0,hit-t.shield);t.shield=0;}
  t.hp=Math.max(0,t.hp-hit);
+ let bossSkillMessage="";
+ if(bossSkillReady){a.bossSkillRound=state.round;bossSkillMessage=" ✦ مهارة الزعيم: "+(a.bossSkillName||"هجوم خاص")+"!";
+  if(a.bossSkill==="flame")t.atkDebuff=Math.max(t.atkDebuff||0,3);
+  else if(a.bossSkill==="frost"&&t.id!=="c17")t.skip=Math.max(t.skip||0,1);
+  else if(a.bossSkill==="shadow")a.hp=Math.min(a.max,a.hp+10);
+  else if(a.bossSkill==="guardian")a.shield=Math.max(a.shield||0,12);
+  else if(a.bossSkill==="storm"){const victims=(ps?state.enemy:state.player).filter(x=>x.hp>0&&x!==t).sort((x,y)=>x.hp-y.hp).slice(0,2);victims.forEach(x=>x.hp=Math.max(0,x.hp-4));}
+  else if(a.bossSkill==="dragon"){(ps?state.enemy:state.player).filter(x=>x.hp>0&&x!==t).forEach(x=>x.hp=Math.max(0,x.hp-5));a.hp=Math.min(a.max,a.hp+5);}
+ }
  if(a.id==="c03")a.hp=Math.min(a.max,a.hp+2);
  if(a.id==="c16")a.hp=Math.min(a.max,a.hp+4);
  if(a.id==="c07")a.shield=Math.max(a.shield||0,4);
@@ -206,7 +217,7 @@ function resolveArenaAttack(a,t,side,options={}){
  if(ps&&a.id==="c10"&&t.hp>0)state.energy=Math.min(5,state.energy+1);
  a.atkDebuff=0;
  const killed=t.hp<=0;
- return {damage:hit,type,killed,ultimate,ultimateName:ultimate?ULTIMATE_NAMES[a.id]||"الضربة النهائية":null,message:(ultimate?"⚡ "+(ULTIMATE_NAMES[a.id]||"الضربة النهائية")+": ":"")+(type==="block"?t.name+" صدّ جزءًا من الضربة!":a.name+" هاجم "+t.name+" وألحق "+hit+" ضرر.")+(killed?" سقطت البطاقة!":"")};
+ return {damage:hit,type,killed,ultimate,ultimateName:ultimate?ULTIMATE_NAMES[a.id]||"الضربة النهائية":null,bossSkill:bossSkillReady,bossSkillName:bossSkillReady?a.bossSkillName:null,message:(a.isBoss?"👑 "+a.bossTitle+" — ":"")+(ultimate?"⚡ "+(ULTIMATE_NAMES[a.id]||"الضربة النهائية")+": ":"")+(type==="block"?t.name+" صدّ جزءًا من الضربة!":a.name+" هاجم "+t.name+" وألحق "+hit+" ضرر.")+(killed?" سقطت البطاقة!":"")+bossSkillMessage};
 }
 window.resolveArenaAttack=resolveArenaAttack;
 window.getCardUltimateName=id=>ULTIMATE_NAMES[id]||"الضربة النهائية";

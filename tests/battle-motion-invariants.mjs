@@ -4,12 +4,12 @@ const html=fs.readFileSync('index.html','utf8');
 const js=fs.readFileSync('battle-motion.js','utf8');
 const css=fs.readFileSync('battle-motion.css','utf8');
 const duel=fs.readFileSync('duel.js','utf8');
-assert.ok(html.includes('battle-motion.css?v=7'));
-assert.ok(html.includes('battle-motion.js?v=5'));
+assert.ok(html.includes('battle-motion.css?v=8'));
+assert.ok(html.includes('battle-motion.js?v=6'));
 assert.match(html,/if\(!state\._outcomeCinematic\).*showBattleOutcome/);
 assert.match(js,/heroDashRight|showBattleCinematic/);
 assert.ok(js.includes('c07:"radiant"')&&js.includes('c18:"life"')&&js.includes('c30:"beast"'));
-assert.ok(js.includes('window.getBattleSkillStyle=id=>skillMap[id]||"flame"'));
+assert.ok(js.includes('window.getBattleSkillStyle=(id,unit)=>unit&&unit.bossSkillStyle||skillMap[id]||"flame"'));
 for(let i=1;i<=30;i++){const id='c'+String(i).padStart(2,'0');assert.ok(new RegExp(id+':"(?:flame|lightning|radiant|illusion|beast|void|time|life|ice)"').test(js),'missing battle skill style for '+id);}
 assert.ok(duel.includes('function resolveArenaAttack('));
 assert.match(js,/showBattleOutcome/);
