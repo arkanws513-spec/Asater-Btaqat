@@ -381,7 +381,7 @@ function buildFreshEnemyDeck(playerIds){
   try{localStorage.setItem(ENEMY_DECK_HISTORY_KEY,JSON.stringify([...history,key].slice(-8)));}catch{}
   return chosen.map(freshCard);
 }
-function startMatch(mode="normal"){const bot=mode==="bot"&&state?state.bot:null;state=bot?{mode:"bot",bot}:{mode:"normal"};matchPlayerWins=0;matchEnemyWins=0;battleNumber=0;matchOver=false;battleEnding=false;newState();}
+function startMatch(mode="normal"){const bot=mode==="bot"&&state?state.bot:null;state=bot?{mode:"bot",bot,botMemory:{playerAttackers:{},focusReceived:{},observations:0,lastObserved:""}}:{mode:"normal"};matchPlayerWins=0;matchEnemyWins=0;battleNumber=0;matchOver=false;battleEnding=false;newState();}
 function updateMatchHud(){
   const el=document.getElementById("matchScore");
   if(el)el.textContent="المباراة: "+matchPlayerWins+" — "+matchEnemyWins;
@@ -389,9 +389,10 @@ function updateMatchHud(){
 function newState(){
   battleNumber++;battleEnding=false;
   const virtualBot=state&&state.mode==="bot"?state.bot:null;
+  const botMemory=virtualBot&&state.botMemory?state.botMemory:null;
   if(virtualBot&&window.makeVirtualBattleDecks){
     const decks=window.makeVirtualBattleDecks(virtualBot);
-    state={player:decks.player,enemy:decks.enemy,energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:"player",usedIds:[...decks.player,...decks.enemy].map(x=>x.id),mode:"bot",bot:virtualBot};
+    state={player:decks.player,enemy:decks.enemy,energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:"player",usedIds:[...decks.player,...decks.enemy].map(x=>x.id),mode:"bot",bot:virtualBot,botMemory:botMemory||{playerAttackers:{},focusReceived:{},observations:0,lastObserved:""}};
     discover(state.usedIds);
   }else{
     // Use the player's saved five-card deck; the opponent receives five different cards.
@@ -573,6 +574,6 @@ updateHome();
 showScreen("homeScreen");
 </script>
 <script src="intro-sequence.js?v=2"></script>
-<script src="modes.js?v=8"></script>
+<script src="modes.js?v=9"></script>
 <script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=7"></script><script src="battle-stage.js?v=5"></script><script src="battle-motion.js?v=5"></script><script src="duel.js?v=10"></script></body>
 </html>

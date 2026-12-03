@@ -211,18 +211,20 @@ function botSupportValue(unit){
  if(["c07","c28"].includes(id))return 2;
  return 0;
 }
-function botSkillUtility(unit,allies,targets){
+function botSkillUtility(unit,allies,targets,memory){
  const id=unit.id,aliveAllies=(allies||[]).filter(x=>x&&x.hp>0);
  if(!aliveAllies.length)return 0;
  const weakest=aliveAllies.slice().sort((a,b)=>(a.hp/Math.max(1,a.max))-(b.hp/Math.max(1,b.max)))[0];
  const missing=ally=>Math.max(0,ally.max-ally.hp);
+ const focusReceived=memory&&memory.focusReceived||{};
+ const focusedWounded=aliveAllies.slice().sort((a,b)=>((a.hp/Math.max(1,a.max))-(focusReceived[a.id]||0)*.08)-((b.hp/Math.max(1,b.max))-(focusReceived[b.id]||0)*.08))[0]||weakest;
  const unsupplied=aliveAllies.filter(x=>(x.shield||0)<3);
  if(id==="c03")return Math.min(2,missing(unit))*1.5;
  if(id==="c16")return Math.min(4,missing(unit))*1.5;
- if(id==="c09")return Math.min(5,missing(weakest))*1.65;
- if(id==="c24")return Math.min(7,missing(weakest))*1.7;
+ if(id==="c09")return Math.min(5,missing(focusedWounded))*1.65+Math.min(4,focusReceived[focusedWounded.id]||0)*.8;
+ if(id==="c24")return Math.min(7,missing(focusedWounded))*1.7+Math.min(5,focusReceived[focusedWounded.id]||0);
  if(id==="c07")return Math.max(0,4-(unit.shield||0))*1.1;
- if(id==="c11"||id==="c28")return unsupplied.length?Math.min(id==="c11"?3:5,Math.max(0,weakest.max-weakest.hp))*0.55+2:0;
+ if(id==="c11"||id==="c28")return unsupplied.length?Math.min(id==="c11"?3:5,Math.max(0,focusedWounded.max-focusedWounded.hp))*0.55+2+Math.min(4,focusReceived[focusedWounded.id]||0)*.7:0;
  if(id==="c15")return unit.hp<=unit.max*.4?Math.max(0,6-(unit.shield||0))*1.2:0;
  if(id==="c08")return (targets||[]).some(x=>x.hp>0&&x.id!=="c17"&&!x.skip)?8:0;
  if(id==="c18"||id==="c25")return (targets||[]).some(x=>x.hp>0&&x.id!=="c17"&&!(x.atkDebuff>=(id==="c18"?2:3)))?6:0;
@@ -252,11 +254,27 @@ function estimateBotDamage(attacker,target,targets){
  hit=Math.max(0,hit-Math.max(0,Number(target.shield||0)));
  return hit;
 }
+function observeBotBattle(state){
+ if(!state||!state.bot)return null;
+ const memory=state.botMemory||(state.botMemory={playerAttackers:{},focusReceived:{},observations:0,lastObserved:""});
+ const attack=state.lastAttack;
+ if(attack&&attack.side==="player"){
+  const signature=[state.round,attack.attacker,attack.target,attack.damage,attack.type].join(":");
+  if(memory.lastObserved!==signature){
+   memory.playerAttackers[attack.attacker]=(memory.playerAttackers[attack.attacker]||0)+1;
+   memory.focusReceived[attack.target]=(memory.focusReceived[attack.target]||0)+1;
+   memory.observations++;
+   memory.lastObserved=signature;
+  }
+ }
+ return memory;
+}
 function chooseVirtualBotAction(foes,attackers,bot,battleState){
  const style=bot?.style||"balanced";
  const ready=(Array.isArray(foes)?foes:[]).filter(x=>x&&x.hp>0);
  const living=(Array.isArray(attackers)?attackers:[]).filter(x=>x&&x.hp>0);
  const botTeam=(battleState&&Array.isArray(battleState.enemy)?battleState.enemy:ready).filter(x=>x&&x.hp>0);
+ const memory=observeBotBattle(battleState)||{};
  if(!ready.length||!living.length)return {enemy:null,target:null};
  const weights={
   aggressive:{damage:2.05,kill:72,threat:.24,weak:18,support:2,survival:2},
@@ -274,18 +292,24 @@ function chooseVirtualBotAction(foes,attackers,bot,battleState){
    const threat=Math.max(0,Number(target.atk||0))+botSupportValue(target)*1.5;
    const weak=1-hp/max;
    const survival=Math.max(0,Number(enemy.hp||0)/Math.max(1,Number(enemy.max||enemy.hp||1)));
-   const attackerSkill=botSkillUtility(enemy,botTeam,living);
-   let score=damage*weights.damage+kill*weights.kill+threat*weights.threat+weak*weights.weak+botSupportValue(target)*weights.support+survival*weights.survival+attackerSkill;
+   const attackerSkill=botSkillUtility(enemy,botTeam,living,memory);
+   const playerFocus=memory.playerAttackers&&memory.playerAttackers[target.id]||0;
+   const targetFocus=memory.focusReceived&&memory.focusReceived[target.id]||0;
+   const adaptiveFocus=kill?0:Math.min(120,playerFocus*60)+Math.min(8,targetFocus*1.5);
+   const repeatPenalty=memory.lastBotTarget===target.id?2:0;
+   let score=damage*weights.damage+kill*weights.kill+threat*weights.threat+weak*weights.weak+botSupportValue(target)*weights.support+survival*weights.survival+attackerSkill+adaptiveFocus-repeatPenalty;
    if(style==="chaotic")score+=Math.random()*12;
    if(!best||score>best.score)best={enemy,target,score};
   }
  }
+ if(best&&memory)memory.lastBotTarget=best.target.id;
  return best?{enemy:best.enemy,target:best.target}:{enemy:ready[0],target:living[0]};
 
 }
 window.makeVirtualBattleDecks=makeVirtualBattleDecks;
 window.chooseVirtualBotAction=chooseVirtualBotAction;
 window.botSkillUtility=botSkillUtility;
+window.observeBotBattle=observeBotBattle;
 window.renderVirtualBots=renderVirtualBots;
 window.challengeVirtualBot=challengeVirtualBot;
 async function startPvpQueue(){
