@@ -22,6 +22,7 @@ assert.ok(css.includes('heroDashRight 1.2s'));
 assert.ok(css.includes('heroDashLeft 1.2s'));
 assert.ok(css.includes('Present fighters as living arena characters'));
 assert.ok(css.includes('prefers-reduced-motion'));
+assert.match(css,/prefers-reduced-motion:reduce\)\{[\s\S]*?animation-duration:\.01ms!important/,'Reduced-motion preference must disable long cinematic animations');
 assert.ok(css.includes('assets/battle/classic-sand-arena.webp'));
 assert.ok(css.includes('.cinematicPedestal,.cinematicTeams{display:none!important}'));
 assert.ok(css.includes('.battleCinematic{background:#17120df7!important'));

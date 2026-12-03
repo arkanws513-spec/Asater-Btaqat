@@ -63,8 +63,8 @@
  @keyframes heroDashLeft{0%{transform:translateY(8px) scale(.78)}22%{transform:translate(-12px,-10px) scale(1.05)}55%{transform:translate(-56px,-8px) scale(1.18)}72%{transform:translate(-48px,-4px) scale(1.12)}100%{transform:translate(0) scale(1)}}
 }
 @media(prefers-reduced-motion:reduce){
- .playerStrike .cinematicAttacker,.enemyStrike .cinematicAttacker{animation-duration:1.2s!important}
- .impact .cinematicCircle{animation-duration:.58s!important}
+ .battleCinematic *,#battleScreen .arenaStage *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .playerStrike .cinematicAttacker,.enemyStrike .cinematicAttacker,.impact .cinematicCircle{animation-duration:.01ms!important;animation-iteration-count:1!important}
 }/* Present fighters as living arena characters, not portrait cards */
 .cinematicAttacker .stageFighter,.cinematicTarget .stageFighter{
   padding:0;
