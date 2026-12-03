@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-const root=path.resolve("C:/Users/gate/Documents/Asater-Btaqat");
+const root=process.cwd();
 const names=["01-first-sight","02-cloud-sea","03-golden-gates","04-ascending-bridge","05-crystal-spires","06-heavenly-sanctum","07-throne-of-sky","08-tower-awakening"];
 const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
 const js=fs.readFileSync(path.join(root,"tower-intro.js"),"utf8");
