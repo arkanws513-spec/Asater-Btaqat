@@ -97,3 +97,10 @@ jobs:
           grep -q 'battle-cinematic.js' index.html
           grep -q 'battle-motion.js' index.html
           grep -q 'VIRTUAL_PLAYERS' modes.js
+      - name: Regression — complete invariant suite
+        run: |
+          set -euo pipefail
+          for test in tests/*.mjs; do
+            echo "Running $test"
+            node "$test"
+          done
