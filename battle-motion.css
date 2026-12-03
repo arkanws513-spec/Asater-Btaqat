@@ -171,3 +171,27 @@
 .battleCinematic{background:#17120df7!important;backdrop-filter:none!important}
 
 .stageFighter span{background:transparent!important;padding:3px 0!important;text-shadow:0 2px 5px #20150c,0 0 8px #20150c}
+
+/* Arena environment reactions: dust, elemental flares, frost, sparks and smoke. */
+.cinematicCircle:before,.cinematicCircle:after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;mix-blend-mode:screen}
+.impact .cinematicCircle:after{background:radial-gradient(ellipse at 50% 82%,#d8bd8a88 0%,#c69b5b33 23%,transparent 57%);animation:arenaDustBurst .95s .34s ease-out}
+.skill-flame .cinematicCircle:before{background:radial-gradient(ellipse at 50% 88%,#ff5a1c99 0%,#ffb22e55 22%,transparent 60%),repeating-linear-gradient(78deg,transparent 0 18%,#ff9a2844 19%,transparent 21% 34%);animation:elementalFlare 1.25s .24s ease-out}
+.skill-ice .cinematicCircle:before{background:radial-gradient(ellipse at 50% 60%,#d9faff77,transparent 58%),radial-gradient(circle at 18% 28%,#fff 0 1px,transparent 3px),radial-gradient(circle at 78% 38%,#bff7ff 0 2px,transparent 4px),radial-gradient(circle at 42% 72%,#fff 0 1px,transparent 3px);animation:elementalFrost 1.3s .2s ease-out}
+.skill-lightning .cinematicCircle:before{background:linear-gradient(112deg,transparent 28%,#d7fbffcc 29%,#7deaff22 31%,transparent 35%),linear-gradient(72deg,transparent 62%,#fffbd6bb 63%,transparent 66%);animation:elementalCrackle .7s .2s steps(2,end)}
+.skill-radiant .cinematicCircle:before{background:repeating-conic-gradient(from 0deg at 50% 50%,#ffe69b55 0 4deg,transparent 5deg 22deg);mask-image:radial-gradient(circle,transparent 0 18%,#000 62%);animation:elementalRays 1.2s .2s ease-out}
+.skill-illusion .cinematicCircle:before{background:radial-gradient(ellipse at 45% 55%,#b77aff77,transparent 52%),radial-gradient(ellipse at 65% 70%,#5e3d9a66,transparent 58%);filter:blur(8px);animation:elementalMist 1.4s .15s ease-out}
+.skill-void .cinematicCircle:before{background:radial-gradient(ellipse at 50% 80%,#15121fdd,transparent 62%),radial-gradient(ellipse at 50% 50%,#7650a566,transparent 55%);filter:blur(9px);animation:elementalSmoke 1.5s .2s ease-out}
+.skill-beast .cinematicCircle:before{background:radial-gradient(ellipse at 50% 90%,#d1b27b88,transparent 48%),repeating-linear-gradient(165deg,transparent 0 12%,#f2d6a033 13%,transparent 15% 27%);animation:elementalDust .95s .22s ease-out}
+.skill-life .cinematicCircle:before{background:radial-gradient(ellipse at 50% 58%,#8bffb766,transparent 54%),radial-gradient(circle at 30% 30%,#b8ffce 0 2px,transparent 5px),radial-gradient(circle at 70% 62%,#c7ffb7 0 2px,transparent 5px);animation:elementalBloom 1.3s .2s ease-out}
+.skill-time .cinematicCircle:before{background:radial-gradient(circle at 50% 50%,transparent 24%,#7eeaff66 25%,transparent 27%,transparent 42%,#c8f7ff55 43%,transparent 45%);animation:elementalTime 1.4s .15s ease-out}
+@keyframes arenaDustBurst{0%{opacity:0;transform:scale(.35) translateY(22px)}35%{opacity:.9}100%{opacity:0;transform:scale(1.5) translateY(-10px)}}
+@keyframes elementalFlare{0%,100%{opacity:0}25%{opacity:.92}55%{opacity:.55}75%{opacity:.85}}
+@keyframes elementalFrost{0%{opacity:0;transform:scale(.7)}35%{opacity:.9}100%{opacity:0;transform:scale(1.25)}}
+@keyframes elementalCrackle{0%,100%{opacity:0}18%,42%,67%{opacity:1}30%,56%{opacity:.08}}
+@keyframes elementalRays{0%{opacity:0;transform:rotate(-24deg) scale(.4)}45%{opacity:.75}100%{opacity:0;transform:rotate(24deg) scale(1.4)}}
+@keyframes elementalMist{0%{opacity:0;transform:translateX(-8%) scale(.8)}45%{opacity:.8}100%{opacity:0;transform:translateX(8%) scale(1.2)}}
+@keyframes elementalSmoke{0%{opacity:0;transform:translateY(16px) scale(.7)}40%{opacity:.82}100%{opacity:0;transform:translateY(-18px) scale(1.35)}}
+@keyframes elementalDust{0%{opacity:0;transform:translateY(18px) scale(.5)}35%{opacity:.8}100%{opacity:0;transform:translateY(-8px) scale(1.4)}}
+@keyframes elementalBloom{0%{opacity:0;transform:scale(.5)}50%{opacity:.82}100%{opacity:0;transform:scale(1.3)}}
+@keyframes elementalTime{0%{opacity:0;transform:rotate(-35deg) scale(.6)}50%{opacity:.8}100%{opacity:0;transform:rotate(35deg) scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.cinematicCircle:before,.cinematicCircle:after{animation-duration:.01ms!important}}
