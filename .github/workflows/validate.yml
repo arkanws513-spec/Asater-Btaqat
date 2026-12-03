@@ -35,13 +35,36 @@ jobs:
           Path("/tmp/asater-inline.js").write_text(inline[0], encoding="utf-8")
           PY
           node --check /tmp/asater-inline.js
-      - name: Run all browser-game regression and integrity tests
-        run: |
-          set -euo pipefail
-          for test in tests/*.mjs; do
-            echo "Running $test"
-            node "$test"
-          done
+      - name: Regression — arena combat
+        run: node tests/arena-combat-invariants.mjs
+      - name: Regression — arena faceoff
+        run: node tests/arena-faceoff-invariants.mjs
+      - name: Regression — arena stage
+        run: node tests/arena-stage-invariants.mjs
+      - name: Regression — battle art
+        run: node tests/battle-art-invariants.mjs
+      - name: Regression — battle motion
+        run: node tests/battle-motion-invariants.mjs
+      - name: Regression — enemy deck rotation
+        run: node tests/enemy-deck-invariants.mjs
+      - name: Regression — core gameplay
+        run: node tests/game-invariants.mjs
+      - name: Regression — inline script syntax
+        run: node tests/inline-script-syntax.mjs
+      - name: Regression — intro sequence
+        run: node tests/intro-sequence-invariants.mjs
+      - name: Regression — match finish
+        run: node tests/match-finish-invariants.mjs
+      - name: Regression — offline startup
+        run: node tests/offline-startup-invariants.mjs
+      - name: Regression — project integrity
+        run: node tests/project-integrity.mjs
+      - name: Regression — source structure
+        run: node tests/source-structure-audit.mjs
+      - name: Regression — tower intro
+        run: node tests/tower-intro-invariants.mjs
+      - name: Regression — world art
+        run: node tests/world-art-invariants.mjs
       - name: Validate generated battle images
         run: |
           python -m pip install --disable-pip-version-check Pillow
