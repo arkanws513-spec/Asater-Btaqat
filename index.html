@@ -494,7 +494,7 @@ function finishMatch(win){
 }
 function finishBattle(win){
   if(state.over||battleEnding||matchOver)return;
-  if(!state._outcomeCinematic){state._outcomeCinematic=true;window.showBattleOutcome(win,state,()=>{state._outcomeCinematic=false;finishBattle(win);});return;}
+  if(!state._outcomeCinematic){state._outcomeCinematic=true;window.showBattleOutcome(win,state,()=>{finishBattle(win);});return;}state._outcomeCinematic=false;
   if(state.mode==="tower"){
     battleEnding=true;state.over=true;
     if(win){

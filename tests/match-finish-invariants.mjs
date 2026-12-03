@@ -1,0 +1,11 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+const html=fs.readFileSync("index.html","utf8");
+const fn=html.slice(html.indexOf("function finishBattle(win){"),html.indexOf("function checkWin(){"));
+assert.ok(fn.includes("state._outcomeCinematic=true;window.showBattleOutcome(win,state,()=>{finishBattle(win);});return;"),"outcome cinematic must continue to the result screen");
+assert.ok(fn.includes("state._outcomeCinematic=false;"),"outcome cinematic guard must reset only after it completes");
+assert.ok(!fn.includes("()=>{state._outcomeCinematic=false;finishBattle(win);}"),"must not reset the guard before finishBattle callback");
+assert.ok(fn.includes("document.getElementById(\"overlay\").classList.add(\"show\")"),"result overlay must appear");
+assert.ok(html.includes("document.getElementById(\"playAgain\").onclick"),"result action must remain wired");
+assert.ok(html.includes("if(matchOver){")&&html.includes("startMatch();"),"rematch must reset the match");
+console.log("MATCH_FINISH_INVARIANTS_PASS: victory/defeat cinematic completes once, result overlay appears, rematch is wired");
