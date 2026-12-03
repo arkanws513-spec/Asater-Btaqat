@@ -1,5 +1,6 @@
 (function(){
   const original=window.showBattleCinematic;
+  function clearSkillClasses(el){for(const name of [...el.classList])if(name.startsWith("skill-"))el.classList.remove(name);}
   const skillMap={
     c02:"flame",c26:"flame",c06:"lightning",c12:"lightning",c08:"lightning",
     c19:"radiant",c09:"radiant",c27:"radiant",c13:"radiant",c07:"radiant",
@@ -16,7 +17,7 @@
     });
     const el=document.getElementById("battleCinematic");
     if(!el)return;
-    el.classList.remove("skill-flame","skill-lightning","skill-radiant","skill-illusion","skill-beast","skill-void","skill-time","skill-life","skill-ice");
+    clearSkillClasses(el);
     el.classList.toggle("bossEncounter",!!game.bossName);
     const skill=window.getBattleSkillStyle(a.id,a);
     el.classList.add("skill-"+skill);
@@ -40,7 +41,8 @@
     const title=win?"النصر حليفك!":"سقط فريقك!";
     const sub=win?"لقد حسم أبطالك المواجهة":"الخصم انتصر في هذه الجولة";
     banner.innerHTML='<div class="outcomeEmblem">'+(win?"♛":"⚔")+'</div><strong>'+title+'</strong><span>'+sub+'</span>';
-    el.classList.remove("playerStrike","enemyStrike","impact","miss","blocked","skill-flame","skill-lightning","skill-radiant","skill-illusion","skill-beast","skill-void","skill-time","skill-life");
+    el.classList.remove("playerStrike","enemyStrike","impact","miss","blocked");
+    clearSkillClasses(el);
     el.classList.add("show","battleOutcome",win?"outcomeWin":"outcomeLoss");
     const teams=document.querySelector(".cinematicTeams");
     if(teams)teams.classList.add("outcomeTeams");
