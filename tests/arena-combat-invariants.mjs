@@ -17,6 +17,8 @@ assert.match(html, /energyHint/, "The player must be told why expensive cards ar
 assert.match(html, /state\.energy<Number\(u\.cost\|\|0\)\?"disabled"/, "The hand must disable cards that exceed available energy");
 assert.match(html, /function resetCombatRound\(\)[\s\S]*?u\.usedThisRound=false/);
 assert.match(html, /function continueCombat\(\)/);
+assert.match(html, /readyPlayerCards\(\)\.filter\(u=>Number\(u\.cost\|\|0\)<=state\.energy\)/, "Only affordable player cards should keep the round open");
+assert.match(html, /state\.player\.forEach\(u=>\{if\(u\.hp>0&&!u\.usedThisRound\)u\.usedThisRound=true;\}\)/, "Unaffordable remaining cards must be passed so energy can regenerate");
 assert.doesNotMatch(html, /openDuel\(/, "The active game flow must not open the old one-on-one overlay");
 assert.match(html, /usedThisRound:false/, "Every new card must start ready");
 assert.match(css, /#enemyTeamTitle\{grid-column:2/);

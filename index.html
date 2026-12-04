@@ -517,8 +517,11 @@ function resetCombatRound(){
 function readyPlayerCards(){return readyCards(state.player);}
 function continueCombat(){
  if(!alive(state.enemy).length||!alive(state.player).length){checkWin();return;}
- const pr=readyPlayerCards(),er=readyCards(state.enemy);
+ const pr=readyPlayerCards().filter(u=>Number(u.cost||0)<=state.energy);
  if(pr.length){state.turn="player";state.selected=null;state.target=null;render();return;}
+ // No remaining player card is affordable: pass the unusable cards so the round can finish.
+ state.player.forEach(u=>{if(u.hp>0&&!u.usedThisRound)u.usedThisRound=true;});
+ const er=readyCards(state.enemy);
  if(er.length){state.turn="enemy";render();window.setTimeout(enemyAction,550);return;}resetCombatRound();
 }
 function endTurn(){if(state.over||state.turn!=="player")return;state.selected=null;state.target=null;state.ultimateMode=false;state.turn="enemy";render();msg("تخطيت الهجوم؛ الخصم ينفذ هجومه الآن.");window.setTimeout(enemyAction,350);}
