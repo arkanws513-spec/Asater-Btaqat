@@ -5,7 +5,7 @@ const stage=fs.readFileSync("battle-stage.js","utf8");
 const css=fs.readFileSync("battle-stage.css","utf8");
 const html=fs.readFileSync("index.html","utf8");
 
-assert.ok(html.includes("battle-stage.css?v=24"),"combat motion CSS cache version");
+assert.ok(html.includes("battle-stage.css?v=25"),"combat motion CSS cache version");
 assert.match(stage,/health\.setAttribute\("role","progressbar"\)/);
 assert.match(stage,/health\.setAttribute\("aria-valuenow",String\(Math\.round\(pct\)\)\)/);
 assert.match(stage,/health\.setAttribute\("aria-valuetext",Math\.max\(0,unit\.hp\)\+" من "\+unit\.max\)/);

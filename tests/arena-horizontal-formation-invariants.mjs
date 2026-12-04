@@ -1,0 +1,15 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+const css=fs.readFileSync("battle-stage.css","utf8");
+const html=fs.readFileSync("index.html","utf8");
+assert.ok(html.includes("battle-stage.css?v=25"));
+assert.ok(css.includes("#battleScreen #arenaEnemyLineup{left:0!important;right:auto!important"));
+assert.ok(css.includes("#battleScreen #arenaPlayerLineup{left:auto!important;right:0!important"));
+assert.ok(css.includes("grid-template-rows:repeat(5,minmax(0,1fr))!important"));
+assert.ok(css.includes("#battleScreen .arenaLineup .arenaFighter{"));
+assert.ok(css.includes("#battleScreen #arenaEnemyLineup .fighterBody>img{transform:scaleX(-1)!important}"));
+assert.ok(css.includes("#battleScreen #arenaPlayerLineup .fighterBody>img{transform:none!important}"));
+assert.ok(css.includes("animation:none!important;opacity:1!important;visibility:visible!important"));
+assert.ok(css.includes("height:106%!important;max-height:none!important"));
+assert.ok(fs.existsSync("assets/battle/characters/hero-illusion.webp"));
+console.log("ARENA_HORIZONTAL_FORMATION_PASS: side-facing teams, five fighters per column, selected artwork visibility and grounded illusionist sprite.");

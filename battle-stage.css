@@ -761,3 +761,70 @@
     animation:none!important;transition:none!important;transform:none!important;translate:none!important;
   }
 }
+
+
+/* 2.7 side-facing formation: enemy column on the left, player column on the right. */
+#battleScreen .arenaLineup{
+  top:12%!important;bottom:9%!important;width:50%!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:repeat(5,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;gap:0!important;padding:2px 0!important;
+  perspective:900px;transform:none!important;
+}
+#battleScreen #arenaEnemyLineup{left:0!important;right:auto!important;z-index:3!important}
+#battleScreen #arenaPlayerLineup{left:auto!important;right:0!important;z-index:4!important}
+#battleScreen .arenaLineup .arenaFighter{
+  position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+  display:flex!important;align-items:stretch!important;justify-content:center!important;
+  grid-column:1!important;grid-row:auto!important;
+  padding:0!important;margin:0!important;overflow:visible!important;
+  rotate:none!important;scale:1!important;transform:none!important;
+  transform-origin:center center!important;filter:none;
+}
+#battleScreen .arenaLineup .arenaFighter:nth-child(n){left:auto!important;top:auto!important;height:100%!important;scale:1!important}
+#battleScreen .arenaLineup .fighterBody{width:100%;height:100%;min-width:0;overflow:visible!important}
+#battleScreen .arenaLineup .fighterBody>img{
+  width:100%!important;height:100%!important;max-width:none!important;
+  object-fit:contain!important;object-position:center bottom!important;
+}
+#battleScreen #arenaEnemyLineup .fighterBody>img{transform:scaleX(-1)!important}
+#battleScreen #arenaPlayerLineup .fighterBody>img{transform:none!important}
+#battleScreen .arenaLineup .fighterMeta{
+  top:0!important;bottom:auto!important;left:3%!important;right:3%!important;
+  width:auto!important;max-width:none!important;min-width:0!important;
+  display:flex!important;align-items:center!important;gap:1px!important;
+  padding:1px 2px!important;background:linear-gradient(90deg,transparent,#241a1288,transparent)!important;
+}
+#battleScreen .arenaLineup .fighterLevel{top:0!important;left:50%;transform:translateX(-50%)!important}
+#battleScreen .arenaLineup .fighterName{font-size:clamp(7px,2vw,9px)!important;line-height:1.15!important;max-width:100%;text-align:center}
+#battleScreen .arenaLineup .fighterHealth{width:58%!important;height:3px!important}
+#battleScreen .arenaLineup .fighterHp{font-size:7px!important;line-height:1!important}
+#battleScreen .arenaLineup .arenaFighter.chosen{
+  z-index:12!important;opacity:1!important;visibility:visible!important;
+  transform:scale(1.045)!important;filter:drop-shadow(0 0 10px #ffe28a) brightness(1.1)!important;
+}
+#battleScreen .arenaLineup .arenaFighter.chosen .fighterBody>img{
+  animation:none!important;opacity:1!important;visibility:visible!important;
+  translate:0 -4px!important;
+}
+#battleScreen #arenaPlayerLineup .arenaFighter.chosen .fighterBody>img{transform:none!important}
+#battleScreen #arenaEnemyLineup .arenaFighter.chosen .fighterBody>img{transform:scaleX(-1)!important}
+#battleScreen .arenaLineup .arenaFighter:disabled{opacity:.48!important}
+#battleScreen .arenaLineup .arenaFighter.arenaDashToTarget{z-index:20!important;rotate:none!important;scale:1!important}
+@media(max-width:430px){
+  #battleScreen .arenaLineup{top:12%!important;bottom:9%!important;width:50%!important;padding:1px 0!important}
+  #battleScreen .arenaLineup .fighterName{font-size:7px!important}
+  #battleScreen .arenaLineup .fighterHealth{width:64%!important;height:3px!important}
+  #battleScreen .arenaLineup .fighterHp{font-size:6px!important}
+  #battleScreen .arenaLineup .fighterLevel{min-width:13px;min-height:13px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  #battleScreen .arenaLineup .arenaFighter.chosen .fighterBody>img{animation:none!important;translate:none!important}
+}
+
+/* Keep the illusionist's lower silhouette grounded; preserve the original artwork. */
+#battleScreen .arenaFighter[data-sprite="hero-illusion"] .fighterBody>img{
+  height:106%!important;max-height:none!important;object-fit:contain!important;object-position:center bottom!important;
+  filter:drop-shadow(0 8px 5px #24170dcc) drop-shadow(0 0 7px #c18aff66)!important;
+}
