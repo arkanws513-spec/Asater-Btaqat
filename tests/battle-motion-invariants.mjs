@@ -13,11 +13,13 @@ assert.ok(stage.includes('b.dataset.unitId=unit.id;'),'Every arena fighter must 
 assert.ok(stage.includes('class="fighterLevel"')&&stage.includes('unit.rpgLevel'),'Arena fighters must show their actual RPG level above the character');
 assert.ok(stage.includes('class="fighterMeta"')&&stage.includes('class="fighterHealth"'),'Arena fighters must retain the name and health bar beneath each character');
 assert.ok(stageCss.includes('Compact floating fighter labels')&&stageCss.includes('background:transparent!important'),'Fighter labels must not use dark rectangular panels');
-assert.ok(stageCss.includes('3D sand-ground formation')&&stageCss.includes('perspective:1100px'),'The arena must render a depth-aware 3D ground perspective');
-assert.ok(stageCss.includes('display:block!important;padding:0!important')&&stageCss.includes('width:100%!important'),'Both teams must use the full arena floor instead of flat side columns');
-assert.ok(stageCss.includes('.arenaFighter:nth-child(1)')&&stageCss.includes('.arenaFighter:nth-child(5)')&&stageCss.includes('height:76%!important'),'Each team must use a staggered five-hero wedge formation');
-assert.ok(stageCss.includes('scale:.78')&&stageCss.includes('scale:1')&&stageCss.includes('fighterBody:before'),'Depth scaling and ground-contact shadows must make fighters feel grounded in 3D');
-assert.ok(stageCss.includes('rotate:x 4deg')&&stageCss.includes('arenaDashToTarget{rotate:0deg'),'Fighters must receive subtle perspective tilt without breaking attack movement');
+const arenaCss=fs.readFileSync('arena-cinematic.css','utf8');
+assert.ok(arenaCss.includes('grid-template-columns:repeat(5,minmax(0,1fr))!important'),'The canonical arena must render five distinct columns per team');
+assert.ok(!stageCss.includes('3D sand-ground formation')&&!stageCss.includes('2.7 side-facing formation'),'Legacy competing fighter formations must be removed');
+assert.ok(arenaCss.includes('height:31%!important')&&arenaCss.includes('object-fit:contain!important'),'Both teams must use the canonical full-body arena slots');
+assert.ok(arenaCss.includes('>.arenaFighter:nth-child(1)')&&arenaCss.includes('>.arenaFighter:nth-child(5)'),'All five fighters must have explicit independent slots');
+assert.ok(stageCss.includes('fighterBody:before'),'Fighter ground-contact shadows remain available');
+assert.ok(arenaCss.includes('transform:none!important')&&arenaCss.includes('perspective:none!important'),'The mobile formation must not inherit perspective transforms');
 assert.ok(js.includes('function animateArenaApproach(a,t,side,launch)'),'Combat must animate the actual selected arena fighter before the cinematic cut');
 assert.ok(js.includes('getBoundingClientRect()')&&js.includes('--dash-x')&&js.includes('--dash-y'),'The attack path must be calculated from the real attacker and target positions');
 assert.ok(js.includes('arenaReceivingHit'),'The chosen target must visibly react at contact');

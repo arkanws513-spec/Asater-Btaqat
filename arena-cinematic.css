@@ -1,340 +1,99 @@
-/* Cinematic isometric face-off arena â€” mobile-first, both five-member teams stay in frame. */
+﻿/* Canonical battle arena layout. This file is the only owner of fighter geometry. */
 #battleScreen .arenaStage{
-  position:relative!important;
-  height:clamp(570px,158vw,690px)!important;
-  min-height:570px!important;
-  overflow:hidden!important;
-  isolation:isolate!important;
-  border:1px solid #d9bd79!important;
-  border-radius:22px!important;
-  background:
-    linear-gradient(180deg,#07101c66 0%,transparent 24%,#07101c22 64%,#05091288 100%),
-    radial-gradient(ellipse at 50% 56%,#d6b66a33 0%,transparent 62%),
-    url("assets/battle/arena-local-generated.webp") center/100% 100% no-repeat!important;
-  box-shadow:0 18px 38px #000b,inset 0 0 48px #0008,0 0 0 1px #f7e3ae55!important;
-  transform:perspective(1400px) rotateX(1.35deg);
-  transform-origin:50% 100%;
+  position:relative!important; isolation:isolate!important; overflow:hidden!important;
+  height:clamp(570px,158vw,690px)!important; min-height:570px!important;
+  border:1px solid #d9bd79!important; border-radius:20px!important;
+  background:linear-gradient(180deg,#07101b22 0%,transparent 28%,transparent 72%,#07101b33 100%),url("assets/battle/arena-local-generated.webp") center/cover no-repeat!important;
+  box-shadow:0 18px 38px #000b,inset 0 0 48px #0008!important;
+  transform:none!important; perspective:none!important;
 }
-/* Ambient cinematic atmosphere and a foreshortened arena floor. */
 #battleScreen .arenaStage:before{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 50% 53%,transparent 18%,#080d1c22 58%,#030712a8 100%),
-    linear-gradient(90deg,#2b0b20aa 0%,transparent 34%,transparent 66%,#082a4baa 100%),
-    linear-gradient(180deg,#08132288 0%,transparent 18%,transparent 74%,#080c16aa 100%);
+  background:radial-gradient(ellipse at center,transparent 38%,#03071222 78%,#02050c66 100%),linear-gradient(180deg,#07101b33,transparent 22%,transparent 78%,#07101b33);
 }
-#battleScreen .arenaStage:after{
-  content:"";display:block!important;position:absolute;z-index:2;pointer-events:none;
-  left:5%;right:5%;bottom:-13%;height:49%;
-  clip-path:polygon(13% 0,87% 0,100% 100%,0 100%);
-  transform:perspective(520px) rotateX(28deg);
-  transform-origin:50% 100%;
-  border-top:1px solid #f4d99588;
-  background:
-    radial-gradient(ellipse at 50% 2%,#fff1bd55,transparent 55%),
-    repeating-radial-gradient(ellipse at 50% 0%,transparent 0 24px,#f8dda322 25px 26px,transparent 27px 48px),
-    repeating-linear-gradient(90deg,transparent 0 39px,#e8ca8540 40px 41px,transparent 42px 80px),
-    linear-gradient(180deg,#b68c4d22,#111b2b55);
-  box-shadow:0 -8px 28px #f2d48a22;
-}
-#battleScreen .arenaStageHeader{z-index:7!important;top:10px!important;left:12px!important;right:12px!important}
-#battleScreen .arenaStageHeader span{
-  padding:6px 10px!important;border:1px solid #e9d49a88!important;border-radius:18px!important;
-  background:linear-gradient(135deg,#101827dd,#080d19cc)!important;
-  box-shadow:0 4px 14px #0008,inset 0 1px #ffffff22!important;
-  backdrop-filter:blur(7px);
-}
+#battleScreen .arenaStage:after{display:none!important}
+#battleScreen .arenaStageHeader{z-index:30!important;top:10px!important;left:10px!important;right:10px!important}
+#battleScreen .arenaStageHeader span{padding:6px 9px!important;border:1px solid #e9d49a88!important;border-radius:18px!important;background:#101827dd!important;box-shadow:0 4px 14px #0008!important}
 #battleScreen .arenaStageHeader .enemyLabel{color:#ffc0c9!important}
 #battleScreen .arenaStageHeader .playerLabel{color:#b8e5ff!important}
-#battleScreen .arenaLineup{
-  z-index:5!important;top:13%!important;bottom:12%!important;width:49%!important;
-  display:grid!important;grid-template-columns:1fr!important;
-  grid-template-rows:repeat(5,minmax(0,1fr))!important;
-  gap:0!important;padding:4px 0!important;
-}
-#battleScreen #arenaEnemyLineup{
-  left:0!important;right:auto!important;
-  transform:perspective(850px) rotateY(7deg) scale(.985);
-  transform-origin:left center;
-}
+#battleScreen #arenaEnemyLineup,
 #battleScreen #arenaPlayerLineup{
-  left:auto!important;right:0!important;
-  transform:perspective(850px) rotateY(-7deg) scale(.985);
-  transform-origin:right center;
+  position:absolute!important;z-index:10!important;
+  left:2%!important;right:2%!important;width:96%!important;height:31%!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:minmax(0,1fr)!important;grid-auto-flow:column!important;
+  align-items:stretch!important;justify-items:stretch!important;
+  gap:0!important;padding:0!important;margin:0!important;
+  transform:none!important;perspective:none!important;overflow:visible!important;
 }
-#battleScreen .arenaLineup .arenaFighter{
-  z-index:5!important;position:relative!important;inset:auto!important;
-  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
-  display:flex!important;align-items:stretch!important;justify-content:center!important;
-  padding:0 2px!important;margin:0!important;overflow:visible!important;
-  border:0!important;border-radius:0!important;background:transparent!important;
-  box-shadow:none!important;filter:drop-shadow(0 7px 5px #050711aa)!important;
+#battleScreen #arenaEnemyLineup{top:13%!important;bottom:auto!important}
+#battleScreen #arenaPlayerLineup{top:auto!important;bottom:13%!important}
+#battleScreen #arenaEnemyLineup>.arenaFighter,
+#battleScreen #arenaPlayerLineup>.arenaFighter{
+  position:relative!important;inset:auto!important;
+  display:flex!important;flex:initial!important;
+  grid-column:auto!important;grid-row:1!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:100%!important;min-height:0!important;
+  margin:0!important;padding:0 1px!important;
+  align-items:stretch!important;justify-content:center!important;
+  overflow:visible!important;visibility:visible!important;opacity:1!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
   transform:none!important;rotate:none!important;scale:1!important;
+  touch-action:manipulation;
 }
-#battleScreen .arenaLineup .arenaFighter:nth-child(2),
-#battleScreen .arenaLineup .arenaFighter:nth-child(4){transform:translateY(-2px) scale(1.035)!important}
-#battleScreen .arenaLineup .fighterPortrait{display:none!important}
-#battleScreen .arenaLineup .fighterBody{
-  position:relative!important;z-index:2!important;flex:1 1 auto!important;
-  width:100%!important;height:100%!important;min-width:0!important;overflow:visible!important;
+#battleScreen #arenaEnemyLineup>.arenaFighter:nth-child(1),
+#battleScreen #arenaEnemyLineup>.arenaFighter:nth-child(2),
+#battleScreen #arenaEnemyLineup>.arenaFighter:nth-child(3),
+#battleScreen #arenaEnemyLineup>.arenaFighter:nth-child(4),
+#battleScreen #arenaEnemyLineup>.arenaFighter:nth-child(5),
+#battleScreen #arenaPlayerLineup>.arenaFighter:nth-child(1),
+#battleScreen #arenaPlayerLineup>.arenaFighter:nth-child(2),
+#battleScreen #arenaPlayerLineup>.arenaFighter:nth-child(3),
+#battleScreen #arenaPlayerLineup>.arenaFighter:nth-child(4),
+#battleScreen #arenaPlayerLineup>.arenaFighter:nth-child(5){grid-column:auto!important;grid-row:1!important}
+#battleScreen #arenaEnemyLineup>.arenaFighter .fighterBody,
+#battleScreen #arenaPlayerLineup>.arenaFighter .fighterBody{
+  position:relative!important;display:flex!important;flex:1 1 auto!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+  align-items:flex-end!important;justify-content:center!important;overflow:visible!important;
 }
-#battleScreen .arenaLineup .fighterBody>img{
+#battleScreen #arenaEnemyLineup>.arenaFighter .fighterBody>img,
+#battleScreen #arenaPlayerLineup>.arenaFighter .fighterBody>img{
   display:block!important;position:relative!important;z-index:3!important;
   width:100%!important;height:100%!important;max-width:100%!important;
   object-fit:contain!important;object-position:center bottom!important;
-  filter:saturate(1.2) contrast(1.1) brightness(1.04)
-    drop-shadow(0 2px 1px #fff5) drop-shadow(0 8px 5px #090b18cc)!important;
+  opacity:1!important;visibility:visible!important;pointer-events:none!important;
+  filter:saturate(1.18) contrast(1.08) drop-shadow(0 5px 5px #03050acc)!important;
 }
-#battleScreen #arenaEnemyLineup .fighterBody>img{transform:scaleX(-1)!important}
-#battleScreen #arenaPlayerLineup .fighterBody>img{transform:none!important}
-#battleScreen .arenaLineup .fighterGlow{
-  z-index:1!important;bottom:2%!important;left:20%!important;right:20%!important;height:24%!important;
-  filter:blur(9px)!important;opacity:.85!important;
-}
-#battleScreen .arenaLineup .fighterBody:after{
-  content:"";position:absolute;z-index:2;left:25%;right:25%;bottom:1%;height:8%;
-  border-radius:50%;background:radial-gradient(ellipse,#080b16cc,transparent 72%);
-  filter:blur(4px);pointer-events:none;
-}
+#battleScreen #arenaEnemyLineup>.arenaFighter .fighterBody>img{transform:scaleX(-1)!important}
+#battleScreen #arenaPlayerLineup>.arenaFighter .fighterBody>img{transform:none!important}
+#battleScreen .arenaLineup .fighterPortrait{display:none!important}
+#battleScreen .arenaLineup .fighterGlow{z-index:1!important;bottom:2%!important;left:20%!important;right:20%!important;height:24%!important;filter:blur(9px)!important;opacity:.85!important}
 #battleScreen .arenaLineup .fighterMeta{
-  z-index:6!important;top:2px!important;bottom:auto!important;left:8%!important;right:8%!important;
-  display:flex!important;align-items:center!important;gap:2px!important;
-  padding:2px 5px!important;border:1px solid #ffffff44!important;border-radius:7px!important;
-  background:linear-gradient(90deg,#07101bcc,#101827dd,#07101bcc)!important;
-  box-shadow:0 3px 9px #0008!important;backdrop-filter:blur(5px);
+  position:absolute!important;z-index:8!important;top:auto!important;bottom:0!important;
+  left:0!important;right:0!important;width:auto!important;max-width:none!important;min-width:0!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;gap:1px!important;
+  padding:1px 1px!important;border:0!important;border-radius:5px!important;
+  background:linear-gradient(90deg,transparent,#07101bcc,#07101bcc,transparent)!important;
+  box-shadow:none!important;backdrop-filter:none!important;
 }
-#battleScreen .arenaLineup .fighterName{
-  font-size:clamp(8px,2.1vw,10px)!important;font-weight:900!important;
-  text-shadow:0 2px 5px #000,0 0 8px #000!important;
-}
-#battleScreen .arenaLineup .fighterHealth{width:70%!important;height:4px!important}
-#battleScreen .arenaLineup .fighterHp{font-size:7px!important}
-#battleScreen .arenaLineup .fighterLevel{z-index:7!important}
-#battleScreen .arenaLineup .arenaFighter.chosen{
-  z-index:12!important;opacity:1!important;visibility:visible!important;
-  filter:drop-shadow(0 0 12px #ffe28a)!important;
-}
-#battleScreen .arenaLineup .arenaFighter.chosen .fighterBody>img{
-  opacity:1!important;visibility:visible!important;
-  filter:saturate(1.28) brightness(1.16) drop-shadow(0 0 9px #ffe28a)!important;
-}
-#battleScreen .arenaLineup .arenaFighter.targeted .fighterBody>img{
-  filter:saturate(1.25) brightness(1.18) drop-shadow(0 0 12px #ff6578)!important;
-}
-#battleScreen .arenaStageFooter{z-index:8!important;bottom:7px!important}
-#battleScreen .arenaStagePrompt{
-  border:1px solid #f1d796!important;border-radius:12px!important;
-  background:linear-gradient(135deg,#111d31ee,#080e1bee)!important;
-  box-shadow:0 7px 20px #000a,0 0 18px #e6c77922!important;
-}
+#battleScreen .arenaLineup .fighterName{font-size:clamp(7px,1.9vw,10px)!important;line-height:1.12!important;font-weight:900!important;text-align:center!important;text-shadow:0 2px 5px #000,0 0 8px #000!important}
+#battleScreen .arenaLineup .fighterHealth{width:72%!important;height:4px!important}
+#battleScreen .arenaLineup .fighterHp{font-size:7px!important;line-height:1!important}
+#battleScreen .arenaLineup .fighterLevel{z-index:9!important;top:1%!important}
+#battleScreen .arenaLineup .arenaFighter:disabled{opacity:.55!important;filter:grayscale(.55)!important}
+#battleScreen .arenaLineup .arenaFighter.chosen{z-index:20!important;opacity:1!important;visibility:visible!important;filter:drop-shadow(0 0 12px #ffe28a) brightness(1.12)!important}
+#battleScreen .arenaLineup .arenaFighter.targeted{z-index:19!important;filter:drop-shadow(0 0 12px #ff6578) brightness(1.12)!important}
+#battleScreen .arenaStageFooter{z-index:25!important;bottom:7px!important}
+#battleScreen .arenaStagePrompt{border:1px solid #f1d796!important;border-radius:12px!important;background:linear-gradient(135deg,#111d31ee,#080e1bee)!important;box-shadow:0 7px 20px #000a!important}
 @media(max-width:430px){
-  #battleScreen .arenaStage{height:clamp(570px,166vw,650px)!important;min-height:570px!important;border-radius:17px!important}
-  #battleScreen .arenaLineup{top:14%!important;bottom:13%!important;width:49.5%!important}
-  #battleScreen .arenaLineup .fighterName{font-size:7.5px!important}
-  #battleScreen .arenaLineup .fighterHealth{height:3px!important;width:68%!important}
+  #battleScreen .arenaStage{height:clamp(570px,158vw,650px)!important;min-height:570px!important}
+  #battleScreen #arenaEnemyLineup{top:14%!important;height:30%!important}
+  #battleScreen #arenaPlayerLineup{bottom:14%!important;height:30%!important}
+  #battleScreen .arenaLineup .fighterName{font-size:7px!important}
+  #battleScreen .arenaLineup .fighterHealth{width:68%!important;height:3px!important}
   #battleScreen .arenaLineup .fighterHp{font-size:6px!important}
-  #battleScreen .arenaLineup .fighterMeta{left:5%!important;right:5%!important;padding:1px 3px!important}
-  #battleScreen .arenaStageHeader{top:7px!important;left:7px!important;right:7px!important;font-size:9px!important}
-  #battleScreen .arenaStageHeader span{padding:5px 7px!important}
+  #battleScreen .arenaLineup .fighterMeta{left:0!important;right:0!important;padding:1px 0!important}
 }
-@media(prefers-reduced-motion:reduce){
-  #battleScreen .arenaStage{transform:none!important}
-  #battleScreen .arenaLineup{transform:none!important}
-}
-
-
-/* True overhead tower-camera formation: enemy rank above, player rank below. */
-#battleScreen .arenaStage{
- height:clamp(570px,150vw,700px)!important;min-height:570px!important;
- transform:none!important;transform-origin:center!important;
- background-color:#171b27!important;
- background-image:linear-gradient(180deg,#07101b22 0%,transparent 30%,transparent 70%,#07101b33 100%),url("assets/battle/arena-local-generated.webp")!important;
- background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
-}
-#battleScreen .arenaStage:before{
- background:radial-gradient(ellipse at center,transparent 38%,#05091422 78%,#02050c88 100%),linear-gradient(180deg,#07101b33,transparent 22%,transparent 78%,#07101b33)!important;
-}
-#battleScreen .arenaStage:after{display:none!important}
-#battleScreen .arenaLineup{
- left:3%!important;right:3%!important;width:94%!important;height:31%!important;
- display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
- grid-template-rows:minmax(0,1fr)!important;gap:1%!important;
- padding:0!important;transform:none!important;top:13%!important;bottom:auto!important;
-}
-#battleScreen #arenaEnemyLineup{top:13%!important;bottom:auto!important;left:3%!important;right:3%!important;transform:none!important}
-#battleScreen #arenaPlayerLineup{top:auto!important;bottom:13%!important;left:3%!important;right:3%!important;transform:none!important}
-#battleScreen .arenaLineup .arenaFighter{
- width:100%!important;height:100%!important;min-height:0!important;padding:0!important;
- display:flex!important;align-items:stretch!important;justify-content:center!important;
- transform:none!important;filter:drop-shadow(0 7px 7px #050711cc)!important;
-}
-#battleScreen .arenaLineup .fighterBody{width:100%!important;height:100%!important;overflow:visible!important}
-#battleScreen .arenaLineup .fighterBody>img{
- width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;
- filter:saturate(1.18) contrast(1.08) drop-shadow(0 5px 5px #03050acc)!important;
-}
-#battleScreen #arenaEnemyLineup .fighterBody>img{transform:scaleX(-1)!important}
-#battleScreen #arenaPlayerLineup .fighterBody>img{transform:none!important}
-#battleScreen .arenaLineup .fighterMeta{top:auto!important;bottom:0!important;left:3%!important;right:3%!important}
-#battleScreen .arenaLineup .fighterName{font-size:clamp(7px,1.9vw,10px)!important}
-#battleScreen .arenaLineup .fighterHealth{width:75%!important;height:4px!important}
-@media(max-width:430px){
- #battleScreen .arenaStage{height:clamp(570px,155vw,650px)!important;min-height:570px!important}
- #battleScreen .arenaLineup{height:30%!important;width:96%!important;left:2%!important;right:2%!important}
- #battleScreen #arenaEnemyLineup{top:14%!important;left:2%!important;right:2%!important}
- #battleScreen #arenaPlayerLineup{bottom:14%!important;left:2%!important;right:2%!important}
- #battleScreen .arenaLineup .fighterMeta{left:0!important;right:0!important}
- #battleScreen .arenaLineup .fighterName{font-size:7px!important}
-}
-
-/* New borderless overhead mythic arena artwork. */
-#battleScreen .arenaStage{border:0!important;border-radius:0!important;background-image:linear-gradient(180deg,#07101b18 0%,transparent 28%,transparent 72%,#07101b22 100%),url('assets/battle/arena-local-generated.webp')!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;box-shadow:none!important;}
-#battleScreen .arenaStage:before{background:radial-gradient(ellipse at center,transparent 42%,#03071222 84%,#02050c66 100%)!important;}
-
-
-/* 2.7 FIX — keep each fighter in its own track in the final five-column lineup.
-   The legacy battle-stage rule forced every fighter into grid-column:1, so the
-   five sprites stacked on top of one another and only their nameplates remained visible. */
-#battleScreen .arenaLineup{
-  display:grid!important;
-  grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  grid-template-rows:minmax(0,1fr)!important;
-  align-items:stretch!important;
-  justify-items:stretch!important;
-}
-#battleScreen .arenaLineup .arenaFighter{
-  position:relative!important;
-  inset:auto!important;
-  grid-column:auto!important;
-  grid-row:1!important;
-  width:auto!important;
-  min-width:0!important;
-  max-width:none!important;
-  height:100%!important;
-  display:flex!important;
-  align-items:stretch!important;
-  justify-content:center!important;
-  overflow:visible!important;
-}
-#battleScreen .arenaLineup .fighterBody{
-  position:relative!important;
-  display:flex!important;
-  flex:1 1 auto!important;
-  width:100%!important;
-  height:100%!important;
-  min-width:0!important;
-  min-height:0!important;
-  align-items:flex-end!important;
-  justify-content:center!important;
-}
-#battleScreen .arenaLineup .fighterBody>img{
-  display:block!important;
-  position:relative!important;
-  z-index:3!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:100%!important;
-  object-fit:contain!important;
-  object-position:center bottom!important;
-  opacity:1!important;
-  visibility:visible!important;
-}
-
-
-/* 2.8 FIX — explicitly pin all five team members to separate columns.
-   This avoids mobile grid auto-placement collisions with legacy fighter rules. */
-#battleScreen .arenaLineup{grid-auto-flow:row!important;grid-auto-columns:minmax(0,1fr)!important}
-#battleScreen .arenaLineup .arenaFighter:nth-child(1){grid-column:1!important}
-#battleScreen .arenaLineup .arenaFighter:nth-child(2){grid-column:2!important}
-#battleScreen .arenaLineup .arenaFighter:nth-child(3){grid-column:3!important}
-#battleScreen .arenaLineup .arenaFighter:nth-child(4){grid-column:4!important}
-#battleScreen .arenaLineup .arenaFighter:nth-child(5){grid-column:5!important}
-
-
-/* 2.9 MOBILE FIVE-FIGHTER GUARANTEE — use a fixed five-slot flex row.
-   This bypasses legacy 5-row/50%-width side-formation rules that can leave
-   only three player sprites visible on narrow screens. */
-#battleScreen #arenaPlayerLineup,
-#battleScreen #arenaEnemyLineup{
-  display:flex!important;
-  flex-direction:row!important;
-  flex-wrap:nowrap!important;
-  align-items:stretch!important;
-  justify-content:space-between!important;
-  gap:0!important;
-  left:2%!important;
-  right:2%!important;
-  width:96%!important;
-  height:31%!important;
-  overflow:visible!important;
-}
-#battleScreen #arenaPlayerLineup{top:auto!important;bottom:13%!important}
-#battleScreen #arenaEnemyLineup{top:13%!important;bottom:auto!important}
-#battleScreen #arenaPlayerLineup>.arenaFighter,
-#battleScreen #arenaEnemyLineup>.arenaFighter{
-  display:flex!important;
-  position:relative!important;
-  flex:0 0 20%!important;
-  width:20%!important;
-  min-width:0!important;
-  max-width:20%!important;
-  height:100%!important;
-  inset:auto!important;
-  left:auto!important;
-  right:auto!important;
-  top:auto!important;
-  bottom:auto!important;
-  margin:0!important;
-  padding:0!important;
-  grid-column:auto!important;
-  grid-row:auto!important;
-  overflow:visible!important;
-  visibility:visible!important;
-}
-#battleScreen #arenaPlayerLineup>.arenaFighter .fighterBody,
-#battleScreen #arenaEnemyLineup>.arenaFighter .fighterBody{
-  display:flex!important;
-  flex:1 1 auto!important;
-  width:100%!important;
-  height:100%!important;
-  min-width:0!important;
-  min-height:0!important;
-  align-items:flex-end!important;
-  justify-content:center!important;
-}
-#battleScreen #arenaPlayerLineup>.arenaFighter .fighterBody>img,
-#battleScreen #arenaEnemyLineup>.arenaFighter .fighterBody>img{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:100%!important;
-  object-fit:contain!important;
-  object-position:center bottom!important;
-  opacity:1!important;
-  visibility:visible!important;
-}
-@media(max-width:430px){
-  #battleScreen #arenaPlayerLineup,
-  #battleScreen #arenaEnemyLineup{left:1%!important;right:1%!important;width:98%!important;height:30%!important}
-  #battleScreen #arenaPlayerLineup{bottom:14%!important}
-  #battleScreen #arenaEnemyLineup{top:14%!important}
-  #battleScreen #arenaPlayerLineup>.arenaFighter,
-  #battleScreen #arenaEnemyLineup>.arenaFighter{flex-basis:20%!important;width:20%!important;max-width:20%!important}
-}
-
-/* 3.0 MOBILE EDGE VISIBILITY: cancel the old side-perspective transform.
-   The perspective was applied to the entire five-slot row before the mobile
-   flex override, compressing the outer fighters on narrow screens. */
-#battleScreen #arenaPlayerLineup,
-#battleScreen #arenaEnemyLineup{
-  transform:none!important;
-  transform-origin:center center!important;
-  perspective:none!important;
-  overflow:visible!important;
-}
-#battleScreen #arenaPlayerLineup>.arenaFighter,
-#battleScreen #arenaEnemyLineup>.arenaFighter{
-  flex-shrink:0!important;
-  visibility:visible!important;
-  opacity:1!important;
-}
+@media(prefers-reduced-motion:reduce){#battleScreen .arenaStage,#battleScreen .arenaLineup{transform:none!important;animation:none!important}}
