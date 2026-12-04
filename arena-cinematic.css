@@ -321,3 +321,20 @@
   #battleScreen #arenaPlayerLineup>.arenaFighter,
   #battleScreen #arenaEnemyLineup>.arenaFighter{flex-basis:20%!important;width:20%!important;max-width:20%!important}
 }
+
+/* 3.0 MOBILE EDGE VISIBILITY: cancel the old side-perspective transform.
+   The perspective was applied to the entire five-slot row before the mobile
+   flex override, compressing the outer fighters on narrow screens. */
+#battleScreen #arenaPlayerLineup,
+#battleScreen #arenaEnemyLineup{
+  transform:none!important;
+  transform-origin:center center!important;
+  perspective:none!important;
+  overflow:visible!important;
+}
+#battleScreen #arenaPlayerLineup>.arenaFighter,
+#battleScreen #arenaEnemyLineup>.arenaFighter{
+  flex-shrink:0!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
