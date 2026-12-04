@@ -34,3 +34,5 @@ for(const n of sprites){const p='assets/battle/characters/'+n+'.webp';assert.ok(
 for(const n of ['fire','ice','lightning','shadow']){const p='assets/battle/fx/impact-'+n+'.webp';assert.ok(fs.existsSync(p),'missing '+p);assert.ok(fs.statSync(p).size>10000);}
 assert.ok(fs.statSync('assets/battle/classic-sand-arena.webp').size>30000);
 console.log('ARENA_STAGE_INVARIANTS_PASS: no energy locks, classic oval sand arena, ten clean cutouts, unique 5v5 rosters, touch selection and cinematic attacks');
+
+assert.ok(cinematicCss.includes('grid-column:1!important')&&cinematicCss.includes('grid-column:2!important')&&cinematicCss.includes('grid-column:3!important')&&cinematicCss.includes('grid-column:4!important')&&cinematicCss.includes('grid-column:5!important'));

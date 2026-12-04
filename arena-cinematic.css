@@ -239,3 +239,13 @@
   opacity:1!important;
   visibility:visible!important;
 }
+
+
+/* 2.8 FIX — explicitly pin all five team members to separate columns.
+   This avoids mobile grid auto-placement collisions with legacy fighter rules. */
+#battleScreen .arenaLineup{grid-auto-flow:row!important;grid-auto-columns:minmax(0,1fr)!important}
+#battleScreen .arenaLineup .arenaFighter:nth-child(1){grid-column:1!important}
+#battleScreen .arenaLineup .arenaFighter:nth-child(2){grid-column:2!important}
+#battleScreen .arenaLineup .arenaFighter:nth-child(3){grid-column:3!important}
+#battleScreen .arenaLineup .arenaFighter:nth-child(4){grid-column:4!important}
+#battleScreen .arenaLineup .arenaFighter:nth-child(5){grid-column:5!important}
