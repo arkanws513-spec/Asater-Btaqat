@@ -667,3 +667,51 @@
 @media(prefers-reduced-motion:reduce){
  #battleScreen .fighterBody::before,#battleScreen .fighterBody::after{filter:none}
 }
+
+
+/* Combat clarity pass: team-colored health, readable mobile nameplates and low-health feedback. */
+#battleScreen .arenaFighter .fighterName{
+  font-size:clamp(8px,2.15vw,10px)!important;
+  line-height:1.18!important;
+  letter-spacing:.05px;
+  text-shadow:0 1px 2px #160e08,0 0 7px #160e08,0 0 12px #160e08!important;
+}
+#battleScreen .arenaFighter .fighterHealth{
+  height:5px!important;
+  width:68%!important;
+  border:1px solid #fff9!important;
+  box-shadow:0 1px 4px #130d08cc,0 0 5px #0008;
+}
+#battleScreen .playerFighter .fighterHealth i{
+  background:linear-gradient(90deg,#159c61 0%,#39df87 62%,#a9ffb8 100%)!important;
+  box-shadow:0 0 5px #54f4a5aa;
+  transition:width .38s cubic-bezier(.2,.8,.2,1);
+}
+#battleScreen .enemyFighter .fighterHealth i{
+  background:linear-gradient(90deg,#a91f3e 0%,#f04d62 62%,#ffb08a 100%)!important;
+  box-shadow:0 0 5px #ff526caa;
+  transition:width .38s cubic-bezier(.2,.8,.2,1);
+}
+#battleScreen .arenaFighter .fighterHp{
+  font-size:8px!important;
+  font-weight:900!important;
+  letter-spacing:.1px;
+}
+#battleScreen .enemyFighter .fighterHp{color:#ffe0df!important}
+#battleScreen .playerFighter .fighterHp{color:#e3ffe9!important}
+#battleScreen .arenaFighter.criticalHealth .fighterHealth{
+  border-color:#fff!important;
+  box-shadow:0 0 0 1px #ff536b88,0 0 10px #ff334fbb;
+  animation:criticalHealthPulse .72s ease-in-out infinite alternate;
+}
+#battleScreen .arenaFighter.criticalHealth .fighterHp{color:#fff0a8!important}
+@keyframes criticalHealthPulse{from{filter:brightness(1)}to{filter:brightness(1.65)}}
+@media(max-width:430px){
+  #battleScreen .arenaFighter .fighterName{font-size:clamp(7px,2vw,8.5px)!important}
+  #battleScreen .arenaFighter .fighterHealth{height:4px!important;width:70%!important}
+  #battleScreen .arenaFighter .fighterHp{font-size:7px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #battleScreen .arenaFighter.criticalHealth .fighterHealth{animation:none!important}
+  #battleScreen .arenaFighter .fighterHealth i{transition:none!important}
+}

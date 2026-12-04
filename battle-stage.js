@@ -22,7 +22,15 @@
     b.setAttribute("aria-label",(enemy?"Opponent: ":"Your fighter: ")+unit.name+" "+Math.max(0,unit.hp)+" health");
     b.innerHTML='<span class="fighterLevel" aria-label="Level '+(Number(unit.rpgLevel)||1)+'">'+(Number(unit.rpgLevel)||1)+'</span><span class="fighterBody"><img src="assets/battle/characters/'+sprite+'.webp?v=2" alt="" loading="eager" decoding="async"><i class="fighterGlow"></i></span><span class="fighterMeta"><b class="fighterName"></b><i class="fighterHealth"><i></i></i><small class="fighterHp"></small>'+(unit.isBoss?'<small class="fighterBossBadge">👑 زعيم</small>':'')+(evolution>1?'<small class="fighterEvolution" hidden>✦ المستوى '+evolution+'</small>':'')+'</span>';
     b.querySelector(".fighterName").textContent=unit.name;
-    b.querySelector(".fighterHealth i").style.width=pct+"%";
+    const health=b.querySelector(".fighterHealth");
+    health.setAttribute("role","progressbar");
+    health.setAttribute("aria-label","صحة "+unit.name);
+    health.setAttribute("aria-valuemin","0");
+    health.setAttribute("aria-valuemax","100");
+    health.setAttribute("aria-valuenow",String(Math.round(pct)));
+    health.setAttribute("aria-valuetext",Math.max(0,unit.hp)+" من "+unit.max);
+    health.querySelector("i").style.width=pct+"%";
+    b.classList.toggle("criticalHealth",!dead&&pct<=25);
     b.querySelector(".fighterHp").textContent=Math.max(0,unit.hp)+" / "+unit.max;
     b.addEventListener("click",()=>enemy?onEnemy(index):onPlayer(index));
     return b;
