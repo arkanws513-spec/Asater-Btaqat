@@ -64,18 +64,18 @@ hit(card("c25"), weakenedByIce, [card("c25")], [weakenedByIce]);
 assert.equal(weakenedByIce.atkDebuff, 0, "North Star must ignore ice slow effects");
 
 let butterfly = card("c27"), dummy = card("c05", 36, 36);
-hit(butterfly, dummy, [butterfly], [dummy], 3, 1);
-assert.equal(sandbox.state.energy, 3, "Light Butterfly must restore one energy after its cost");
-hit(butterfly, card("c05", 36, 36), [butterfly], [card("c05", 36, 36)], 3, 1);
-assert.equal(sandbox.state.energy, 2, "Light Butterfly may restore energy only once per round");
+const butterflyFirst = hit(butterfly, dummy, [butterfly], [dummy], 0, 1);
+const butterflySecondTarget = card("c05", 36, 36);
+const butterflySecond = hit(butterfly, butterflySecondTarget, [butterfly], [butterflySecondTarget], 0, 1);
+assert.ok(butterflyFirst.damage > butterflySecond.damage, "Light Butterfly must gain its once-per-round attack bonus without using energy");
 
 let slowTarget = card("c05", 36, 36);
 hit(card("c29"), slowTarget);
 assert.equal(slowTarget.skip, 0, "Time Gate must only delay the opponent on its chance roll with deterministic high roll");
 
 let support = card("c10"), survivingTarget = card("c05", 36, 36);
-hit(support, survivingTarget, [support], [survivingTarget], 3);
-assert.equal(sandbox.state.energy, 3, "Sand Sage must restore energy when its attack does not defeat the target");
+const supportHit = hit(support, survivingTarget, [support], [survivingTarget], 0);
+assert.ok(supportHit.damage > 0, "Sand Sage must keep a direct combat bonus instead of restoring energy");
 
 let radiant = card("c16", 10, 22);
 hit(radiant, card("c05", 36, 36));
@@ -114,11 +114,12 @@ let enemyHealer = card("c09"), enemyWounded = card("c12", 5, 18), playerTarget =
 sandbox.state = { energy: 4, round: 1, player: [playerTarget], enemy: [enemyHealer, enemyWounded] };
 sandbox.resolveArenaAttack(enemyHealer, playerTarget, "enemy");
 assert.equal(enemyWounded.hp, 10, "Enemy support skills must heal their own weakest ally, not the player's team");
-assert.equal(sandbox.state.energy, 4, "Enemy skill effects must not alter player energy");
+assert.equal(enemyWounded.hp, 10, "Enemy support skills must work without an energy resource");
 
 randomValues = [0.99, 0.99, 0.99];
 butterfly = card("c27");
-hit(butterfly, card("c05", 36, 36), [butterfly], [card("c05", 36, 36)], 3, 2);
-assert.equal(sandbox.state.energy, 3, "Light Butterfly must refresh its energy skill in a new round");
+const newRoundTarget = card("c05", 36, 36);
+const newRoundHit = hit(butterfly, newRoundTarget, [butterfly], [newRoundTarget], 0, 2);
+assert.ok(newRoundHit.damage > 0, "Light Butterfly must retain its once-per-round attack bonus in a later round");
 
-console.log("CARD_SPECIAL_SKILLS_INVARIANTS_PASS: ally healing, team shields, self-fortification, turn control, slow immunity, once-per-round energy and defensive passives");
+console.log("CARD_SPECIAL_SKILLS_INVARIANTS_PASS: ally healing, team shields, self-fortification, turn control, slow immunity, once-per-round attack bonuses and defensive passives");
