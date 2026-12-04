@@ -4,7 +4,7 @@ const html=fs.readFileSync('index.html','utf8');
 const js=fs.readFileSync('battle-motion.js','utf8');
 const css=fs.readFileSync('battle-motion.css','utf8');
 const duel=fs.readFileSync('duel.js','utf8');
-assert.ok(html.includes('battle-motion.css?v=8'));
+assert.ok(html.includes('battle-motion.css?v=9'));
 assert.ok(html.includes('battle-motion.js?v=7'));
 assert.match(js,/function clearSkillClasses\(el\).*startsWith\("skill-"\)/);
 assert.equal((js.match(/clearSkillClasses\(el\);/g)||[]).length,2,'Every attack and outcome must clear all previous skill styles');
@@ -20,6 +20,14 @@ for(let i=1;i<=30;i++){const id='c'+String(i).padStart(2,'0');assert.ok(new RegE
 assert.ok(duel.includes('function resolveArenaAttack('));
 assert.match(js,/showBattleOutcome/);
 for(const skill of ['flame','lightning','radiant','illusion','beast','void','time','life','ice'])assert.ok(css.includes('.skill-'+skill),'missing '+skill);
+const signature={flame:'signatureFlame',lightning:'signatureLightning',radiant:'signatureRadiant',illusion:'signatureIllusion',beast:'signatureBeast',void:'signatureVoid',time:'signatureTime',life:'signatureLife',ice:'signatureIce'};
+for(const [skill,animation] of Object.entries(signature)){
+ assert.ok(css.includes('.skill-'+skill+' .cinematicAttacker .stageHero{animation:'+animation),skill+' must have its own attacker motion');
+ assert.ok(css.includes('@keyframes '+animation),'missing signature animation '+animation);
+ assert.ok(css.includes('.skill-'+skill+' .cinematicTarget[data-hit="hit"] .stageHero'),skill+' must have a target impact reaction');
+}
+for(const animation of ['hitFlame','hitLightning','hitRadiant','hitIllusion','hitBeast','hitVoid','hitTime','hitLife','hitIce'])assert.ok(css.includes('@keyframes '+animation),'missing target reaction '+animation);
+assert.match(css,/cinematicAttacker \.stageHero,.cinematicTarget \.stageHero\{animation-duration:\.01ms!important/,'Signature motions must respect reduced-motion preference');
 for(const name of ['heroDashRight','heroDashLeft','targetImpact','heroEvade','heroBrace','arenaCameraHit','arenaRunePulse','outcomeBanner'])assert.ok(css.includes('@keyframes '+name),'missing '+name);
 assert.ok(css.includes('aspect-ratio:1 / 1'));
 assert.ok(css.includes('.stageFighter .stageHero'));

@@ -202,3 +202,44 @@
 .bossEncounter .cinematicCircle:after{background:radial-gradient(ellipse at 50% 92%,#d59b4c66,transparent 48%),radial-gradient(ellipse at 50% 15%,#6f42a444,transparent 52%);animation:bossArenaPulse 2.4s ease-in-out infinite alternate}
 .bossEncounter .cinematicFooter{color:#ffe5a0;font-weight:900}
 @keyframes bossArenaPulse{to{opacity:.8;filter:brightness(1.25)}}
+
+/* Every elemental school gives its fighter a distinct signature motion. */
+.skill-flame .cinematicAttacker .stageHero{animation:signatureFlame 1.05s .12s ease-out both}
+.skill-lightning .cinematicAttacker .stageHero{animation:signatureLightning .78s .12s steps(2,end) both}
+.skill-radiant .cinematicAttacker .stageHero{animation:signatureRadiant 1.2s .12s cubic-bezier(.16,.82,.2,1) both}
+.skill-illusion .cinematicAttacker .stageHero{animation:signatureIllusion 1.1s .12s ease-in-out both}
+.skill-beast .cinematicAttacker .stageHero{animation:signatureBeast 1.05s .12s cubic-bezier(.2,.8,.2,1) both}
+.skill-void .cinematicAttacker .stageHero{animation:signatureVoid 1.15s .12s ease-in both}
+.skill-time .cinematicAttacker .stageHero{animation:signatureTime 1.15s .12s steps(3,end) both}
+.skill-life .cinematicAttacker .stageHero{animation:signatureLife 1.25s .12s ease-in-out both}
+.skill-ice .cinematicAttacker .stageHero{animation:signatureIce 1.05s .12s cubic-bezier(.1,.9,.2,1) both}
+.skill-flame .cinematicTarget[data-hit="hit"] .stageHero{animation:hitFlame .55s .62s ease-out both}
+.skill-lightning .cinematicTarget[data-hit="hit"] .stageHero{animation:hitLightning .48s .62s steps(2,end) both}
+.skill-radiant .cinematicTarget[data-hit="hit"] .stageHero{animation:hitRadiant .58s .62s ease-out both}
+.skill-illusion .cinematicTarget[data-hit="hit"] .stageHero{animation:hitIllusion .6s .62s ease-out both}
+.skill-beast .cinematicTarget[data-hit="hit"] .stageHero{animation:hitBeast .55s .62s ease-out both}
+.skill-void .cinematicTarget[data-hit="hit"] .stageHero{animation:hitVoid .62s .62s ease-out both}
+.skill-time .cinematicTarget[data-hit="hit"] .stageHero{animation:hitTime .65s .62s steps(3,end) both}
+.skill-life .cinematicTarget[data-hit="hit"] .stageHero{animation:hitLife .6s .62s ease-out both}
+.skill-ice .cinematicTarget[data-hit="hit"] .stageHero{animation:hitIce .58s .62s ease-out both}
+@keyframes signatureFlame{0%{transform:scale(.86);filter:brightness(1)}35%{transform:scale(1.16) rotate(-4deg);filter:brightness(1.9) drop-shadow(0 0 22px #ff6b25)}70%{transform:scale(1.08) rotate(2deg)}100%{transform:scale(1)}}
+@keyframes signatureLightning{0%,100%{transform:translateX(0);filter:brightness(1)}18%,48%,76%{transform:translateX(7px) scale(1.06);filter:brightness(2.2)}32%,62%{transform:translateX(-6px);filter:brightness(.7)}}
+@keyframes signatureRadiant{0%{transform:translateY(18px) scale(.82);filter:brightness(1)}48%{transform:translateY(-24px) scale(1.18);filter:brightness(2.1) drop-shadow(0 0 25px #fff0a5)}100%{transform:translateY(0) scale(1)}}
+@keyframes signatureIllusion{0%,100%{opacity:1;filter:blur(0) hue-rotate(0)}28%{opacity:.35;filter:blur(5px) hue-rotate(75deg);transform:translateX(-9px)}58%{opacity:1;filter:blur(0) hue-rotate(160deg);transform:translateX(8px)}}
+@keyframes signatureBeast{0%{transform:translateY(12px) scale(.82)}42%{transform:translateY(-28px) scale(1.2) rotate(-7deg);filter:brightness(1.55) drop-shadow(0 0 18px #b8ff85)}72%{transform:translateY(3px) scale(1.08) rotate(3deg)}100%{transform:translateY(0) scale(1)}}
+@keyframes signatureVoid{0%{transform:scale(.72);filter:brightness(.65)}52%{transform:scale(1.24);filter:brightness(1.8) hue-rotate(55deg) drop-shadow(0 0 26px #9b65ff)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes signatureTime{0%,55%{transform:scale(1);filter:brightness(1)}68%{transform:scale(1.18);filter:brightness(2.1) hue-rotate(130deg)}82%{transform:scale(.94)}100%{transform:scale(1)}}
+@keyframes signatureLife{0%{transform:translateY(8px) scale(.92);filter:brightness(1)}50%{transform:translateY(-12px) scale(1.12);filter:brightness(1.7) drop-shadow(0 0 22px #8cffb5)}100%{transform:translateY(0) scale(1)}}
+@keyframes signatureIce{0%{transform:translateX(0) scale(.9)}38%{transform:translateX(12px) scale(1.16);filter:brightness(1.8) saturate(1.8) drop-shadow(0 0 22px #8deaff)}100%{transform:translateX(0) scale(1)}}
+@keyframes hitFlame{35%{filter:brightness(2) sepia(.5);transform:translateX(9px)}100%{filter:brightness(1);transform:translateX(0)}}
+@keyframes hitLightning{20%,55%{filter:brightness(2.2);transform:translateX(8px)}40%,75%{filter:brightness(.65);transform:translateX(-6px)}100%{filter:none;transform:none}}
+@keyframes hitRadiant{35%{filter:brightness(2.3);transform:scale(1.08)}100%{filter:none;transform:scale(1)}}
+@keyframes hitIllusion{35%{opacity:.25;filter:blur(6px)}100%{opacity:1;filter:none}}
+@keyframes hitBeast{35%{transform:translateX(12px) rotate(5deg);filter:brightness(1.5)}100%{transform:none;filter:none}}
+@keyframes hitVoid{35%{transform:scale(.88);filter:brightness(.4) hue-rotate(60deg)}100%{transform:scale(1);filter:none}}
+@keyframes hitTime{0%,45%{transform:translateX(0)}65%{transform:translateX(10px) scale(1.05);filter:brightness(1.8)}100%{transform:none;filter:none}}
+@keyframes hitLife{35%{filter:brightness(1.65) saturate(.5);transform:scale(.97)}100%{filter:none;transform:none}}
+@keyframes hitIce{35%{filter:brightness(1.9) saturate(1.7);transform:translateY(-5px)}100%{filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .cinematicAttacker .stageHero,.cinematicTarget .stageHero{animation-duration:.01ms!important;animation-delay:0ms!important}
+}

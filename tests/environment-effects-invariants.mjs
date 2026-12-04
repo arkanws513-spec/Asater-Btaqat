@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 const html=fs.readFileSync("index.html","utf8");
 const motion=fs.readFileSync("battle-motion.css","utf8");
 const motionJs=fs.readFileSync("battle-motion.js","utf8");
-assert.ok(html.includes("battle-motion.css?v=8"));
+assert.ok(html.includes("battle-motion.css?v=9"));
 assert.match(motionJs,/getBattleSkillStyle\(a\.id,a\)/,"Each attack must select its element style");
 for(const skill of ["flame","ice","lightning","radiant","illusion","void","beast","life","time"])assert.ok(motion.includes(".skill-"+skill+" .cinematicCircle:before"),"Missing arena atmosphere for "+skill);
 for(const animation of ["arenaDustBurst","elementalFlare","elementalFrost","elementalCrackle","elementalRays","elementalMist","elementalSmoke","elementalDust","elementalBloom","elementalTime"])assert.ok(motion.includes("@keyframes "+animation),"Missing environment animation "+animation);
