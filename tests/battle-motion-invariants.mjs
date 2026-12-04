@@ -11,6 +11,10 @@ assert.equal((js.match(/clearSkillClasses\(el\);/g)||[]).length,2,'Every attack 
 assert.match(html,/if\(!state\._outcomeCinematic\).*showBattleOutcome/);
 assert.match(js,/heroDashRight|showBattleCinematic/);
 assert.ok(js.includes('c07:"radiant"')&&js.includes('c18:"life"')&&js.includes('c30:"beast"'));
+const cinematic=fs.readFileSync("battle-cinematic.js","utf8");
+assert.ok(cinematic.includes("window.getBattleSkillStyle(a.id,a)"),"Attack VFX must follow the fighter's own skill style");
+for(const [style,effect] of Object.entries({flame:"fire",lightning:"lightning",radiant:"fire",illusion:"shadow",beast:"shadow",void:"shadow",time:"lightning",life:"fire",ice:"ice"}))assert.ok(cinematic.includes(style+':"'+effect+'"'),"Missing elemental impact mapping for "+style);
+assert.ok(!cinematic.includes("if(result.killed)return"),"A finishing blow must preserve the hero's element instead of always becoming shadow");
 assert.ok(js.includes('window.getBattleSkillStyle=(id,unit)=>unit&&unit.bossSkillStyle||skillMap[id]||"flame"'));
 for(let i=1;i<=30;i++){const id='c'+String(i).padStart(2,'0');assert.ok(new RegExp(id+':"(?:flame|lightning|radiant|illusion|beast|void|time|life|ice)"').test(js),'missing battle skill style for '+id);}
 assert.ok(duel.includes('function resolveArenaAttack('));

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const html=fs.readFileSync('index.html','utf8'),stage=fs.readFileSync('battle-stage.js','utf8'),css=fs.readFileSync('battle-stage.css','utf8'),cinematic=fs.readFileSync('battle-cinematic.js','utf8'),duel=fs.readFileSync('duel.js','utf8');
-assert.ok(html.includes('id="arenaStage"')&&html.includes('battle-stage.css?v=15')&&html.includes('battle-stage.js?v=8')&&html.includes('battle-cinematic.js?v=9'));
+assert.ok(html.includes('id="arenaStage"')&&html.includes('battle-stage.css?v=15')&&html.includes('battle-stage.js?v=8')&&html.includes('battle-cinematic.js?v=10'));
 assert.ok(html.includes('renderArenaStage(state,selectPlayer,selectTarget)'));
 assert.ok(stage.includes('playerRoster=[')&&stage.includes('enemyRoster=[')&&stage.includes('rotation='));
 assert.ok(cinematic.includes('playerRoster=[')&&cinematic.includes('enemyRoster=['));
@@ -15,7 +15,8 @@ assert.ok(css.includes('.rpgLevelTag{'));
 assert.ok(css.includes('top:34%!important')&&css.includes('border:0!important')&&css.includes('background:transparent!important')&&css.includes('box-shadow:none!important'));
 assert.ok(css.includes('grid-template-rows:repeat(5,minmax(0,1fr))'));
 assert.ok(css.includes('scale(-1.1,1.1)'));
-assert.ok(cinematic.includes('assets/battle/fx/impact-fire.webp')&&cinematic.includes('بووووم!'));
+assert.ok(cinematic.includes('assets/battle/fx/impact-')&&cinematic.includes('بووووم!'));
+assert.ok(cinematic.includes('window.getBattleSkillStyle(a.id,a)'));
 assert.ok(!duel.includes('state.energy')&&!duel.includes('sim.energy')&&!duel.includes('a.cost'));
 assert.ok(html.includes('function readyPlayerCards(){return readyCards(state.player);}'));
 assert.ok(!html.includes('energyBar')&&!html.includes('energyHint'));

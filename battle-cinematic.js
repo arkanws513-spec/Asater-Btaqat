@@ -15,7 +15,7 @@ function portrait(u,small,game,side){
  const cls=small?"stageMini":"stageFighter";
  return '<div class="'+cls+'"><img class="stageHero" src="'+spriteFor(u,game,side)+'" alt="" onerror="this.hidden=true"><img class="stageCardFace" src="assets/cards/'+escapeHTML(u.id)+'.webp" alt="" onerror="this.hidden=true"><span>'+escapeHTML(u.name)+'</span><i>'+Math.max(0,u.hp)+'/'+(u.max||u.hp)+'</i></div>';
 }
-function effectFor(a,result){if(result.killed)return "assets/battle/fx/impact-shadow.webp";if(["c02","c19","c26"].includes(a.id))return "assets/battle/fx/impact-fire.webp";if(a.id==="c25")return "assets/battle/fx/impact-ice.webp";if(["c06","c12"].includes(a.id))return "assets/battle/fx/impact-lightning.webp";if(["c04","c14","c29"].includes(a.id))return "assets/battle/fx/impact-shadow.webp";return "assets/battle/fx/impact-fire.webp";}
+function effectFor(a){const style=typeof window.getBattleSkillStyle==="function"?window.getBattleSkillStyle(a.id,a):"flame";const effect={flame:"fire",lightning:"lightning",radiant:"fire",illusion:"shadow",beast:"shadow",void:"shadow",time:"lightning",life:"fire",ice:"ice"}[style]||"fire";return "assets/battle/fx/impact-"+effect+".webp";}
 function ensure(){
  let el=document.getElementById("battleCinematic");if(el)return el;
  el=document.createElement("div");el.id="battleCinematic";el.className="battleCinematic";
