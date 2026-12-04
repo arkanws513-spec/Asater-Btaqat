@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const html=fs.readFileSync('index.html','utf8'),stage=fs.readFileSync('battle-stage.js','utf8'),css=fs.readFileSync('battle-stage.css','utf8'),cinematic=fs.readFileSync('battle-cinematic.js','utf8'),duel=fs.readFileSync('duel.js','utf8');
-assert.ok(html.includes('id="arenaStage"')&&html.includes('battle-stage.css?v=16')&&html.includes('battle-stage.js?v=8')&&html.includes('battle-cinematic.js?v=10'));
+assert.ok(html.includes('id="arenaStage"')&&html.includes('battle-stage.css?v=17')&&html.includes('battle-stage.js?v=8')&&html.includes('battle-cinematic.js?v=10'));
 assert.ok(html.includes('renderArenaStage(state,selectPlayer,selectTarget)'));
 assert.ok(stage.includes('playerRoster=[')&&stage.includes('enemyRoster=[')&&stage.includes('rotation='));
 assert.ok(cinematic.includes('playerRoster=[')&&cinematic.includes('enemyRoster=['));
@@ -16,6 +16,9 @@ assert.ok(css.includes('top:34%!important')&&css.includes('border:0!important')&
 assert.ok(css.includes('grid-template-rows:repeat(5,minmax(0,1fr))'));
 assert.ok(css.includes('width:96%;height:96%')&&css.includes('top:32.5%!important')&&css.includes('scale(1.045)'));
 assert.ok(css.includes('radial-gradient(ellipse at 50% 76%')&&css.includes('backdrop-filter:blur(3px)'));
+assert.ok(css.includes('arenaAmbientBreath')&&css.includes('mix-blend-mode:soft-light'));
+assert.ok(css.includes('display:block!important;top:34%')&&css.includes('.arenaFighter:before'));
+assert.ok(css.includes('saturate(1.045) contrast(1.025)'));
 assert.ok(css.includes('scale(-1.1,1.1)'));
 assert.ok(cinematic.includes('assets/battle/fx/impact-')&&cinematic.includes('بووووم!'));
 assert.ok(cinematic.includes('window.getBattleSkillStyle(a.id,a)'));

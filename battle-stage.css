@@ -364,3 +364,74 @@
   #battleScreen .fighterMeta{left:3%;right:3%;padding:1px 2px 2px}
 }
 @media(prefers-reduced-motion:reduce){#battleScreen .arenaFighter .fighterBody>img{animation:none!important;will-change:auto}}
+
+
+/* 2.6 unified arena atmosphere: warm stone ambience, soft team light and grounded heroes */
+#battleScreen .arenaStage{
+  background-image:
+    linear-gradient(180deg,#191b2a30 0%,transparent 18%,transparent 78%,#2a1b1255 100%),
+    radial-gradient(ellipse at 50% 52%,#f4dfb52b 0%,#e5c18a12 35%,transparent 68%),
+    radial-gradient(ellipse at 3% 48%,#d88b8050 0%,#b66d5b14 34%,transparent 58%),
+    radial-gradient(ellipse at 97% 48%,#85b8d84a 0%,#5d9bc414 34%,transparent 58%),
+    url("assets/battle/classic-sand-arena.webp");
+  background-position:center;background-size:cover;
+}
+#battleScreen .arenaStage:before{
+  background:
+    radial-gradient(ellipse at 8% 45%,#ffd5b51c 0%,transparent 42%),
+    radial-gradient(ellipse at 92% 45%,#c4e6ff1b 0%,transparent 42%),
+    radial-gradient(ellipse at 50% 82%,#f5d9a52b 0%,transparent 48%),
+    linear-gradient(180deg,#17203322 0%,transparent 28%,transparent 72%,#21170d35 100%),
+    radial-gradient(ellipse at 50% 50%,transparent 35%,#21180f24 100%);
+  mix-blend-mode:soft-light;opacity:.92;
+  animation:arenaAmbientBreath 16s ease-in-out infinite alternate;
+}
+#battleScreen .arenaStage:after{
+  display:block!important;top:34%;bottom:7%;left:50%;width:1px;
+  background:linear-gradient(transparent,#d9c69a33 18%,#f2dfb766 50%,#d9c69a33 82%,transparent);
+  box-shadow:0 0 9px #e8d7ad33;opacity:.55;
+}
+#battleScreen .arenaFighter:before{
+  content:"";position:absolute;z-index:0;inset:10% 7% 3%;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 84%,#f4dfb52c 0%,#d5bd9120 32%,transparent 72%);
+  filter:blur(7px);pointer-events:none;opacity:.9;
+}
+#battleScreen .enemyFighter:before{
+  background:radial-gradient(ellipse at 50% 84%,#e8a39a38 0%,#d58a8020 34%,transparent 72%);
+}
+#battleScreen .playerFighter:before{
+  background:radial-gradient(ellipse at 50% 84%,#9bcbe438 0%,#7db4d31c 34%,transparent 72%);
+}
+#battleScreen .fighterBody{z-index:1}
+#battleScreen .fighterBody>img{
+  filter:drop-shadow(0 8px 6px #34251699) drop-shadow(0 0 7px #f5e5c033) saturate(1.045) contrast(1.025);
+}
+#battleScreen .fighterGlow{
+  z-index:1;bottom:1%;height:20%;
+  background:radial-gradient(ellipse,#e9d2a477 0%,#d6b98435 38%,transparent 74%);
+  filter:blur(8px);opacity:.88;
+}
+#battleScreen .enemyFighter .fighterGlow{
+  background:radial-gradient(ellipse,#e8aaa077 0%,#d88b7c30 40%,transparent 74%);
+}
+#battleScreen .playerFighter .fighterGlow{
+  background:radial-gradient(ellipse,#a6d5ed88 0%,#7bb6d530 40%,transparent 74%);
+}
+#battleScreen .fighterMeta{
+  border-color:#f5e7c522;
+  background:linear-gradient(90deg,#241a12a8,#241a128a,#241a12a8);
+  box-shadow:0 2px 7px #24170c22;
+}
+#battleScreen .fighterName{text-shadow:0 1px 3px #160f09,0 0 7px #160f09}
+#battleScreen .fighterHealth{background:#21170fbb;border:1px solid #f5e7c244}
+#battleScreen .arenaFighter.chosen:before{opacity:1;background:radial-gradient(ellipse at 50% 84%,#ffe6a85c 0%,#f5d78b22 42%,transparent 74%)}
+#battleScreen .arenaFighter.targeted:before{background:radial-gradient(ellipse at 50% 84%,#ff9c8c4c 0%,#ed776522 42%,transparent 74%)}
+@keyframes arenaAmbientBreath{0%{opacity:.72}100%{opacity:1}}
+@media(max-width:430px){
+  #battleScreen .arenaStage:before{opacity:.82}
+  #battleScreen .fighterBody>img{filter:drop-shadow(0 6px 5px #34251699) saturate(1.035) contrast(1.02)}
+  #battleScreen .fighterGlow{filter:blur(6px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #battleScreen .arenaStage:before{animation:none!important}
+}
