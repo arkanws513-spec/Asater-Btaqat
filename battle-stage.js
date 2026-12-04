@@ -34,6 +34,7 @@
     enemy.replaceChildren();player.replaceChildren();
     game.enemy.forEach((u,i)=>enemy.appendChild(fighter(u,i,"enemy",game,onPlayer,onEnemy)));
     game.player.forEach((u,i)=>player.appendChild(fighter(u,i,"player",game,onPlayer,onEnemy)));
+    window.arena3dRefresh?.();
     const prompt=$("arenaStagePrompt"),score=$("arenaStageScore"),turn=$("arenaStageTurn");
     if(prompt){
       if(game.over)prompt.textContent="انتهت المواجهة";
