@@ -715,3 +715,49 @@
   #battleScreen .arenaFighter.criticalHealth .fighterHealth{animation:none!important}
   #battleScreen .arenaFighter .fighterHealth i{transition:none!important}
 }
+
+
+/* 2.6 responsive combat motion: readable lunges, dodges, blocks and grounded impact. */
+#battleScreen .arenaFighter.arenaDashToTarget{
+  z-index:20!important;
+  transform:translate3d(var(--dash-x,0),var(--dash-y,0),0) scale(1.13)!important;
+  filter:drop-shadow(0 10px 7px #21170dcc) drop-shadow(0 0 13px #ffe3a0)!important;
+  transition:none!important;
+  will-change:transform,filter;
+}
+#battleScreen .arenaFighter.arenaDashToTarget .fighterBody>img{
+  animation:arenaDashHero .72s cubic-bezier(.16,.82,.18,1) both!important;
+}
+#battleScreen .arenaFighter.arenaReceivingHit{
+  animation:arenaTargetRecoil .42s ease-out both!important;
+  filter:brightness(1.28) drop-shadow(0 0 12px #ff9a73)!important;
+}
+#battleScreen .arenaFighter.arenaReceivingHit .fighterBody>img{
+  animation:arenaTargetSpriteRecoil .42s ease-out both!important;
+}
+@keyframes arenaDashHero{
+  0%{transform:translateY(0) scale(.94)}
+  24%{transform:translateY(-10px) scale(1.08) rotate(-2deg)}
+  58%{transform:translateY(-3px) scale(1.12) rotate(1deg)}
+  78%{transform:translateY(1px) scale(1.04)}
+  100%{transform:translateY(0) scale(1)}
+}
+@keyframes arenaTargetRecoil{
+  0%,100%{translate:0 0}
+  28%{translate:7px -2px;filter:brightness(1.55)}
+  58%{translate:-4px 1px}
+}
+@keyframes arenaTargetSpriteRecoil{
+  0%,100%{transform:translateX(0) scale(1)}
+  28%{transform:translateX(8px) translateY(-3px) scale(1.035);filter:brightness(1.75)}
+  58%{transform:translateX(-4px) scale(.99)}
+}
+#battleScreen .arenaFighter .fighterBody>img{backface-visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+  #battleScreen .arenaFighter.arenaDashToTarget,
+  #battleScreen .arenaFighter.arenaReceivingHit,
+  #battleScreen .arenaFighter.arenaDashToTarget .fighterBody>img,
+  #battleScreen .arenaFighter.arenaReceivingHit .fighterBody>img{
+    animation:none!important;transition:none!important;transform:none!important;translate:none!important;
+  }
+}
