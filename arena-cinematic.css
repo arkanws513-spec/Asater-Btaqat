@@ -249,3 +249,75 @@
 #battleScreen .arenaLineup .arenaFighter:nth-child(3){grid-column:3!important}
 #battleScreen .arenaLineup .arenaFighter:nth-child(4){grid-column:4!important}
 #battleScreen .arenaLineup .arenaFighter:nth-child(5){grid-column:5!important}
+
+
+/* 2.9 MOBILE FIVE-FIGHTER GUARANTEE — use a fixed five-slot flex row.
+   This bypasses legacy 5-row/50%-width side-formation rules that can leave
+   only three player sprites visible on narrow screens. */
+#battleScreen #arenaPlayerLineup,
+#battleScreen #arenaEnemyLineup{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  justify-content:space-between!important;
+  gap:0!important;
+  left:2%!important;
+  right:2%!important;
+  width:96%!important;
+  height:31%!important;
+  overflow:visible!important;
+}
+#battleScreen #arenaPlayerLineup{top:auto!important;bottom:13%!important}
+#battleScreen #arenaEnemyLineup{top:13%!important;bottom:auto!important}
+#battleScreen #arenaPlayerLineup>.arenaFighter,
+#battleScreen #arenaEnemyLineup>.arenaFighter{
+  display:flex!important;
+  position:relative!important;
+  flex:0 0 20%!important;
+  width:20%!important;
+  min-width:0!important;
+  max-width:20%!important;
+  height:100%!important;
+  inset:auto!important;
+  left:auto!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:auto!important;
+  margin:0!important;
+  padding:0!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  overflow:visible!important;
+  visibility:visible!important;
+}
+#battleScreen #arenaPlayerLineup>.arenaFighter .fighterBody,
+#battleScreen #arenaEnemyLineup>.arenaFighter .fighterBody{
+  display:flex!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  align-items:flex-end!important;
+  justify-content:center!important;
+}
+#battleScreen #arenaPlayerLineup>.arenaFighter .fighterBody>img,
+#battleScreen #arenaEnemyLineup>.arenaFighter .fighterBody>img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+@media(max-width:430px){
+  #battleScreen #arenaPlayerLineup,
+  #battleScreen #arenaEnemyLineup{left:1%!important;right:1%!important;width:98%!important;height:30%!important}
+  #battleScreen #arenaPlayerLineup{bottom:14%!important}
+  #battleScreen #arenaEnemyLineup{top:14%!important}
+  #battleScreen #arenaPlayerLineup>.arenaFighter,
+  #battleScreen #arenaEnemyLineup>.arenaFighter{flex-basis:20%!important;width:20%!important;max-width:20%!important}
+}

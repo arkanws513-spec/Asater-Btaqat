@@ -36,3 +36,5 @@ assert.ok(fs.statSync('assets/battle/classic-sand-arena.webp').size>30000);
 console.log('ARENA_STAGE_INVARIANTS_PASS: no energy locks, classic oval sand arena, ten clean cutouts, unique 5v5 rosters, touch selection and cinematic attacks');
 
 assert.ok(cinematicCss.includes('grid-column:1!important')&&cinematicCss.includes('grid-column:2!important')&&cinematicCss.includes('grid-column:3!important')&&cinematicCss.includes('grid-column:4!important')&&cinematicCss.includes('grid-column:5!important'));
+
+assert.ok(cinematicCss.includes('2.9 MOBILE FIVE-FIGHTER GUARANTEE')); assert.ok(cinematicCss.includes('display:flex!important')&&cinematicCss.includes('flex:0 0 20%!important')&&cinematicCss.includes('width:98%!important'));
