@@ -5,12 +5,14 @@ import { runInNewContext } from "node:vm";
 const source = readFileSync("modes.js", "utf8");
 const html = readFileSync("index.html", "utf8");
 assert.ok(html.includes('if(window.chooseVirtualBotAction)choice=window.chooseVirtualBotAction(attackers,targets,state.bot||{style:state.mode==="tower"?"tactical":"balanced"},state);'), "enemyAction must use tactical AI for every CPU mode");
-assert.ok(html.includes("modes.js?v=12"), "tactical AI cache must be refreshed");
+assert.ok(html.includes("modes.js?v=13"), "tactical AI cache must be refreshed");
 assert.ok(html.includes("const botMemory=virtualBot&&state.botMemory?state.botMemory:null;"), "AI learning must carry across the three battles in one match");
 const start = source.indexOf("function botCombatStats(");
 const end = source.indexOf("window.makeVirtualBattleDecks=");
 const strategy = start >= 0 && end > start ? source.slice(start, end) : "";
 assert.ok(strategy.includes("function chooseVirtualBotAction"), "Bot strategy and damage estimator must be present");
+assert.match(strategy,/ultimateReady=Number\(attacker\.ultimateCharge\|\|0\)>=100&&!attacker\.ultimateUsed/);
+assert.match(strategy,/estimateBotDamage\(enemy,target,living,botTeam\)/);
 
 const profiles = {
   c04: { def: 8, block: 10, dodge: 48 },
@@ -35,6 +37,10 @@ const healer = card("c24", 18, 24);
 const healthyThreat = card("c12", 12, 25);
 const tactical = context.pick([card("c26", 12, 20)], [healer, healthyThreat], bot("tactical"));
 assert.equal(tactical.target, healer, "Tactical AI should prioritize support heroes when no immediate kill is available");
+
+const chargedFinisher = {...card("c26", 12, 20), ultimateCharge: 100};
+const ultimateAware = context.pick([chargedFinisher], [card("c12", 42, 42), card("c10", 25, 25)], bot("tactical"));
+assert.equal(ultimateAware.target.id, "c10", "Tactical AI must account for a ready ultimate and choose the target it can finish");
 
 const defensive = context.pick([card("c10", 5, 20)], [card("c12", 30, 30), card("c05", 30, 30)], bot("defensive"));
 assert.equal(defensive.target.id, "c12", "Defensive AI should remove the strongest opposing threat first");

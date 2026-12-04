@@ -243,18 +243,24 @@ function botSkillUtility(unit,allies,targets,memory){
  if(id==="c14")return 3;
  return 0;
 }
-function estimateBotDamage(attacker,target,targets){
+function estimateBotDamage(attacker,target,targets,allies=[]){
+ const livingTargets=(targets||[]).filter(x=>x&&x.hp>0);
+ const livingAllies=(allies||[]).filter(x=>x&&x.hp>0);
  let raw=Math.max(0,Number(attacker.atk||0)-Number(attacker.atkDebuff||0));
- if(attacker.id==="c06"&&targets.filter(x=>x.hp>0).length===1)raw+=2;
- if(attacker.id==="c12")raw+=5;
- if(attacker.id==="c19"&&attacker.hp<attacker.max*.55)raw+=4;
- if(attacker.id==="c23"&&target.hp<=Math.min(...targets.filter(x=>x.hp>0).map(x=>x.hp)))raw+=3;
- if(attacker.id==="c26")raw+=8;
- if(attacker.id==="c30")raw+=Math.max(0,5-targets.filter(x=>x.hp>0).length)*2;
- const defense=botCombatStats(target),armorPen=Math.max(0,(raw-7)*3);
+ const ultimateReady=Number(attacker.ultimateCharge||0)>=100&&!attacker.ultimateUsed;
+ if(ultimateReady)raw=Math.round(raw*1.7)+4;
+ if(attacker.id==="c06"&&livingTargets.length===1)raw+=2;
+ if(attacker.id==="c12")raw+=4;
+ if(attacker.id==="c19"&&livingAllies.some(x=>x.hp<x.max*.55))raw+=4;
+ if(attacker.id==="c23"&&livingTargets.length&&target.hp<=Math.min(...livingTargets.map(x=>x.hp)))raw+=3;
+ if(attacker.id==="c26")raw+=6;
+ if(attacker.id==="c30")raw+=Math.max(0,5-livingAllies.length)*2;
+ if(ultimateReady&&["c02","c19","c26"].includes(attacker.id))raw+=5;
+ if(ultimateReady&&["c06","c12"].includes(attacker.id))raw+=4;
+ const defense=botCombatStats(target),armorPen=Math.max(0,(Number(attacker.atk||0)-7)*3);
  const effectiveDef=Math.max(0,Number(defense.def||0)-armorPen);
  let hit=Math.max(1,Math.round(raw*(100/(100+effectiveDef))));
- const dodge=Math.max(5,Number(defense.dodge||10)-Math.max(0,raw-5)*2);
+ const dodge=Math.max(5,Number(defense.dodge||10)-Math.max(0,Number(attacker.atk||0)-5)*2);
  const block=Math.max(0,Math.min(95,Number(defense.block||0)));
  hit*=1-dodge/100;
  hit*=1-block*.0065;
@@ -297,7 +303,7 @@ function chooseVirtualBotAction(foes,attackers,bot,battleState){
  let best=null;
  for(const enemy of ready){
   for(const target of living){
-   const damage=estimateBotDamage(enemy,target,living);
+   const damage=estimateBotDamage(enemy,target,living,botTeam);
    const hp=Math.max(1,Number(target.hp||1)),max=Math.max(hp,Number(target.max||hp));
    const kill=damage>=hp?1:0;
    const threat=Math.max(0,Number(target.atk||0))+botSupportValue(target)*1.5;
