@@ -20,7 +20,7 @@
     b.className="arenaFighter "+(enemy?"enemyFighter ":"playerFighter ")+(unit.isBoss?"bossFighter ":"")+(enemy?"":"evo-level-"+evolution+" ")+(dead?"fallen ":"")+(selected?"chosen ":"")+(target?"targeted ":"")+(unit.usedThisRound&&!enemy?"spent ":"");
     b.disabled=dead||(!enemy&&unit.usedThisRound);
     b.setAttribute("aria-label",(enemy?"Opponent: ":"Your fighter: ")+unit.name+" "+Math.max(0,unit.hp)+" health");
-    b.innerHTML='<span class="fighterBody"><img src="assets/battle/characters/'+sprite+'.webp?v=2" alt="" loading="eager" decoding="async"><i class="fighterGlow"></i></span><span class="fighterMeta"><b class="fighterName"></b><i class="fighterHealth"><i></i></i><small class="fighterHp"></small>'+(unit.isBoss?'<small class="fighterBossBadge">👑 زعيم</small>':(evolution>1?'<small class="fighterEvolution">✦ المستوى '+evolution+'</small>':''))+'</span>';
+    b.innerHTML='<span class="fighterLevel" aria-label="Level '+(Number(unit.rpgLevel)||1)+'">'+(Number(unit.rpgLevel)||1)+'</span><span class="fighterBody"><img src="assets/battle/characters/'+sprite+'.webp?v=2" alt="" loading="eager" decoding="async"><i class="fighterGlow"></i></span><span class="fighterMeta"><b class="fighterName"></b><i class="fighterHealth"><i></i></i><small class="fighterHp"></small>'+(unit.isBoss?'<small class="fighterBossBadge">👑 زعيم</small>':'')+(evolution>1?'<small class="fighterEvolution" hidden>✦ المستوى '+evolution+'</small>':'')+'</span>';
     b.querySelector(".fighterName").textContent=unit.name;
     b.querySelector(".fighterHealth i").style.width=pct+"%";
     b.querySelector(".fighterHp").textContent=Math.max(0,unit.hp)+" / "+unit.max;
