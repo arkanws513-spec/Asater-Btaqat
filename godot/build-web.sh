@@ -50,6 +50,32 @@ rm -rf "$ROOT/build/web"
 mkdir -p "$ROOT/build/web"
 "$GODOT_BIN" --headless --path "$ROOT" --export-release Web "$ROOT/build/web/index.html"
 
+# Keep the exported mobile shell accessible and correctly tagged for Arabic.
+python3 - "$ROOT/build/web/index.html" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+path = Path(sys.argv[1])
+html = path.read_text(encoding="utf-8")
+html = html.replace('<html lang="en">', '<html lang="ar" dir="rtl">', 1)
+html, count = re.subn(
+    r'<meta name="viewport" content="[^"]*">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">',
+    html,
+    count=1,
+)
+if count != 1:
+    raise SystemExit("Godot export did not contain the expected viewport meta tag")
+html = html.replace("touch-action: none;", "touch-action: pinch-zoom;", 1)
+if "user-scalable=no" in html or "maximum-scale=1" in html:
+    raise SystemExit("Godot export still blocks browser zoom")
+if '<html lang="ar" dir="rtl">' not in html or "touch-action: pinch-zoom;" not in html:
+    raise SystemExit("Godot mobile shell accessibility patch did not apply")
+path.write_text(html, encoding="utf-8")
+print("Godot Web shell: Arabic document metadata, safe-area viewport and pinch zoom enabled")
+PY
+
 # Brotli-compress the WebAssembly payload and declare its encoding in vercel.json.
 # Vercel does not consume Netlify-style _headers files.
 VERCEL_CONFIG="$ROOT/vercel.json" node - "$ROOT/build/web/index.wasm" <<'NODE'

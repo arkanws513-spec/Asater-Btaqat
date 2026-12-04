@@ -20,14 +20,36 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-      - name: Verify static game entrypoint
-        run: test -s index.html
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run complete game regression suite
+        run: node --test tests/*.mjs
+      - name: Prepare the production site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp -a index.html realtime.html favicon.svg *.css *.js assets _site/
+          # Keep unused source-only arena PNG masters in Git, not in the phone download.
+          rm -f _site/assets/battle/epic-arena.png \
+            _site/assets/battle/file_00000000e44881f481df07b81884f1fd.png \
+            _site/assets/battle/file_00000000eb9081f4a4cf182ebf92d25c.png
+          test ! -e _site/assets/battle/epic-arena.png
+          test ! -e _site/assets/battle/file_00000000e44881f481df07b81884f1fd.png
+          test ! -e _site/assets/battle/file_00000000eb9081f4a4cf182ebf92d25c.png
+          test -s _site/index.html
+          test -s _site/realtime.html
+          test -s _site/assets/battle/classic-sand-arena.webp
+          echo "Production site size:"
+          du -sh _site
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
   deploy:
     environment:
       name: github-pages

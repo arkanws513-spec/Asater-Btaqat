@@ -109,6 +109,9 @@ Browser checks at 390×844 verify: one borderless sand arena, five fighters on e
 - The Google sign-in button has one guarded event handler, avoiding duplicate OAuth requests.
 - Main and realtime game viewports allow pinch zoom and use viewport-fit=cover for modern phone safe areas.
 - The browser validation workflow now checks every tests/*.mjs regression suite, all game JavaScript entrypoints, and generated battle-image integrity.
+- GitHub Pages stages only the browser runtime and game assets; the separate 39.5 MB Godot WASM build and three unused arena PNG masters are excluded from the phone download. The measured staged site is about 6.3 MB.
+- The standalone real-time mode rescales heroes, units, effects, and turrets after screen rotation, supports Arrow/WASD movement, and keeps its controls usable on short phone screens.
+- The Godot Web export shell now identifies Arabic, respects phone safe areas, and allows pinch zoom.
 - Local regression coverage includes offline startup, unavailable storage, unique DOM IDs, local asset references, deck building, and mobile/desktop 5v5 attack cycles.
 
 Run the complete browser source checks with: for test in tests/*.mjs; do node "$test"; done

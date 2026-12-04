@@ -8,13 +8,13 @@ const cards=[
 {id:'scout',name:'كشاف',icon:'⚡',cost:2,hp:38,damage:7,speed:66,range:22,rate:.55,color:'#ffd16d',kind:'melee'}
 ];
 let W=0,H=0,dpr=1,last=0,elapsed=0,energy=5,paused=false,ended=false,skillCooldown=0;
-const world={units:[],effects:[],home:100,enemy:100,spawn:0,botSpawn:2.5};
+const world={units:[],effects:[],home:100,enemy:100,botSpawn:2.5};
 const hero={x:0,y:0,r:15,hp:180,max:180,speed:175,attack:18,range:105,cool:0,dir:1};
 const botHero={x:0,y:0,r:15,hp:180,max:180,speed:72,attack:12,range:86,cool:0,respawn:0};
 const turrets=[{team:'blue',x:0,y:0,cool:0},{team:'blue',x:0,y:0,cool:.4},{team:'red',x:0,y:0,cool:0},{team:'red',x:0,y:0,cool:.4}];
 const stick={active:false,id:null,x:0,y:0,dx:0,dy:0};
 const lanes=[.28,.5,.72];
-function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);if(!hero.x){hero.x=W*.5;hero.y=H*.82;botHero.x=W*.5;botHero.y=H*.2;turrets[0].x=W*.18;turrets[0].y=H*.7;turrets[1].x=W*.82;turrets[1].y=H*.7;turrets[2].x=W*.18;turrets[2].y=H*.3;turrets[3].x=W*.82;turrets[3].y=H*.3}}
+function resize(){const r=canvas.getBoundingClientRect(),oldW=W,oldH=H;dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);if(oldW>0&&oldH>0){const sx=W/oldW,sy=H/oldH;for(const actor of [hero,botHero]){actor.x*=sx;actor.y*=sy}for(const item of [...world.units,...world.effects]){item.x*=sx;item.y*=sy}}else{hero.x=W*.5;hero.y=H*.82;botHero.x=W*.5;botHero.y=H*.2}turrets[0].x=W*.18;turrets[0].y=H*.7;turrets[1].x=W*.82;turrets[1].y=H*.7;turrets[2].x=W*.18;turrets[2].y=H*.3;turrets[3].x=W*.82;turrets[3].y=H*.3}
 window.addEventListener('resize',resize);resize();
 function addUnit(team,kind,x,y){const c=cards.find(v=>v.id===kind)||cards[0];world.units.push({team,kind,x,y,hp:c.hp,max:c.hp,damage:c.damage,speed:c.speed,range:c.range,rate:c.rate,cool:Math.random()*.3,r:kind==='brute'?15:kind==='guard'?12:9,color:c.color,dir:team==='blue'?-1:1})}
 function nearest(u){let best=null,dist=Infinity;for(const v of world.units){if(v.team===u.team||v.hp<=0)continue;const d=Math.hypot(v.x-u.x,v.y-u.y);if(d<dist){best=v;dist=d}}return best}
@@ -22,12 +22,11 @@ function heroTarget(){let best=botHero.hp>0?botHero:null,dist=botHero.hp>0?Math.
 function summon(id){if(ended||paused)return;const c=cards.find(v=>v.id===id);if(!c||energy<c.cost)return;energy-=c.cost;addUnit('blue',id,hero.x+(Math.random()-.5)*30,hero.y-22);renderCards();hud();$('hint').textContent='تم استدعاء '+c.name+'!'}
 function damage(target,amount,team){if(!target||target.hp<=0)return;target.hp=Math.max(0,target.hp-amount);if(target===botHero&&target.hp===0)target.respawn=6;if(target===hero&&target.hp===0)target.respawn=4;world.effects.push({x:target.x,y:target.y-12,text:'-'+Math.round(amount),life:.55,max:.55,team})}
 function update(dt){if(paused||ended)return;elapsed+=dt;energy=Math.min(10,energy+dt*.48);skillCooldown=Math.max(0,skillCooldown-dt);hero.cool=Math.max(0,hero.cool-dt);
-if(hero.hp<=0){hero.respawn-=dt;if(hero.respawn<=0){hero.hp=hero.max;hero.x=W*.5;hero.y=H*.82}}else{hero.x=Math.max(18,Math.min(W-18,hero.x+stick.dx*hero.speed*dt));hero.y=Math.max(H*.42,Math.min(H-20,hero.y+stick.dy*hero.speed*dt));}
-if(Math.hypot(stick.dx,stick.dy)>.1)hero.dir=stick.dx>=0?1:-1;
+if(hero.hp<=0){hero.respawn-=dt;if(hero.respawn<=0){hero.hp=hero.max;hero.x=W*.5;hero.y=H*.82}}else{const keyX=(keys.has('arrowright')||keys.has('d')?1:0)-(keys.has('arrowleft')||keys.has('a')?1:0),keyY=(keys.has('arrowdown')||keys.has('s')?1:0)-(keys.has('arrowup')||keys.has('w')?1:0),moveX=stick.active?stick.dx:keyX,moveY=stick.active?stick.dy:keyY,moveLength=Math.hypot(moveX,moveY),moveScale=moveLength>1?1/moveLength:1;hero.x=Math.max(18,Math.min(W-18,hero.x+moveX*moveScale*hero.speed*dt));hero.y=Math.max(H*.42,Math.min(H-20,hero.y+moveY*moveScale*hero.speed*dt));}
+if(Math.hypot(stick.dx,stick.dy)>.1)hero.dir=stick.dx>=0?1:-1;else if(keys.has('arrowright')||keys.has('d'))hero.dir=1;else if(keys.has('arrowleft')||keys.has('a'))hero.dir=-1;
 const target=heroTarget();if(target&&hero.cool<=0){damage(target,hero.attack,'blue');hero.cool=.72}
 botHero.cool=Math.max(0,botHero.cool-dt);if(botHero.hp>0){let target=null,dist=Infinity;for(const u of world.units){if(u.team==='blue'&&u.hp>0){const d=Math.hypot(u.x-botHero.x,u.y-botHero.y);if(d<dist){target=u;dist=d}}}const hd=Math.hypot(hero.x-botHero.x,hero.y-botHero.y);if(hd<dist){target=hero;dist=hd}if(target&&dist>botHero.range){const a=Math.atan2(target.y-botHero.y,target.x-botHero.x);botHero.x+=Math.cos(a)*botHero.speed*dt;botHero.y+=Math.sin(a)*botHero.speed*dt}else if(target&&botHero.cool<=0){damage(target,botHero.attack,'red');botHero.cool=1.05}}else{botHero.respawn-=dt;if(botHero.respawn<=0){botHero.hp=botHero.max;botHero.x=W*.5;botHero.y=H*.2}}
 for(const t of turrets){t.cool=Math.max(0,t.cool-dt);if(t.cool>0)continue;let victim=null,vd=126;for(const u of world.units){if(u.team!==t.team&&u.hp>0){const d=Math.hypot(u.x-t.x,u.y-t.y);if(d<vd){victim=u;vd=d}}}const h=t.team==='blue'?botHero:hero;const hd=h.hp>0?Math.hypot(h.x-t.x,h.y-t.y):Infinity;if(hd<vd){victim=h;vd=hd}if(victim){damage(victim,7,t.team);t.cool=1.25}}
-world.spawn+=dt;if(world.spawn>2.2&&world.units.filter(u=>u.team==='blue'&&u.hp>0).length<9){world.spawn=0}
 world.botSpawn-=dt;if(world.botSpawn<=0&&world.units.filter(u=>u.team==='red'&&u.hp>0).length<10){const kind=['guard','archer','brute','scout'][Math.floor(Math.random()*4)];addUnit('red',kind,W*.5+(Math.random()-.5)*W*.28,H*.2);world.botSpawn=2.8+Math.random()*2.2}
 for(const u of world.units){if(u.hp<=0)continue;u.cool=Math.max(0,u.cool-dt);const t=nearest(u);if(t){const d=Math.hypot(t.x-u.x,t.y-u.y);if(d>u.range){const a=Math.atan2(t.y-u.y,t.x-u.x);u.x+=Math.cos(a)*u.speed*dt;u.y+=Math.sin(a)*u.speed*dt}else if(u.cool<=0){damage(t,u.damage,u.team);u.cool=u.rate}}else{const targetY=u.team==='blue'?H*.17:H*.83;const d=Math.hypot(W*.5-u.x,targetY-u.y);if(d>25){const a=Math.atan2(targetY-u.y,W*.5-u.x);u.x+=Math.cos(a)*u.speed*dt;u.y+=Math.sin(a)*u.speed*dt}else if(u.cool<=0){if(u.team==='blue')world.enemy=Math.max(0,world.enemy-u.damage);else world.home=Math.max(0,world.home-u.damage);u.cool=u.rate}}}
 world.units=world.units.filter(u=>u.hp>0);for(const e of world.effects)e.life-=dt;world.effects=world.effects.filter(e=>e.life>0);
@@ -49,7 +48,11 @@ function hud(){$('energyText').textContent=energy.toFixed(1)+' / 10';$('energyBa
 function renderCards(){$('cards').innerHTML=cards.map(c=>'<button class="card" data-card="'+c.id+'"><span class="ico">'+c.icon+'</span><b>'+c.name+'</b><small>قوة '+c.damage+' · صحة '+c.hp+'</small><span class="cost">⚡ '+c.cost+'</span></button>').join('');$('cards').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>summon(b.dataset.card)))}
 function skill(){if(paused||ended||skillCooldown>0)return;skillCooldown=8;for(const u of world.units){if(u.team==='red'&&Math.hypot(u.x-hero.x,u.y-hero.y)<145)damage(u,38,'blue')}hero.hp=Math.min(hero.max,hero.hp+35);$('hint').textContent='انفجار البطل! ضرر جماعي واستعادة صحة.'}
 $('skillBtn').addEventListener('click',skill);$('pauseBtn').addEventListener('click',()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶ متابعة':'Ⅱ إيقاف';$('hint').textContent=paused?'المعركة متوقفة.':'استمرت المعركة.'});
-const stickEl=$('stick'),knob=$('knob');
+const stickEl=$('stick'),knob=$('knob'),keys=new Set();
+const movementKeys=new Set(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d']);
+window.addEventListener('keydown',e=>{const key=e.key.toLowerCase();if(movementKeys.has(key)&&!e.repeat){keys.add(key);e.preventDefault()}});
+window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+window.addEventListener('blur',()=>keys.clear());
 function stickStart(e){e.preventDefault();stick.active=true;stick.id=e.pointerId;stickEl.setPointerCapture(e.pointerId);stickMove(e)}
 function stickMove(e){if(!stick.active||e.pointerId!==stick.id)return;const r=stickEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.43;let dx=e.clientX-cx,dy=e.clientY-cy;const max=31,d=Math.hypot(dx,dy);if(d>max){dx=dx/d*max;dy=dy/d*max}stick.dx=dx/max;stick.dy=dy/max;knob.style.left=(50+dx/r.width*100)+'%';knob.style.top=(43+dy/r.height*100)+'%'}
 function stickEnd(e){if(!stick.active||e.pointerId!==stick.id)return;stick.active=false;stick.id=null;stick.dx=stick.dy=0;knob.style.left='50%';knob.style.top='43%'}
