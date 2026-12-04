@@ -523,11 +523,6 @@
   #battleScreen .arenaFighter .fighterHp{font-size:6px!important}
 }
 
-/* True 3D character renderer: one transparent WebGL canvas for all ten fighters. */
-#battleScreen .arenaStage>.arena3dCanvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:2!important;pointer-events:none!important;display:block!important}
-#battleScreen .arenaStage.arena3dReady .arenaFighter .fighterBody>img{opacity:0!important;visibility:hidden!important}
-#battleScreen .arenaFighter .fighterGlow{opacity:.55!important}
-
 /* 3D sand-ground formation: two opposing five-hero wedges, rear row smaller. */
 #battleScreen .arenaStage{
   perspective:1100px;
