@@ -190,3 +190,52 @@
 /* New borderless overhead mythic arena artwork. */
 #battleScreen .arenaStage{border:0!important;border-radius:0!important;background-image:linear-gradient(180deg,#07101b18 0%,transparent 28%,transparent 72%,#07101b22 100%),url('assets/battle/arena-local-generated.webp')!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;box-shadow:none!important;}
 #battleScreen .arenaStage:before{background:radial-gradient(ellipse at center,transparent 42%,#03071222 84%,#02050c66 100%)!important;}
+
+
+/* 2.7 FIX — keep each fighter in its own track in the final five-column lineup.
+   The legacy battle-stage rule forced every fighter into grid-column:1, so the
+   five sprites stacked on top of one another and only their nameplates remained visible. */
+#battleScreen .arenaLineup{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  align-items:stretch!important;
+  justify-items:stretch!important;
+}
+#battleScreen .arenaLineup .arenaFighter{
+  position:relative!important;
+  inset:auto!important;
+  grid-column:auto!important;
+  grid-row:1!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:100%!important;
+  display:flex!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  overflow:visible!important;
+}
+#battleScreen .arenaLineup .fighterBody{
+  position:relative!important;
+  display:flex!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  align-items:flex-end!important;
+  justify-content:center!important;
+}
+#battleScreen .arenaLineup .fighterBody>img{
+  display:block!important;
+  position:relative!important;
+  z-index:3!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  opacity:1!important;
+  visibility:visible!important;
+}

@@ -20,6 +20,10 @@ assert.ok(css.includes('arenaAmbientBreath')&&css.includes('mix-blend-mode:soft-
 assert.ok(css.includes('display:block!important;top:34%')&&css.includes('.arenaFighter:before'));
 assert.ok(css.includes('saturate(1.045) contrast(1.025)'));
 assert.ok(css.includes('scale(-1.1,1.1)'));
+const cinematicCss=fs.readFileSync('arena-cinematic.css','utf8');
+assert.ok(cinematicCss.includes('2.7 FIX — keep each fighter in its own track'));
+assert.ok(cinematicCss.includes('grid-template-columns:repeat(5,minmax(0,1fr))!important')&&cinematicCss.includes('grid-column:auto!important'));
+
 assert.ok(cinematic.includes('assets/battle/fx/impact-')&&cinematic.includes('بووووم!'));
 assert.ok(cinematic.includes('window.getBattleSkillStyle(a.id,a)'));
 assert.ok(!duel.includes('state.energy')&&!duel.includes('sim.energy')&&!duel.includes('a.cost'));

@@ -8,8 +8,8 @@ const stage = fs.readFileSync(new URL('../battle-stage.js', import.meta.url), 'u
 
 test('cinematic arena stylesheet is loaded after the base battle stage', () => {
   assert.ok(html.includes('battle-stage.css?v=25'));
-  assert.ok(html.includes('arena-cinematic.css?v=4'));
-  assert.ok(html.indexOf('battle-stage.css?v=25') < html.indexOf('arena-cinematic.css?v=4'));
+  assert.ok(html.includes('arena-cinematic.css?v=9'));
+  assert.ok(html.indexOf('battle-stage.css?v=25') < html.indexOf('arena-cinematic.css?v=9'));
 });
 test('both complete teams remain visible in opposing horizontal five-member ranks', () => {
   assert.ok(css.includes('#battleScreen #arenaEnemyLineup{top:13%'));
