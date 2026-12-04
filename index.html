@@ -1,10 +1,10 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b16">
-<title>Ø£Ø³Ø§Ø·ÙŠØ± Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª</title>
+<title>أساطير البطاقات</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <style>
 :root{--bg:#080b16;--panel:#11172a;--panel2:#18213a;--gold:#f5c76b;--text:#f5f7ff;--muted:#9aa5bf;--red:#ef6974;--blue:#61b1ff;--green:#61d69b;--purple:#a98cff}
@@ -25,7 +25,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}.app{width:min(100%,56
 /* 2.0 */
 .screen{display:none}.screen.show{display:flex}.home{flex-direction:column;gap:12px}.hero{padding:20px 16px;border-radius:23px;background:linear-gradient(145deg,#1c2a50,#11172b);border:1px solid #ffffff14;box-shadow:0 18px 50px #0007}.hero h1{font-size:28px;margin:0 0 5px}.hero p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.profile{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.profileBox{background:#ffffff08;border:1px solid #ffffff0d;border-radius:13px;padding:9px}.profileBox span{font-size:9px;color:var(--muted)}.profileBox b{display:block;font-size:18px;margin-top:2px}.xpTrack{height:7px;background:#0b1020;border-radius:8px;overflow:hidden;margin-top:8px}.xpFill{height:100%;background:linear-gradient(90deg,#f5c76b,#a98cff);width:0;transition:.3s}.menuGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.menuBtn{padding:16px 10px;border-radius:17px;background:linear-gradient(160deg,#19233e,#10172a);border:1px solid #ffffff12;text-align:right;font-weight:800}.menuBtn strong{display:block;font-size:16px}.menuBtn span{display:block;color:var(--muted);font-size:9px;margin-top:4px}.primaryWide{grid-column:1/-1;padding:15px;border-radius:16px;background:linear-gradient(135deg,#e9b95e,#f5d27e);color:#17120a;font-weight:900;font-size:15px}.battleBack{width:100%;padding:10px;border-radius:12px;background:#ffffff09;border:1px solid #ffffff10;color:var(--muted)}.panel{pointer-events:none;position:fixed;inset:0;background:#050711ef;z-index:20;display:none;align-items:flex-end;justify-content:center;padding:10px}.panel.show{display:flex;pointer-events:auto}.panelBox{width:min(100%,560px);max-height:90vh;overflow:auto;background:linear-gradient(160deg,#19223e,#0c1222);border:1px solid #ffffff16;border-radius:25px 25px 15px 15px;padding:15px}.panelHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.panelHead h2{margin:0;font-size:20px}.close{padding:8px 11px;border-radius:10px;background:#ffffff0b}.statsGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:#ffffff08;border:1px solid #ffffff0d;border-radius:14px;padding:12px}.stat span{font-size:9px;color:var(--muted)}.stat b{display:block;font-size:20px;margin-top:4px}.collection{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.collectCard{background:#ffffff07;border:1px solid #ffffff10;border-radius:13px;padding:9px;text-align:center;min-height:105px}.collectCard.locked{filter:grayscale(1);opacity:.35}.collectCard .ci{font-size:28px}.collectCard b{display:block;font-size:9px;margin-top:4px}.quest{padding:11px;background:#ffffff07;border:1px solid #ffffff0d;border-radius:13px;margin-bottom:7px}.quest b{font-size:11px}.quest span{display:block;color:var(--muted);font-size:9px;margin-top:4px}.questBar{height:5px;background:#0a0f1d;border-radius:5px;margin-top:8px;overflow:hidden}.questBar i{display:block;height:100%;background:linear-gradient(90deg,#61d69b,#61b1ff)}
 
-/* Epic fantasy mobile redesign â€” visual layer only; game logic remains unchanged */
+/* Epic fantasy mobile redesign — visual layer only; game logic remains unchanged */
 :root{--bg:#070912;--panel:#11182b;--panel2:#1a2440;--gold:#ffd777;--text:#f7f5ff;--muted:#aab4d0;--red:#ff667d;--blue:#65c8ff;--green:#62e6b0;--purple:#c09aff}
 body{background:radial-gradient(ellipse at 50% -15%,#34477d 0%,#171d39 30%,#090d1c 68%,#05070e 100%);padding:12px 12px calc(24px + env(safe-area-inset-bottom));}
 .app{max-width:620px;margin:0 auto}
@@ -81,102 +81,102 @@ button{cursor:pointer;touch-action:manipulation}
 <link rel="stylesheet" href="battle-motion.css?v=9">
 </head>
 <body>
-<div id="cinematicIntro" aria-label="Ø§Ù„Ù…Ù‚Ø¯Ù…Ø© Ø§Ù„Ø³ÙŠÙ†Ù…Ø§Ø¦ÙŠØ© Ù„Ø£Ø³Ø§Ø·ÙŠØ± Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª" aria-hidden="true"><div class="introSlides" id="introSlides"><img class="introFrame active" data-frame="0" src="assets/world/intro/01-awakening.webp" alt="" fetchpriority="high" decoding="async"><img class="introFrame" data-frame="1" src="assets/world/intro/02-lost-kingdom.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="2" src="assets/world/intro/03-the-call.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="3" src="assets/world/intro/04-dragon-awakens.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="4" src="assets/world/intro/05-the-portal.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="5" src="assets/world/intro/06-the-legendary-cards.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="6" src="assets/world/intro/07-war-of-realms.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="7" src="assets/world/intro/08-ascent.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="8" src="assets/world/intro/09-final-clash.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="9" src="assets/world/intro/10-the-throne.webp" alt="" fetchpriority="low" decoding="async"></div><div class="introShade"></div><div class="introStarfield"></div><div class="introPortal"></div><div class="introBeam"></div><button class="introSkip" id="introSkip" type="button">ØªØ®Ø·ÙŠ Ø§Ù„Ù…Ù‚Ø¯Ù…Ø© Â»</button><div class="introFinal" id="introFinal"><div class="introFinalSigil">âœ¦</div><h1>Ø£Ø³Ø§Ø·ÙŠØ± Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª</h1><p>Ø±Ø­Ù„ØªÙƒ ØªØ¨Ø¯Ø£ Ø§Ù„Ø¢Ù†â€¦ Ø§ØµÙ†Ø¹ Ø£Ø³Ø·ÙˆØ±ØªÙƒ</p><button id="introEnter" type="button">Ø§Ø¨Ø¯Ø£ Ø§Ù„Ø±Ø­Ù„Ø©</button></div></div>
-<div id="towerCinematicIntro" aria-label="Ø§Ù„Ø§ÙØªØªØ§Ø­ÙŠØ© Ø§Ù„Ø³ÙŠÙ†Ù…Ø§Ø¦ÙŠØ© Ù„Ø¨Ø±Ø¬ Ø§Ù„Ø³Ù…Ø§Ø¡" aria-hidden="true"><div class="towerIntroSlides"><img class="towerIntroFrame active" src="assets/world/tower-intro/01-first-sight.webp" alt="" fetchpriority="high" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/02-cloud-sea.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/03-golden-gates.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/04-ascending-bridge.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/05-crystal-spires.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/06-heavenly-sanctum.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/07-throne-of-sky.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/08-tower-awakening.webp" alt="" loading="eager" decoding="async"></div><div class="towerIntroShade"></div><div class="towerIntroStars"></div><button class="towerIntroSkip" type="button">ØªØ®Ø·ÙŠ Ø§Ù„Ø¹Ø±Ø¶ Â»</button><div class="towerIntroFinal"><div class="towerIntroSigil">âœ¦</div><h1>Ø¨Ø±Ø¬ Ø§Ù„Ø³Ù…Ø§Ø¡</h1><p>Ø«Ù…Ø§Ù†ÙŠØ© Ù…Ø´Ø§Ù‡Ø¯â€¦ ÙˆØ¨Ø¯Ø§ÙŠØ© ØµØ¹ÙˆØ¯Ùƒ Ø¥Ù„Ù‰ Ø§Ù„Ø¹ÙˆØ§Ù„Ù… Ø§Ù„Ø¹Ù„ÙŠØ§</p><button id="towerIntroEnter" type="button">Ø§Ø¯Ø®Ù„ Ø¨Ø±Ø¬ Ø§Ù„Ø³Ù…Ø§Ø¡</button></div></div>
+<div id="cinematicIntro" aria-label="المقدمة السينمائية لأساطير البطاقات" aria-hidden="true"><div class="introSlides" id="introSlides"><img class="introFrame active" data-frame="0" src="assets/world/intro/01-awakening.webp" alt="" fetchpriority="high" decoding="async"><img class="introFrame" data-frame="1" src="assets/world/intro/02-lost-kingdom.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="2" src="assets/world/intro/03-the-call.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="3" src="assets/world/intro/04-dragon-awakens.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="4" src="assets/world/intro/05-the-portal.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="5" src="assets/world/intro/06-the-legendary-cards.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="6" src="assets/world/intro/07-war-of-realms.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="7" src="assets/world/intro/08-ascent.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="8" src="assets/world/intro/09-final-clash.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="9" src="assets/world/intro/10-the-throne.webp" alt="" fetchpriority="low" decoding="async"></div><div class="introShade"></div><div class="introStarfield"></div><div class="introPortal"></div><div class="introBeam"></div><button class="introSkip" id="introSkip" type="button">تخطي المقدمة »</button><div class="introFinal" id="introFinal"><div class="introFinalSigil">✦</div><h1>أساطير البطاقات</h1><p>رحلتك تبدأ الآن… اصنع أسطورتك</p><button id="introEnter" type="button">ابدأ الرحلة</button></div></div>
+<div id="towerCinematicIntro" aria-label="الافتتاحية السينمائية لبرج السماء" aria-hidden="true"><div class="towerIntroSlides"><img class="towerIntroFrame active" src="assets/world/tower-intro/01-first-sight.webp" alt="" fetchpriority="high" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/02-cloud-sea.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/03-golden-gates.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/04-ascending-bridge.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/05-crystal-spires.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/06-heavenly-sanctum.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/07-throne-of-sky.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/08-tower-awakening.webp" alt="" loading="eager" decoding="async"></div><div class="towerIntroShade"></div><div class="towerIntroStars"></div><button class="towerIntroSkip" type="button">تخطي العرض »</button><div class="towerIntroFinal"><div class="towerIntroSigil">✦</div><h1>برج السماء</h1><p>ثمانية مشاهد… وبداية صعودك إلى العوالم العليا</p><button id="towerIntroEnter" type="button">ادخل برج السماء</button></div></div>
 <div class="app">
 <section class="home screen show" id="homeScreen">
   <header class="homeMasthead">
-    <div class="mastBrand"><span class="mastSigil">âœ¦</span><div><small>REALMS OF LEGENDS</small><h1>Ø£Ø³Ø§Ø·ÙŠØ± <em>Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª</em></h1></div></div>
-    <div class="mastSeason"><i></i> Ø§Ù„Ù…ÙˆØ³Ù… Ø§Ù„Ø£ÙˆÙ„</div>
+    <div class="mastBrand"><span class="mastSigil">✦</span><div><small>REALMS OF LEGENDS</small><h1>أساطير <em>البطاقات</em></h1></div></div>
+    <div class="mastSeason"><i></i> الموسم الأول</div>
   </header>
   <div class="hero homeHero">
     <div class="heroShade"></div>
-    <div class="heroCopy"><span class="heroKicker">YOUR LEGEND STARTS HERE</span><h2>Ø§ØµÙ†Ø¹ <b>Ø£Ø³Ø·ÙˆØ±ØªÙƒ</b></h2><p>Ø§Ø¬Ù…Ø¹ Ø£Ø¨Ø·Ø§Ù„ÙƒØŒ Ø§Ø¨Ù†Ù ØªØ´ÙƒÙŠÙ„ØªÙƒØŒ ÙˆØ§ÙƒØªØ¨ Ø­ÙƒØ§ÙŠØªÙƒ ÙÙŠ Ø³Ø§Ø­Ø§Øª Ø§Ù„Ù‚ØªØ§Ù„.</p></div>
+    <div class="heroCopy"><span class="heroKicker">YOUR LEGEND STARTS HERE</span><h2>اصنع <b>أسطورتك</b></h2><p>اجمع أبطالك، ابنِ تشكيلتك، واكتب حكايتك في ساحات القتال.</p></div>
     <div class="profile homeProfile">
-      <div class="profileBox levelBox"><span>Ù…Ø³ØªÙˆÙ‰ Ø§Ù„Ø¨Ø·Ù„</span><b id="homeLevel">1</b><div class="xpTrack"><div class="xpFill" id="xpFill"></div></div></div>
-      <div class="profileBox xpBox"><span>Ù†Ù‚Ø§Ø· Ø§Ù„Ø®Ø¨Ø±Ø©</span><b id="homeXp">0 / 100</b><small>Ø§Ù„Ø®Ø¨Ø±Ø© Ù†Ø­Ùˆ Ø§Ù„Ù…Ø³ØªÙˆÙ‰ Ø§Ù„ØªØ§Ù„ÙŠ</small></div>
+      <div class="profileBox levelBox"><span>مستوى البطل</span><b id="homeLevel">1</b><div class="xpTrack"><div class="xpFill" id="xpFill"></div></div></div>
+      <div class="profileBox xpBox"><span>نقاط الخبرة</span><b id="homeXp">0 / 100</b><small>الخبرة نحو المستوى التالي</small></div>
     </div>
   </div>
-  <div class="homeSectionHead"><div><small>ENTER THE ARENA</small><h2>Ø§Ø®ØªØ± Ø·Ø±ÙŠÙ‚Ùƒ</h2></div><span>Ø¹ÙˆØ§Ù„Ù… ØªÙ†ØªØ¸Ø± ØªØ­Ø¯ÙŠÙƒ</span></div>
+  <div class="homeSectionHead"><div><small>ENTER THE ARENA</small><h2>اختر طريقك</h2></div><span>عوالم تنتظر تحديك</span></div>
   <div class="menuGrid homeModes">
-    <button class="primaryWide homePlay" id="startGame"><span class="modeGlyph">âš”</span><span class="playCopy"><b>Ø§Ø¨Ø¯Ø£ Ù…Ø¨Ø§Ø±Ø§Ø©</b><small>ÙˆØ§Ø¬Ù‡ Ø®ØµÙ…Ùƒ ÙÙŠ Ù…Ø¹Ø±ÙƒØ© ØªÙƒØªÙŠÙƒÙŠØ© 5 Ø¶Ø¯ 5</small></span><span class="playArrow">â€¹</span></button>
-    <button class="menuBtn modeCard sky" id="openTower"><span class="menuGlyph">â™œ</span><strong>Ø¨Ø±Ø¬ Ø§Ù„Ø³Ù…Ø§Ø¡</strong><span>50 Ø·Ø§Ø¨Ù‚Ù‹Ø§ Â· ØªØ­Ø¯ÙŠØ§Øª ÙˆÙ…ÙƒØ§ÙØ¢Øª Ù†Ø§Ø¯Ø±Ø©</span></button>
-    <button class="menuBtn modeCard pvp" id="openPvp"><span class="menuGlyph">âœ§</span><strong>Ù…ÙˆØ§Ø¬Ù‡Ø© Ù„Ø§Ø¹Ø¨</strong><span>Ø§ØªØµÙ„ Ø¨Ø³Ø§Ø­Ø© Ø§Ù„Ù‚ØªØ§Ù„ ÙˆØªØ­Ø¯ÙŽÙ‘ Ù„Ø§Ø¹Ø¨Ù‹Ø§</span></button>
+    <button class="primaryWide homePlay" id="startGame"><span class="modeGlyph">⚔</span><span class="playCopy"><b>ابدأ مباراة</b><small>واجه خصمك في معركة تكتيكية 5 ضد 5</small></span><span class="playArrow">‹</span></button>
+    <button class="menuBtn modeCard sky" id="openTower"><span class="menuGlyph">♜</span><strong>برج السماء</strong><span>50 طابقًا · تحديات ومكافآت نادرة</span></button>
+    <button class="menuBtn modeCard pvp" id="openPvp"><span class="menuGlyph">✧</span><strong>مواجهة لاعب</strong><span>اتصل بساحة القتال وتحدَّ لاعبًا</span></button>
   </div>
-  <div class="homeSectionHead toolsHead"><div><small>YOUR COLLECTION & RECORD</small><h2>Ù…Ù…Ù„ÙƒØªÙƒ</h2></div><span>Ø¥Ø¯Ø§Ø±Ø© ÙˆØªØ·ÙˆÙŠØ±</span></div>
+  <div class="homeSectionHead toolsHead"><div><small>YOUR COLLECTION & RECORD</small><h2>مملكتك</h2></div><span>إدارة وتطوير</span></div>
   <div class="homeTools">
-    <button class="toolTile" id="openCollection"><span>â–§</span><b>Ù…Ø¬Ù…ÙˆØ¹ØªÙŠ</b><small id="collectionCount">0 / 30 Ø¨Ø·Ø§Ù‚Ø©</small></button>
-    <button class="toolTile" id="openStats"><span>â—ˆ</span><b>Ø¥Ø­ØµØ§Ø¦ÙŠØ§ØªÙŠ</b><small>Ø³Ø¬Ù„ Ø§Ù†ØªØµØ§Ø±Ø§ØªÙƒ</small></button>
-    <button class="toolTile" id="openQuests"><span>âœ§</span><b>Ø§Ù„Ø£Ù‡Ø¯Ø§Ù</b><small>Ù…Ù‡Ø§Ù… ÙˆÙ…ÙƒØ§ÙØ¢Øª</small></button>
-    <button class="toolTile" id="openEncyclopedia"><span>Ûž</span><b>Ø§Ù„Ù…ÙˆØ³ÙˆØ¹Ø©</b><small>Ø¯Ù„ÙŠÙ„ Ø¹Ø§Ù„Ù… Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª</small></button>
+    <button class="toolTile" id="openCollection"><span>▧</span><b>مجموعتي</b><small id="collectionCount">0 / 30 بطاقة</small></button>
+    <button class="toolTile" id="openStats"><span>◈</span><b>إحصائياتي</b><small>سجل انتصاراتك</small></button>
+    <button class="toolTile" id="openQuests"><span>✧</span><b>الأهداف</b><small>مهام ومكافآت</small></button>
+    <button class="toolTile" id="openEncyclopedia"><span>۞</span><b>الموسوعة</b><small>دليل عالم البطاقات</small></button>
   </div>
   <div class="authBox homeAccount">
-    <div class="authRow"><b>â—‰ Ø­Ø³Ø§Ø¨ Ø§Ù„Ù„Ø§Ø¹Ø¨</b><span id="authStatus" class="authUser">ØºÙŠØ± Ù…Ø³Ø¬Ù„</span></div>
-    <div id="authGuest"><div class="authUser">Ø§Ø±Ø¨Ø· Ø­Ø³Ø§Ø¨Ùƒ Ù„Ø­ÙØ¸ ØªÙ‚Ø¯Ù…Ùƒ ÙˆÙ…Ø¬Ù…ÙˆØ¹ØªÙƒ Ø¹Ù„Ù‰ Ø§Ù„Ø³Ø­Ø§Ø¨Ø©.</div><button type="button" class="googleBtn" id="googleLogin">Ø§Ù„Ù…ØªØ§Ø¨Ø¹Ø© Ø¨Ø­Ø³Ø§Ø¨ Google</button></div>
-    <div id="authLogged" style="display:none"><div id="authUser" class="authUser"></div><button class="logoutBtn" id="googleLogout">ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø®Ø±ÙˆØ¬</button></div>
+    <div class="authRow"><b>◉ حساب اللاعب</b><span id="authStatus" class="authUser">غير مسجل</span></div>
+    <div id="authGuest"><div class="authUser">اربط حسابك لحفظ تقدمك ومجموعتك على السحابة.</div><button type="button" class="googleBtn" id="googleLogin">المتابعة بحساب Google</button></div>
+    <div id="authLogged" style="display:none"><div id="authUser" class="authUser"></div><button class="logoutBtn" id="googleLogout">تسجيل الخروج</button></div>
   </div>
-  <footer class="homeFooter"><span>ASATER Â· LEGENDS NEVER FALL</span><span>30 Ø¨Ø·Ø§Ù‚Ø© Ø£Ø³Ø§Ø³ÙŠØ© Â· 15 Ø¨Ø·Ø§Ù‚Ø© Ø¨Ø±Ø¬</span></footer>
+  <footer class="homeFooter"><span>ASATER · LEGENDS NEVER FALL</span><span>30 بطاقة أساسية · 15 بطاقة برج</span></footer>
 </section>
 <section class="screen" id="battleScreen" style="flex-direction:column;gap:9px">
 <div style="display:flex;gap:7px">
-<button class="battleBack" id="backPrev" style="flex:1">â€¹ Ø§Ù„Ø³Ø§Ø¨Ù‚</button>
-<button class="battleBack" id="backHome" style="flex:1">âŒ‚ Ø§Ù„ØµÙØ­Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</button>
+<button class="battleBack" id="backPrev" style="flex:1">‹ السابق</button>
+<button class="battleBack" id="backHome" style="flex:1">⌂ الصفحة الرئيسية</button>
 </div>
-<div class="top"><div class="logo">Ø£Ø³Ø§Ø·ÙŠØ± <span>Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª</span></div><div class="round" id="round">Ø§Ù„Ù…Ø¹Ø±ÙƒØ© 1 Ù…Ù† 3 Â· Ø§Ù„Ø¯ÙˆØ± 1</div></div>
+<div class="top"><div class="logo">أساطير <span>البطاقات</span></div><div class="round" id="round">المعركة 1 من 3 · الدور 1</div></div>
 <section class="arena">
-<div class="teamTitle" id="enemyTeamTitle"><b>ÙØ±ÙŠÙ‚ Ø§Ù„Ø®ØµÙ…</b><span id="enemyCount">5 Ø¨Ø·Ø§Ù‚Ø§Øª</span></div>
+<div class="teamTitle" id="enemyTeamTitle"><b>فريق الخصم</b><span id="enemyCount">5 بطاقات</span></div>
 <div class="board enemy" id="enemyBoard"></div>
-<div class="vs"><div id="combatPrompt" class="combatPrompt" role="status">Ø§Ø®ØªØ± Ø¨Ø·Ø§Ù‚Ø© Ù…Ù† ÙØ±ÙŠÙ‚ÙƒØŒ Ø«Ù… Ø§Ø®ØªØ± Ø¨Ø·Ø§Ù‚Ø© Ù…Ù† Ø§Ù„Ø®ØµÙ… Ù„Ù„Ù‡Ø¬ÙˆÙ…</div>ðŸŽ´ 30 Ø¨Ø·Ø§Ù‚Ø© Ù…Ø®ØªÙ„ÙØ© â€” 5 Ù„Ùƒ Ùˆ5 Ù„Ù„Ø®ØµÙ… â€” ØªÙˆØ²ÙŠØ¹ Ø¹Ø´ÙˆØ§Ø¦ÙŠ<br><b id="matchScore" style="color:var(--gold);font-size:12px">Ø§Ù„Ù…Ø¨Ø§Ø±Ø§Ø©: 0 â€” 0</b></div>
-<div class="arenaStage" id="arenaStage" aria-label="Ø³Ø§Ø­Ø© Ø§Ù„Ù…ÙˆØ§Ø¬Ù‡Ø©"><div class="arenaStageHeader"><span class="enemyLabel">ÙØ±ÙŠÙ‚ Ø§Ù„Ø®ØµÙ…</span><span id="arenaStageTurn">Ø¯ÙˆØ±Ùƒ</span><span class="playerLabel">ÙØ±ÙŠÙ‚Ùƒ</span></div><div class="arenaLineup" id="arenaEnemyLineup"></div><div class="arenaLineup" id="arenaPlayerLineup"></div><div class="arenaStageFooter"><div class="arenaStagePrompt" id="arenaStagePrompt">Ø§Ø®ØªØ± Ø¨Ø·Ù„Ø§Ù‹ Ù…Ù† ÙØ±ÙŠÙ‚Ùƒ Ù„ÙŠØ¨Ø¯Ø£ Ø§Ù„Ù‡Ø¬ÙˆÙ…</div><div class="arenaStageScore" id="arenaStageScore"></div></div></div>
-<div class="teamTitle" id="playerTeamTitle"><b>ÙØ±ÙŠÙ‚Ùƒ</b><span id="playerCount">5 Ø¨Ø·Ø§Ù‚Ø§Øª</span></div>
+<div class="vs"><div id="combatPrompt" class="combatPrompt" role="status">اختر بطاقة من فريقك، ثم اختر بطاقة من الخصم للهجوم</div>🎴 30 بطاقة مختلفة — 5 لك و5 للخصم — توزيع عشوائي<br><b id="matchScore" style="color:var(--gold);font-size:12px">المباراة: 0 — 0</b></div>
+<div class="arenaStage" id="arenaStage" aria-label="ساحة المواجهة"><div class="arenaStageHeader"><span class="enemyLabel">فريق الخصم</span><span id="arenaStageTurn">دورك</span><span class="playerLabel">فريقك</span></div><div class="arenaLineup" id="arenaEnemyLineup"></div><div class="arenaLineup" id="arenaPlayerLineup"></div><div class="arenaStageFooter"><div class="arenaStagePrompt" id="arenaStagePrompt">اختر بطلاً من فريقك ليبدأ الهجوم</div><div class="arenaStageScore" id="arenaStageScore"></div></div></div>
+<div class="teamTitle" id="playerTeamTitle"><b>فريقك</b><span id="playerCount">5 بطاقات</span></div>
 <div class="board" id="playerBoard"></div>
-<div class="handTitle battleHandTitle"><b>Ù‚ÙˆØ§ØªÙƒ Ø§Ù„Ø¬Ø§Ù‡Ø²Ø©</b><span>Ø§Ø¶ØºØ· Ø¨Ø·Ø§Ù‚Ø© Ø«Ù… Ø§Ø®ØªØ± Ù‡Ø¯ÙÙ‹Ø§ Ù…Ù† Ø§Ù„Ø®ØµÙ…</span></div><div class="battleHand" id="playerHand" aria-label="Ø¨Ø·Ø§Ù‚Ø§Øª ÙØ±ÙŠÙ‚Ùƒ"></div>
-<button class="ultimateAction" id="ultimateAction" type="button" disabled>âœ¦ Ø§Ù„Ø¶Ø±Ø¨Ø© Ø§Ù„Ù†Ù‡Ø§Ø¦ÙŠØ© Â· Ø§Ø®ØªØ± Ø¨Ø·Ù„Ø§Ù‹</button>
-<div class="audioControls" aria-label="Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„ØµÙˆØª"><button type="button" id="audioMusicToggle">â™« ØªØ´ØºÙŠÙ„ Ø§Ù„Ù…ÙˆØ³ÙŠÙ‚Ù‰</button><label>Ø§Ù„Ù…ÙˆØ³ÙŠÙ‚Ù‰ <input id="musicVolume" type="range" min="0" max="100" value="18" aria-label="Ù…Ø³ØªÙˆÙ‰ Ø§Ù„Ù…ÙˆØ³ÙŠÙ‚Ù‰"></label><label>Ø§Ù„Ù…Ø¤Ø«Ø±Ø§Øª <input id="sfxVolume" type="range" min="0" max="100" value="55" aria-label="Ù…Ø³ØªÙˆÙ‰ Ø§Ù„Ù…Ø¤Ø«Ø±Ø§Øª Ø§Ù„ØµÙˆØªÙŠØ©"></label></div>
-<div class="status"><div class="pill">Ø§Ù„Ø¯ÙˆØ±<b id="turn">Ø£Ù†Øª</b></div><div class="pill">Ø³Ù„Ø³Ù„Ø©<b id="combo">0</b></div></div>
-<div class="message" id="message">ÙŠØªÙ… ØªÙˆØ²ÙŠØ¹ 5 Ø¨Ø·Ø§Ù‚Ø§Øª Ø¹Ø´ÙˆØ§Ø¦ÙŠÙ‹Ø§ Ù„ÙƒÙ„ Ø·Ø±Ù.</div>
+<div class="handTitle battleHandTitle"><b>قواتك الجاهزة</b><span>اضغط بطاقة ثم اختر هدفًا من الخصم</span></div><div class="battleHand" id="playerHand" aria-label="بطاقات فريقك"></div>
+<button class="ultimateAction" id="ultimateAction" type="button" disabled>✦ الضربة النهائية · اختر بطلاً</button>
+<div class="audioControls" aria-label="إعدادات الصوت"><button type="button" id="audioMusicToggle">♫ تشغيل الموسيقى</button><label>الموسيقى <input id="musicVolume" type="range" min="0" max="100" value="18" aria-label="مستوى الموسيقى"></label><label>المؤثرات <input id="sfxVolume" type="range" min="0" max="100" value="55" aria-label="مستوى المؤثرات الصوتية"></label></div>
+<div class="status"><div class="pill">الدور<b id="turn">أنت</b></div><div class="pill">سلسلة<b id="combo">0</b></div></div>
+<div class="message" id="message">يتم توزيع 5 بطاقات عشوائيًا لكل طرف.</div>
 </section>
-<div class="controls"><button class="mainbtn" id="endTurn">Ø¥Ù†Ù‡Ø§Ø¡ Ø§Ù„Ø¯ÙˆØ±</button><button class="ghost" id="reset">â†»</button></div>
-<div class="small">Ù…Ø¬Ù…ÙˆØ¹Ø© 30 Ø¨Ø·Ø§Ù‚Ø© ÙØ±ÙŠØ¯Ø© â€” ÙÙŠ ÙƒÙ„ Ù…Ø¨Ø§Ø±Ø§Ø© ØªØ­ØµÙ„ Ø£Ù†Øª ÙˆØ§Ù„Ø®ØµÙ… Ø¹Ù„Ù‰ 5 Ø¨Ø·Ø§Ù‚Ø§Øª Ù…Ø®ØªÙ„ÙØ© Ø¹Ø´ÙˆØ§Ø¦ÙŠÙ‹Ø§</div>
+<div class="controls"><button class="mainbtn" id="endTurn">إنهاء الدور</button><button class="ghost" id="reset">↻</button></div>
+<div class="small">مجموعة 30 بطاقة فريدة — في كل مباراة تحصل أنت والخصم على 5 بطاقات مختلفة عشوائيًا</div>
 </section>
 
-<section class="screen" id="towerScreen" style="flex-direction:column;gap:9px"><button class="battleBack" onclick="goHome()">â€¹ Ø§Ù„Ø¹ÙˆØ¯Ø© Ù„Ù„ØµÙØ­Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</button><div class="top"><div class="logo">ðŸ¯ Ø¨Ø±Ø¬ <span>Ø§Ù„Ø³Ù…Ø§Ø¡</span></div><div class="round">50 Ø·Ø§Ø¨Ù‚Ù‹Ø§</div></div><div id="towerContent"></div></section>
-<section class="screen" id="pvpScreen" style="flex-direction:column;gap:9px"><button class="battleBack" onclick="goHome()">â€¹ Ø§Ù„Ø¹ÙˆØ¯Ø© Ù„Ù„ØµÙØ­Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</button><div class="top"><div class="logo">ðŸŒ Ù‚ØªØ§Ù„ <span>Ø¶Ø¯ Ù„Ø§Ø¹Ø¨</span></div></div><div id="pvpContent"></div></section>
-<div class="panel" id="infoPanel"><div class="panelBox"><div class="panelHead"><h2 id="panelTitle"></h2><button class="close" id="closePanel">âœ•</button></div><div id="panelContent"></div></div></div>
+<section class="screen" id="towerScreen" style="flex-direction:column;gap:9px"><button class="battleBack" onclick="goHome()">‹ العودة للصفحة الرئيسية</button><div class="top"><div class="logo">🏯 برج <span>السماء</span></div><div class="round">50 طابقًا</div></div><div id="towerContent"></div></section>
+<section class="screen" id="pvpScreen" style="flex-direction:column;gap:9px"><button class="battleBack" onclick="goHome()">‹ العودة للصفحة الرئيسية</button><div class="top"><div class="logo">🌐 قتال <span>ضد لاعب</span></div></div><div id="pvpContent"></div></section>
+<div class="panel" id="infoPanel"><div class="panelBox"><div class="panelHead"><h2 id="panelTitle"></h2><button class="close" id="closePanel">✕</button></div><div id="panelContent"></div></div></div>
 </div>
-<div class="overlay" id="overlay"><div class="modal"><div class="big" id="resultIcon">ðŸ†</div><h1 id="resultTitle"></h1><p id="resultText"></p><button class="mainbtn" id="playAgain">Ù…Ø¨Ø§Ø±Ø§Ø© Ø¬Ø¯ÙŠØ¯Ø©</button></div></div>
+<div class="overlay" id="overlay"><div class="modal"><div class="big" id="resultIcon">🏆</div><h1 id="resultTitle"></h1><p id="resultText"></p><button class="mainbtn" id="playAgain">مباراة جديدة</button></div></div>
 <script>
 const cardPool=[
-{id:"c01",name:"Ø­Ø§Ø±Ø³ Ø§Ù„ÙØ¬Ø±",icon:"ðŸŒ…",hp:28,max:28,atk:6,cost:1,role:"Ø¯ÙØ§Ø¹",desc:"ÙŠÙ‚Ù„Ù„ Ø£ÙˆÙ„ Ø¶Ø±Ø± ÙŠØªÙ„Ù‚Ø§Ù‡ ÙƒÙ„ Ø¯ÙˆØ±.",side:"Ø¯Ø±Ø¹ Ø§Ù„ÙØ¬Ø±"},
-{id:"c02",name:"Ø´Ø¹Ù„Ø© Ø²Ø±Ù‚Ø§Ø¡",icon:"ðŸ”¥",hp:20,max:20,atk:9,cost:2,role:"Ø³Ø­Ø±",desc:"Ø¶Ø±Ø± Ù…Ø±ØªÙØ¹ ÙŠØµÙŠØ¨ Ø§Ù„Ø®ØµÙ… Ø¨Ù‚ÙˆØ©.",side:"Ø§Ø­ØªØ±Ø§Ù‚"},
-{id:"c03",name:"Ù†Ø³Ù…Ø© Ø§Ù„Ø´ÙØ§Ø¡",icon:"ðŸŒ¿",hp:24,max:24,atk:3,cost:1,role:"Ø¯Ø¹Ù…",desc:"Ø¨Ø¹Ø¯ Ø§Ù„Ù‡Ø¬ÙˆÙ… ØªØ¹Ø§Ù„Ø¬ Ù†ÙØ³Ù‡Ø§ Ù‚Ù„ÙŠÙ„Ù‹Ø§.",side:"Ø§Ø³ØªØ¹Ø§Ø¯Ø©"},
-{id:"c04",name:"Ù…Ø±Ø¢Ø© Ø§Ù„Ù„ÙŠÙ„",icon:"ðŸªž",hp:22,max:22,atk:5,cost:1,role:"Ù…Ø±Ø§ÙˆØºØ©",desc:"Ø£ÙˆÙ„ Ù‡Ø¬ÙˆÙ… ÙŠØµÙŠØ¨Ù‡Ø§ ÙƒÙ„ Ù…Ø¨Ø§Ø±Ø§Ø© ÙŠØ¶Ø¹Ù.",side:"Ø§Ù†Ø¹ÙƒØ§Ø³"},
-{id:"c05",name:"Ù‚Ù„Ø¨ Ø§Ù„Ø¬Ø¨Ù„",icon:"â›°ï¸",hp:36,max:36,atk:4,cost:2,role:"Ø«Ø¨Ø§Øª",desc:"Ø¨Ø·ÙŠØ¦Ø© Ù„ÙƒÙ†Ù‡Ø§ ØªØªØ­Ù…Ù„ Ø¶Ø±Ø±Ù‹Ø§ ÙƒØ¨ÙŠØ±Ù‹Ø§.",side:"Ø«Ù‚Ù„"},
-{id:"c06",name:"Ø¨Ø±Ù‚ Ø®Ø§Ø·Ù",icon:"âš¡",hp:19,max:19,atk:8,cost:2,role:"Ø³Ø±Ø¹Ø©",desc:"Ø¥Ø°Ø§ Ø¨Ù‚ÙŠ Ø§Ù„Ù‡Ø¯Ù ÙˆØ­ÙŠØ¯Ù‹Ø§ ØªØ­ØµÙ„ Ø¹Ù„Ù‰ +2.",side:"Ø§Ù†Ø¯ÙØ§Ø¹"},
-{id:"c07",name:"Ø­Ø§Ø±Ø³ Ø§Ù„Ø¨Ù„ÙˆØ±",icon:"ðŸ’Ž",hp:30,max:30,atk:4,cost:1,role:"Ø­Ù…Ø§ÙŠØ©",desc:"ÙŠÙ…Ù†Ø­ Ù†ÙØ³Ù‡ Ø­Ù…Ø§ÙŠØ© Ù…Ø¤Ù‚ØªØ© Ø¨Ø¹Ø¯ Ø§Ù„Ù‡Ø¬ÙˆÙ….",side:"Ø¨Ù„ÙˆØ±Ø©"},
-{id:"c08",name:"Ø¯ÙˆØ§Ù…Ø© Ø§Ù„Ø±ÙŠØ­",icon:"ðŸŒªï¸",hp:23,max:23,atk:6,cost:2,role:"ØªØ­ÙƒÙ…",desc:"ÙŠØ¤Ø®Ø± Ø¯ÙˆØ± Ø§Ù„Ù‡Ø¯Ù Ø§Ù„ØªØ§Ù„ÙŠ.",side:"Ø¥Ø¨Ø·Ø§Ø¡"},
-{id:"c09",name:"Ù†Ø¬Ù…Ø© Ø§Ù„Ø´ÙØ§Ø¡",icon:"â­",hp:21,max:21,atk:2,cost:1,role:"Ø¯Ø¹Ù…",desc:"ØªØ¹ÙŠØ¯ 5 Ù†Ù‚Ø§Ø· Ù„Ø£Ø¶Ø¹Ù Ø­Ù„ÙŠÙ.",side:"Ù†ÙˆØ±"},
-{id:"c10",name:"Ø­ÙƒÙŠÙ… Ø§Ù„Ø±Ù…Ø§Ù„",icon:"ðŸœï¸",hp:25,max:25,atk:5,cost:1,role:"ØªÙƒØªÙŠÙƒ",desc:"ÙŠÙ„Ø­Ù‚ Ø¶Ø±Ø±Ù‹Ø§ Ø¥Ø¶Ø§ÙÙŠÙ‹Ø§ Ø¥Ø°Ø§ Ø¨Ù‚ÙŠ Ù‡Ø¯ÙÙ‡ ØµØ§Ù…Ø¯Ù‹Ø§.",side:"ØªØ±ÙƒÙŠØ²"},
-{id:"c11",name:"Ø­Ø§Ø±Ø³ Ø§Ù„ØºØ§Ø¨Ø©",icon:"ðŸŒ³",hp:32,max:32,atk:5,cost:2,role:"Ø¯ÙØ§Ø¹",desc:"ÙŠØ­Ù…ÙŠ Ø£Ø¶Ø¹Ù Ø­Ù„ÙŠÙ Ù…Ù† Ø¬Ø²Ø¡ Ù…Ù† Ø§Ù„Ø¶Ø±Ø±.",side:"Ø¬Ø°ÙˆØ±"},
-{id:"c12",name:"Ø·Ø§Ø¦Ø± Ø§Ù„Ø±Ø¹Ø¯",icon:"ðŸ¦…",hp:18,max:18,atk:10,cost:3,role:"Ù‚ÙˆØ©",desc:"Ø£Ù‚ÙˆÙ‰ Ø¶Ø±Ø¨Ø© ÙÙŠ Ø§Ù„Ù…Ø¬Ù…ÙˆØ¹Ø©.",side:"Ø¥Ø¬Ù‡Ø§Ø¯"},
-{id:"c13",name:"Ù‚Ù…Ø± ÙØ¶ÙŠ",icon:"ðŸŒ™",hp:24,max:24,atk:6,cost:2,role:"Ø³Ø­Ø±",desc:"ÙŠØ·Ù„Ù‚ Ù…ÙˆØ¬Ø© Ø¶Ø±Ø± Ø¥Ø¶Ø§ÙÙŠØ© Ø¹Ù†Ø¯ Ø¥ØµØ§Ø¨Ø© Ø§Ù„Ù‡Ø¯Ù.",side:"Ù…Ø¯Ù‘ Ù‚Ù…Ø±ÙŠ"},
-{id:"c14",name:"ÙƒØªØ§Ø¨ Ø§Ù„Ø£Ø³Ø±Ø§Ø±",icon:"ðŸ“–",hp:17,max:17,atk:7,cost:2,role:"Ù…Ø¹Ø±ÙØ©",desc:"ÙŠØªØºÙŠØ± ØªØ£Ø«ÙŠØ±Ù‡ ÙƒÙ„ Ø¯ÙˆØ±.",side:"ØªÙ‚Ù„Ø¨"},
-{id:"c15",name:"Ø­Ø§Ø±Ø³ Ø§Ù„Ø¨ÙˆØ§Ø¨Ø©",icon:"ðŸšª",hp:34,max:34,atk:3,cost:1,role:"ØªØ­ØµÙŠÙ†",desc:"ÙŠÙ…Ù†Ø­ Ù†ÙØ³Ù‡ Ø­Ù…Ø§ÙŠØ© Ù‚ÙˆÙŠØ© Ø¹Ù†Ø¯ Ø§Ù†Ø®ÙØ§Ø¶ ØµØ­ØªÙ‡.",side:"Ø­ØµÙ†"},
-{id:"c16",name:"Ø²Ù‡Ø±Ø© Ø§Ù„Ø±Ø¨ÙŠØ¹",icon:"ðŸŒ¸",hp:22,max:22,atk:4,cost:1,role:"Ø´ÙØ§Ø¡",desc:"ØªØ¹Ø§Ù„Ø¬ Ù†ÙØ³Ù‡Ø§ 4 Ø¨Ø¹Ø¯ ÙƒÙ„ Ù‡Ø¬ÙˆÙ….",side:"ØªÙØªØ­"},
-{id:"c17",name:"Ù†Ø¬Ù… Ø§Ù„Ø´Ù…Ø§Ù„",icon:"ðŸ§­",hp:26,max:26,atk:5,cost:1,role:"Ø¯Ù‚Ø©",desc:"Ù„Ø§ ÙŠØªØ£Ø«Ø± Ø¨ØªØ£Ø«ÙŠØ±Ø§Øª Ø§Ù„Ø¥Ø¨Ø·Ø§Ø¡.",side:"Ø§ØªØ¬Ø§Ù‡"},
-{id:"c18",name:"Ø³Ø­Ø§Ø¨Ø© Ø§Ù„Ù…Ø·Ø±",icon:"ðŸŒ§ï¸",hp:27,max:27,atk:4,cost:2,role:"Ø¯Ø¹Ù…",desc:"ØªÙ‚Ù„Ù„ Ù‡Ø¬ÙˆÙ… Ø§Ù„Ù‡Ø¯Ù ÙÙŠ Ø§Ù„Ø¯ÙˆØ± Ø§Ù„Ù‚Ø§Ø¯Ù….",side:"Ø¨Ù„Ù„"},
-{id:"c19",name:"Ø´Ø¹Ø§Ø¹ Ø§Ù„Ø´Ù…Ø³",icon:"â˜€ï¸",hp:20,max:20,atk:8,cost:2,role:"Ù†ÙˆØ±",desc:"ÙŠØ²Ø¯Ø§Ø¯ Ø¶Ø±Ø±Ù‡Ø§ Ø¥Ø°Ø§ ÙƒØ§Ù† Ø­Ù„ÙŠÙ Ø¶Ø¹ÙŠÙÙ‹Ø§.",side:"ÙˆÙ‡Ø¬"},
-{id:"c20",name:"Ø­Ø¬Ø± Ø§Ù„Ø­Ø¸",icon:"ðŸ€",hp:23,max:23,atk:5,cost:1,role:"Ø­Ø¸",desc:"ÙØ±ØµØ© Ù„Ø²ÙŠØ§Ø¯Ø© Ø¶Ø±Ø± Ø§Ù„Ø¶Ø±Ø¨Ø© Ø¨Ø´ÙƒÙ„ Ø­Ø±Ø¬.",side:"Ù…Ø¬Ø§Ø²ÙØ©"},
-{id:"c21",name:"Ø­ÙˆØª Ø§Ù„Ø³Ø­Ø§Ø¨",icon:"ðŸ‹",hp:35,max:35,atk:4,cost:2,role:"Ø¹Ù…Ù„Ø§Ù‚",desc:"ØµØ­ØªÙ‡ Ù…Ø±ØªÙØ¹Ø© ÙˆÙ‡Ø¬ÙˆÙ…Ù‡ Ø«Ø§Ø¨Øª.",side:"Ø¨Ø·Ø¡"},
-{id:"c22",name:"Ø«Ø¹Ù„Ø¨ Ø§Ù„ÙˆÙ‡Ù…",icon:"ðŸ¦Š",hp:19,max:19,atk:7,cost:1,role:"Ø®Ø¯Ø§Ø¹",desc:"Ø£ÙˆÙ„ Ø¶Ø±Ø± ÙŠØªÙ„Ù‚Ø§Ù‡ ÙŠÙ†Ø®ÙØ¶ Ø¨Ø´Ø¯Ø©.",side:"ÙˆÙ‡Ù…"},
-{id:"c23",name:"Ø¹ÙŠÙ† Ø§Ù„ØµÙ‚Ø±",icon:"ðŸ‘ï¸",hp:21,max:21,atk:7,cost:2,role:"Ø±ØµØ¯",desc:"ÙŠØ³ØªÙÙŠØ¯ Ù…Ù† Ø§Ù„Ù‡Ø¯Ù Ø°ÙŠ Ø§Ù„ØµØ­Ø© Ø§Ù„Ø£Ù‚Ù„.",side:"Ù…Ù„Ø§Ø­Ø¸Ø©"},
-{id:"c24",name:"Ù†Ù‡Ø± Ø§Ù„Ø­ÙŠØ§Ø©",icon:"ðŸ’§",hp:29,max:29,atk:3,cost:2,role:"Ø´ÙØ§Ø¡",desc:"ÙŠØ¹Ø§Ù„Ø¬ Ø£Ø¶Ø¹Ù Ø­Ù„ÙŠÙ 7 Ù†Ù‚Ø§Ø·.",side:"ØªØ¯ÙÙ‚"},
-{id:"c25",name:"Ø­Ø§Ø±Ø³ Ø§Ù„Ø«Ù„Ø¬",icon:"â„ï¸",hp:31,max:31,atk:4,cost:1,role:"ØªØ­ÙƒÙ…",desc:"ÙŠØ®ÙØ¶ Ø³Ø±Ø¹Ø© Ø§Ù„Ø®ØµÙ… Ø§Ù„ØªØ§Ù„ÙŠ.",side:"ØªØ¬Ù…ÙŠØ¯"},
-{id:"c26",name:"Ø´Ø¹Ù„Ø© Ø§Ù„Ù†Ø¬ÙˆÙ…",icon:"âœ¨",hp:18,max:18,atk:9,cost:3,role:"Ø£Ø³Ø·ÙˆØ±ÙŠ",desc:"Ø§Ù†ÙØ¬Ø§Ø± Ù‡Ø¬ÙˆÙ…ÙŠ Ù‡Ø§Ø¦Ù„ ÙŠÙ„Ø­Ù‚ Ø¶Ø±Ø±Ù‹Ø§ Ø¶Ø®Ù…Ù‹Ø§.",side:"Ø§Ù†Ø·ÙØ§Ø¡"},
-{id:"c27",name:"ÙØ±Ø§Ø´Ø© Ø§Ù„Ø¶ÙˆØ¡",icon:"ðŸ¦‹",hp:16,max:16,atk:6,cost:1,role:"Ø³Ø±Ø¹Ø©",desc:"ØªÙƒØªØ³Ø¨ Ø¯ÙØ¹Ø© Ù‡Ø¬ÙˆÙ… Ø¥Ø¶Ø§ÙÙŠØ© Ù…Ø±Ø© ÙˆØ§Ø­Ø¯Ø© ÙÙŠ ÙƒÙ„ Ø¯ÙˆØ±.",side:"Ø®ÙØ©"},
-{id:"c28",name:"Ø´Ø¬Ø±Ø© Ø§Ù„Ø­ÙƒÙ…Ø©",icon:"ðŸŒ²",hp:33,max:33,atk:3,cost:2,role:"Ø­ÙƒÙ…Ø©",desc:"ØªØ¹Ø·ÙŠ Ø£Ø¶Ø¹Ù Ø­Ù„ÙŠÙ Ø­Ù…Ø§ÙŠØ© Ù…Ø¤Ù‚ØªØ©.",side:"Ø¬Ø°ÙˆØ±"},
-{id:"c29",name:"Ø¨ÙˆØ§Ø¨Ø© Ø§Ù„Ø²Ù…Ù†",icon:"ðŸŒ€",hp:20,max:20,atk:6,cost:2,role:"Ø²Ù…Ù†",desc:"ØªØ¤Ø®Ø± Ø±Ø¯ Ø§Ù„Ø®ØµÙ… ÙÙŠ Ø§Ù„Ø¯ÙˆØ± Ø§Ù„ØªØ§Ù„ÙŠ.",side:"Ø§Ø®ØªÙ„Ø§Ù„"},
-{id:"c30",name:"Ù‚Ù„Ø¨ Ø§Ù„Ù†Ø¬Ù…Ø©",icon:"ðŸ’«",hp:25,max:25,atk:7,cost:2,role:"Ø£Ø³Ø·ÙˆØ±ÙŠ",desc:"ØªØ²Ø¯Ø§Ø¯ Ù‚ÙˆØªÙ‡Ø§ Ù‚Ù„ÙŠÙ„Ù‹Ø§ Ù…Ø¹ ÙƒÙ„ Ø­Ù„ÙŠÙ Ø³Ø§Ù‚Ø·.",side:"Ø«Ù…Ù† Ø§Ù„Ù‚ÙˆØ©"}
+{id:"c01",name:"حارس الفجر",icon:"🌅",hp:28,max:28,atk:6,cost:1,role:"دفاع",desc:"يقلل أول ضرر يتلقاه كل دور.",side:"درع الفجر"},
+{id:"c02",name:"شعلة زرقاء",icon:"🔥",hp:20,max:20,atk:9,cost:2,role:"سحر",desc:"ضرر مرتفع يصيب الخصم بقوة.",side:"احتراق"},
+{id:"c03",name:"نسمة الشفاء",icon:"🌿",hp:24,max:24,atk:3,cost:1,role:"دعم",desc:"بعد الهجوم تعالج نفسها قليلًا.",side:"استعادة"},
+{id:"c04",name:"مرآة الليل",icon:"🪞",hp:22,max:22,atk:5,cost:1,role:"مراوغة",desc:"أول هجوم يصيبها كل مباراة يضعف.",side:"انعكاس"},
+{id:"c05",name:"قلب الجبل",icon:"⛰️",hp:36,max:36,atk:4,cost:2,role:"ثبات",desc:"بطيئة لكنها تتحمل ضررًا كبيرًا.",side:"ثقل"},
+{id:"c06",name:"برق خاطف",icon:"⚡",hp:19,max:19,atk:8,cost:2,role:"سرعة",desc:"إذا بقي الهدف وحيدًا تحصل على +2.",side:"اندفاع"},
+{id:"c07",name:"حارس البلور",icon:"💎",hp:30,max:30,atk:4,cost:1,role:"حماية",desc:"يمنح نفسه حماية مؤقتة بعد الهجوم.",side:"بلورة"},
+{id:"c08",name:"دوامة الريح",icon:"🌪️",hp:23,max:23,atk:6,cost:2,role:"تحكم",desc:"يؤخر دور الهدف التالي.",side:"إبطاء"},
+{id:"c09",name:"نجمة الشفاء",icon:"⭐",hp:21,max:21,atk:2,cost:1,role:"دعم",desc:"تعيد 5 نقاط لأضعف حليف.",side:"نور"},
+{id:"c10",name:"حكيم الرمال",icon:"🏜️",hp:25,max:25,atk:5,cost:1,role:"تكتيك",desc:"يلحق ضررًا إضافيًا إذا بقي هدفه صامدًا.",side:"تركيز"},
+{id:"c11",name:"حارس الغابة",icon:"🌳",hp:32,max:32,atk:5,cost:2,role:"دفاع",desc:"يحمي أضعف حليف من جزء من الضرر.",side:"جذور"},
+{id:"c12",name:"طائر الرعد",icon:"🦅",hp:18,max:18,atk:10,cost:3,role:"قوة",desc:"أقوى ضربة في المجموعة.",side:"إجهاد"},
+{id:"c13",name:"قمر فضي",icon:"🌙",hp:24,max:24,atk:6,cost:2,role:"سحر",desc:"يطلق موجة ضرر إضافية عند إصابة الهدف.",side:"مدّ قمري"},
+{id:"c14",name:"كتاب الأسرار",icon:"📖",hp:17,max:17,atk:7,cost:2,role:"معرفة",desc:"يتغير تأثيره كل دور.",side:"تقلب"},
+{id:"c15",name:"حارس البوابة",icon:"🚪",hp:34,max:34,atk:3,cost:1,role:"تحصين",desc:"يمنح نفسه حماية قوية عند انخفاض صحته.",side:"حصن"},
+{id:"c16",name:"زهرة الربيع",icon:"🌸",hp:22,max:22,atk:4,cost:1,role:"شفاء",desc:"تعالج نفسها 4 بعد كل هجوم.",side:"تفتح"},
+{id:"c17",name:"نجم الشمال",icon:"🧭",hp:26,max:26,atk:5,cost:1,role:"دقة",desc:"لا يتأثر بتأثيرات الإبطاء.",side:"اتجاه"},
+{id:"c18",name:"سحابة المطر",icon:"🌧️",hp:27,max:27,atk:4,cost:2,role:"دعم",desc:"تقلل هجوم الهدف في الدور القادم.",side:"بلل"},
+{id:"c19",name:"شعاع الشمس",icon:"☀️",hp:20,max:20,atk:8,cost:2,role:"نور",desc:"يزداد ضررها إذا كان حليف ضعيفًا.",side:"وهج"},
+{id:"c20",name:"حجر الحظ",icon:"🍀",hp:23,max:23,atk:5,cost:1,role:"حظ",desc:"فرصة لزيادة ضرر الضربة بشكل حرج.",side:"مجازفة"},
+{id:"c21",name:"حوت السحاب",icon:"🐋",hp:35,max:35,atk:4,cost:2,role:"عملاق",desc:"صحته مرتفعة وهجومه ثابت.",side:"بطء"},
+{id:"c22",name:"ثعلب الوهم",icon:"🦊",hp:19,max:19,atk:7,cost:1,role:"خداع",desc:"أول ضرر يتلقاه ينخفض بشدة.",side:"وهم"},
+{id:"c23",name:"عين الصقر",icon:"👁️",hp:21,max:21,atk:7,cost:2,role:"رصد",desc:"يستفيد من الهدف ذي الصحة الأقل.",side:"ملاحظة"},
+{id:"c24",name:"نهر الحياة",icon:"💧",hp:29,max:29,atk:3,cost:2,role:"شفاء",desc:"يعالج أضعف حليف 7 نقاط.",side:"تدفق"},
+{id:"c25",name:"حارس الثلج",icon:"❄️",hp:31,max:31,atk:4,cost:1,role:"تحكم",desc:"يخفض سرعة الخصم التالي.",side:"تجميد"},
+{id:"c26",name:"شعلة النجوم",icon:"✨",hp:18,max:18,atk:9,cost:3,role:"أسطوري",desc:"انفجار هجومي هائل يلحق ضررًا ضخمًا.",side:"انطفاء"},
+{id:"c27",name:"فراشة الضوء",icon:"🦋",hp:16,max:16,atk:6,cost:1,role:"سرعة",desc:"تكتسب دفعة هجوم إضافية مرة واحدة في كل دور.",side:"خفة"},
+{id:"c28",name:"شجرة الحكمة",icon:"🌲",hp:33,max:33,atk:3,cost:2,role:"حكمة",desc:"تعطي أضعف حليف حماية مؤقتة.",side:"جذور"},
+{id:"c29",name:"بوابة الزمن",icon:"🌀",hp:20,max:20,atk:6,cost:2,role:"زمن",desc:"تؤخر رد الخصم في الدور التالي.",side:"اختلال"},
+{id:"c30",name:"قلب النجمة",icon:"💫",hp:25,max:25,atk:7,cost:2,role:"أسطوري",desc:"تزداد قوتها قليلًا مع كل حليف ساقط.",side:"ثمن القوة"}
 ];
 
 
@@ -185,12 +185,12 @@ const SUPABASE_KEY='sb_publishable_nM7yOvy6BgF-GeEJVGhU4w_VwJsDLDn';
 const supabaseClient=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 let cloudUser=null,cloudLoaded=false,cloudBusy=false,cloudLoginUserId=null;
 const PROFILE_KEY="card_legends_profile_v2";
-const defaultProfile={xp:0,level:1,wins:0,losses:0,matches:0,plays:0,kills:0,unlocked:[],questWins:0,questKills:0,cardProgress:{},rpgProgress:{},mainHero:{name:"Ø¨Ø·Ù„ÙŠ",xp:0,level:1}};
+const defaultProfile={xp:0,level:1,wins:0,losses:0,matches:0,plays:0,kills:0,unlocked:[],questWins:0,questKills:0,cardProgress:{},rpgProgress:{},mainHero:{name:"بطلي",xp:0,level:1}};
 function loadProfile(){try{return {...defaultProfile,...JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}")};}catch{return {...defaultProfile};}}
 let profile=loadProfile();
 function escapeGameHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
 window.escapeGameHTML=escapeGameHTML;
-profile.mainHero={name:String(profile.mainHero?.name||"Ø¨Ø·Ù„ÙŠ").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,24)||"Ø¨Ø·Ù„ÙŠ",xp:Math.max(0,Number(profile.mainHero?.xp)||0),level:Math.max(1,Number(profile.mainHero?.level)||1)};
+profile.mainHero={name:String(profile.mainHero?.name||"بطلي").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,24)||"بطلي",xp:Math.max(0,Number(profile.mainHero?.xp)||0),level:Math.max(1,Number(profile.mainHero?.level)||1)};
 profile.rpgProgress=profile.rpgProgress&&typeof profile.rpgProgress==="object"?profile.rpgProgress:{};
 cardPool.forEach(card=>{if(!profile.rpgProgress[card.id])profile.rpgProgress[card.id]={xp:0,level:1};});
 profile.unlocked=Array.isArray(profile.unlocked)?profile.unlocked.filter(id=>cardPool.some(card=>card.id===id)):[];
@@ -206,7 +206,7 @@ async function saveCloud(){
   try{
     do{
       cloudSavePending=false;
-      const displayName=(cloudUser.user_metadata?.full_name||cloudUser.user_metadata?.name||cloudUser.email||'Ù„Ø§Ø¹Ø¨').slice(0,80);
+      const displayName=(cloudUser.user_metadata?.full_name||cloudUser.user_metadata?.name||cloudUser.email||'لاعب').slice(0,80);
       const snapshot=JSON.parse(JSON.stringify(profile));
       const payload={user_id:cloudUser.id,display_name:displayName,profile:snapshot};
       const {error}=await supabaseClient.from('card_legends_saves').upsert(payload,{onConflict:'user_id'});
@@ -223,11 +223,11 @@ function renderAuth(){
   if(!guest||!logged)return;
   if(cloudUser){
     guest.style.display='none';logged.style.display='block';
-    status.textContent='Ù…ØªØµÙ„ â˜ï¸';
-    userEl.textContent='Ø§Ù„Ø­Ø³Ø§Ø¨: '+(cloudUser.email||cloudUser.user_metadata?.name||'Google');
+    status.textContent='متصل ☁️';
+    userEl.textContent='الحساب: '+(cloudUser.email||cloudUser.user_metadata?.name||'Google');
   }else{
     guest.style.display='block';logged.style.display='none';
-    status.textContent='ØºÙŠØ± Ù…Ø³Ø¬Ù„';
+    status.textContent='غير مسجل';
   }
 }
 function mergeCloudProfiles(localProfile,cloudProfile){
@@ -253,7 +253,7 @@ function mergeCloudProfiles(localProfile,cloudProfile){
   const cloudHero=cloud.mainHero&&typeof cloud.mainHero==="object"?cloud.mainHero:{};
   const heroSource=(Number(localHero.xp)||0)>(Number(cloudHero.xp)||0)?localHero:cloudHero;
   merged.mainHero={...localHero,...cloudHero,...heroSource,xp:Math.max(0,Number(localHero.xp)||0,Number(cloudHero.xp)||0),level:Math.max(1,Number(localHero.level)||1,Number(cloudHero.level)||1)};
-  if(!cloudHero.name||cloudHero.name==="Ø¨Ø·Ù„ÙŠ")merged.mainHero.name=localHero.name||cloudHero.name||"Ø¨Ø·Ù„ÙŠ";
+  if(!cloudHero.name||cloudHero.name==="بطلي")merged.mainHero.name=localHero.name||cloudHero.name||"بطلي";
   ["unlocked","towerOwned"].forEach(key=>{merged[key]=[...new Set([...(Array.isArray(local[key])?local[key]:[]),...(Array.isArray(cloud[key])?cloud[key]:[])])];});
   merged.deckIds=Array.isArray(cloud.deckIds)&&cloud.deckIds.length===4?cloud.deckIds:(Array.isArray(local.deckIds)?local.deckIds:[]);
   const localStats=local.freeStats&&typeof local.freeStats==="object"?local.freeStats:{},cloudStats=cloud.freeStats&&typeof cloud.freeStats==="object"?cloud.freeStats:{};
@@ -270,7 +270,7 @@ async function finishCloudLogin(user){
   if(error){console.error('Cloud load:',error.message);cloudLoaded=true;renderAuth();return;}
   const localSnapshot=JSON.parse(JSON.stringify(profile));
   profile={...defaultProfile,...mergeCloudProfiles(localSnapshot,data?.profile)};
-  profile.mainHero={name:String(profile.mainHero?.name||"Ø¨Ø·Ù„ÙŠ").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,24)||"Ø¨Ø·Ù„ÙŠ",xp:Math.max(0,Number(profile.mainHero?.xp)||0),level:Math.max(1,Number(profile.mainHero?.level)||1)};
+  profile.mainHero={name:String(profile.mainHero?.name||"بطلي").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,24)||"بطلي",xp:Math.max(0,Number(profile.mainHero?.xp)||0),level:Math.max(1,Number(profile.mainHero?.level)||1)};
   profile.rpgProgress=profile.rpgProgress&&typeof profile.rpgProgress==="object"?profile.rpgProgress:{};
   cardPool.forEach(card=>{if(!profile.rpgProgress[card.id])profile.rpgProgress[card.id]={xp:0,level:1};});
   profile.unlocked=Array.isArray(profile.unlocked)?profile.unlocked.filter(id=>cardPool.some(card=>card.id===id)):[];
@@ -280,7 +280,7 @@ async function finishCloudLogin(user){
 }
 function saveProfileLocalOnly(){try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));}catch(error){console.warn("Local save unavailable:",error?.message||error);}}
 window.startGoogleLogin=async function(){
-  if(!window.supabase||!supabaseClient){alert('Ø®Ø¯Ù…Ø© ØªØ³Ø¬ÙŠÙ„ Google Ù„Ù… ØªÙØ­Ù…Ù‘Ù„ Ø¨Ø¹Ø¯. Ø£Ø¹Ø¯ ÙØªØ­ Ø§Ù„Ù„Ø¹Ø¨Ø© Ø«Ù… Ø¬Ø±Ù‘Ø¨ Ù…Ø±Ø© Ø£Ø®Ø±Ù‰.');return;}
+  if(!window.supabase||!supabaseClient){alert('خدمة تسجيل Google لم تُحمّل بعد. أعد فتح اللعبة ثم جرّب مرة أخرى.');return;}
   return signInWithGoogle();
 };
 async function signInWithGoogle(){
@@ -289,7 +289,7 @@ async function signInWithGoogle(){
     provider:'google',
     options:{redirectTo,queryParams:{access_type:'offline',prompt:'consent'}}
   });
-  if(error){alert('ØªØ¹Ø°Ø± Ø¨Ø¯Ø¡ ØªØ³Ø¬ÙŠÙ„ Google: '+error.message);return;}
+  if(error){alert('تعذر بدء تسجيل Google: '+error.message);return;}
   if(data?.url)window.location.assign(data.url);
 }
 async function bootAuth(){
@@ -298,11 +298,11 @@ async function bootAuth(){
   const params=new URLSearchParams(window.location.search);
   const hash=new URLSearchParams(window.location.hash.replace(/^#/,''));
   const err=params.get('error_description')||hash.get('error_description');
-  if(err){alert('ÙØ´Ù„ ØªØ³Ø¬ÙŠÙ„ Google: '+err);history.replaceState({},document.title,window.location.pathname);return;}
+  if(err){alert('فشل تسجيل Google: '+err);history.replaceState({},document.title,window.location.pathname);return;}
   const code=params.get('code');
   if(code){
     const {error}=await supabaseClient.auth.exchangeCodeForSession(code);
-    if(error)alert('ÙØ´Ù„ Ø¥ÙƒÙ…Ø§Ù„ ØªØ³Ø¬ÙŠÙ„ Google: '+error.message);
+    if(error)alert('فشل إكمال تسجيل Google: '+error.message);
     history.replaceState({},document.title,window.location.pathname);
   }
   const {data}=await supabaseClient.auth.getSession();
@@ -330,7 +330,7 @@ function updateHome(){
   document.getElementById("homeLevel").textContent=profile.level;
   document.getElementById("homeXp").textContent=profile.xp+" / "+xpNeed();
   document.getElementById("xpFill").style.width=(profile.xp/xpNeed()*100)+"%";
-  document.getElementById("collectionCount").textContent=profile.unlocked.length+" / 30 Ø¨Ø·Ø§Ù‚Ø©";
+  document.getElementById("collectionCount").textContent=profile.unlocked.length+" / 30 بطاقة";
 }
 function showScreen(id){
   document.querySelectorAll(".screen").forEach(x=>x.classList.remove("show"));
@@ -357,60 +357,60 @@ function closePanel(){document.getElementById("infoPanel").classList.remove("sho
 function renderPersonalStats(){
   const fs=profile.freeStats||{atk:0,def:0,block:0,dodge:0};
   const pts=Number(profile.towerPoints||0);
-  openPanel("ðŸ‘¤ Ø§Ù„ØµÙØ§Øª Ø§Ù„Ø´Ø®ØµÙŠØ©",'<div class="personalPanel">'+
-    '<div class="personalHero"><div class="personalAvatar">ðŸ§™</div><div><b>Ø´Ø®ØµÙŠØ© Ø§Ù„Ù„Ø§Ø¹Ø¨</b><span>Ù‡Ø°Ù‡ Ø§Ù„ØµÙØ§Øª Ù…Ù†ÙØµÙ„Ø© Ø¹Ù† Ø®ØµØ§Ø¦Øµ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª ÙˆØªÙØ¶Ø§Ù Ø¥Ù„ÙŠÙ‡Ø§ Ø£Ø«Ù†Ø§Ø¡ Ø§Ù„Ù‚ØªØ§Ù„.</span></div></div>'+
-    '<div class="freePoints">Ø§Ù„Ù†Ù‚Ø§Ø· Ø§Ù„Ø­Ø±Ø© Ø§Ù„Ù…ØªØ§Ø­Ø©<br><b>'+pts+'</b></div>'+
-    '<div class="personalStat"><div class="psIcon">âš”ï¸</div><div><div class="psName">Ø§Ù„Ù‚ÙˆØ©</div><span class="psDesc">ØªØ²ÙŠØ¯ Ø§Ù„Ù‡Ø¬ÙˆÙ… Ø§Ù„ÙØ¹Ù„ÙŠ Ù„Ù„Ø¨Ø·Ø§Ù‚Ø§Øª</span></div><div class="psValue">'+fs.atk+'</div></div>'+
-    '<div class="personalStat"><div class="psIcon">ðŸ›¡ï¸</div><div><div class="psName">Ø§Ù„Ø¯ÙØ§Ø¹</div><span class="psDesc">ØªØ²ÙŠØ¯ Ø¯ÙØ§Ø¹ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª</span></div><div class="psValue">'+fs.def+'</div></div>'+
-    '<div class="personalStat"><div class="psIcon">â›¨</div><div><div class="psName">Ø§Ù„ØµØ¯</div><span class="psDesc">ØªØ²ÙŠØ¯ Ù‚ÙˆØ© Ø§Ù„ØµØ¯</span></div><div class="psValue">'+fs.block+'</div></div>'+
-    '<div class="personalStat"><div class="psIcon">ðŸ’¨</div><div><div class="psName">Ø§Ù„Ù…Ø±Ø§ÙˆØºØ©</div><span class="psDesc">ØªØ²ÙŠØ¯ ÙØ±ØµØ© ØªÙØ§Ø¯ÙŠ Ø§Ù„Ù‡Ø¬ÙˆÙ…</span></div><div class="psValue">'+fs.dodge+'</div></div>'+
-    '<button class="mainbtn" style="width:100%;margin-top:4px" onclick="openStatsUpgrade()">âž• Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø§Ù„Ù†Ù‚Ø§Ø· Ø§Ù„Ø­Ø±Ø©</button>'+
+  openPanel("👤 الصفات الشخصية",'<div class="personalPanel">'+
+    '<div class="personalHero"><div class="personalAvatar">🧙</div><div><b>شخصية اللاعب</b><span>هذه الصفات منفصلة عن خصائص البطاقات وتُضاف إليها أثناء القتال.</span></div></div>'+
+    '<div class="freePoints">النقاط الحرة المتاحة<br><b>'+pts+'</b></div>'+
+    '<div class="personalStat"><div class="psIcon">⚔️</div><div><div class="psName">القوة</div><span class="psDesc">تزيد الهجوم الفعلي للبطاقات</span></div><div class="psValue">'+fs.atk+'</div></div>'+
+    '<div class="personalStat"><div class="psIcon">🛡️</div><div><div class="psName">الدفاع</div><span class="psDesc">تزيد دفاع البطاقات</span></div><div class="psValue">'+fs.def+'</div></div>'+
+    '<div class="personalStat"><div class="psIcon">⛨</div><div><div class="psName">الصد</div><span class="psDesc">تزيد قوة الصد</span></div><div class="psValue">'+fs.block+'</div></div>'+
+    '<div class="personalStat"><div class="psIcon">💨</div><div><div class="psName">المراوغة</div><span class="psDesc">تزيد فرصة تفادي الهجوم</span></div><div class="psValue">'+fs.dodge+'</div></div>'+
+    '<button class="mainbtn" style="width:100%;margin-top:4px" onclick="openStatsUpgrade()">➕ استخدام النقاط الحرة</button>'+
   '</div>');
 }
 function renderStats(){
   const rate=profile.matches?Math.round(profile.wins/profile.matches*100):0;
-  openPanel("Ø¥Ø­ØµØ§Ø¦ÙŠØ§ØªÙŠ",'<div class="statsGrid">'+
-    '<div class="stat"><span>Ø§Ù„Ù…Ø³ØªÙˆÙ‰</span><b>'+profile.level+'</b></div>'+
-    '<div class="stat"><span>Ø§Ù„Ø®Ø¨Ø±Ø© Ø§Ù„Ø­Ø§Ù„ÙŠØ©</span><b>'+profile.xp+' / '+xpNeed()+'</b></div>'+
-    '<div class="stat"><span>Ø§Ù„Ø§Ù†ØªØµØ§Ø±Ø§Øª</span><b>'+profile.wins+'</b></div>'+
-    '<div class="stat"><span>Ø§Ù„Ø®Ø³Ø§Ø¦Ø±</span><b>'+profile.losses+'</b></div>'+
-    '<div class="stat"><span>Ø§Ù„Ù…Ø¨Ø§Ø±ÙŠØ§Øª</span><b>'+profile.matches+'</b></div>'+
-    '<div class="stat"><span>Ù†Ø³Ø¨Ø© Ø§Ù„ÙÙˆØ²</span><b>'+rate+'%</b></div>'+
-    '<div class="stat"><span>Ø§Ù„Ù‡Ø¬Ù…Ø§Øª</span><b>'+profile.plays+'</b></div>'+
-    '<div class="stat"><span>Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ù…Ø³Ù‚Ø·Ø©</span><b>'+profile.kills+'</b></div>'+
+  openPanel("إحصائياتي",'<div class="statsGrid">'+
+    '<div class="stat"><span>المستوى</span><b>'+profile.level+'</b></div>'+
+    '<div class="stat"><span>الخبرة الحالية</span><b>'+profile.xp+' / '+xpNeed()+'</b></div>'+
+    '<div class="stat"><span>الانتصارات</span><b>'+profile.wins+'</b></div>'+
+    '<div class="stat"><span>الخسائر</span><b>'+profile.losses+'</b></div>'+
+    '<div class="stat"><span>المباريات</span><b>'+profile.matches+'</b></div>'+
+    '<div class="stat"><span>نسبة الفوز</span><b>'+rate+'%</b></div>'+
+    '<div class="stat"><span>الهجمات</span><b>'+profile.plays+'</b></div>'+
+    '<div class="stat"><span>البطاقات المسقطة</span><b>'+profile.kills+'</b></div>'+
   '</div>');
 }
 function renderQuests(){
   const qs=[
-    ["Ø§Ø±Ø¨Ø­ Ù…Ø¨Ø§Ø±Ø§ØªÙŠÙ†",profile.wins,2],
-    ["Ø£Ø³Ù‚Ø· 5 Ø¨Ø·Ø§Ù‚Ø§Øª",profile.kills,5],
-    ["Ù†ÙÙ‘Ø° 10 Ù‡Ø¬Ù…Ø§Øª",profile.plays,10]
+    ["اربح مباراتين",profile.wins,2],
+    ["أسقط 5 بطاقات",profile.kills,5],
+    ["نفّذ 10 هجمات",profile.plays,10]
   ];
-  openPanel("Ø§Ù„Ø£Ù‡Ø¯Ø§Ù",qs.map(q=>'<div class="quest"><b>'+q[0]+'</b><span>'+Math.min(q[1],q[2])+' / '+q[2]+'</span><div class="questBar"><i style="width:'+Math.min(100,q[1]/q[2]*100)+'%"></i></div></div>').join("")+
-  '<div class="small">Ø§Ù„Ø£Ù‡Ø¯Ø§Ù ØªØªÙ‚Ø¯Ù… ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§ Ø£Ø«Ù†Ø§Ø¡ Ø§Ù„Ù„Ø¹Ø¨.</div>');
+  openPanel("الأهداف",qs.map(q=>'<div class="quest"><b>'+q[0]+'</b><span>'+Math.min(q[1],q[2])+' / '+q[2]+'</span><div class="questBar"><i style="width:'+Math.min(100,q[1]/q[2]*100)+'%"></i></div></div>').join("")+
+  '<div class="small">الأهداف تتقدم تلقائيًا أثناء اللعب.</div>');
 }
 function inspectCard(id){
   const c=cardPool.find(x=>x.id===id);if(!c)return;
-  if(!profile.unlocked.includes(id)){openPanel('Ø¨Ø·Ø§Ù‚Ø© ØºÙŠØ± Ù…ÙƒØªØ´ÙØ©','<div class="quest"><b>Ù‡Ø°Ù‡ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø© Ù„Ù… ØªÙ†Ø¶Ù… Ø¥Ù„Ù‰ Ù…Ø¬Ù…ÙˆØ¹ØªÙƒ Ø¨Ø¹Ø¯.</b><span>Ø§ÙƒØªØ´ÙÙ‡Ø§ Ø£Ø«Ù†Ø§Ø¡ Ø§Ù„Ù…Ø¨Ø§Ø±ÙŠØ§Øª Ù„ØªØ¸Ù‡Ø± ØªÙØ§ØµÙŠÙ„Ù‡Ø§ ÙˆÙ‚Ø¯Ø±Ø§ØªÙ‡Ø§.</span></div>');return;}
+  if(!profile.unlocked.includes(id)){openPanel('بطاقة غير مكتشفة','<div class="quest"><b>هذه البطاقة لم تنضم إلى مجموعتك بعد.</b><span>اكتشفها أثناء المباريات لتظهر تفاصيلها وقدراتها.</span></div>');return;}
   const battle=window.getCardBattleProfile?window.getCardBattleProfile(id):null,evo=cardProgressInfo(id),rpg=rpgProgressInfo(id);
-  const evolutionHtml='<div class="quest evolutionInfo"><b>Ù…Ø³ØªÙˆÙ‰ RPG Â· '+rpg.level+'</b><span>Ø§Ù„ØµØ­Ø© '+rpg.health+' Â· Ø§Ù„Ù‡Ø¬ÙˆÙ… '+(c.atk+rpg.attackBonus)+' Â· Ø§Ù„Ø¯ÙØ§Ø¹ '+((battle?battle.def:8)+rpg.defenseBonus)+' Â· Ù‚ÙˆØ© Ø§Ù„Ù…Ù‡Ø§Ø±Ø© '+Math.round(rpg.skillPower*100)+'% Â· '+rpg.next+' / '+rpg.needed+' Ø®Ø¨Ø±Ø© Ù„Ù„Ù…Ø³ØªÙˆÙ‰ Ø§Ù„ØªØ§Ù„ÙŠ</span><div class="questBar"><i style="width:'+(rpg.next/rpg.needed*100)+'%"></i></div></div><div class="quest"><b>Ø§Ù„ØªØ·ÙˆØ± Ø§Ù„Ø¨ØµØ±ÙŠ Â· Ø§Ù„Ù…Ø³ØªÙˆÙ‰ '+evo.level+' / 5</b><span>'+(evo.level>=5?"ÙˆØµÙ„ Ø¥Ù„Ù‰ Ø£Ù‚ØµÙ‰ ØªØ·ÙˆØ±":(evo.xp%120)+' / 120 Ø®Ø¨Ø±Ø© Ù„Ù„ØªØ·ÙˆØ± Ø§Ù„ØªØ§Ù„ÙŠ')+'</span></div>';
-  const battleHtml=battle?'<div class="cardDetailStats"><div><small>Ø§Ù„Ø¯ÙØ§Ø¹</small><b>'+(battle.def+rpg.defenseBonus)+'</b></div><div><small>ÙØ±ØµØ© Ø§Ù„ØµØ¯</small><b>'+battle.block+'%</b></div><div><small>Ø§Ù„Ù…Ø±Ø§ÙˆØºØ©</small><b>'+battle.dodge+'%</b></div></div><div class="quest"><b>Ø§Ù„Ù…Ù‡Ø§Ø±Ø© Ø§Ù„Ù‚ØªØ§Ù„ÙŠØ© Â· '+battle.rank+'</b><span>'+battle.special+'</span></div>':'';
-  openPanel(c.icon+' '+c.name,'<div class="cardDetail '+c.id+'"><div class="cardDetailArt"><img class="detailPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span><b>âœ¦ '+c.side+' âœ¦</b></div><div class="cardDetailStats"><div><small>Ø§Ù„ØµØ­Ø©</small><b>'+c.max+'</b></div><div><small>Ø§Ù„Ù‡Ø¬ÙˆÙ…</small><b>'+c.atk+'</b></div><div><small>Ø§Ù„ÙØ¦Ø©</small><b>'+c.role+'</b></div></div><p>'+c.desc+'</p>'+evolutionHtml+battleHtml+'</div>');
+  const evolutionHtml='<div class="quest evolutionInfo"><b>مستوى RPG · '+rpg.level+'</b><span>الصحة '+rpg.health+' · الهجوم '+(c.atk+rpg.attackBonus)+' · الدفاع '+((battle?battle.def:8)+rpg.defenseBonus)+' · قوة المهارة '+Math.round(rpg.skillPower*100)+'% · '+rpg.next+' / '+rpg.needed+' خبرة للمستوى التالي</span><div class="questBar"><i style="width:'+(rpg.next/rpg.needed*100)+'%"></i></div></div><div class="quest"><b>التطور البصري · المستوى '+evo.level+' / 5</b><span>'+(evo.level>=5?"وصل إلى أقصى تطور":(evo.xp%120)+' / 120 خبرة للتطور التالي')+'</span></div>';
+  const battleHtml=battle?'<div class="cardDetailStats"><div><small>الدفاع</small><b>'+(battle.def+rpg.defenseBonus)+'</b></div><div><small>فرصة الصد</small><b>'+battle.block+'%</b></div><div><small>المراوغة</small><b>'+battle.dodge+'%</b></div></div><div class="quest"><b>المهارة القتالية · '+battle.rank+'</b><span>'+battle.special+'</span></div>':'';
+  openPanel(c.icon+' '+c.name,'<div class="cardDetail '+c.id+'"><div class="cardDetailArt"><img class="detailPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span><b>✦ '+c.side+' ✦</b></div><div class="cardDetailStats"><div><small>الصحة</small><b>'+c.max+'</b></div><div><small>الهجوم</small><b>'+c.atk+'</b></div><div><small>الفئة</small><b>'+c.role+'</b></div></div><p>'+c.desc+'</p>'+evolutionHtml+battleHtml+'</div>');
 }function renderCollection(){
-  openPanel("Ù…Ø¬Ù…ÙˆØ¹ØªÙŠ",'<div class="collection">'+cardPool.map(c=>{
+  openPanel("مجموعتي",'<div class="collection">'+cardPool.map(c=>{
     const on=profile.unlocked.includes(c.id);
-    return '<button type="button" onclick="inspectCard(\''+c.id+'\')" class="collectionCard '+(on?'':'locked')+'"><div class="collectionArt '+c.id+'">'+(on?'<img class="collectionPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" loading="lazy" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span>':'<span>?</span>')+'<i>âœ¦</i></div><div class="collectionInfo"><b>'+(on?c.name:'Ø¨Ø·Ø§Ù‚Ø© Ù…Ù‚ÙÙ„Ø©')+'</b><small>'+(on?c.role:'Ø§ÙƒØªØ´ÙÙ‡Ø§ ÙÙŠ Ù…Ø¨Ø§Ø±Ø§Ø©')+'</small><div class="collectionStats"><span>âš” '+(on?c.atk:'â€”')+'</span><span>â™¥ '+(on?c.max:'â€”')+'</span></div></div></button>';
+    return '<button type="button" onclick="inspectCard(\''+c.id+'\')" class="collectionCard '+(on?'':'locked')+'"><div class="collectionArt '+c.id+'">'+(on?'<img class="collectionPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" loading="lazy" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span>':'<span>?</span>')+'<i>✦</i></div><div class="collectionInfo"><b>'+(on?c.name:'بطاقة مقفلة')+'</b><small>'+(on?c.role:'اكتشفها في مباراة')+'</small><div class="collectionStats"><span>⚔ '+(on?c.atk:'—')+'</span><span>♥ '+(on?c.max:'—')+'</span></div></div></button>';
   }).join("")+'</div>');
 }
 function renderEncyclopedia(){
-  openPanel("Ù…ÙˆØ³ÙˆØ¹Ø© Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª",'<div>'+cardPool.map(c=>{const on=profile.unlocked.includes(c.id);return '<div class="quest"><b>'+c.icon+" "+(on?c.name:"Ø¨Ø·Ø§Ù‚Ø© ØºÙŠØ± Ù…ÙƒØªØ´ÙØ©")+'</b><span>'+(on?("HP "+c.max+" Â· Ù‡Ø¬ÙˆÙ… "+c.atk+" Â· "+c.role+" â€” "+c.desc):"Ø§Ù„Ø¹Ø¨ Ù…Ø¨Ø§Ø±ÙŠØ§Øª Ù„Ø§ÙƒØªØ´Ø§Ù Ù‡Ø°Ù‡ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø©.")+'</span></div>';}).join("")+'</div>');
+  openPanel("موسوعة البطاقات",'<div>'+cardPool.map(c=>{const on=profile.unlocked.includes(c.id);return '<div class="quest"><b>'+c.icon+" "+(on?c.name:"بطاقة غير مكتشفة")+'</b><span>'+(on?("HP "+c.max+" · هجوم "+c.atk+" · "+c.role+" — "+c.desc):"العب مباريات لاكتشاف هذه البطاقة.")+'</span></div>';}).join("")+'</div>');
 }
 
 let state;
 function freshCard(x){return {...x,hp:x.max,shield:0,skip:0,used:false,usedThisRound:false,ultimateCharge:0,ultimateUsed:false,evolutionLevel:1};}
 function freshRpgUnit(x){const unit=freshCard(x),progress=rpgProgressInfo(x.id);unit.baseMax=Number(x.max)||10;unit.baseAtk=Number(x.atk)||0;unit.rpgLevel=progress.level;unit.max=progress.health;unit.hp=unit.max;unit.atk=unit.baseAtk+progress.attackBonus;unit.skillPower=progress.skillPower;return unit;}
-function freshMainHero(){const progress=rpgProgressInfo("main-hero"),name=String(profile.mainHero?.name||"Ø¨Ø·Ù„ÙŠ").trim().slice(0,24)||"Ø¨Ø·Ù„ÙŠ";return {id:"main-hero",name,icon:"ðŸ‘‘",hp:progress.health,max:progress.health,baseMax:10,atk:5+progress.attackBonus,role:"Ø§Ù„Ø¨Ø·Ù„ Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠ",desc:"Ù‚Ø§Ø¦Ø¯ ØªØ´ÙƒÙŠÙ„ØªÙƒ Ø§Ù„Ø«Ø§Ø¨ØªØŒ ÙŠÙƒØªØ³Ø¨ Ø§Ù„Ø®Ø¨Ø±Ø© Ù…Ø¹ ÙƒÙ„ Ù…Ø¹Ø±ÙƒØ© Ù…ÙƒØªÙ…Ù„Ø©.",side:"Ø§Ù„Ø¨Ø·Ù„ Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠ",shield:0,skip:0,used:false,usedThisRound:false,ultimateCharge:0,ultimateUsed:false,evolutionLevel:1,rpgLevel:progress.level,skillPower:progress.skillPower};}
-function freshBotMainHero(name,level=1){const lv=Math.max(1,Number(level)||1),health=10+2*(lv-1),unit=freshMainHero();return {...unit,name:String(name||"Ù…Ù†Ø§ÙØ³ Ø§Ù„Ø³Ø§Ø­Ø©").slice(0,24),hp:health,max:health,rpgLevel:lv,atk:5+(lv-1),skillPower:1+(lv-1)*.05};}
+function freshMainHero(){const progress=rpgProgressInfo("main-hero"),name=String(profile.mainHero?.name||"بطلي").trim().slice(0,24)||"بطلي";return {id:"main-hero",name,icon:"👑",hp:progress.health,max:progress.health,baseMax:10,atk:5+progress.attackBonus,role:"البطل الرئيسي",desc:"قائد تشكيلتك الثابت، يكتسب الخبرة مع كل معركة مكتملة.",side:"البطل الرئيسي",shield:0,skip:0,used:false,usedThisRound:false,ultimateCharge:0,ultimateUsed:false,evolutionLevel:1,rpgLevel:progress.level,skillPower:progress.skillPower};}
+function freshBotMainHero(name,level=1){const lv=Math.max(1,Number(level)||1),health=10+2*(lv-1),unit=freshMainHero();return {...unit,name:String(name||"منافس الساحة").slice(0,24),hp:health,max:health,rpgLevel:lv,atk:5+(lv-1),skillPower:1+(lv-1)*.05};}
 function freshBotRpgUnit(x,level=1){const lv=Math.max(1,Number(level)||1),unit=freshCard(x);unit.baseMax=Number(x.max)||10;unit.baseAtk=Number(x.atk)||0;unit.rpgLevel=lv;unit.max=10+2*(lv-1);unit.hp=unit.max;unit.atk=unit.baseAtk+(lv-1);unit.skillPower=1+(lv-1)*.05;return unit;}
 function shuffle(arr){
   const a=[...arr];
@@ -423,17 +423,17 @@ function enemyDeckKey(cards){return cards.map(c=>c.id).sort().join("|");}
 function getRecentEnemyDecks(){try{const value=JSON.parse(localStorage.getItem(ENEMY_DECK_HISTORY_KEY)||"[]");return Array.isArray(value)?value.filter(x=>typeof x==="string").slice(-8):[];}catch{return [];}}
 function enemyDeckBalanceScore(cards,playerDeck=[]){
   const roles=cards.map(c=>String(c.role||""));
-  const hasDefense=roles.some(r=>/Ø¯ÙØ§Ø¹|Ø«Ø¨Ø§Øª|Ø­Ù…Ø§ÙŠØ©|ØªØ­ØµÙŠÙ†|Ø¹Ù…Ù„Ø§Ù‚/.test(r));
-  const hasSupport=roles.some(r=>/Ø¯Ø¹Ù…|Ø´ÙØ§Ø¡|Ø­ÙƒÙ…Ø©/.test(r));
-  const hasControl=roles.some(r=>/ØªØ­ÙƒÙ…|Ø²Ù…Ù†|Ø®Ø¯Ø§Ø¹|Ù…Ø±Ø§ÙˆØºØ©/.test(r));
+  const hasDefense=roles.some(r=>/دفاع|ثبات|حماية|تحصين|عملاق/.test(r));
+  const hasSupport=roles.some(r=>/دعم|شفاء|حكمة/.test(r));
+  const hasControl=roles.some(r=>/تحكم|زمن|خداع|مراوغة/.test(r));
   const hasBurst=cards.some(c=>Number(c.atk)>=8);
-  const hasAgility=roles.some(r=>/Ù…Ø±Ø§ÙˆØºØ©|Ø³Ø±Ø¹Ø©|Ø¯Ù‚Ø©/.test(r));
+  const hasAgility=roles.some(r=>/مراوغة|سرعة|دقة/.test(r));
   let score=[hasDefense,hasSupport,hasControl,hasBurst,hasAgility].filter(Boolean).length*4;
   score-=roles.length-new Set(roles).size;
   if(playerDeck.some(c=>Number(c.atk)>=9)&&hasDefense)score+=3;
   if(playerDeck.some(c=>Number(c.baseMax||c.max)>=34)&&hasBurst)score+=3;
-  if(playerDeck.some(c=>/Ø¯Ø¹Ù…|Ø´ÙØ§Ø¡/.test(c.role||""))&&hasControl)score+=3;
-  if(playerDeck.some(c=>/Ù…Ø±Ø§ÙˆØºØ©/.test(c.role||""))&&hasBurst)score+=2;
+  if(playerDeck.some(c=>/دعم|شفاء/.test(c.role||""))&&hasControl)score+=3;
+  if(playerDeck.some(c=>/مراوغة/.test(c.role||""))&&hasBurst)score+=2;
   return score;
 }
 function buildFreshEnemyDeck(playerIds,playerDeck=[]){
@@ -448,12 +448,12 @@ function buildFreshEnemyDeck(playerIds,playerDeck=[]){
   if(!chosen){for(let attempt=0;attempt<40;attempt++){const candidate=shuffle(available).slice(0,4),score=enemyDeckBalanceScore(candidate,playerDeck);if(score>best){chosen=candidate;key=enemyDeckKey(candidate);best=score;}}}
   try{localStorage.setItem(ENEMY_DECK_HISTORY_KEY,JSON.stringify([...history,key].slice(-8)));}catch{}
   const teamLevel=playerDeck.reduce((sum,unit)=>sum+(Number(unit.rpgLevel)||1),0)/Math.max(1,playerDeck.length),minOpponentLevel=Math.max(1,Math.ceil(teamLevel-1)),maxOpponentLevel=Math.max(minOpponentLevel,Math.floor(teamLevel+1)),opponentLevel=minOpponentLevel+Math.floor(Math.random()*(maxOpponentLevel-minOpponentLevel+1));
-  return [window.makeRandomArenaBotHero?freshBotMainHero(window.makeRandomArenaBotHero().name,opponentLevel):freshBotMainHero("Ù…Ù†Ø§ÙØ³ Ø§Ù„Ø³Ø§Ø­Ø©",opponentLevel),...chosen.map(card=>freshBotRpgUnit(card,opponentLevel))];
+  return [window.makeRandomArenaBotHero?freshBotMainHero(window.makeRandomArenaBotHero().name,opponentLevel):freshBotMainHero("منافس الساحة",opponentLevel),...chosen.map(card=>freshBotRpgUnit(card,opponentLevel))];
 }
 function startMatch(mode="normal"){const bot=mode==="bot"&&state?state.bot:null;state=bot?{mode:"bot",bot,botMemory:{playerAttackers:{},focusReceived:{},observations:0,lastObserved:""}}:{mode:"normal"};matchPlayerWins=0;matchEnemyWins=0;battleNumber=0;matchOver=false;battleEnding=false;newState();}
 function updateMatchHud(){
   const el=document.getElementById("matchScore");
-  if(el)el.textContent="Ø§Ù„Ù…Ø¨Ø§Ø±Ø§Ø©: "+matchPlayerWins+" â€” "+matchEnemyWins;
+  if(el)el.textContent="المباراة: "+matchPlayerWins+" — "+matchEnemyWins;
 }
 function newState(){
   battleNumber++;battleEnding=false;
@@ -477,20 +477,20 @@ function newState(){
   state.matchBattleNumber=battleNumber;
   state.player.forEach(u=>{u.used=false;u.usedThisRound=false;u.evolutionLevel=cardProgressInfo(u.id).level;});state.enemy.forEach(u=>{u.usedThisRound=false;u.evolutionLevel=1;});
   updateMatchHud();render();
-  msg(state.mode==="bot"?"ØªØ­Ø¯ÙŠ "+state.bot.name+" â€” Ø§Ø®ØªØ± Ø£ÙØ¶Ù„ ØªØ­Ø±ÙƒØ§ØªÙƒ.":"ØªÙ… ØªÙˆØ²ÙŠØ¹ ØªØ´ÙƒÙŠÙ„ØªÙƒ Ø§Ù„Ù…Ø­ÙÙˆØ¸Ø©ØŒ ÙˆØ§Ø®ØªÙŠØ± Ù„Ù„Ø®ØµÙ… ÙØ±ÙŠÙ‚ Ø¬Ø¯ÙŠØ¯ Ø¹Ø´ÙˆØ§Ø¦ÙŠÙ‹Ø§ Ø¯ÙˆÙ† ØªÙƒØ±Ø§Ø± Ø¢Ø®Ø± 8 ØªØ´ÙƒÙŠÙ„Ø§Øª.");
+  msg(state.mode==="bot"?"تحدي "+state.bot.name+" — اختر أفضل تحركاتك.":"تم توزيع تشكيلتك المحفوظة، واختير للخصم فريق جديد عشوائيًا دون تكرار آخر 8 تشكيلات.");
 }
 function alive(arr){return arr.filter(x=>x.hp>0);}
 function msg(t){document.getElementById("message").textContent=t;}
 function unitHtml(u,i,enemy){
  const pct=Math.max(0,u.hp/u.max*100),attack=state.lastAttack||{};
  const attacking=attack.attacker===u.id&&attack.side===(enemy?"enemy":"player"),hit=attack.target===u.id,spent=!enemy&&u.usedThisRound;
- const status=(u.shield>0?"Ø¯Ø±Ø¹ ":"")+(u.skip>0?"Ù…ÙØ¹Ø·Ù‘Ù„":"");
+ const status=(u.shield>0?"درع ":"")+(u.skip>0?"مُعطّل":"");
 
- return '<button class="unit card-unit '+u.id+' '+(enemy?"foe-unit ":"ally-unit ")+(u.hp<=0?"dead ":"")+(spent?"exhausted ":"")+(attacking?"arena-attacking ":"")+(hit?"arena-hit ":"")+(state.selected===i&&!enemy?"selected ":"")+(state.target===i&&enemy?"target ":"")+(!enemy?"evo-level-"+(u.evolutionLevel||1)+" ":"")+'" '+(u.hp<=0||spent?"disabled":"")+'><span class="effect">'+status+'</span><span class="rpgLevelTag">Lv '+(u.rpgLevel||1)+'</span><div class="unitArt"><img class="unitPortrait" src="assets/cards/'+u.id+'.webp" alt="'+escapeGameHTML(u.name)+'" loading="lazy" onerror="this.hidden=true"><span class="uicon" style="display:none">'+u.icon+'</span><span class="artSigil">âœ¦</span></div><div class="uname">'+escapeGameHTML(u.name)+'</div><div class="mini"><i style="width:'+pct+'%"></i></div><div class="uhp">'+Math.max(0,u.hp)+' / '+u.max+'</div><div class="uhp">âš” '+u.atk+' Â· '+u.role+'</div>'+(hit&&attack.damage>0?'<span class="arenaDamage">-'+attack.damage+'</span>':'')+'</button>';
+ return '<button class="unit card-unit '+u.id+' '+(enemy?"foe-unit ":"ally-unit ")+(u.hp<=0?"dead ":"")+(spent?"exhausted ":"")+(attacking?"arena-attacking ":"")+(hit?"arena-hit ":"")+(state.selected===i&&!enemy?"selected ":"")+(state.target===i&&enemy?"target ":"")+(!enemy?"evo-level-"+(u.evolutionLevel||1)+" ":"")+'" '+(u.hp<=0||spent?"disabled":"")+'><span class="effect">'+status+'</span><span class="rpgLevelTag">Lv '+(u.rpgLevel||1)+'</span><div class="unitArt"><img class="unitPortrait" src="assets/cards/'+u.id+'.webp" alt="'+escapeGameHTML(u.name)+'" loading="lazy" onerror="this.hidden=true"><span class="uicon" style="display:none">'+u.icon+'</span><span class="artSigil">✦</span></div><div class="uname">'+escapeGameHTML(u.name)+'</div><div class="mini"><i style="width:'+pct+'%"></i></div><div class="uhp">'+Math.max(0,u.hp)+' / '+u.max+'</div><div class="uhp">⚔ '+u.atk+' · '+u.role+'</div>'+(hit&&attack.damage>0?'<span class="arenaDamage">-'+attack.damage+'</span>':'')+'</button>';
 }
 function handCardHtml(u,i){
  const pct=Math.max(0,u.hp/u.max*100),selected=state.selected===i,artClass="art-"+u.id+" evo-level-"+(u.evolutionLevel||1);
- return '<button class="handCard '+artClass+' '+(selected?"picked ":"")+(u.hp<=0?"fallen ":"")+(u.usedThisRound?"spent ":"")+'" '+(u.hp<=0||u.usedThisRound?"disabled":"")+'><span class="handRpgLevel">Lv '+(u.rpgLevel||1)+'</span><span class="handRarity">'+(u.role||"Ù…Ù‚Ø§ØªÙ„")+'</span><span class="handArtwork"><i class="artGlow"></i><img class="handPortrait" src="assets/cards/'+u.id+'.webp" alt="'+escapeGameHTML(u.name)+'" loading="lazy" onerror="this.hidden=true"><b style="display:none">'+u.icon+'</b><i class="artRune">âœ¦</i></span><b class="handName">'+escapeGameHTML(u.name)+'</b><span class="handStats"><i>âš” '+u.atk+'</i><i>â™¥ '+u.hp+'/'+u.max+'</i></span><span class="handHealth"><i style="width:'+pct+'%"></i></span><span class="handAbility">'+(u.desc||u.side||"Ù‚Ø¯Ø±Ø© Ù‚ØªØ§Ù„ÙŠØ©")+'</span></button>';
+ return '<button class="handCard '+artClass+' '+(selected?"picked ":"")+(u.hp<=0?"fallen ":"")+(u.usedThisRound?"spent ":"")+'" '+(u.hp<=0||u.usedThisRound?"disabled":"")+'><span class="handRpgLevel">Lv '+(u.rpgLevel||1)+'</span><span class="handRarity">'+(u.role||"مقاتل")+'</span><span class="handArtwork"><i class="artGlow"></i><img class="handPortrait" src="assets/cards/'+u.id+'.webp" alt="'+escapeGameHTML(u.name)+'" loading="lazy" onerror="this.hidden=true"><b style="display:none">'+u.icon+'</b><i class="artRune">✦</i></span><b class="handName">'+escapeGameHTML(u.name)+'</b><span class="handStats"><i>⚔ '+u.atk+'</i><i>♥ '+u.hp+'/'+u.max+'</i></span><span class="handHealth"><i style="width:'+pct+'%"></i></span><span class="handAbility">'+(u.desc||u.side||"قدرة قتالية")+'</span></button>';
 }
 function render(){
   const arena=document.querySelector("#battleScreen .arena");if(arena)arena.classList.toggle("targetMode",state.selected!==null&&state.turn==="player");
@@ -499,46 +499,46 @@ function render(){
   pb.innerHTML=state.player.map((u,i)=>unitHtml(u,i,false)).join("");
   eb.innerHTML=state.enemy.map((u,i)=>unitHtml(u,i,true)).join("");
   if(window.renderArenaStage)window.renderArenaStage(state,selectPlayer,selectTarget);
-  state.player.forEach((u,i)=>{const b=pb.children[i];if(b&&u.hp>0){b.type="button";b.setAttribute("aria-label","Ø§Ø®ØªØ± Ø§Ù„Ù…Ù‡Ø§Ø¬Ù…: "+u.name);b.onclick=()=>selectPlayer(i);b.addEventListener("pointerup",e=>{if(e.pointerType==="touch"){e.preventDefault();selectPlayer(i);}},{passive:false});}});
+  state.player.forEach((u,i)=>{const b=pb.children[i];if(b&&u.hp>0){b.type="button";b.setAttribute("aria-label","اختر المهاجم: "+u.name);b.onclick=()=>selectPlayer(i);b.addEventListener("pointerup",e=>{if(e.pointerType==="touch"){e.preventDefault();selectPlayer(i);}},{passive:false});}});
   const hand=document.getElementById("playerHand");
   if(hand){
     hand.innerHTML=state.player.map((u,i)=>handCardHtml(u,i)).join("");
-    state.player.forEach((u,i)=>{const b=hand.children[i];if(b&&u.hp>0){b.type="button";b.setAttribute("aria-label","Ø§Ø®ØªØ± Ø§Ù„Ù…Ù‡Ø§Ø¬Ù…: "+u.name);b.onclick=()=>selectPlayer(i);b.addEventListener("pointerup",e=>{if(e.pointerType==="touch"){e.preventDefault();selectPlayer(i);}},{passive:false});}});
+    state.player.forEach((u,i)=>{const b=hand.children[i];if(b&&u.hp>0){b.type="button";b.setAttribute("aria-label","اختر المهاجم: "+u.name);b.onclick=()=>selectPlayer(i);b.addEventListener("pointerup",e=>{if(e.pointerType==="touch"){e.preventDefault();selectPlayer(i);}},{passive:false});}});
   }
-  state.enemy.forEach((u,i)=>{const b=eb.children[i];if(b&&u.hp>0){b.type="button";b.setAttribute("aria-label","Ù‡Ø§Ø¬Ù… Ø§Ù„Ù‡Ø¯Ù: "+u.name);b.onclick=()=>selectTarget(i);b.addEventListener("pointerup",e=>{if(e.pointerType==="touch"){e.preventDefault();selectTarget(i);}},{passive:false});}});
-  const cp=document.getElementById("combatPrompt");if(cp){cp.textContent=state.over?"Ø§Ù†ØªÙ‡Øª Ø§Ù„Ù…ÙˆØ§Ø¬Ù‡Ø©":state.turn!=="player"?"Ø¯ÙˆØ± Ø§Ù„Ø®ØµÙ…â€¦":state.selected===null?"â‘  Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø¨Ø·Ø§Ù‚Ø© Ù…Ù† ÙØ±ÙŠÙ‚Ùƒ Ù„Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ù…Ù‡Ø§Ø¬Ù…":"â‘¡ Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø¨Ø·Ø§Ù‚Ø© Ù…Ù† Ø§Ù„Ø®ØµÙ… Ù„ØªÙˆØ¬ÙŠÙ‡ Ø§Ù„Ù‡Ø¬ÙˆÙ…";cp.classList.toggle("targetMode",state.selected!==null&&state.turn==="player");}
+  state.enemy.forEach((u,i)=>{const b=eb.children[i];if(b&&u.hp>0){b.type="button";b.setAttribute("aria-label","هاجم الهدف: "+u.name);b.onclick=()=>selectTarget(i);b.addEventListener("pointerup",e=>{if(e.pointerType==="touch"){e.preventDefault();selectTarget(i);}},{passive:false});}});
+  const cp=document.getElementById("combatPrompt");if(cp){cp.textContent=state.over?"انتهت المواجهة":state.turn!=="player"?"دور الخصم…":state.selected===null?"① اضغط على بطاقة من فريقك لاختيار المهاجم":"② اضغط على بطاقة من الخصم لتوجيه الهجوم";cp.classList.toggle("targetMode",state.selected!==null&&state.turn==="player");}
   const ultimateButton=document.getElementById("ultimateAction"),ultimateHero=state.selected===null?null:state.player[state.selected];
-  if(ultimateButton){const charge=ultimateHero?Math.max(0,ultimateHero.ultimateCharge||0):0;ultimateButton.disabled=!ultimateHero||charge<100||ultimateHero.ultimateUsed||state.over||state.turn!=="player";ultimateButton.classList.toggle("ready",!ultimateButton.disabled);ultimateButton.classList.toggle("armed",!!state.ultimateMode);ultimateButton.textContent=state.ultimateMode?"âœ¦ Ø§Ø®ØªØ± Ù‡Ø¯Ù Ø§Ù„Ø¶Ø±Ø¨Ø© Ø§Ù„Ù†Ù‡Ø§Ø¦ÙŠØ©":ultimateHero?(ultimateHero.ultimateUsed?"âœ¦ Ø§Ø³ØªÙØ®Ø¯Ù…Øª Ø§Ù„Ø¶Ø±Ø¨Ø© Ø§Ù„Ù†Ù‡Ø§Ø¦ÙŠØ©":`âœ¦ ${window.getCardUltimateName?window.getCardUltimateName(ultimateHero.id):"Ø§Ù„Ø¶Ø±Ø¨Ø© Ø§Ù„Ù†Ù‡Ø§Ø¦ÙŠØ©"} Â· ${charge}%`):"âœ¦ Ø§Ù„Ø¶Ø±Ø¨Ø© Ø§Ù„Ù†Ù‡Ø§Ø¦ÙŠØ© Â· Ø§Ø®ØªØ± Ø¨Ø·Ù„Ø§Ù‹";}
-  document.getElementById("round").textContent="Ø§Ù„Ù…Ø¹Ø±ÙƒØ© "+battleNumber+" Ù…Ù† 3 Â· Ø§Ù„Ø¯ÙˆØ± "+state.round;
+  if(ultimateButton){const charge=ultimateHero?Math.max(0,ultimateHero.ultimateCharge||0):0;ultimateButton.disabled=!ultimateHero||charge<100||ultimateHero.ultimateUsed||state.over||state.turn!=="player";ultimateButton.classList.toggle("ready",!ultimateButton.disabled);ultimateButton.classList.toggle("armed",!!state.ultimateMode);ultimateButton.textContent=state.ultimateMode?"✦ اختر هدف الضربة النهائية":ultimateHero?(ultimateHero.ultimateUsed?"✦ استُخدمت الضربة النهائية":`✦ ${window.getCardUltimateName?window.getCardUltimateName(ultimateHero.id):"الضربة النهائية"} · ${charge}%`):"✦ الضربة النهائية · اختر بطلاً";}
+  document.getElementById("round").textContent="المعركة "+battleNumber+" من 3 · الدور "+state.round;
   updateMatchHud();
-  document.getElementById("turn").textContent=state.turn==="player"?"Ø£Ù†Øª":"Ø§Ù„Ø®ØµÙ…";
+  document.getElementById("turn").textContent=state.turn==="player"?"أنت":"الخصم";
   document.getElementById("combo").textContent=state.combo;
-  document.getElementById("playerCount").textContent=alive(state.player).length+" Ø¨Ø·Ø§Ù‚Ø§Øª";
-  document.getElementById("enemyCount").textContent=alive(state.enemy).length+" Ø¨Ø·Ø§Ù‚Ø§Øª";
-  document.getElementById("endTurn").disabled=state.over||state.turn!=="player";document.getElementById("endTurn").textContent=state.turn==="player"?"ØªØ®Ø·ÙŠ Ø§Ù„Ù‡Ø¬ÙˆÙ…":"Ø¯ÙˆØ± Ø§Ù„Ø®ØµÙ…";
+  document.getElementById("playerCount").textContent=alive(state.player).length+" بطاقات";
+  document.getElementById("enemyCount").textContent=alive(state.enemy).length+" بطاقات";
+  document.getElementById("endTurn").disabled=state.over||state.turn!=="player";document.getElementById("endTurn").textContent=state.turn==="player"?"تخطي الهجوم":"دور الخصم";
 }
 function selectPlayer(i){
  if(state.over||state.turn!=="player"||!state.player[i]||state.player[i].hp<=0||state.player[i].usedThisRound)return;
 
- state.selected=i;state.ultimateMode=false;state.target=null;msg("ØªÙ… Ø§Ø®ØªÙŠØ§Ø± "+state.player[i].name+". Ø§Ø¶ØºØ· Ø§Ù„Ø¢Ù† Ø¹Ù„Ù‰ Ø£ÙŠ Ø¨Ø·Ø§Ù‚Ø© Ø­ÙŠØ© Ù…Ù† Ø§Ù„Ø®ØµÙ… Ù„ØªÙ‡Ø§Ø¬Ù…Ù‡Ø§.");render();
+ state.selected=i;state.ultimateMode=false;state.target=null;msg("تم اختيار "+state.player[i].name+". اضغط الآن على أي بطاقة حية من الخصم لتهاجمها.");render();
 }
 function selectTarget(i){if(state.selected===null||state.over||state.turn!=="player"||!state.enemy[i]||state.enemy[i].hp<=0)return;state.target=i;if(state.ultimateMode)playUltimate(state.selected,i);else playCard(state.selected,i);}
 function playCard(pi,ei){
  const a=state.player[pi],t=state.enemy[ei];if(!a||!t||a.hp<=0||t.hp<=0||a.usedThisRound)return;
- const result=window.resolveArenaAttack(a,t,"player");if(!result)return;a.usedThisRound=true;const evolution=cardProgressInfo(a.id);a.evolutionLevel=evolution.level;if(evolution.leveled)result.message+=" âœ¨ Ø§Ø±ØªÙ‚Ù‰ "+a.name+" Ø¥Ù„Ù‰ Ø§Ù„Ù…Ø³ØªÙˆÙ‰ "+a.evolutionLevel+"!";
+ const result=window.resolveArenaAttack(a,t,"player");if(!result)return;a.usedThisRound=true;const evolution=cardProgressInfo(a.id);a.evolutionLevel=evolution.level;if(evolution.leveled)result.message+=" ✨ ارتقى "+a.name+" إلى المستوى "+a.evolutionLevel+"!";
  state.lastAttack={side:"player",attacker:a.id,target:t.id,damage:result.damage,type:result.type};state.selected=null;state.target=null;state.ultimateMode=false;state.turn="enemy";render();msg(result.message);
  if(result.killed){profile.kills++;state.combo++;saveProfile();}
  window.playBattleSound?.(result.ultimate?"ultimate":result.type==="normal"?"attack":result.type);window.showBattleCinematic(a,t,result,"player",state,()=>{if(alive(state.enemy).length===0)checkWin();else enemyAction();});
 }
 function playUltimate(pi,ei){
  const a=state.player[pi],t=state.enemy[ei];if(!a||!t||a.hp<=0||t.hp<=0||a.usedThisRound||a.ultimateUsed||(a.ultimateCharge||0)<100)return;
- const result=window.resolveArenaAttack(a,t,"player",{ultimate:true});if(!result)return;a.usedThisRound=true;const evolution=cardProgressInfo(a.id);a.evolutionLevel=evolution.level;if(evolution.leveled)result.message+=" âœ¨ Ø§Ø±ØªÙ‚Ù‰ "+a.name+" Ø¥Ù„Ù‰ Ø§Ù„Ù…Ø³ØªÙˆÙ‰ "+a.evolutionLevel+"!";state.lastAttack={side:"player",attacker:a.id,target:t.id,damage:result.damage,type:result.type,ultimate:true};state.selected=null;state.target=null;state.ultimateMode=false;state.turn="enemy";render();msg(result.message);
+ const result=window.resolveArenaAttack(a,t,"player",{ultimate:true});if(!result)return;a.usedThisRound=true;const evolution=cardProgressInfo(a.id);a.evolutionLevel=evolution.level;if(evolution.leveled)result.message+=" ✨ ارتقى "+a.name+" إلى المستوى "+a.evolutionLevel+"!";state.lastAttack={side:"player",attacker:a.id,target:t.id,damage:result.damage,type:result.type,ultimate:true};state.selected=null;state.target=null;state.ultimateMode=false;state.turn="enemy";render();msg(result.message);
  if(result.killed){profile.kills++;state.combo++;saveProfile();}
  window.playBattleSound?.(result.ultimate?"ultimate":result.type==="normal"?"attack":result.type);window.showBattleCinematic(a,t,result,"player",state,()=>{if(alive(state.enemy).length===0)checkWin();else enemyAction();});
 }
 function readyCards(team){for(const u of team){if(u.hp>0&&u.skip>0&&!u.usedThisRound){u.skip--;u.usedThisRound=true;}}return team.filter(u=>u.hp>0&&!u.usedThisRound);}
 function resetCombatRound(){
- [...state.player,...state.enemy].forEach(u=>{u.usedThisRound=false;u.duelUsed=false;u.atkDebuff=0;});state.round++;state.turn="player";state.selected=null;state.target=null;state.ultimateMode=false;state.lastAttack=null;msg("Ø¨Ø¯Ø£Øª Ø¬ÙˆÙ„Ø© Ø¬Ø¯ÙŠØ¯Ø©! Ø¹Ø§Ø¯Øª Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ù‚Ø§Ø¯Ø±Ø© Ø¥Ù„Ù‰ Ø§Ù„Ù‚ØªØ§Ù„.");render();
+ [...state.player,...state.enemy].forEach(u=>{u.usedThisRound=false;u.duelUsed=false;u.atkDebuff=0;});state.round++;state.turn="player";state.selected=null;state.target=null;state.ultimateMode=false;state.lastAttack=null;msg("بدأت جولة جديدة! عادت البطاقات القادرة إلى القتال.");render();
 }
 function readyPlayerCards(){return readyCards(state.player);}
 function continueCombat(){
@@ -549,7 +549,7 @@ function continueCombat(){
  const er=readyCards(state.enemy);
  if(er.length){state.turn="enemy";render();window.setTimeout(enemyAction,550);return;}resetCombatRound();
 }
-function endTurn(){if(state.over||state.turn!=="player")return;state.selected=null;state.target=null;state.ultimateMode=false;state.turn="enemy";render();msg("ØªØ®Ø·ÙŠØª Ø§Ù„Ù‡Ø¬ÙˆÙ…Ø› Ø§Ù„Ø®ØµÙ… ÙŠÙ†ÙØ° Ù‡Ø¬ÙˆÙ…Ù‡ Ø§Ù„Ø¢Ù†.");window.setTimeout(enemyAction,350);}
+function endTurn(){if(state.over||state.turn!=="player")return;state.selected=null;state.target=null;state.ultimateMode=false;state.turn="enemy";render();msg("تخطيت الهجوم؛ الخصم ينفذ هجومه الآن.");window.setTimeout(enemyAction,350);}
 function enemyAction(){
  if(state.over||state.turn!=="enemy")return;if(!alive(state.player).length||!alive(state.enemy).length){checkWin();return;}
  const attackers=readyCards(state.enemy),targets=alive(state.player);if(!attackers.length){continueCombat();return;}
@@ -565,10 +565,10 @@ function finishMatch(win){
   if(win){profile.wins++;profile.questWins++;addXP(50);}
   else {profile.losses++;addXP(20);}
   saveProfile();updateHome();render();
-  document.getElementById("resultIcon").textContent=win?"ðŸ†":"ðŸ’«";
-  document.getElementById("resultTitle").textContent=win?"ÙÙˆØ² Ø¨Ø§Ù„Ù…Ø¨Ø§Ø±Ø§Ø©!":"Ø®Ø³Ø§Ø±Ø© Ø§Ù„Ù…Ø¨Ø§Ø±Ø§Ø©";
-  document.getElementById("resultText").textContent="Ø§Ù„Ù†ØªÙŠØ¬Ø© Ø§Ù„Ù†Ù‡Ø§Ø¦ÙŠØ© "+matchPlayerWins+" â€” "+matchEnemyWins+" Ø¨Ø¹Ø¯ "+battleNumber+" Ù…Ø¹Ø§Ø±Ùƒ.";
-  document.getElementById("playAgain").textContent="Ù…Ø¨Ø§Ø±Ø§Ø© Ø¬Ø¯ÙŠØ¯Ø©";
+  document.getElementById("resultIcon").textContent=win?"🏆":"💫";
+  document.getElementById("resultTitle").textContent=win?"فوز بالمباراة!":"خسارة المباراة";
+  document.getElementById("resultText").textContent="النتيجة النهائية "+matchPlayerWins+" — "+matchEnemyWins+" بعد "+battleNumber+" معارك.";
+  document.getElementById("playAgain").textContent="مباراة جديدة";
   document.getElementById("overlay").classList.add("show");
 }
 function finishBattle(win){
@@ -582,17 +582,17 @@ function finishBattle(win){
       profile.towerPoints+=2;
       if(completed<50)profile.towerFloor=completed+1;
       saveProfile();updateHome();render();
-      document.getElementById("resultIcon").textContent="ðŸ¯";
-      document.getElementById("resultTitle").textContent="ØªÙ… Ø§Ø¬ØªÙŠØ§Ø² Ø§Ù„Ø·Ø§Ø¨Ù‚ "+completed;
-      document.getElementById("resultText").textContent="Ø­ØµÙ„Øª Ø¹Ù„Ù‰ Ù†Ù‚Ø·ØªÙŠÙ† Ø­Ø±ØªÙŠÙ†. Ø§Ù„Ø·Ø§Ø¨Ù‚ Ø§Ù„ØªØ§Ù„ÙŠ: "+(completed<50?completed+1:"Ø§ÙƒØªÙ…Ù„Øª Ø§Ù„Ù‚Ù…Ø©!");
-      document.getElementById("playAgain").textContent=completed===50?"Ø§Ù„Ø¹ÙˆØ¯Ø© Ù„Ù„Ø¨Ø±Ø¬":"Ø§Ù„Ø·Ø§Ø¨Ù‚ Ø§Ù„ØªØ§Ù„ÙŠ";
+      document.getElementById("resultIcon").textContent="🏯";
+      document.getElementById("resultTitle").textContent="تم اجتياز الطابق "+completed;
+      document.getElementById("resultText").textContent="حصلت على نقطتين حرتين. الطابق التالي: "+(completed<50?completed+1:"اكتملت القمة!");
+      document.getElementById("playAgain").textContent=completed===50?"العودة للبرج":"الطابق التالي";
       document.getElementById("overlay").classList.add("show");
       if(completed===50||[5,10,15,20,30,40,50].includes(completed))window._towerRewardPending=true;
     }else{
-      document.getElementById("resultIcon").textContent="ðŸ’«";
-      document.getElementById("resultTitle").textContent="Ø§Ù†ØªÙ‡Øª Ù…Ø­Ø§ÙˆÙ„Ø© Ø§Ù„Ø¨Ø±Ø¬";
-      document.getElementById("resultText").textContent="Ø³ØªØ¨Ù‚Ù‰ Ø¹Ù†Ø¯ Ø§Ù„Ø·Ø§Ø¨Ù‚ "+profile.towerFloor+" ÙˆÙŠÙ…ÙƒÙ†Ùƒ Ø§Ù„Ù…Ø­Ø§ÙˆÙ„Ø© Ù…Ù† Ø¬Ø¯ÙŠØ¯.";
-      document.getElementById("playAgain").textContent="Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ù…Ø­Ø§ÙˆÙ„Ø©";
+      document.getElementById("resultIcon").textContent="💫";
+      document.getElementById("resultTitle").textContent="انتهت محاولة البرج";
+      document.getElementById("resultText").textContent="ستبقى عند الطابق "+profile.towerFloor+" ويمكنك المحاولة من جديد.";
+      document.getElementById("playAgain").textContent="إعادة المحاولة";
       document.getElementById("overlay").classList.add("show");
     }
     return;
@@ -605,10 +605,10 @@ function finishBattle(win){
     finishMatch(matchPlayerWins>=2);
     return;
   }
-  document.getElementById("resultIcon").textContent=win?"âš”ï¸":"ðŸ›¡ï¸";
-  document.getElementById("resultTitle").textContent="Ø§Ù†ØªÙ‡Øª Ø§Ù„Ù…Ø¹Ø±ÙƒØ© "+battleNumber;
-  document.getElementById("resultText").textContent="Ø§Ù„Ù†ØªÙŠØ¬Ø© "+matchPlayerWins+" â€” "+matchEnemyWins+(matchPlayerWins===1&&matchEnemyWins===1?" Â· Ø§Ù„Ù…Ø¹Ø±ÙƒØ© Ø§Ù„Ø«Ø§Ù„Ø«Ø© Ø­Ø§Ø³Ù…Ø©!":" Â· Ø§Ø³ØªØ¹Ø¯ Ù„Ù„Ù…Ø¹Ø±ÙƒØ© Ø§Ù„ØªØ§Ù„ÙŠØ©.");
-  document.getElementById("playAgain").textContent="Ø§Ù„Ù…Ø¹Ø±ÙƒØ© Ø§Ù„ØªØ§Ù„ÙŠØ©";
+  document.getElementById("resultIcon").textContent=win?"⚔️":"🛡️";
+  document.getElementById("resultTitle").textContent="انتهت المعركة "+battleNumber;
+  document.getElementById("resultText").textContent="النتيجة "+matchPlayerWins+" — "+matchEnemyWins+(matchPlayerWins===1&&matchEnemyWins===1?" · المعركة الثالثة حاسمة!":" · استعد للمعركة التالية.");
+  document.getElementById("playAgain").textContent="المعركة التالية";
   document.getElementById("overlay").classList.add("show");
 }
 function checkWin(){
@@ -617,7 +617,7 @@ function checkWin(){
 }
 function finish(win){finishBattle(win);}
 
-document.getElementById("ultimateAction")?.addEventListener("click",()=>{const hero=state&&state.selected!==null?state.player[state.selected]:null;if(!hero||(hero.ultimateCharge||0)<100||hero.ultimateUsed||hero.usedThisRound)return;state.ultimateMode=!state.ultimateMode;msg(state.ultimateMode?"ØªÙ… ØªØ¬Ù‡ÙŠØ² Ø§Ù„Ø¶Ø±Ø¨Ø© Ø§Ù„Ù†Ù‡Ø§Ø¦ÙŠØ© Ù„Ù€ "+hero.name+". Ø§Ø®ØªØ± Ù‡Ø¯ÙÙƒ!":"ØªÙ… Ø¥Ù„ØºØ§Ø¡ Ø§Ù„Ø¶Ø±Ø¨Ø© Ø§Ù„Ù†Ù‡Ø§Ø¦ÙŠØ©.");render();});
+document.getElementById("ultimateAction")?.addEventListener("click",()=>{const hero=state&&state.selected!==null?state.player[state.selected]:null;if(!hero||(hero.ultimateCharge||0)<100||hero.ultimateUsed||hero.usedThisRound)return;state.ultimateMode=!state.ultimateMode;msg(state.ultimateMode?"تم تجهيز الضربة النهائية لـ "+hero.name+". اختر هدفك!":"تم إلغاء الضربة النهائية.");render();});
 document.getElementById("endTurn").onclick=endTurn;
 document.getElementById("reset").onclick=newState;
 document.getElementById("playAgain").onclick=()=>{
@@ -654,6 +654,5 @@ showScreen("homeScreen");
 </script>
 <script src="intro-sequence.js?v=2"></script>
 <script src="modes.js?v=16"></script>
-<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">Ù…ÙˆØ§Ø¬Ù‡Ø© Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª</div><div class="duelRound" id="duelRound">Ø§Ù„Ù…Ø¨Ø§Ø±Ø²Ø©</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">ØªØ³ØªØ¹Ø¯ Ø§Ù„Ø¨Ø·Ø§Ù‚ØªØ§Ù† Ù„Ù„Ù‚ØªØ§Ù„...</div><div class="duelControls"><button class="duelAction" id="duelAction">âš”ï¸ Ø¨Ø¯Ø¡ Ø§Ù„Ù‡Ø¬ÙˆÙ…</button><button class="duelPause" id="duelPause">â¸ï¸ Ø¥ÙŠÙ‚Ø§Ù</button><button class="duelFinish" id="duelFinish">ðŸ Ø¥Ù†Ù‡Ø§Ø¡ Ø§Ù„Ù…ÙˆØ§Ø¬Ù‡Ø©</button><button class="duelRetreat" id="duelRetreat">ðŸšª Ø§Ù†Ø³Ø­Ø§Ø¨</button></div></div></div><script src="battle-cinematic.js?v=11"></script><script src="battle-stage.js?v=11"></script><script src="battle-motion.js?v=8"></script><script src="duel.js?v=16"></script><script src="battle-audio.js?v=2"></script></body>
+<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=11"></script><script src="battle-stage.js?v=11"></script><script src="battle-motion.js?v=8"></script><script src="duel.js?v=16"></script><script src="battle-audio.js?v=2"></script></body>
 </html>
-
