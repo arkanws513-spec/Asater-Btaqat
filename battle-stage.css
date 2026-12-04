@@ -611,3 +611,59 @@
 @media(prefers-reduced-motion:reduce){
   #battleScreen .arenaFighter{rotate:none!important}
 }
+
+/* 2.5D painted-hero pass: preserve the original artwork; add painterly depth with light, edge separation and grounded shadows. */
+#battleScreen .fighterBody{isolation:isolate;perspective:900px}
+#battleScreen .fighterBody::before{
+ content:"";position:absolute;z-index:0;left:14%;right:14%;top:8%;bottom:12%;
+ border-radius:48%;background:radial-gradient(ellipse at 50% 45%,var(--hero-aura,#8bdcff) 0%,transparent 69%);
+ opacity:.34;filter:blur(13px);mix-blend-mode:screen;pointer-events:none;
+}
+#battleScreen .fighterBody::after{
+ content:"";position:absolute;z-index:1;left:22%;right:22%;bottom:1%;height:8%;
+ border-radius:50%;background:radial-gradient(ellipse,#21170fd9 0%,#3a291b88 42%,transparent 74%);
+ filter:blur(4px);transform:perspective(38px) rotateX(42deg);pointer-events:none;
+}
+#battleScreen .fighterBody>.fighterGlow{
+ z-index:1;left:13%;right:13%;bottom:3%;height:24%;opacity:.78;
+ background:radial-gradient(ellipse,var(--hero-aura,#8bdcff) 0%,transparent 70%);
+ filter:blur(8px);mix-blend-mode:screen;
+}
+#battleScreen .fighterBody>img{
+ z-index:3;isolation:isolate;
+ filter:saturate(1.16) contrast(1.09) brightness(1.025)
+  drop-shadow(0 1px 0 #fff4) drop-shadow(0 4px 2px #21170dbb)
+  drop-shadow(0 10px 6px #1b120c88);
+}
+#battleScreen .playerFighter{--hero-aura:#65cfff}
+#battleScreen .enemyFighter{--hero-aura:#ff826d}
+#battleScreen .arenaFighter[data-sprite="hero-blueflame"]{--hero-aura:#48aaff}
+#battleScreen .arenaFighter[data-sprite="hero-lightning"]{--hero-aura:#b8eaff}
+#battleScreen .arenaFighter[data-sprite="hero-sun"]{--hero-aura:#ffe08a}
+#battleScreen .arenaFighter[data-sprite="hero-stormbeast"]{--hero-aura:#55e8ef}
+#battleScreen .arenaFighter[data-sprite="hero-illusion"]{--hero-aura:#c18aff}
+#battleScreen .arenaFighter[data-sprite="foe-life"]{--hero-aura:#76e69b}
+#battleScreen .arenaFighter[data-sprite="foe-night"]{--hero-aura:#ba9cff}
+#battleScreen .arenaFighter[data-sprite="foe-star"]{--hero-aura:#e4d0ff}
+#battleScreen .arenaFighter[data-sprite="foe-time"]{--hero-aura:#69e8d8}
+#battleScreen .arenaFighter[data-sprite="foe-void"]{--hero-aura:#9b62ff}
+#battleScreen .arenaFighter.chosen .fighterBody>img{
+ filter:saturate(1.2) contrast(1.12) brightness(1.08)
+  drop-shadow(0 0 3px #fff5) drop-shadow(0 0 10px var(--hero-aura))
+  drop-shadow(0 8px 4px #21170dbb);
+}
+#battleScreen .arenaFighter.targeted .fighterBody>img{
+ filter:saturate(1.18) contrast(1.12) brightness(1.1)
+  drop-shadow(0 0 4px #ff8a6d) drop-shadow(0 0 11px #ff4d3d99)
+  drop-shadow(0 8px 4px #21170dbb);
+}
+#battleScreen .arenaFighter.spent .fighterBody>img{
+ filter:saturate(.5) brightness(.72) drop-shadow(0 8px 4px #21170d99);
+}
+@keyframes arenaHeroIdle{
+ 0%,100%{translate:0 0;filter:saturate(1.16) contrast(1.09) brightness(1.025) drop-shadow(0 1px 0 #fff4) drop-shadow(0 4px 2px #21170dbb) drop-shadow(0 10px 6px #1b120c88)}
+ 50%{translate:0 -3px;filter:saturate(1.2) contrast(1.1) brightness(1.07) drop-shadow(0 1px 0 #fff5) drop-shadow(0 7px 3px #21170dbb) drop-shadow(0 13px 7px #1b120c88)}
+}
+@media(prefers-reduced-motion:reduce){
+ #battleScreen .fighterBody::before,#battleScreen .fighterBody::after{filter:none}
+}

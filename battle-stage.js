@@ -15,7 +15,7 @@
     const pct=Math.max(0,Math.min(100,unit.hp/unit.max*100));
     const b=document.createElement("button");
     b.type="button";
-    b.dataset.unitId=unit.id;
+    b.dataset.unitId=unit.id;b.dataset.sprite=sprite;
     const evolution=Math.max(1,Math.min(5,Number(unit.evolutionLevel)||1));
     b.className="arenaFighter "+(enemy?"enemyFighter ":"playerFighter ")+(unit.isBoss?"bossFighter ":"")+(enemy?"":"evo-level-"+evolution+" ")+(dead?"fallen ":"")+(selected?"chosen ":"")+(target?"targeted ":"")+(unit.usedThisRound&&!enemy?"spent ":"");
     b.disabled=dead||(!enemy&&unit.usedThisRound);
