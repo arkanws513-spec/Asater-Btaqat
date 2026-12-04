@@ -13,7 +13,8 @@ function spriteFor(u,game,side){
 }
 function portrait(u,small,game,side){
  const cls=small?"stageMini":"stageFighter";
- return '<div class="'+cls+'"><img class="stageHero" src="'+spriteFor(u,game,side)+'" alt="" onerror="this.hidden=true"><img class="stageCardFace" src="assets/cards/'+escapeHTML(u.id)+'.webp" alt="" onerror="this.hidden=true"><span>'+escapeHTML(u.name)+'</span><i>'+Math.max(0,u.hp)+'/'+(u.max||u.hp)+'</i></div>';
+ const cardFace=u.id==="main-hero"?"":'<img class="stageCardFace" src="assets/cards/'+escapeHTML(u.id)+'.webp" alt="" onerror="this.hidden=true">';
+ return '<div class="'+cls+'"><img class="stageHero" src="'+spriteFor(u,game,side)+'" alt="" onerror="this.hidden=true">'+cardFace+'<span>'+escapeHTML(u.name)+'</span><i>'+Math.max(0,u.hp)+'/'+(u.max||u.hp)+'</i></div>';
 }
 function effectFor(a){const style=typeof window.getBattleSkillStyle==="function"?window.getBattleSkillStyle(a.id,a):"flame";const effect={flame:"fire",lightning:"lightning",radiant:"fire",illusion:"shadow",beast:"shadow",void:"shadow",time:"lightning",life:"fire",ice:"ice"}[style]||"fire";return "assets/battle/fx/impact-"+effect+".webp";}
 function ensure(){

@@ -7,7 +7,7 @@ const cinematic=fs.readFileSync('battle-cinematic.css','utf8');
 assert.ok(html.includes('battle-stage.css?v=22'),'stage cache version');
 assert.ok(html.includes('battle-motion.css?v=9'),'motion cache version');
 assert.ok(html.includes('battle-cinematic.css?v=7'),'cinematic cache version');
-assert.ok(html.includes('battle-cinematic.js?v=10'),'element-specific impact script cache version');
+assert.ok(html.includes('battle-cinematic.js?v=11'),'element-specific impact script cache version');
 for(const rule of ['arenaHeroIdle','arenaHeroChosen','arenaHeroThreat','cinematicArenaFlash','cinematicShockRing','cinematicHeroCharge','cinematicHeroHit','cinematicHeroEvade','cinematicHeroBlock'])assert.ok(stage.includes('@keyframes '+rule)||motion.includes('@keyframes '+rule)||cinematic.includes('@keyframes '+rule),'missing '+rule);
 assert.ok(stage.includes('prefers-reduced-motion'));
 assert.ok(motion.includes('prefers-reduced-motion'));

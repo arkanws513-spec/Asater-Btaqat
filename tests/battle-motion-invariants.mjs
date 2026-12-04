@@ -28,6 +28,7 @@ assert.match(html,/if\(!state\._outcomeCinematic\).*showBattleOutcome/);
 assert.match(js,/heroDashRight|showBattleCinematic/);
 assert.ok(js.includes('c07:"radiant"')&&js.includes('c18:"life"')&&js.includes('c30:"beast"'));
 const cinematic=fs.readFileSync("battle-cinematic.js","utf8");
+assert.match(cinematic,/u\.id==="main-hero"\?"":/,"Main hero must not request a nonexistent card portrait");
 assert.ok(cinematic.includes("window.getBattleSkillStyle(a.id,a)"),"Attack VFX must follow the fighter's own skill style");
 for(const [style,effect] of Object.entries({flame:"fire",lightning:"lightning",radiant:"fire",illusion:"shadow",beast:"shadow",void:"shadow",time:"lightning",life:"fire",ice:"ice"}))assert.ok(cinematic.includes(style+':"'+effect+'"'),"Missing elemental impact mapping for "+style);
 assert.ok(!cinematic.includes("if(result.killed)return"),"A finishing blow must preserve the hero's element instead of always becoming shadow");
