@@ -4,7 +4,7 @@ const html=fs.readFileSync('index.html','utf8');
 const stage=fs.readFileSync('battle-stage.css','utf8');
 const motion=fs.readFileSync('battle-motion.css','utf8');
 const cinematic=fs.readFileSync('battle-cinematic.css','utf8');
-assert.ok(html.includes('battle-stage.css?v=15'),'stage cache version');
+assert.ok(html.includes('battle-stage.css?v=16'),'stage cache version');
 assert.ok(html.includes('battle-motion.css?v=9'),'motion cache version');
 assert.ok(html.includes('battle-cinematic.css?v=7'),'cinematic cache version');
 assert.ok(html.includes('battle-cinematic.js?v=10'),'element-specific impact script cache version');
@@ -12,4 +12,7 @@ for(const rule of ['arenaHeroIdle','arenaHeroChosen','arenaHeroThreat','cinemati
 assert.ok(stage.includes('prefers-reduced-motion'));
 assert.ok(motion.includes('prefers-reduced-motion'));
 assert.ok(stage.includes('assets/battle/classic-sand-arena.webp'));
+assert.ok(stage.includes('width:96%;height:96%'),'fighter scale is deliberately balanced');
+assert.ok(stage.includes('radial-gradient(ellipse at 50% 76%'),'arena floor lighting');
+assert.ok(stage.includes('drop-shadow(0 7px 5px #21170dcc)'),'fighter grounding shadow');
 console.log('COMBAT_VISUAL_POLISH_PASS: arena idle motion, selection aura, impact flash, shock ring, attack/evade/block feedback and reduced-motion support');
