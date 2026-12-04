@@ -1,5 +1,5 @@
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageStat
 
 ROOT = Path(__file__).resolve().parents[1]
 BATTLE = ROOT / "assets" / "battle"
@@ -23,6 +23,18 @@ arena = Image.open(BATTLE / "classic-sand-arena.webp")
 if arena.size != (768, 768):
     raise SystemExit(f"BAD_ARENA_SIZE {arena.size}")
 print("ARENA_OK", arena.size, arena.mode)
+
+local_arena_path = BATTLE / "arena-local-generated.webp"
+local_arena = Image.open(local_arena_path).convert("RGB")
+if local_arena.size != (768, 768):
+    raise SystemExit(f"BAD_LOCAL_ARENA_SIZE {local_arena.size}")
+spread = sum(ImageStat.Stat(local_arena).stddev) / 3
+if spread < 12:
+    raise SystemExit(f"LOCAL_ARENA_VISUAL_CHECK_FAILED stddev={spread}")
+css = (ROOT / "arena-cinematic.css").read_text(encoding="utf-8")
+if "assets/battle/arena-local-generated.webp" not in css:
+    raise SystemExit("LOCAL_ARENA_NOT_REFERENCED_BY_BATTLE_CSS")
+print("LOCAL_PC_ARENA_OK", local_arena.size, local_arena.mode, "spread", round(spread, 2), local_arena_path.stat().st_size)
 
 for name in ["fire", "ice", "lightning", "shadow"]:
     image = Image.open(BATTLE / "fx" / f"impact-{name}.webp")

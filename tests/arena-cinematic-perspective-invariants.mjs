@@ -8,8 +8,8 @@ const stage = fs.readFileSync(new URL('../battle-stage.js', import.meta.url), 'u
 
 test('cinematic arena stylesheet is loaded after the base battle stage', () => {
   assert.ok(html.includes('battle-stage.css?v=25'));
-  assert.ok(html.includes('arena-cinematic.css?v=3'));
-  assert.ok(html.indexOf('battle-stage.css?v=25') < html.indexOf('arena-cinematic.css?v=3'));
+  assert.ok(html.includes('arena-cinematic.css?v=4'));
+  assert.ok(html.indexOf('battle-stage.css?v=25') < html.indexOf('arena-cinematic.css?v=4'));
 });
 test('both complete teams remain visible in opposing horizontal five-member ranks', () => {
   assert.ok(css.includes('#battleScreen #arenaEnemyLineup{top:13%'));
@@ -21,7 +21,7 @@ test('both complete teams remain visible in opposing horizontal five-member rank
 test('arena uses a direct overhead camera with the complete background visible', () => {
   const overhead = css.slice(css.lastIndexOf('/* True overhead'));
   assert.ok(overhead.includes('transform:none!important'));
-  assert.ok(overhead.includes('assets/battle/arena-new.webp'));
+  assert.ok(overhead.includes('assets/battle/arena-local-generated.webp'));
   assert.ok(overhead.includes('border:0!important;border-radius:0!important'));
   assert.ok(overhead.includes('#battleScreen .arenaStage:after{display:none!important}'));
   assert.ok(!/perspective\([^)]*\)|rotateX\(/.test(overhead));
