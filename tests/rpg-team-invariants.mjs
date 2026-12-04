@@ -15,7 +15,7 @@ assert.equal(team.slice(1).every(x=>x.max===10&&x.hp===10),true);
 assert.match(modes,/بطلك الرئيسي ثابت ولا يمكن استبداله/);assert.match(modes,/اختر 4 أبطال فقط/);
 assert.match(modes,/window\.saveMainHeroName=saveMainHeroName/);assert.match(modes,/makeRandomArenaBotHero/);
 assert.match(html,/profile\.deckIds&&profile\.deckIds\.length===4/);
-assert.match(html,/localMainHero=profile\.mainHero/);assert.match(html,/profile\.rpgProgress=\{\.\.\.localRpgProgress/);
+assert.match(html,/function mergeCloudProfiles\(localProfile,cloudProfile\)/);assert.match(html,/profile=\{\.\.\.defaultProfile,\.\.\.mergeCloudProfiles\(localSnapshot,data\?\.profile\)\}/);assert.match(html,/await saveCloud\(\)/);
 const botStart=modes.indexOf("function makeVirtualBattleDecks(bot){"),botEnd=modes.indexOf("function challengeVirtualBot(",botStart);
 const botCtx={cardPool:cards,getBattleDeck:()=>team,freshBotMainHero:(name,level)=>({id:"main-hero",name,hp:10+2*(level-1),max:10+2*(level-1),rpgLevel:level}),freshBotRpgUnit:(c,level)=>({...c,hp:10+2*(level-1),max:10+2*(level-1),rpgLevel:level,atk:c.atk+Math.floor((level-1)/15)})};
 vm.runInNewContext(modes.slice(botStart,botEnd)+"\nthis.make=makeVirtualBattleDecks;",botCtx);

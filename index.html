@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b16">
 <title>أساطير البطاقات</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <style>
 :root{--bg:#080b16;--panel:#11172a;--panel2:#18213a;--gold:#f5c76b;--text:#f5f7ff;--muted:#9aa5bf;--red:#ef6974;--blue:#61b1ff;--green:#61d69b;--purple:#a98cff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -228,6 +229,37 @@ function renderAuth(){
     status.textContent='غير مسجل';
   }
 }
+function mergeCloudProfiles(localProfile,cloudProfile){
+  const local=localProfile&&typeof localProfile==="object"?localProfile:{};
+  const cloud=cloudProfile&&typeof cloudProfile==="object"?cloudProfile:{};
+  const merged={...local,...cloud};
+  const counters=["xp","level","wins","losses","matches","plays","kills","questWins","questKills","pvpWins","pvpLosses","towerPoints","towerFloor"];
+  counters.forEach(key=>{
+    const a=Number(local[key]),b=Number(cloud[key]);
+    if(Number.isFinite(a)||Number.isFinite(b))merged[key]=Math.max(Number.isFinite(a)?a:0,Number.isFinite(b)?b:0);
+  });
+  const mergeProgress=(a,b)=>{
+    const result={...(a&&typeof a==="object"?a:{}),...(b&&typeof b==="object"?b:{})};
+    for(const key of new Set([...Object.keys(a&&typeof a==="object"?a:{}),...Object.keys(b&&typeof b==="object"?b:{})])){
+      const left=a?.[key]&&typeof a[key]==="object"?a[key]:{},right=b?.[key]&&typeof b[key]==="object"?b[key]:{};
+      result[key]={...left,...right,xp:Math.max(0,Number(left.xp)||0,Number(right.xp)||0),level:Math.max(1,Number(left.level)||1,Number(right.level)||1)};
+    }
+    return result;
+  };
+  merged.cardProgress=mergeProgress(local.cardProgress,cloud.cardProgress);
+  merged.rpgProgress=mergeProgress(local.rpgProgress,cloud.rpgProgress);
+  const localHero=local.mainHero&&typeof local.mainHero==="object"?local.mainHero:{};
+  const cloudHero=cloud.mainHero&&typeof cloud.mainHero==="object"?cloud.mainHero:{};
+  const heroSource=(Number(localHero.xp)||0)>(Number(cloudHero.xp)||0)?localHero:cloudHero;
+  merged.mainHero={...localHero,...cloudHero,...heroSource,xp:Math.max(0,Number(localHero.xp)||0,Number(cloudHero.xp)||0),level:Math.max(1,Number(localHero.level)||1,Number(cloudHero.level)||1)};
+  if(!cloudHero.name||cloudHero.name==="بطلي")merged.mainHero.name=localHero.name||cloudHero.name||"بطلي";
+  ["unlocked","towerOwned"].forEach(key=>{merged[key]=[...new Set([...(Array.isArray(local[key])?local[key]:[]),...(Array.isArray(cloud[key])?cloud[key]:[])])];});
+  merged.deckIds=Array.isArray(cloud.deckIds)&&cloud.deckIds.length===4?cloud.deckIds:(Array.isArray(local.deckIds)?local.deckIds:[]);
+  const localStats=local.freeStats&&typeof local.freeStats==="object"?local.freeStats:{},cloudStats=cloud.freeStats&&typeof cloud.freeStats==="object"?cloud.freeStats:{};
+  merged.freeStats={...localStats,...cloudStats};
+  ["atk","def","block","dodge"].forEach(key=>merged.freeStats[key]=Math.max(0,Number(localStats[key])||0,Number(cloudStats[key])||0));
+  return merged;
+}
 async function finishCloudLogin(user){
   if(!user?.id)return;
   if(cloudLoginUserId===user.id&&cloudLoaded)return;
@@ -235,21 +267,15 @@ async function finishCloudLogin(user){
   cloudUser=user;cloudLoaded=false;renderAuth();
   const {data,error}=await supabaseClient.from('card_legends_saves').select('profile,display_name').eq('user_id',user.id).maybeSingle();
   if(error){console.error('Cloud load:',error.message);cloudLoaded=true;renderAuth();return;}
-  if(data?.profile && typeof data.profile==='object'){
-    const localMainHero=profile.mainHero||defaultProfile.mainHero,localRpgProgress=profile.rpgProgress||{};
-    profile={...defaultProfile,...data.profile};
-    profile.mainHero={...defaultProfile.mainHero,...localMainHero,...(data.profile.mainHero||{})};
-    profile.mainHero={name:String(profile.mainHero.name||"بطلي").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,24)||"بطلي",xp:Math.max(0,Number(profile.mainHero.xp)||0),level:Math.max(1,Number(profile.mainHero.level)||1)};
-    profile.rpgProgress={...localRpgProgress,...(data.profile.rpgProgress||{})};
-    cardPool.forEach(card=>{if(!profile.rpgProgress[card.id])profile.rpgProgress[card.id]={xp:0,level:1};});
-    profile.unlocked=Array.isArray(profile.unlocked)?profile.unlocked.filter(id=>cardPool.some(card=>card.id===id)):[];
-    saveProfileLocalOnly();
-  }else{
-    cloudLoaded=true;
-    await saveCloud();
-    return;
-  }
+  const localSnapshot=JSON.parse(JSON.stringify(profile));
+  profile={...defaultProfile,...mergeCloudProfiles(localSnapshot,data?.profile)};
+  profile.mainHero={name:String(profile.mainHero?.name||"بطلي").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,24)||"بطلي",xp:Math.max(0,Number(profile.mainHero?.xp)||0),level:Math.max(1,Number(profile.mainHero?.level)||1)};
+  profile.rpgProgress=profile.rpgProgress&&typeof profile.rpgProgress==="object"?profile.rpgProgress:{};
+  cardPool.forEach(card=>{if(!profile.rpgProgress[card.id])profile.rpgProgress[card.id]={xp:0,level:1};});
+  profile.unlocked=Array.isArray(profile.unlocked)?profile.unlocked.filter(id=>cardPool.some(card=>card.id===id)):[];
+  saveProfileLocalOnly();
   cloudLoaded=true;renderAuth();updateHome();
+  await saveCloud();
 }
 function saveProfileLocalOnly(){try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));}catch(error){console.warn("Local save unavailable:",error?.message||error);}}
 window.startGoogleLogin=async function(){
@@ -627,5 +653,5 @@ showScreen("homeScreen");
 </script>
 <script src="intro-sequence.js?v=2"></script>
 <script src="modes.js?v=16"></script>
-<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=10"></script><script src="battle-stage.js?v=10"></script><script src="battle-motion.js?v=8"></script><script src="duel.js?v=16"></script><script src="battle-audio.js?v=2"></script></body>
+<script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=10"></script><script src="battle-stage.js?v=11"></script><script src="battle-motion.js?v=8"></script><script src="duel.js?v=16"></script><script src="battle-audio.js?v=2"></script></body>
 </html>
