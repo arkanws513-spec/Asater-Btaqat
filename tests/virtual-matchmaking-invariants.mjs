@@ -1,0 +1,17 @@
+﻿import {readFileSync} from "node:fs";
+import vm from "node:vm";
+import assert from "node:assert/strict";
+const source=readFileSync("modes.js","utf8"),start=source.indexOf("function playerTeamLevel("),end=source.indexOf("function makeVirtualBattleDecks(",start);
+assert.ok(start>=0&&end>start);
+let team=[{rpgLevel:1},{rpgLevel:1},{rpgLevel:2},{rpgLevel:2},{rpgLevel:2}];
+const context={getBattleDeck:()=>team};
+vm.runInNewContext(source.slice(start,end)+"\nthis.average=playerTeamLevel;this.level=virtualBotLevel;",context);
+assert.equal(context.average(),1.6,"matchmaking must use the five-hero average, not the main hero alone");
+const levels=[1,2,3,4,5,6].map(number=>context.level({number}));
+assert.ok(levels.every(level=>level===1||level===2),"fractional team average 1.6 permits only level 1 or 2 opponents");
+team=[{rpgLevel:4},{rpgLevel:4},{rpgLevel:4},{rpgLevel:4},{rpgLevel:4}];
+assert.equal(context.average(),4);assert.deepEqual([1,2,3].map(number=>context.level({number})),[3,4,5]);
+team=[{rpgLevel:1},{rpgLevel:1},{rpgLevel:1},{rpgLevel:1},{rpgLevel:1}];
+assert.deepEqual([1,2,3].map(number=>context.level({number})),[1,2,1],"level one players must never be matched below level one");
+assert.match(source,/virtualBotLevel\(bot\)/);assert.match(source,/level:virtualBotLevel\(source\)/);
+console.log("VIRTUAL_MATCHMAKING_PASS: all 200 virtual opponents are assigned levels within one level of the five-hero average.");

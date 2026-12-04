@@ -87,7 +87,7 @@ function openDeckBuilder(){
  const pool=[...cardPool,...TOWER_CARDS].filter((c,i,a)=>a.findIndex(x=>x.id===c.id)===i);
  const current=[...new Set(profile.deckIds||[])].slice(0,4);profile.deckIds=current;
  const heroProgress=rpgProgressInfo("main-hero");
- openPanel('🃏 تشكيلتك — البطل الرئيسي + 4 أبطال','<div class="quest"><b>بطلك الرئيسي ثابت ولا يمكن استبداله.</b><span>المستوى '+heroProgress.level+' · الصحة '+heroProgress.health+' · الخبرة '+heroProgress.xp+' / 100</span><div class="questBar"><i style="width:'+(heroProgress.next/100*100)+'%"></i></div><span>اختر 4 أبطال فقط من البطاقات الأساسية أو بطاقات امتياز البرج.</span></div><div class="quest"><label for="mainHeroName">اسم البطل الرئيسي</label><input id="mainHeroName" maxlength="24" value="'+String(profile.mainHero?.name||'بطلي').replace(/[&<>\"]/g,'')+'"><button class="towerBtn" onclick="saveMainHeroName()">حفظ الاسم</button></div><div class="towerCards">'+pool.map(c=>{
+ openPanel('🃏 تشكيلتك — البطل الرئيسي + 4 أبطال','<div class="quest"><b>بطلك الرئيسي ثابت ولا يمكن استبداله.</b><span>المستوى '+heroProgress.level+' · الصحة '+heroProgress.health+' · الهجوم '+(5+heroProgress.attackBonus)+' · الدفاع '+(8+heroProgress.defenseBonus)+' · قوة المهارة '+Math.round(heroProgress.skillPower*100)+'% · الخبرة '+heroProgress.next+' / '+heroProgress.needed+'</span><div class="questBar"><i style="width:'+(heroProgress.next/heroProgress.needed*100)+'%"></i></div><span>اختر 4 أبطال فقط من البطاقات الأساسية أو بطاقات امتياز البرج.</span></div><div class="quest"><label for="mainHeroName">اسم البطل الرئيسي</label><input id="mainHeroName" maxlength="24" value="'+escapeGameHTML(profile.mainHero?.name||'بطلي')+'"><button class="towerBtn" onclick="saveMainHeroName()">حفظ الاسم</button></div><div class="towerCards">'+pool.map(c=>{
    const on=current.includes(c.id);
    const special=TOWER_CARDS.some(x=>x.id===c.id);
    return '<button class="towerCard '+c.id+' pickChoice '+(on?'selected':'')+'" onclick="toggleDeckCard(\''+c.id+'\')"><div class="tcIcon"><img class="towerPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" loading="lazy" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span></div><b>'+c.name+'</b><small>'+(special?'🏯 امتياز':'أساسية')+' · ⚔️ '+c.atk+'</small></button>';
@@ -155,8 +155,8 @@ function getBattleDeck(){
 function buildTowerEnemy(f){
  const boss=TOWER_BOSSES[f]||null;
  const base=boss?[cardById(boss.cardId),...shuffle(TOWER_CARDS.filter(x=>x.id!==boss.cardId)).slice(0,4)]:shuffle(cardPool).slice(0,5);
- const hpMul=1+f*.035,atkAdd=Math.floor(f*.18);
- return base.map((x,index)=>{const c=freshCard(x),isBoss=!!boss&&index===0;c.max=Math.round(x.max*hpMul*(isBoss?boss.hp:1));c.hp=c.max;c.atk=x.atk+atkAdd+(isBoss?boss.atk:0);c._towerBonus=f;if(isBoss){c.isBoss=true;c.bossTitle=boss.name;c.bossSkill=boss.skill;c.bossSkillName=boss.skillName;c.bossSkillStyle=boss.style;c.bossSprite=boss.sprite;c.bossSkillRound=0;}return c});
+ const powerMultiplier=Math.pow(3,Math.max(0,f-1));
+ return base.map((x,index)=>{const c=freshCard(x),isBoss=!!boss&&index===0;c.max=Math.round(x.max*powerMultiplier*(isBoss?boss.hp:1));c.hp=c.max;c.atk=Math.round((x.atk+(isBoss?boss.atk:0))*powerMultiplier);c.rpgLevel=f;c.skillPower=powerMultiplier;c.towerPowerMultiplier=powerMultiplier;c._towerBonus=0;if(isBoss){c.isBoss=true;c.bossTitle=boss.name;c.bossSkill=boss.skill;c.bossSkillName=boss.skillName;c.bossSkillStyle=boss.style;c.bossSprite=boss.sprite;c.bossSkillRound=0;}return c});
 }
 function nextTowerFloor(){
  const won=state&&alive(state.player).length>0&&alive(state.enemy).length===0;
@@ -195,16 +195,18 @@ function renderVirtualBots(page){
  const list=document.getElementById("virtualBotList");if(!list)return;
  const start=(virtualBotPage-1)*10,rows=VIRTUAL_PLAYERS.slice(start,start+10);
  list.innerHTML='<div class="virtualBotRows">'+rows.map(bot=>
- '<div class="virtualBotRow"><div class="virtualBotAvatar">'+bot.styleIcon+'</div><div class="virtualBotInfo"><b>'+bot.name+'</b><span>المستوى '+bot.level+' · تقييم '+bot.rating+' · '+bot.styleName+'</span></div><button class="challengeBotBtn" onclick="challengeVirtualBot(\''+bot.id+'\')">تحدَّ</button></div>'
+ '<div class="virtualBotRow"><div class="virtualBotAvatar">'+bot.styleIcon+'</div><div class="virtualBotInfo"><b>'+bot.name+'</b><span>المستوى '+virtualBotLevel(bot)+' · تقييم '+bot.rating+' · '+bot.styleName+'</span></div><button class="challengeBotBtn" onclick="challengeVirtualBot(\''+bot.id+'\')">تحدَّ</button></div>'
  ).join('')+'</div><div class="virtualBotPages"><button class="pvpBtn secondary" '+(virtualBotPage===1?'disabled':'')+' onclick="renderVirtualBots('+Math.max(1,virtualBotPage-1)+')">‹ السابق</button><span>صفحة '+virtualBotPage+' من 20</span><button class="pvpBtn secondary" '+(virtualBotPage===20?'disabled':'')+' onclick="renderVirtualBots('+Math.min(20,virtualBotPage+1)+')">التالي ›</button></div>';
 }
+function playerTeamLevel(){const team=getBattleDeck();return team.reduce((sum,unit)=>sum+(Number(unit.rpgLevel)||1),0)/Math.max(1,team.length);}
+function virtualBotLevel(bot){const average=playerTeamLevel(),min=Math.max(1,Math.ceil(average-1)),max=Math.max(min,Math.floor(average+1)),span=max-min+1;return min+((Math.max(1,Number(bot.number)||1)-1)%span);}
 function makeVirtualBattleDecks(bot){
  const player=getBattleDeck(),level=Math.max(1,Number(bot.level)||1);
  const enemy=[freshBotMainHero(bot.name,level),...bot.deckIds.slice(0,4).map(id=>freshBotRpgUnit(cardPool.find(c=>c.id===id)||cardPool[0],level))];
  return {player,enemy};
 }
 function challengeVirtualBot(id){
- const bot=VIRTUAL_PLAYERS.find(x=>x.id===id);if(!bot)return;
+ const source=VIRTUAL_PLAYERS.find(x=>x.id===id);if(!source)return;const bot={...source,level:virtualBotLevel(source)};
  state={player:[],enemy:[],energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:"player",usedIds:[],mode:"bot",bot};
  matchPlayerWins=0;matchEnemyWins=0;battleNumber=0;matchOver=false;battleEnding=false;
  showScreen("battleScreen");startMatch("bot");

@@ -27,8 +27,8 @@ for(let i=1;i<=30;i++){
  const stats=sandbox.getEffectiveCardStats({id,atk:8});
  assert.ok(stats.def<=42&&stats.block<=82&&stats.dodge<=68&&stats.atkBonus<=18,"Uncapped combat stat for "+id);
 }
-assert.match(duel,/if\(a\.id==="c12"\)dmg\+=4/,"High burst cards need tuned bonus damage");
-assert.match(duel,/if\(a\.id==="c26"\)dmg\+=6/,"High burst cards need tuned bonus damage");
+assert.match(duel,/if\(a\.id==="c12"\)dmg\+=skill\(4\)/,"High burst card bonus must scale with RPG skill power");
+assert.match(duel,/if\(a\.id==="c26"\)dmg\+=skill\(6\)/,"High burst card bonus must scale with RPG skill power");
 assert.match(duel,/Math\.random\(\)<\.18/,"Critical-hit chance must be controlled");
 assert.match(duel,/&&Math\.random\(\)<\.18\)\{reduced\*=2/,"The duel mini-mode must use the same tuned critical chance");
 assert.match(html,/enemyDeckBalanceScore/,"Enemy decks must use a role/counter balance score");
