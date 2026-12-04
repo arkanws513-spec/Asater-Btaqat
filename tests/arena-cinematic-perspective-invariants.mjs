@@ -4,23 +4,32 @@ import fs from 'node:fs';
 
 const css = fs.readFileSync(new URL('../arena-cinematic.css', import.meta.url), 'utf8');
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const stage = fs.readFileSync(new URL('../battle-stage.js', import.meta.url), 'utf8');
 
 test('cinematic arena stylesheet is loaded after the base battle stage', () => {
-  assert.match(html, /battle-stage\.css\?v=25[\s\S]*arena-cinematic\.css\?v=1/);
+  assert.ok(html.includes('battle-stage.css?v=25'));
+  assert.ok(html.includes('arena-cinematic.css?v=2'));
+  assert.ok(html.indexOf('battle-stage.css?v=25') < html.indexOf('arena-cinematic.css?v=2'));
 });
-test('both complete teams remain visible in opposing mobile lineups', () => {
-  assert.match(css, /#arenaEnemyLineup[\s\S]*#arenaPlayerLineup/);
-  assert.match(css, /grid-template-rows:repeat\(5,minmax\(0,1fr\)\)/);
-  assert.match(css, /width:49\.5%/);
+test('both complete teams remain visible in opposing horizontal five-member ranks', () => {
+  assert.ok(css.includes('#battleScreen #arenaEnemyLineup{top:13%'));
+  assert.ok(css.includes('#battleScreen #arenaPlayerLineup{top:auto!important;bottom:13%'));
+  assert.ok(css.includes('grid-template-columns:repeat(5,minmax(0,1fr))'));
+  assert.ok(stage.includes('game.enemy.forEach'));
+  assert.ok(stage.includes('game.player.forEach'));
 });
-test('the arena uses a subtle perspective camera and a cinematic foreshortened floor', () => {
-  assert.match(css, /perspective\(1400px\) rotateX\(1\.35deg\)/);
-  assert.match(css, /clip-path:polygon\(13% 0,87% 0,100% 100%,0 100%\)/);
-  assert.match(css, /repeating-radial-gradient/);
+test('arena uses a direct overhead camera with the complete background visible', () => {
+  const overhead = css.slice(css.lastIndexOf('/* True overhead'));
+  assert.ok(overhead.includes('transform:none!important'));
+  assert.ok(overhead.includes('assets/battle/epic-arena.png'));
+  assert.ok(overhead.includes('#battleScreen .arenaStage:after{display:none!important}'));
+  assert.ok(!/perspective\([^)]*\)|rotateX\(/.test(overhead));
 });
-test('teams face each other without replacing character artwork', () => {
-  assert.match(css, /#arenaEnemyLineup \.fighterBody>img\{transform:scaleX\(-1\)!important\}/);
-  assert.match(css, /#arenaPlayerLineup \.fighterBody>img\{transform:none!important\}/);
+test('teams face each other while retaining the original interactive character artwork', () => {
+  assert.ok(css.includes('#battleScreen #arenaEnemyLineup .fighterBody>img{transform:scaleX(-1)!important}'));
+  assert.ok(css.includes('#battleScreen #arenaPlayerLineup .fighterBody>img{transform:none!important}'));
+  assert.ok(stage.includes("characters/'+sprite+'.webp?v=2"));
+  assert.ok(stage.includes('b.addEventListener("click"'));
   assert.doesNotMatch(css, /assets\/cards\/|procedural|canvas/);
 });
 test('reduced-motion preference remains supported', () => {
