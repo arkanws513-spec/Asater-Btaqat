@@ -1,4 +1,4 @@
-/* Cinematic isometric face-off arena — mobile-first, both five-member teams stay in frame. */
+﻿/* Cinematic isometric face-off arena â€” mobile-first, both five-member teams stay in frame. */
 #battleScreen .arenaStage{
   position:relative!important;
   height:clamp(570px,158vw,690px)!important;
@@ -10,7 +10,7 @@
   background:
     linear-gradient(180deg,#07101c66 0%,transparent 24%,#07101c22 64%,#05091288 100%),
     radial-gradient(ellipse at 50% 56%,#d6b66a33 0%,transparent 62%),
-    url("assets/battle/classic-sand-arena.webp") center/100% 100% no-repeat!important;
+    url("assets/battle/epic-arena.png") center/100% 100% no-repeat!important;
   box-shadow:0 18px 38px #000b,inset 0 0 48px #0008,0 0 0 1px #f7e3ae55!important;
   transform:perspective(1400px) rotateX(1.35deg);
   transform-origin:50% 100%;
@@ -141,3 +141,4 @@
   #battleScreen .arenaStage{transform:none!important}
   #battleScreen .arenaLineup{transform:none!important}
 }
+
