@@ -435,3 +435,44 @@
 @media(prefers-reduced-motion:reduce){
   #battleScreen .arenaStage:before{animation:none!important}
 }
+
+/* Selected fighter physically crosses the sand to strike the chosen target. */
+#battleScreen .arenaFighter.arenaDashToTarget{
+  z-index:40!important;
+  opacity:1!important;
+  filter:drop-shadow(0 0 15px #ffe6a0) brightness(1.18)!important;
+  animation:arenaDashToTarget .72s cubic-bezier(.18,.78,.2,1) both!important;
+  pointer-events:none!important;
+  will-change:transform;
+}
+#battleScreen .arenaFighter.arenaReceivingHit .fighterBody>img{
+  animation:arenaTargetContact .34s ease-out both!important;
+  filter:brightness(1.85) drop-shadow(0 0 14px #fff0c0)!important;
+}
+#battleScreen .arenaFighter.arenaReceivingHit:after{
+  content:"";position:absolute;z-index:8;left:50%;top:48%;width:38%;aspect-ratio:1;
+  border:2px solid #fff0bd;border-radius:50%;transform:translate(-50%,-50%) scale(.35);
+  box-shadow:0 0 18px #ffd978, inset 0 0 12px #fff2c8;
+  animation:arenaContactRing .38s ease-out both;pointer-events:none;
+}
+@keyframes arenaDashToTarget{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  42%{transform:translate3d(var(--dash-x),var(--dash-y),0) scale(1.16)}
+  58%{transform:translate3d(var(--dash-x),var(--dash-y),0) scale(1.12)}
+  100%{transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes arenaTargetContact{
+  0%,100%{transform:translateX(0) scale(1)}
+  35%{transform:translateX(8px) scale(.94)}
+  70%{transform:translateX(-4px) scale(1.02)}
+}
+@keyframes arenaContactRing{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}
+  30%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}
+}
+@media(prefers-reduced-motion:reduce){
+  #battleScreen .arenaFighter.arenaDashToTarget,
+  #battleScreen .arenaFighter.arenaReceivingHit .fighterBody>img,
+  #battleScreen .arenaFighter.arenaReceivingHit:after{animation:none!important}
+}

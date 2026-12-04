@@ -9,28 +9,56 @@
     c21:"void",c01:"void",c25:"ice",c29:"time",c10:"time",c20:"time",c11:"life"
   };
   window.getBattleSkillStyle=(id,unit)=>unit&&unit.bossSkillStyle||skillMap[id]||"flame";
+  function animateArenaApproach(a,t,side,launch){
+    const root=document.getElementById("battleScreen");
+    const attackerSide=document.getElementById(side==="enemy"?"arenaEnemyLineup":"arenaPlayerLineup");
+    const targetSide=document.getElementById(side==="enemy"?"arenaPlayerLineup":"arenaEnemyLineup");
+    const attacker=attackerSide&&[...attackerSide.querySelectorAll(".arenaFighter")].find(el=>el.dataset.unitId===a.id);
+    const target=targetSide&&[...targetSide.querySelectorAll(".arenaFighter")].find(el=>el.dataset.unitId===t.id);
+    if(!root||!attacker||!target||window.matchMedia("(prefers-reduced-motion: reduce)").matches){launch();return;}
+    const from=attacker.getBoundingClientRect(),to=target.getBoundingClientRect();
+    const ax=from.left+from.width/2,ay=from.top+from.height*.72;
+    const tx=to.left+to.width/2,ty=to.top+to.height*.72;
+    const dx=tx-ax,dy=ty-ay,distance=Math.hypot(dx,dy)||1;
+    const stop=Math.min(76,distance*.2),scale=(distance-stop)/distance;
+    attacker.style.setProperty("--dash-x",Math.round(dx*scale)+"px");
+    attacker.style.setProperty("--dash-y",Math.round(dy*scale)+"px");
+    attacker.classList.add("arenaDashToTarget");
+    attacker.setAttribute("aria-hidden","true");
+    const impactTimer=setTimeout(()=>target.classList.add("arenaReceivingHit"),330);
+    setTimeout(()=>{
+      clearTimeout(impactTimer);
+      attacker.classList.remove("arenaDashToTarget");
+      attacker.style.removeProperty("--dash-x");
+      attacker.style.removeProperty("--dash-y");
+      attacker.removeAttribute("aria-hidden");
+      target.classList.remove("arenaReceivingHit");
+      launch();
+    },720);
+  }
   window.showBattleCinematic=function(a,t,result,side,game,done){
-    const oldBanner=document.getElementById("battleOutcomeBanner");if(oldBanner)oldBanner.remove();
-    if(typeof original!=="function"){if(done)done();return;}
-    original(a,t,result,side,game,()=>{
-      if(typeof done==="function")done();
-    });
-    const el=document.getElementById("battleCinematic");
-    if(!el)return;
-    clearSkillClasses(el);
-    el.classList.toggle("bossEncounter",!!game.bossName);
-    const skill=window.getBattleSkillStyle(a.id,a);
-    el.classList.add("skill-"+skill);
-    el.dataset.skill=skill;
-    el.dataset.attacker=side;
-    const action=document.querySelector(".cinematicAction");
-    if(action)action.classList.toggle("enemyApproach",side==="enemy");
-    const attacker=document.getElementById("cinematicAttacker");
-    const target=document.getElementById("cinematicTarget");
-    if(attacker)attacker.dataset.skill=skill;
-    if(target)target.dataset.hit=result.type==="dodge"?"dodge":result.type==="block"?"block":"hit";
-    const circle=el.querySelector(".cinematicCircle");
-    if(circle){circle.classList.remove("motionReset");void circle.offsetWidth;circle.classList.add("motionReset");}
+    const launch=()=>{
+      const oldBanner=document.getElementById("battleOutcomeBanner");if(oldBanner)oldBanner.remove();
+      if(typeof original!=="function"){if(done)done();return;}
+      original(a,t,result,side,game,()=>{if(typeof done==="function")done();});
+      const el=document.getElementById("battleCinematic");
+      if(!el)return;
+      clearSkillClasses(el);
+      el.classList.toggle("bossEncounter",!!game.bossName);
+      const skill=window.getBattleSkillStyle(a.id,a);
+      el.classList.add("skill-"+skill);
+      el.dataset.skill=skill;
+      el.dataset.attacker=side;
+      const action=document.querySelector(".cinematicAction");
+      if(action)action.classList.toggle("enemyApproach",side==="enemy");
+      const attacker=document.getElementById("cinematicAttacker");
+      const target=document.getElementById("cinematicTarget");
+      if(attacker)attacker.dataset.skill=skill;
+      if(target)target.dataset.hit=result.type==="dodge"?"dodge":result.type==="block"?"block":"hit";
+      const circle=el.querySelector(".cinematicCircle");
+      if(circle){circle.classList.remove("motionReset");void circle.offsetWidth;circle.classList.add("motionReset");}
+    };
+    animateArenaApproach(a,t,side,launch);
   };
   window.showBattleOutcome=function(win,game,done){
     const el=document.getElementById("battleCinematic");
