@@ -5,7 +5,7 @@ import { runInNewContext } from "node:vm";
 const source = readFileSync("modes.js", "utf8");
 const html = readFileSync("index.html", "utf8");
 assert.ok(html.includes('if(window.chooseVirtualBotAction)choice=window.chooseVirtualBotAction(attackers,targets,state.bot||{style:state.mode==="tower"?"tactical":"balanced"},state);'), "enemyAction must use tactical AI for every CPU mode");
-assert.ok(html.includes("modes.js?v=14"), "tactical AI cache must be refreshed");
+assert.ok(html.includes("modes.js?v=15"), "tactical AI cache must be refreshed");
 assert.ok(html.includes("const botMemory=virtualBot&&state.botMemory?state.botMemory:null;"), "AI learning must carry across the three battles in one match");
 const start = source.indexOf("function botCombatStats(");
 const end = source.indexOf("window.makeVirtualBattleDecks=");
@@ -22,12 +22,19 @@ const profiles = {
   c26: { def: 1, block: 3, dodge: 9 }
 };
 const context = { window: { getCardBattleProfile: id => profiles[id] || { def: 8, block: 10, dodge: 10 } }, Math };
-runInNewContext(strategy + "\nthis.pick=chooseVirtualBotAction; this.skill=botSkillUtility; this.observe=observeBotBattle;", context);
+runInNewContext(strategy + "\nthis.pick=chooseVirtualBotAction; this.skill=botSkillUtility; this.observe=observeBotBattle; this.estimate=estimateBotDamage;", context);
 const card = (id, atk, hp, max = hp) => ({ id, atk, hp, max, shield: 0, cost: 1 });
 const bot = style => ({ style });
 
 const finisher = card("c04", 3, 3);
 const tank = card("c05", 40, 40);
+const guarded = card("c01", 10, 30);
+const unguarded = card("c10", 10, 30);
+const estimateAttacker = card("c26", 12, 20);
+const guardedDamage = context.estimate(estimateAttacker, guarded, [guarded], [estimateAttacker]);
+const unguardedDamage = context.estimate(estimateAttacker, unguarded, [unguarded], [estimateAttacker]);
+assert.ok(guardedDamage < unguardedDamage,
+  "AI damage estimates must account for the first-hit guard on c01 so it does not overvalue attacking it");
 const lethalAttacker = card("c26", 12, 20);
 const chosenLethal = context.pick([lethalAttacker], [finisher, tank], bot("tactical"));
 assert.equal(chosenLethal.target, finisher, "Tactical AI should finish a vulnerable target instead of wasting a strike on a tank");
@@ -91,7 +98,7 @@ assert.equal(context.skill(controlHero, [controlHero], [card("c17", 20, 20)]), 0
   "AI must not value control against an immune North Star");
 
 const adaptiveState = {
-  bot: bot("tactical"), round: 1,
+  bot: bot("tactical"), round: 1, matchBattleNumber: 1,
   enemy: [card("c24", 4, 20, 20), card("c28", 5, 20, 20)],
   lastAttack: {side:"player",attacker:"c12",target:"c24",damage:8,type:"normal"}
 };
@@ -100,9 +107,13 @@ assert.equal(firstMemory.playerAttackers.c12, 1, "AI must remember which player 
 assert.equal(firstMemory.focusReceived.c24, 1, "AI must remember which ally the player focuses");
 context.observe(adaptiveState);
 assert.equal(firstMemory.observations, 1, "AI must not count the same attack twice");
+adaptiveState.matchBattleNumber = 2;
+context.observe(adaptiveState);
+assert.equal(firstMemory.observations, 2, "AI must count an identical opening attack again in the next battle");
+adaptiveState.matchBattleNumber = 1;
 adaptiveState.lastAttack = {side:"player",attacker:"c12",target:"c24",damage:9,type:"normal"};
 context.observe(adaptiveState);
-assert.equal(firstMemory.playerAttackers.c12, 2, "AI must learn repeated attacker preferences");
+assert.equal(firstMemory.playerAttackers.c12, 3, "AI must learn repeated attacker preferences across both battle transitions");
 const adaptivePick = context.pick([card("c26", 12, 20)], [card("c12", 12, 25), card("c10", 4, 20)], bot("tactical"), adaptiveState);
 assert.equal(adaptivePick.target.id, "c12", "AI should adapt and pressure the player's repeatedly used attacker");
 const guardedHealer = card("c24", 4, 20, 20);

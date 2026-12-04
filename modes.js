@@ -276,7 +276,7 @@ function observeBotBattle(state){
  const memory=state.botMemory||(state.botMemory={playerAttackers:{},focusReceived:{},observations:0,lastObserved:""});
  const attack=state.lastAttack;
  if(attack&&attack.side==="player"){
-  const signature=[state.round,attack.attacker,attack.target,attack.damage,attack.type].join(":");
+  const signature=[state.matchBattleNumber||0,state.round,attack.attacker,attack.target,attack.damage,attack.type].join(":");
   if(memory.lastObserved!==signature){
    memory.playerAttackers[attack.attacker]=(memory.playerAttackers[attack.attacker]||0)+1;
    memory.focusReceived[attack.target]=(memory.focusReceived[attack.target]||0)+1;

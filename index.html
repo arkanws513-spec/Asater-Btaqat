@@ -444,6 +444,7 @@ function newState(){
     discover(usedIds);
     state={player:playerDeck,enemy:enemyDeck,energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:"player",usedIds,mode:"normal"};
   }
+  state.matchBattleNumber=battleNumber;
   state.player.forEach(u=>{u.used=false;u.usedThisRound=false;u.evolutionLevel=cardProgressInfo(u.id).level;});state.enemy.forEach(u=>{u.usedThisRound=false;u.evolutionLevel=1;});
   updateMatchHud();render();
   msg(state.mode==="bot"?"تحدي "+state.bot.name+" — اختر أفضل تحركاتك.":"تم توزيع تشكيلتك المحفوظة، واختير للخصم فريق جديد عشوائيًا دون تكرار آخر 8 تشكيلات.");
@@ -628,6 +629,6 @@ updateHome();
 showScreen("homeScreen");
 </script>
 <script src="intro-sequence.js?v=2"></script>
-<script src="modes.js?v=14"></script>
+<script src="modes.js?v=15"></script>
 <script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=9"></script><script src="battle-stage.js?v=7"></script><script src="battle-motion.js?v=7"></script><script src="duel.js?v=14"></script><script src="battle-audio.js?v=2"></script></body>
 </html>
