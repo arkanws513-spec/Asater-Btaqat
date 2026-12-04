@@ -486,11 +486,14 @@
   box-shadow:0 1px 4px #21140766;pointer-events:none;
 }
 #battleScreen .arenaFighter .fighterMeta{
-  left:4%!important;right:4%!important;bottom:0!important;
+  left:4%!important;right:4%!important;top:12%!important;bottom:auto!important;
   gap:2px!important;padding:0 2px 1px!important;
   background:transparent!important;border:0!important;border-radius:0!important;
   box-shadow:none!important;backdrop-filter:none!important;
 }
+#battleScreen .arenaFighter .fighterBody{transform:translateY(8px)}
+#battleScreen .arenaFighter .fighterLevel{top:0!important}
+#battleScreen .arenaFighter .fighterName{overflow:visible;text-overflow:clip}
 #battleScreen .arenaFighter .fighterName{
   width:100%;font-size:9px!important;line-height:1.1!important;
   font-weight:900;color:#fff9e9!important;text-align:center;
