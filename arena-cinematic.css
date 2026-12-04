@@ -1,4 +1,4 @@
-﻿/* Cinematic isometric face-off arena â€” mobile-first, both five-member teams stay in frame. */
+/* Cinematic isometric face-off arena â€” mobile-first, both five-member teams stay in frame. */
 #battleScreen .arenaStage{
   position:relative!important;
   height:clamp(570px,158vw,690px)!important;
@@ -10,7 +10,7 @@
   background:
     linear-gradient(180deg,#07101c66 0%,transparent 24%,#07101c22 64%,#05091288 100%),
     radial-gradient(ellipse at 50% 56%,#d6b66a33 0%,transparent 62%),
-    url("assets/battle/epic-arena.png") center/100% 100% no-repeat!important;
+    url("assets/battle/arena-new.webp") center/100% 100% no-repeat!important;
   box-shadow:0 18px 38px #000b,inset 0 0 48px #0008,0 0 0 1px #f7e3ae55!important;
   transform:perspective(1400px) rotateX(1.35deg);
   transform-origin:50% 100%;
@@ -148,7 +148,7 @@
  height:clamp(570px,150vw,700px)!important;min-height:570px!important;
  transform:none!important;transform-origin:center!important;
  background-color:#171b27!important;
- background-image:linear-gradient(180deg,#07101b22 0%,transparent 30%,transparent 70%,#07101b33 100%),url("assets/battle/epic-arena.png")!important;
+ background-image:linear-gradient(180deg,#07101b22 0%,transparent 30%,transparent 70%,#07101b33 100%),url("assets/battle/arena-new.webp")!important;
  background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
 }
 #battleScreen .arenaStage:before{
@@ -186,3 +186,7 @@
  #battleScreen .arenaLineup .fighterMeta{left:0!important;right:0!important}
  #battleScreen .arenaLineup .fighterName{font-size:7px!important}
 }
+
+/* New borderless overhead mythic arena artwork. */
+#battleScreen .arenaStage{border:0!important;border-radius:0!important;background-image:linear-gradient(180deg,#07101b18 0%,transparent 28%,transparent 72%,#07101b22 100%),url('assets/battle/arena-new.webp')!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;box-shadow:none!important;}
+#battleScreen .arenaStage:before{background:radial-gradient(ellipse at center,transparent 42%,#03071222 84%,#02050c66 100%)!important;}
