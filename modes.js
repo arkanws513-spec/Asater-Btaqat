@@ -312,10 +312,17 @@ function chooseVirtualBotAction(foes,attackers,bot,battleState){
    const attackerSkill=botSkillUtility(enemy,botTeam,living,memory);
    const playerFocus=memory.playerAttackers&&memory.playerAttackers[target.id]||0;
    const targetFocus=memory.focusReceived&&memory.focusReceived[target.id]||0;
+   const support=botSupportValue(target);
    const adaptiveFocus=kill?0:Math.min(120,playerFocus*60)+Math.min(8,targetFocus*1.5);
    const repeatPenalty=memory.lastBotTarget===target.id?2:0;
-   let score=damage*weights.damage+kill*weights.kill+threat*weights.threat+weak*weights.weak+botSupportValue(target)*weights.support+survival*weights.survival+attackerSkill+adaptiveFocus-repeatPenalty;
-   if(style==="chaotic")score+=Math.random()*12;
+   // Distinct doctrine bonuses keep the five virtual opponents from feeling interchangeable.
+   let doctrine=0;
+   if(style==="aggressive")doctrine=weak*30+kill*18+Math.max(0,Number(enemy.atk||0))*.35-support*4;
+   else if(style==="tactical")doctrine=kill*34+support*5+threat*.35+attackerSkill*.25;
+   else if(style==="defensive")doctrine=threat*1.8+(hp/max<.45?18:0)+survival*8;
+   else if(style==="balanced")doctrine=kill*18+threat*.4+support*2+attackerSkill*.15;
+   let score=damage*weights.damage+kill*weights.kill+threat*weights.threat+weak*weights.weak+support*weights.support+survival*weights.survival+attackerSkill+adaptiveFocus-repeatPenalty+doctrine;
+   if(style==="chaotic")score+=Math.random()*18;
    if(!best||score>best.score)best={enemy,target,score};
   }
  }
