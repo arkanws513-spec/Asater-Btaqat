@@ -195,9 +195,10 @@ const SUPABASE_KEY='sb_publishable_nM7yOvy6BgF-GeEJVGhU4w_VwJsDLDn';
 const supabaseClient=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 let cloudUser=null,cloudLoaded=false,cloudBusy=false,cloudLoginUserId=null;
 const PROFILE_KEY="card_legends_profile_v2";
-const defaultProfile={xp:0,level:1,wins:0,losses:0,matches:0,plays:0,kills:0,unlocked:[],questWins:0,questKills:0,cardProgress:{},rpgProgress:{},heroTraining:{},xpBooks:{common:0,rare:0,epic:0},trainingEnergy:10,trainingEnergyAt:0,monsterHunts:0,monsterZoneBest:0,rpgCurveVersion:0,deckIds:[],deckLocked:false,mainHero:{name:"بطلي",xp:0,level:1}};
+const defaultProfile={xp:0,level:1,wins:0,losses:0,matches:0,plays:0,kills:0,unlocked:[],questWins:0,questKills:0,cardProgress:{},rpgProgress:{},heroTraining:{},xpBooks:{common:0,rare:0,epic:0},trainingEnergy:10,trainingEnergyAt:0,monsterHunts:0,monsterZoneBest:0,operationsClaimed:{},rpgCurveVersion:0,deckIds:[],deckLocked:false,mainHero:{name:"بطلي",xp:0,level:1}};
 function loadProfile(){try{return {...defaultProfile,...JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}")};}catch{return {...defaultProfile};}}
 let profile=loadProfile();
+profile.operationsClaimed=profile.operationsClaimed&&typeof profile.operationsClaimed==="object"?profile.operationsClaimed:{};
 function escapeGameHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
 window.escapeGameHTML=escapeGameHTML;
 profile.mainHero={name:String(profile.mainHero?.name||"بطلي").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,24)||"بطلي",xp:Math.max(0,Number(profile.mainHero?.xp)||0),level:Math.max(1,Number(profile.mainHero?.level)||1)};
@@ -265,6 +266,7 @@ function mergeCloudProfiles(localProfile,cloudProfile){
   merged.trainingEnergyAt=Math.max(0,Number(local.trainingEnergyAt)||0,Number(cloud.trainingEnergyAt)||0);
   merged.monsterHunts=Math.max(0,Number(local.monsterHunts)||0,Number(cloud.monsterHunts)||0);
   merged.monsterZoneBest=Math.max(0,Number(local.monsterZoneBest)||0,Number(cloud.monsterZoneBest)||0);
+  merged.operationsClaimed={...(local.operationsClaimed&&typeof local.operationsClaimed==="object"?local.operationsClaimed:{}),...(cloud.operationsClaimed&&typeof cloud.operationsClaimed==="object"?cloud.operationsClaimed:{})};
   const localHero=local.mainHero&&typeof local.mainHero==="object"?local.mainHero:{};
   const cloudHero=cloud.mainHero&&typeof cloud.mainHero==="object"?cloud.mainHero:{};
   const heroSource=(Number(localHero.xp)||0)>(Number(cloudHero.xp)||0)?localHero:cloudHero;
@@ -404,14 +406,25 @@ function renderStats(){
     '<div class="stat"><span>البطاقات المسقطة</span><b>'+profile.kills+'</b></div>'+
   '</div>');
 }
+const HERO_OPERATIONS=[
+  {id:"first_victories",title:"حسم المواجهات",detail:"اربح مباراتين لإثبات جدارة فريقك.",metric:"wins",goal:2,reward:{common:2},icon:"⚔️"},
+  {id:"monster_hunter",title:"صياد أرض الوحوش",detail:"انتصر في ثلاث غارات على الوحوش.",metric:"monsterHunts",goal:3,reward:{rare:2},icon:"🐉"},
+  {id:"battle_master",title:"خبير ساحة القتال",detail:"نفّذ 10 هجمات خلال معاركك.",metric:"plays",goal:10,reward:{common:2,rare:1},icon:"🔥"},
+  {id:"card_breaker",title:"كاسر الصفوف",detail:"أسقط 5 بطاقات خصم.",metric:"kills",goal:5,reward:{epic:1},icon:"💥"}
+];
+function operationRewardText(reward){return Object.entries(reward).map(([book,count])=>({common:"📘 كتاب خبرة",rare:"📗 كتاب نادر",epic:"📕 مجلد أسطوري"}[book])+" ×"+count).join("، ");}
+function claimOperation(id){
+  const operation=HERO_OPERATIONS.find(item=>item.id===id);if(!operation||profile.operationsClaimed[id])return;
+  if((Number(profile[operation.metric])||0)<operation.goal)return;
+  Object.entries(operation.reward).forEach(([book,count])=>profile.xpBooks[book]=(Number(profile.xpBooks[book])||0)+count);
+  profile.operationsClaimed[id]=true;saveProfile();updateHome();renderQuests();
+}
 function renderQuests(){
-  const qs=[
-    ["اربح مباراتين",profile.wins,2],
-    ["أسقط 5 بطاقات",profile.kills,5],
-    ["نفّذ 10 هجمات",profile.plays,10]
-  ];
-  openPanel("الأهداف",qs.map(q=>'<div class="quest"><b>'+q[0]+'</b><span>'+Math.min(q[1],q[2])+' / '+q[2]+'</span><div class="questBar"><i style="width:'+Math.min(100,q[1]/q[2]*100)+'%"></i></div></div>').join("")+
-  '<div class="small">الأهداف تتقدم تلقائيًا أثناء اللعب.</div>');
+  const cards=HERO_OPERATIONS.map(operation=>{
+    const progress=Math.min(operation.goal,Number(profile[operation.metric])||0),claimed=!!profile.operationsClaimed[operation.id],ready=progress>=operation.goal&&!claimed;
+    return '<div class="quest operationQuest"><b>'+operation.icon+' '+operation.title+'</b><span>'+operation.detail+'</span><div class="questBar"><i style="width:'+Math.min(100,progress/operation.goal*100)+'%"></i></div><span>'+progress+' / '+operation.goal+' · المكافأة: '+operationRewardText(operation.reward)+'</span>'+(!claimed?'<button class="smallBtn" '+(ready?'':'disabled')+' onclick="claimOperation(\''+operation.id+'\')">'+(ready?'استلام المكافأة':'تقدّم في العملية')+'</button>':'<strong class="operationClaimed">✓ تمت العملية</strong>')+'</div>';
+  }).join("");
+  openPanel("عمليات الأبطال",'<div class="small">عقود مستمرة عبر ساحة القتال وأرض الوحوش. أكمل العملية واستلم كتب الخبرة لتقوية بطلك.</div>'+cards);
 }
 function inspectCard(id){
   const c=cardPool.find(x=>x.id===id);if(!c)return;
