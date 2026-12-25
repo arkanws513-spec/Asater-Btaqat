@@ -34,5 +34,3 @@ The project was observed as `INACTIVE` during the 2026-12-01 audit, so the live 
 ## Important multiplayer boundary
 
 The current queue table only supports finding a waiting player and announcing a match. It does not store or synchronize battle turns, card selections, attacks, health, or match completion between devices. Real PvP must remain disabled until a separate authoritative match-state protocol and its authorization policies are implemented and tested.
-
-The Godot edition currently uses local save data and does not use this Supabase schema.

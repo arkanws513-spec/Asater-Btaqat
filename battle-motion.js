@@ -9,7 +9,7 @@
     c21:"void",c01:"void",c25:"ice",c29:"time",c10:"time",c20:"time",c11:"life"
   };
   window.getBattleSkillStyle=(id,unit)=>unit&&unit.bossSkillStyle||skillMap[id]||"flame";
-  function animateArenaApproach(a,t,side,launch){
+  function animateArenaApproach(a,t,result,side,launch){
     const root=document.getElementById("battleScreen");
     const attackerSide=document.getElementById(side==="enemy"?"arenaEnemyLineup":"arenaPlayerLineup");
     const targetSide=document.getElementById(side==="enemy"?"arenaPlayerLineup":"arenaEnemyLineup");
@@ -17,6 +17,8 @@
     const target=targetSide&&[...targetSide.querySelectorAll(".arenaFighter")].find(el=>el.dataset.unitId===t.id);
     if(!root||!attacker||!target||window.matchMedia("(prefers-reduced-motion: reduce)").matches){launch();return;}
     const from=attacker.getBoundingClientRect(),to=target.getBoundingClientRect();
+    const stage=document.getElementById("arenaStage");
+    const skill=window.getBattleSkillStyle(a.id,a);
     const ax=from.left+from.width/2,ay=from.top+from.height*.72;
     const tx=to.left+to.width/2,ty=to.top+to.height*.72;
     const dx=tx-ax,dy=ty-ay,distance=Math.hypot(dx,dy)||1;
@@ -25,7 +27,21 @@
     attacker.style.setProperty("--dash-y",Math.round(dy*scale)+"px");
     attacker.classList.add("arenaDashToTarget");
     attacker.setAttribute("aria-hidden","true");
-    const impactTimer=setTimeout(()=>target.classList.add("arenaReceivingHit"),330);
+    const impactTimer=setTimeout(()=>{
+      target.classList.add("arenaReceivingHit");
+      if(stage){
+        const bounds=stage.getBoundingClientRect(),fx=document.createElement("span");
+        fx.className="arenaImpactFx";fx.dataset.skill=skill;fx.dataset.result=result.type||"normal";
+        fx.style.left=(to.left+bounds.left*-1+to.width*.5)+"px";
+        fx.style.top=(to.top+bounds.top*-1+to.height*.38)+"px";
+        fx.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i><b>'+(result.type==="dodge"?"مراوغة":result.type==="block"?"صدّ":"−"+result.damage)+'</b>';
+        stage.appendChild(fx);
+        if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+          stage.animate([{transform:"translate3d(0,0,0)"},{transform:"translate3d(-5px,1px,0)"},{transform:"translate3d(4px,-1px,0)"},{transform:"translate3d(-2px,0,0)"},{transform:"none"}],{duration:250,easing:"ease-out"});
+        }
+        setTimeout(()=>fx.remove(),900);
+      }
+    },310);
     setTimeout(()=>{
       clearTimeout(impactTimer);
       attacker.classList.remove("arenaDashToTarget");
@@ -38,6 +54,8 @@
   }
   window.showBattleCinematic=function(a,t,result,side,game,done){
     const launch=()=>{
+      document.getElementById("battleScreen")?.classList.remove("attackFlight");
+      if(typeof window.render==="function")window.render();
       const oldBanner=document.getElementById("battleOutcomeBanner");if(oldBanner)oldBanner.remove();
       if(typeof original!=="function"){if(done)done();return;}
       original(a,t,result,side,game,()=>{if(typeof done==="function")done();});
@@ -58,7 +76,8 @@
       const circle=el.querySelector(".cinematicCircle");
       if(circle){circle.classList.remove("motionReset");void circle.offsetWidth;circle.classList.add("motionReset");}
     };
-    animateArenaApproach(a,t,side,launch);
+    document.getElementById("battleScreen")?.classList.add("attackFlight");
+    animateArenaApproach(a,t,result,side,launch);
   };
   window.showBattleOutcome=function(win,game,done){
     const el=document.getElementById("battleCinematic");

@@ -470,6 +470,27 @@
   #battleScreen .arenaFighter.arenaReceivingHit .fighterBody>img,
   #battleScreen .arenaFighter.arenaReceivingHit:after{animation:none!important}
 }
+#battleScreen.attackFlight .arenaFighter{pointer-events:none!important}
+#battleScreen .arenaFighter.arenaDashToTarget{border-color:#fff1ad!important;box-shadow:0 0 0 2px #ffdc7a66,0 0 24px #ffe28e,0 0 48px #ff8a4c55!important;filter:drop-shadow(0 0 17px #ffd66e) brightness(1.2) saturate(1.25)!important}
+#battleScreen .arenaFighter.arenaDashToTarget .fighterBody>img{filter:drop-shadow(0 7px 8px #21120b) drop-shadow(0 0 13px #fff2b4)!important}
+@media(prefers-reduced-motion:reduce){#battleScreen.attackFlight .arenaFighter{pointer-events:auto!important}}
+
+/* Elemental contact feedback lands in the playfield before the cinematic cut. */
+#battleScreen .arenaImpactFx{position:absolute;z-index:55;width:1px;height:1px;pointer-events:none;color:#fff4cf;text-shadow:0 2px 4px #201009,0 0 15px #ffd56d}
+#battleScreen .arenaImpactFx:before{content:"";position:absolute;left:0;top:0;width:clamp(44px,11vw,78px);aspect-ratio:1;border:2px solid #fff4c7;border-radius:50%;transform:translate(-50%,-50%) scale(.25);box-shadow:0 0 18px #ffc65e,inset 0 0 18px #fff7ce;animation:arenaImpactBloom .46s cubic-bezier(.1,.8,.25,1) both}
+#battleScreen .arenaImpactFx b{position:absolute;left:0;top:0;white-space:nowrap;font-size:clamp(17px,4vw,25px);font-weight:1000;transform:translate(-50%,-50%);animation:arenaDamageRise .82s cubic-bezier(.12,.72,.22,1) both}
+#battleScreen .arenaImpactFx i{position:absolute;left:0;top:0;width:5px;height:16px;border-radius:4px;background:linear-gradient(#fff9c8,#ff9f45);box-shadow:0 0 8px #ffd26c;animation:arenaSparkBurst .45s ease-out both}
+#battleScreen .arenaImpactFx i:nth-of-type(1){--spark-angle:0deg}#battleScreen .arenaImpactFx i:nth-of-type(2){--spark-angle:45deg}#battleScreen .arenaImpactFx i:nth-of-type(3){--spark-angle:90deg}#battleScreen .arenaImpactFx i:nth-of-type(4){--spark-angle:135deg}#battleScreen .arenaImpactFx i:nth-of-type(5){--spark-angle:225deg}#battleScreen .arenaImpactFx i:nth-of-type(6){--spark-angle:315deg}
+#battleScreen .arenaImpactFx[data-skill="lightning"]:before{border-color:#d8f6ff;box-shadow:0 0 22px #82eaff,inset 0 0 18px #e5ffff}
+#battleScreen .arenaImpactFx[data-skill="ice"]:before{border-color:#c6f7ff;box-shadow:0 0 22px #69dfff,inset 0 0 18px #c6f7ff}
+#battleScreen .arenaImpactFx[data-skill="illusion"]:before,#battleScreen .arenaImpactFx[data-skill="void"]:before{border-color:#e4c5ff;box-shadow:0 0 22px #b477ff,inset 0 0 18px #e0b7ff}
+#battleScreen .arenaImpactFx[data-skill="life"]:before,#battleScreen .arenaImpactFx[data-skill="radiant"]:before{border-color:#e6ffbd;box-shadow:0 0 22px #b4ff8f,inset 0 0 18px #f5ffc8}
+#battleScreen .arenaImpactFx[data-result="dodge"]:before{border-color:#bdeaff;box-shadow:0 0 18px #71caff}
+#battleScreen .arenaImpactFx[data-result="dodge"] i,#battleScreen .arenaImpactFx[data-result="block"] i{display:none}
+@keyframes arenaImpactBloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.18)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+@keyframes arenaDamageRise{0%{opacity:0;transform:translate(-50%,-15%) scale(.55)}18%{opacity:1;transform:translate(-50%,-60%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-190%) scale(.92)}}
+@keyframes arenaSparkBurst{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--spark-angle)) translateY(0) scaleY(.2)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--spark-angle)) translateY(-31px) scaleY(.8)}}
+@media(prefers-reduced-motion:reduce){#battleScreen .arenaImpactFx:before,#battleScreen .arenaImpactFx b,#battleScreen .arenaImpactFx i{animation:none!important}}
 
 /* Compact floating fighter labels: no black cards or rectangular panels. */
 #battleScreen .arenaFighter .fighterLevel{

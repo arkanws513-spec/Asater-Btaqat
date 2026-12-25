@@ -53,7 +53,11 @@ function ensure(){
  profile.freeStats=profile.freeStats&&typeof profile.freeStats==='object'?profile.freeStats:{atk:0,def:0,block:0,dodge:0};
  ['atk','def','block','dodge'].forEach(k=>{profile.freeStats[k]=Math.max(0,Number(profile.freeStats[k]||0));});
  profile.pvpWins=Number(profile.pvpWins||0);profile.pvpLosses=Number(profile.pvpLosses||0);
+ const validIds=new Set([...cardPool.map(c=>c.id),...profile.towerOwned]);
+ profile.deckIds=[...new Set((Array.isArray(profile.deckIds)?profile.deckIds:[]).filter(id=>validIds.has(id)))].slice(0,4);
+ profile.deckLocked=!!profile.deckLocked&&profile.deckIds.length===4;
 }
+function hasFixedDeck(){ensure();return profile.deckLocked&&profile.deckIds.length===4}
 function cardById(id){return TOWER_CARDS.find(c=>c.id===id)||cardPool.find(c=>c.id===id)}
 function towerCard(id){const c=cardById(id);return c?freshCard(c):null}
 function renderTower(){
@@ -61,9 +65,9 @@ function renderTower(){
  const realmIndex=Math.min(9,Math.floor((f-1)/5)),realmName=REALM_NAMES[realmIndex];
  const towerScreen=document.getElementById("towerScreen");if(towerScreen)towerScreen.dataset.realm=String(realmIndex+1).padStart(2,"0");
  const deck=(profile.deckIds||[]).filter(id=>cardById(id)).slice(0,4);
- profile.deckIds=deck.length===4?deck:shuffle(cardPool).slice(0,4).map(x=>x.id);
+ profile.deckIds=deck;
  const current=profile.deckIds.map(id=>cardById(id)).filter(Boolean);
- const floorInRealm=((f-1)%5)+1,progress=((f-1)/50)*100;
+ const floorInRealm=((f-1)%5)+1,progress=((f-1)/50)*100,boss=TOWER_BOSSES[f];
  const realms=REALM_NAMES.map((name,i)=>{
   const status=i<realmIndex?"cleared":i===realmIndex?"current":"locked";
   const floorStart=i*5+1,floorEnd=floorStart+4;
@@ -74,11 +78,11 @@ function renderTower(){
  document.getElementById('towerContent').innerHTML=
  '<div class="towerHero"><div class="towerHeroKicker">THE CELESTIAL ASCENSION · 50 FLOORS</div><h2>برج السماء — '+realmName+'</h2><p>عشرة عوالم، خمسون طابقًا، وخصوم تزداد قوتهم كلما صعدت. اصعد من ممالك الفجر حتى عرش إمبراطور التنانين.</p>'+
  '<div class="towerStats"><div class="towerStat"><span>تقدم الرحلة</span><b>'+f+'/50</b></div><div class="towerStat"><span>النقاط الحرة</span><b>'+profile.towerPoints+'</b></div><div class="towerStat"><span>بطاقات الامتياز</span><b>'+owned.length+'/15</b></div></div><div class="towerOverallTrack"><i style="width:'+progress+'%"></i></div></div>'+
- '<section class="towerCurrentMission"><div class="missionEyebrow">CURRENT CHALLENGE · '+realmName+'</div><div class="missionMain"><div><small>مهمتك التالية</small><h3>الطابق '+f+' <span>/ 50</span></h3><p>المرحلة '+floorInRealm+' من 5 · قوة الخصم التقديرية '+(100+f*8)+'%</p></div><button class="towerBtn towerEnterBtn" onclick="startTower()">ابدأ الصعود <span>⚔</span></button></div><div class="missionReward">✦ مكافأة الفوز: نقطتان حرتان'+(SKY_MILESTONES.includes(f)?" + اختيار بطاقة امتياز":"")+'</div></section>'+
+ '<section class="towerCurrentMission"><div class="missionEyebrow">CURRENT CHALLENGE · '+realmName+'</div><div class="missionMain"><div><small>مهمتك التالية</small><h3>الطابق '+f+' <span>/ 50</span></h3><p>المرحلة '+floorInRealm+' من 5 · قوة الخصم التقديرية '+Math.round(100*towerPowerMultiplier(f))+'%'+(boss?' · مواجهة زعيم':'')+'</p></div><button class="towerBtn towerEnterBtn" onclick="startTower()">ابدأ الصعود <span>⚔</span></button></div><div class="missionReward">✦ مكافأة الفوز: نقطتان حرتان'+(SKY_MILESTONES.includes(f)?" + اختيار بطاقة امتياز":"")+'</div></section>'+
  '<section class="towerQuickActions"><button onclick="openDeckBuilder()">🃏 التشكيلة</button><button onclick="openStatsUpgrade()">✦ تطوير الصفات</button><button onclick="openOwnedCards()">🏆 بطاقاتي</button></section>'+'<section class="towerMapSection"><div class="towerSectionTitle"><div><small>THE TEN REALMS</small><h3>خريطة الصعود</h3></div><span>العالم '+(realmIndex+1)+' من 10</span></div><div class="towerRealmMap">'+realms+'</div></section>'+
  '<section class="towerRewardsSection"><div class="towerSectionTitle"><div><small>RELIC REWARDS</small><h3>محطات المكافآت</h3></div><span>'+owned.length+' بطاقة مكتسبة</span></div><div class="towerRewardRail">'+rewards+'</div></section>'+
  '<section class="towerManagement"><div class="towerSectionTitle"><div><small>HERO PREPARATION</small><h3>استعد للصعود</h3></div></div>'+
- '<div class="towerFloor"><div><b>🃏 تشكيلتك الحالية</b><span>'+(window.escapeGameHTML?window.escapeGameHTML(profile.mainHero?.name||'بطلي'):String(profile.mainHero?.name||'بطلي'))+' · '+current.map(c=>c.name).join(' · ')+'</span></div><button class="towerBtn" onclick="openDeckBuilder()">تعديل</button></div>'+
+ '<div class="towerFloor"><div><b>🃏 تشكيلتك الحالية</b><span>'+(window.escapeGameHTML?window.escapeGameHTML(profile.mainHero?.name||'بطلي'):String(profile.mainHero?.name||'بطلي'))+' · '+(current.length?current.map(c=>c.name).join(' · '):'لم تثبّت بطاقات الدعم بعد')+'</span></div><button class="towerBtn" onclick="openDeckBuilder()">'+(hasFixedDeck()?'عرض التشكيلة':'اختيار التشكيلة')+'</button></div>'+
  '<div class="towerFloor"><div><b>📈 تطوير صفاتك</b><span>نقاطك تضاف إلى بطاقات فريقك</span></div><button class="towerBtn" onclick="openStatsUpgrade()">تطوير</button></div>'+
  '<div class="towerFloor"><div><b>🏆 بطاقات الامتياز</b><span>'+owned.length+' / 15 بطاقة مكتسبة</span></div><button class="towerBtn" onclick="openOwnedCards()">عرض</button></div></section>';
 }
@@ -87,15 +91,18 @@ function openDeckBuilder(){
  const pool=[...cardPool,...TOWER_CARDS].filter((c,i,a)=>a.findIndex(x=>x.id===c.id)===i);
  const current=[...new Set(profile.deckIds||[])].slice(0,4);profile.deckIds=current;
  const heroProgress=rpgProgressInfo("main-hero");
- openPanel('🃏 تشكيلتك — البطل الرئيسي + 4 أبطال','<div class="quest"><b>بطلك الرئيسي ثابت ولا يمكن استبداله.</b><span>المستوى '+heroProgress.level+' · الصحة '+heroProgress.health+' · الهجوم '+(5+heroProgress.attackBonus)+' · الدفاع '+(8+heroProgress.defenseBonus)+' · قوة المهارة '+Math.round(heroProgress.skillPower*100)+'% · الخبرة '+heroProgress.next+' / '+heroProgress.needed+'</span><div class="questBar"><i style="width:'+(heroProgress.next/heroProgress.needed*100)+'%"></i></div><span>اختر 4 أبطال فقط من البطاقات الأساسية أو بطاقات امتياز البرج.</span></div><div class="quest"><label for="mainHeroName">اسم البطل الرئيسي</label><input id="mainHeroName" maxlength="24" value="'+escapeGameHTML(profile.mainHero?.name||'بطلي')+'"><button class="towerBtn" onclick="saveMainHeroName()">حفظ الاسم</button></div><div class="towerCards">'+pool.map(c=>{
+ const locked=hasFixedDeck();
+ const lockNote=locked?'<div class="quest deckFixedNotice"><b>🔒 التشكيلة مثبتة</b><span>هذه البطاقات الأربع ترافق بطلك في كل معركة. ستضاف لاحقًا أنظمة تطوير البطاقات والمهارات والمعدات والكنوز والأحجار دون تغيير تشكيلتك.</span></div>':'<div class="quest"><b>اختيارك الأول سيبقى ثابتًا.</b><span>اختر أربع بطاقات دعم لبطلك الرئيسي، ثم ثبّت التشكيلة. سترافقك في كل أنماط اللعب.</span></div>';
+ openPanel('🃏 بطلك الرئيسي + 4 بطاقات دعم',lockNote+'<div class="quest"><b>بطلك الرئيسي ثابت ولا يمكن استبداله.</b><span>المستوى '+heroProgress.level+' · الصحة '+heroProgress.health+' · الهجوم '+(5+heroProgress.attackBonus)+' · الدفاع '+(8+heroProgress.defenseBonus)+' · قوة المهارة '+Math.round(heroProgress.skillPower*100)+'% · الخبرة '+heroProgress.next+' / '+heroProgress.needed+'</span><div class="questBar"><i style="width:'+(heroProgress.next/heroProgress.needed*100)+'%"></i></div></div><div class="quest"><label for="mainHeroName">اسم البطل الرئيسي</label><input id="mainHeroName" maxlength="24" value="'+escapeGameHTML(profile.mainHero?.name||'بطلي')+'"><button class="towerBtn" onclick="saveMainHeroName()">حفظ الاسم</button></div><div class="deckFixedSlots"><span>بطلك الرئيسي</span>'+Array.from({length:4},(_,i)=>'<span class="'+(current[i]?'filled':'empty')+'">'+(current[i]?escapeGameHTML(cardById(current[i])?.name||'بطاقة الدعم'):'اختيار '+(i+1))+'</span>').join('')+'</div><div class="towerCards">'+pool.map(c=>{
    const on=current.includes(c.id);
    const special=TOWER_CARDS.some(x=>x.id===c.id);
-   return '<button class="towerCard '+c.id+' pickChoice '+(on?'selected':'')+'" onclick="toggleDeckCard(\''+c.id+'\')"><div class="tcIcon"><img class="towerPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" loading="lazy" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span></div><b>'+c.name+'</b><small>'+(special?'🏯 امتياز':'أساسية')+' · ⚔️ '+c.atk+'</small></button>';
- }).join('')+'</div><button class="towerBtn" style="margin-top:10px" onclick="saveDeckBuilder()">💾 حفظ التشكيلة</button>');
+   return '<button type="button" class="towerCard '+c.id+' pickChoice '+(on?'selected ':'')+(locked?'fixed ':'')+'" '+(locked?'disabled':'onclick="toggleDeckCard(\''+c.id+'\')"')+' aria-pressed="'+on+'"><div class="tcIcon"><img class="towerPortrait" src="assets/cards/'+c.id+'.webp" alt="'+c.name+'" loading="lazy" onerror="this.hidden=true"><span style="display:none">'+c.icon+'</span></div><b>'+c.name+'</b><small>'+(special?'🏯 امتياز':'أساسية')+' · ⚔️ '+c.atk+(on?' · ✓ مثبتة':'')+'</small></button>';
+ }).join('')+'</div>'+(!locked?'<button class="towerBtn deckConfirm" style="margin-top:10px" onclick="saveDeckBuilder()">🔒 تثبيت التشكيلة المختارة</button>':'<button class="towerBtn" style="margin-top:10px" onclick="closePanel()">تم</button>'));
 }
 function saveMainHeroName(){const input=document.getElementById("mainHeroName"),name=String(input?.value||"").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,24);if(!name){msg("اكتب اسمًا للبطل الرئيسي.");return;}profile.mainHero={...profile.mainHero,name};saveProfile();openDeckBuilder();msg("تم حفظ اسم البطل الرئيسي.");}
 function toggleDeckCard(id){
  ensure();
+ if(profile.deckLocked){msg('تشكيلتك مثبتة وستبقى مع بطلك في كل المعارك.');return}
  const current=profile.deckIds||[];
  if(current.includes(id)){profile.deckIds=current.filter(x=>x!==id);openDeckBuilder();return}
  if(!profile.towerOwned.includes(id)&&TOWER_CARDS.some(x=>x.id===id)){msg('هذه بطاقة امتياز لم تحصل عليها بعد.');return}
@@ -104,7 +111,9 @@ function toggleDeckCard(id){
 }
 function saveDeckBuilder(){
  ensure();
+ if(profile.deckLocked){closePanel();return}
  if((profile.deckIds||[]).length!==4){msg('اختر أربعة أبطال بجانب بطلك الرئيسي.');return}
+ profile.deckLocked=true;
  saveProfile();renderTower();closePanel();
  const start=document.getElementById('startGame');
  if(start)start.textContent='⚔️ ابدأ المباراة — تشكيلتك جاهزة';
@@ -136,7 +145,7 @@ function claimTowerCard(id){
  renderTower();
 }
 function startTower(){
- ensure();const floor=profile.towerFloor;
+ ensure();if(!hasFixedDeck()){openDeckBuilder();msg('اختر أربع بطاقات دعم وثبّت تشكيلتك قبل دخول البرج.');return}const floor=profile.towerFloor;
  const boss=TOWER_BOSSES[floor]||null;
  state={player:getBattleDeck(),enemy:buildTowerEnemy(floor),energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:'player',usedIds:[],bossName:boss?.name||null,boss};
  battleNumber=1;matchPlayerWins=0;matchEnemyWins=0;matchOver=false;battleEnding=false;
@@ -145,18 +154,23 @@ function startTower(){
 }
 function getBattleDeck(){
  ensure();
+ if(!hasFixedDeck()){return []}
  const validIds=new Set([...cardPool.map(x=>x.id),...profile.towerOwned]);
  const saved=(Array.isArray(profile.deckIds)?profile.deckIds:[]).filter(id=>validIds.has(id));
  const ids=[...new Set(saved)].slice(0,4);
- const finalIds=ids.length===4?ids:shuffle(cardPool).slice(0,4).map(x=>x.id);
- profile.deckIds=finalIds;
- return [freshMainHero(),...finalIds.map(id=>cardById(id)).filter(Boolean).map(freshRpgUnit)];
+ if(ids.length!==4){profile.deckLocked=false;profile.deckIds=ids;return []}
+ profile.deckIds=ids;
+ return [freshMainHero(),...ids.map(id=>cardById(id)).filter(Boolean).map(freshRpgUnit)];
+}
+function towerPowerMultiplier(f){
+ const floor=Math.max(1,Math.min(50,Math.floor(Number(f)||1)));
+ return 1+(floor-1)*0.08;
 }
 function buildTowerEnemy(f){
  const boss=TOWER_BOSSES[f]||null;
  const base=boss?[cardById(boss.cardId),...shuffle(TOWER_CARDS.filter(x=>x.id!==boss.cardId)).slice(0,4)]:shuffle(cardPool).slice(0,5);
- const powerMultiplier=Math.pow(3,Math.max(0,f-1));
- return base.map((x,index)=>{const c=freshCard(x),isBoss=!!boss&&index===0;c.max=Math.round(x.max*powerMultiplier*(isBoss?boss.hp:1));c.hp=c.max;c.atk=Math.round((x.atk+(isBoss?boss.atk:0))*powerMultiplier);c.rpgLevel=f;c.skillPower=powerMultiplier;c.towerPowerMultiplier=powerMultiplier;c._towerBonus=0;if(isBoss){c.isBoss=true;c.bossTitle=boss.name;c.bossSkill=boss.skill;c.bossSkillName=boss.skillName;c.bossSkillStyle=boss.style;c.bossSprite=boss.sprite;c.bossSkillRound=0;}return c});
+ const powerMultiplier=towerPowerMultiplier(f);
+ return base.map((x,index)=>{const c=freshCard(x),isBoss=!!boss&&index===0,bossHealthBonus=isBoss?Math.max(0,boss.hp-1):0;c.max=Math.round(x.max*(powerMultiplier+bossHealthBonus));c.hp=c.max;c.atk=Math.round(x.atk*powerMultiplier+(isBoss?boss.atk:0));c.rpgLevel=f;c.skillPower=powerMultiplier;c.towerPowerMultiplier=powerMultiplier;c._towerBonus=0;if(isBoss){c.isBoss=true;c.bossTitle=boss.name;c.bossSkill=boss.skill;c.bossSkillName=boss.skillName;c.bossSkillStyle=boss.style;c.bossSprite=boss.sprite;c.bossSkillRound=0;}return c});
 }
 function nextTowerFloor(){
  const won=state&&alive(state.player).length>0&&alive(state.enemy).length===0;
@@ -198,7 +212,7 @@ function renderVirtualBots(page){
  '<div class="virtualBotRow"><div class="virtualBotAvatar">'+bot.styleIcon+'</div><div class="virtualBotInfo"><b>'+bot.name+'</b><span>المستوى '+virtualBotLevel(bot)+' · تقييم '+bot.rating+' · '+bot.styleName+'</span></div><button class="challengeBotBtn" onclick="challengeVirtualBot(\''+bot.id+'\')">تحدَّ</button></div>'
  ).join('')+'</div><div class="virtualBotPages"><button class="pvpBtn secondary" '+(virtualBotPage===1?'disabled':'')+' onclick="renderVirtualBots('+Math.max(1,virtualBotPage-1)+')">‹ السابق</button><span>صفحة '+virtualBotPage+' من 20</span><button class="pvpBtn secondary" '+(virtualBotPage===20?'disabled':'')+' onclick="renderVirtualBots('+Math.min(20,virtualBotPage+1)+')">التالي ›</button></div>';
 }
-function playerTeamLevel(){const team=getBattleDeck();return team.reduce((sum,unit)=>sum+(Number(unit.rpgLevel)||1),0)/Math.max(1,team.length);}
+function playerTeamLevel(){const team=getBattleDeck();return team.length?team.reduce((sum,unit)=>sum+(Number(unit.rpgLevel)||1),0)/team.length:1;}
 function virtualBotLevel(bot){const average=playerTeamLevel(),min=Math.max(1,Math.ceil(average-1)),max=Math.max(min,Math.floor(average+1)),span=max-min+1;return min+((Math.max(1,Number(bot.number)||1)-1)%span);}
 function makeVirtualBattleDecks(bot){
  const player=getBattleDeck(),level=Math.max(1,Number(bot.level)||1);
@@ -206,6 +220,7 @@ function makeVirtualBattleDecks(bot){
  return {player,enemy};
 }
 function challengeVirtualBot(id){
+ if(!hasFixedDeck()){openDeckBuilder();msg('ثبّت تشكيلتك قبل تحدي الخصوم.');return}
  const source=VIRTUAL_PLAYERS.find(x=>x.id===id);if(!source)return;const bot={...source,level:virtualBotLevel(source)};
  state={player:[],enemy:[],energy:3,round:1,combo:0,selected:null,target:null,over:false,turn:"player",usedIds:[],mode:"bot",bot};
  matchPlayerWins=0;matchEnemyWins=0;battleNumber=0;matchOver=false;battleEnding=false;
@@ -339,6 +354,7 @@ window.observeBotBattle=observeBotBattle;
 window.renderVirtualBots=renderVirtualBots;
 window.challengeVirtualBot=challengeVirtualBot;
 async function startPvpQueue(){
+ if(!hasFixedDeck()){openDeckBuilder();return}
  const el=document.getElementById('pvpStatus');if(!cloudUser){el.textContent='سجّل الدخول بحساب Google أولًا حتى يمكن مطابقتك مع لاعب حقيقي.';return}
  el.textContent='جاري البحث عن خصم...';
  const me=cloudUser.id;

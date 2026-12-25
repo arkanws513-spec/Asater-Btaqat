@@ -1,9 +1,0 @@
-.godot/
-.export/
-*.tmp
-/build/.godot/
-/fonts/NotoSansArabic.ttf
-*.import
-/combat_burst.gd.uid
-/fantasy_backdrop.gd.uid
-/combat_arena.gd.uid
