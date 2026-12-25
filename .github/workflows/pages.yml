@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp -a index.html realtime.html favicon.svg manifest.webmanifest *.css *.js assets _site/
+          cp -a index.html realtime.html favicon.svg app-icon-192.png app-icon-512.png manifest.webmanifest *.css *.js assets _site/
           rm -f _site/assets/cards/prompts.json
           test -s _site/manifest.webmanifest
           test -s _site/service-worker.js

@@ -9,7 +9,8 @@ assert.equal(manifest.dir,"rtl");
 assert.equal(manifest.display,"standalone");
 assert.equal(manifest.scope,"./");
 assert.equal(manifest.start_url,"./");
-assert.ok(manifest.icons.some(icon=>icon.src.endsWith(".svg")&&icon.sizes==="any"),"PWA must have a scalable install icon");
+assert.ok(manifest.icons.some(icon=>icon.src.endsWith(".svg")&&icon.sizes==="any"),"PWA must have a scalable fallback icon");
+for(const size of [192,512]){const icon=manifest.icons.find(item=>item.sizes===size+"x"+size);assert.ok(icon,"Android install icon is missing: "+size);const png=fs.readFileSync(icon.src.replace(/^\.\//,""));assert.equal(png.readUInt32BE(16),size);assert.equal(png.readUInt32BE(20),size);}
 assert.match(html,/<link rel="manifest" href="\.\/manifest\.webmanifest">/);
 assert.match(html,/id="installGame"/);
 assert.match(html,/beforeinstallprompt/);
