@@ -195,7 +195,7 @@ const SUPABASE_KEY='sb_publishable_nM7yOvy6BgF-GeEJVGhU4w_VwJsDLDn';
 const supabaseClient=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 let cloudUser=null,cloudLoaded=false,cloudBusy=false,cloudLoginUserId=null;
 const PROFILE_KEY="card_legends_profile_v2";
-const defaultProfile={xp:0,level:1,wins:0,losses:0,matches:0,plays:0,kills:0,unlocked:[],questWins:0,questKills:0,cardProgress:{},rpgProgress:{},heroTraining:{},xpBooks:{common:0,rare:0,epic:0},trainingEnergy:10,trainingEnergyAt:0,monsterHunts:0,monsterZoneBest:0,operationsClaimed:{},rpgCurveVersion:0,deckIds:[],deckLocked:false,mainHero:{name:"بطلي",xp:0,level:1}};
+const defaultProfile={xp:0,level:1,wins:0,losses:0,matches:0,plays:0,kills:0,unlocked:[],questWins:0,questKills:0,cardProgress:{},rpgProgress:{},heroTraining:{},xpBooks:{common:0,rare:0,epic:0},trainingEnergy:10,trainingEnergyAt:0,monsterHunts:0,monsterZoneBest:0,operationsClaimed:{},towerFragments:{voidSword:0},towerWeaponLevel:0,towerWeaponEquipped:false,rpgCurveVersion:0,deckIds:[],deckLocked:false,mainHero:{name:"بطلي",xp:0,level:1}};
 function loadProfile(){try{return {...defaultProfile,...JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}")};}catch{return {...defaultProfile};}}
 let profile=loadProfile();
 profile.operationsClaimed=profile.operationsClaimed&&typeof profile.operationsClaimed==="object"?profile.operationsClaimed:{};
@@ -267,6 +267,9 @@ function mergeCloudProfiles(localProfile,cloudProfile){
   merged.monsterHunts=Math.max(0,Number(local.monsterHunts)||0,Number(cloud.monsterHunts)||0);
   merged.monsterZoneBest=Math.max(0,Number(local.monsterZoneBest)||0,Number(cloud.monsterZoneBest)||0);
   merged.operationsClaimed={...(local.operationsClaimed&&typeof local.operationsClaimed==="object"?local.operationsClaimed:{}),...(cloud.operationsClaimed&&typeof cloud.operationsClaimed==="object"?cloud.operationsClaimed:{})};
+  merged.towerFragments={voidSword:Math.max(0,Number(local.towerFragments?.voidSword)||0,Number(cloud.towerFragments?.voidSword)||0)};
+  merged.towerWeaponLevel=Math.max(0,Number(local.towerWeaponLevel)||0,Number(cloud.towerWeaponLevel)||0);
+  merged.towerWeaponEquipped=!!(local.towerWeaponEquipped||cloud.towerWeaponEquipped);
   const localHero=local.mainHero&&typeof local.mainHero==="object"?local.mainHero:{};
   const cloudHero=cloud.mainHero&&typeof cloud.mainHero==="object"?cloud.mainHero:{};
   const heroSource=(Number(localHero.xp)||0)>(Number(cloudHero.xp)||0)?localHero:cloudHero;
@@ -446,7 +449,7 @@ function renderEncyclopedia(){
 let state;
 function freshCard(x){return {...x,hp:x.max,shield:0,skip:0,used:false,usedThisRound:false,ultimateCharge:0,ultimateUsed:false,evolutionLevel:1};}
 function freshRpgUnit(x){const unit=freshCard(x),progress=rpgProgressInfo(x.id),training=window.heroTrainingInfo?window.heroTrainingInfo(x.id):{healthBonus:0,attackBonus:0,skillMultiplier:1};unit.baseMax=Number(x.max)||10;unit.baseAtk=Number(x.atk)||0;unit.rpgLevel=progress.level;unit.max=progress.health+training.healthBonus;unit.hp=unit.max;unit.atk=unit.baseAtk+progress.attackBonus+training.attackBonus;unit.skillPower=progress.skillPower*training.skillMultiplier;unit.training=training;return unit;}
-function freshMainHero(){const progress=rpgProgressInfo("main-hero"),training=window.heroTrainingInfo?window.heroTrainingInfo("main-hero"):{healthBonus:0,attackBonus:0,skillMultiplier:1},name=String(profile.mainHero?.name||"بطلي").trim().slice(0,24)||"بطلي",max=progress.health+training.healthBonus;return {id:"main-hero",name,icon:"👑",hp:max,max,baseMax:10,atk:5+progress.attackBonus+training.attackBonus,role:"البطل الرئيسي",desc:"قائد تشكيلتك الثابتة. طوّره بالخبرة والتدريب.",side:"البطل الرئيسي",shield:0,skip:0,used:false,usedThisRound:false,ultimateCharge:0,ultimateUsed:false,evolutionLevel:1,rpgLevel:progress.level,skillPower:progress.skillPower*training.skillMultiplier,training};}
+function freshMainHero(){const progress=rpgProgressInfo("main-hero"),training=window.heroTrainingInfo?window.heroTrainingInfo("main-hero"):{healthBonus:0,attackBonus:0,skillMultiplier:1},name=String(profile.mainHero?.name||"بطلي").trim().slice(0,24)||"بطلي",max=progress.health+training.healthBonus,weaponBonus=profile.towerWeaponEquipped&&Number(profile.towerWeaponLevel)>0?1+2*Number(profile.towerWeaponLevel):0;return {id:"main-hero",name,icon:"👑",hp:max,max,baseMax:10,atk:5+progress.attackBonus+training.attackBonus+weaponBonus,role:"البطل الرئيسي",desc:"قائد تشكيلتك الثابتة. طوّره بالخبرة والتدريب.",side:"البطل الرئيسي",shield:0,skip:0,used:false,usedThisRound:false,ultimateCharge:0,ultimateUsed:false,evolutionLevel:1,rpgLevel:progress.level,skillPower:progress.skillPower*training.skillMultiplier,training};}
 function freshBotMainHero(name,level=1){const lv=Math.max(1,Number(level)||1),health=10+2*(lv-1),unit=freshMainHero();return {...unit,name:String(name||"منافس الساحة").slice(0,24),hp:health,max:health,rpgLevel:lv,atk:5+(lv-1),skillPower:1+(lv-1)*.05};}
 function freshBotRpgUnit(x,level=1){const lv=Math.max(1,Number(level)||1),unit=freshCard(x);unit.baseMax=Number(x.max)||10;unit.baseAtk=Number(x.atk)||0;unit.rpgLevel=lv;unit.max=10+2*(lv-1);unit.hp=unit.max;unit.atk=unit.baseAtk+(lv-1);unit.skillPower=1+(lv-1)*.05;return unit;}
 function shuffle(arr){
@@ -618,11 +621,13 @@ function finishBattle(win){
     if(win){
       const completed=profile.towerFloor;
       profile.towerPoints+=2;
+      const shardReward=[5,10,15,20,30,40,50].includes(completed);
+      if(shardReward){profile.towerFragments=profile.towerFragments&&typeof profile.towerFragments==="object"?profile.towerFragments:{voidSword:0};profile.towerFragments.voidSword=(Number(profile.towerFragments.voidSword)||0)+1;}
       if(completed<50)profile.towerFloor=completed+1;
       saveProfile();updateHome();render();
       document.getElementById("resultIcon").textContent="🏯";
       document.getElementById("resultTitle").textContent="تم اجتياز الطابق "+completed;
-      document.getElementById("resultText").textContent="حصلت على نقطتين حرتين. الطابق التالي: "+(completed<50?completed+1:"اكتملت القمة!");
+      document.getElementById("resultText").textContent="حصلت على نقطتين حرتين"+(shardReward?" وشظية من سيف مدمر الفراغ":"")+". الطابق التالي: "+(completed<50?completed+1:"اكتملت القمة!");
       document.getElementById("playAgain").textContent=completed===50?"العودة للبرج":"الطابق التالي";
       document.getElementById("overlay").classList.add("show");
       if(completed===50||[5,10,15,20,30,40,50].includes(completed))window._towerRewardPending=true;

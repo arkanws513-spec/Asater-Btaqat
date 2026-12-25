@@ -55,6 +55,8 @@ window.TOWER_STATS=TOWER_STATS;window.TOWER_CARDS=TOWER_CARDS;
 function ensure(){
  profile.towerFloor=Math.max(1,Math.min(50,Number(profile.towerFloor||1)));
  profile.towerPoints=Math.max(0,Number(profile.towerPoints||0));
+ profile.towerFragments=profile.towerFragments&&typeof profile.towerFragments==="object"?profile.towerFragments:{voidSword:0};profile.towerFragments.voidSword=Math.max(0,Math.floor(Number(profile.towerFragments.voidSword)||0));
+ profile.towerWeaponLevel=Math.max(0,Math.min(5,Math.floor(Number(profile.towerWeaponLevel)||0)));profile.towerWeaponEquipped=!!profile.towerWeaponEquipped&&profile.towerWeaponLevel>0;
  profile.towerOwned=Array.isArray(profile.towerOwned)?[...new Set(profile.towerOwned.filter(id=>TOWER_CARDS.some(c=>c.id===id)))]:[];
  profile.freeStats=profile.freeStats&&typeof profile.freeStats==='object'?profile.freeStats:{atk:0,def:0,block:0,dodge:0};
  ['atk','def','block','dodge'].forEach(k=>{profile.freeStats[k]=Math.max(0,Number(profile.freeStats[k]||0));});
@@ -100,17 +102,17 @@ function renderTower(){
   const marker=status==="cleared"?"✓":status==="current"?"✦":"🔒";
   return '<article class="towerRealmNode '+status+'" data-realm="'+String(i+1).padStart(2,"0")+'"><div class="realmNodeTop"><span>'+marker+'</span><small>العالم '+String(i+1).padStart(2,"0")+'</small></div><b>'+name+'</b><small>الطوابق '+floorStart+'–'+floorEnd+'</small><div class="realmNodeTrack"><i style="width:'+(status==="cleared"?100:status==="current"?(floorInRealm/5)*100:0)+'%"></i></div></article>';
  }).join("");
- const rewards=SKY_MILESTONES.map(n=>'<span class="towerRewardMark '+(f>n?"claimed":f===n?"ready":"")+'">'+(f>n?"✓":"✦")+' الطابق '+n+'</span>').join("");
+ const rewards=SKY_MILESTONES.map(n=>'<span class="towerRewardMark '+(f>n?"claimed":f===n?"ready":"")+'">'+(f>n?"✓":"✦")+' الطابق '+n+' · شظية</span>').join("");
  document.getElementById('towerContent').innerHTML=
  '<div class="towerHero"><div class="towerHeroKicker">THE CELESTIAL ASCENSION · 50 FLOORS</div><h2>برج السماء — '+realmName+'</h2><p>عشرة عوالم، خمسون طابقًا، وخصوم تزداد قوتهم كلما صعدت. اصعد من ممالك الفجر حتى عرش إمبراطور التنانين.</p>'+
  '<div class="towerStats"><div class="towerStat"><span>تقدم الرحلة</span><b>'+f+'/50</b></div><div class="towerStat"><span>النقاط الحرة</span><b>'+profile.towerPoints+'</b></div><div class="towerStat"><span>بطاقات الامتياز</span><b>'+owned.length+'/15</b></div></div><div class="towerOverallTrack"><i style="width:'+progress+'%"></i></div></div>'+
- '<section class="towerCurrentMission"><div class="missionEyebrow">CURRENT CHALLENGE · '+realmName+'</div><div class="missionMain"><div><small>مهمتك التالية</small><h3>الطابق '+f+' <span>/ 50</span></h3><p>المرحلة '+floorInRealm+' من 5 · قوة الخصم التقديرية '+Math.round(100*towerPowerMultiplier(f))+'%'+(boss?' · مواجهة زعيم':'')+'</p></div><button class="towerBtn towerEnterBtn" onclick="startTower()">ابدأ الصعود <span>⚔</span></button></div><div class="missionReward">✦ مكافأة الفوز: نقطتان حرتان'+(SKY_MILESTONES.includes(f)?" + اختيار بطاقة امتياز":"")+'</div></section>'+
- '<section class="towerQuickActions"><button onclick="openDeckBuilder()">🃏 التشكيلة</button><button onclick="openStatsUpgrade()">✦ تطوير الصفات</button><button onclick="openOwnedCards()">🏆 بطاقاتي</button></section>'+'<section class="towerMapSection"><div class="towerSectionTitle"><div><small>THE TEN REALMS</small><h3>خريطة الصعود</h3></div><span>العالم '+(realmIndex+1)+' من 10</span></div><div class="towerRealmMap">'+realms+'</div></section>'+
+ '<section class="towerCurrentMission"><div class="missionEyebrow">CURRENT CHALLENGE · '+realmName+'</div><div class="missionMain"><div><small>مهمتك التالية</small><h3>الطابق '+f+' <span>/ 50</span></h3><p>المرحلة '+floorInRealm+' من 5 · قوة الخصم التقديرية '+Math.round(100*towerPowerMultiplier(f))+'%'+(boss?' · مواجهة زعيم':'')+'</p></div><button class="towerBtn towerEnterBtn" onclick="startTower()">ابدأ الصعود <span>⚔</span></button></div><div class="missionReward">✦ مكافأة الفوز: نقطتان حرتان'+(SKY_MILESTONES.includes(f)?" + شظية سلاح + اختيار بطاقة امتياز":"")+'</div></section>'+
+ '<section class="towerQuickActions"><button onclick="openDeckBuilder()">🃏 التشكيلة</button><button onclick="openStatsUpgrade()">✦ تطوير الصفات</button><button onclick="openOwnedCards()">🏆 بطاقاتي</button><button onclick="openTowerArmory()">⚒️ حدادة البرج</button></section>'+'<section class="towerMapSection"><div class="towerSectionTitle"><div><small>THE TEN REALMS</small><h3>خريطة الصعود</h3></div><span>العالم '+(realmIndex+1)+' من 10</span></div><div class="towerRealmMap">'+realms+'</div></section>'+
  '<section class="towerRewardsSection"><div class="towerSectionTitle"><div><small>RELIC REWARDS</small><h3>محطات المكافآت</h3></div><span>'+owned.length+' بطاقة مكتسبة</span></div><div class="towerRewardRail">'+rewards+'</div></section>'+
  '<section class="towerManagement"><div class="towerSectionTitle"><div><small>HERO PREPARATION</small><h3>استعد للصعود</h3></div></div>'+
  '<div class="towerFloor"><div><b>🃏 تشكيلتك الحالية</b><span>'+(window.escapeGameHTML?window.escapeGameHTML(profile.mainHero?.name||'بطلي'):String(profile.mainHero?.name||'بطلي'))+' · '+(current.length?current.map(c=>c.name).join(' · '):'لم تثبّت بطاقات الدعم بعد')+'</span></div><button class="towerBtn" onclick="openDeckBuilder()">'+(hasFixedDeck()?'عرض التشكيلة':'اختيار التشكيلة')+'</button></div>'+
  '<div class="towerFloor"><div><b>📈 تطوير صفاتك</b><span>نقاطك تضاف إلى بطاقات فريقك</span></div><button class="towerBtn" onclick="openStatsUpgrade()">تطوير</button></div>'+
- '<div class="towerFloor"><div><b>🏆 بطاقات الامتياز</b><span>'+owned.length+' / 15 بطاقة مكتسبة</span></div><button class="towerBtn" onclick="openOwnedCards()">عرض</button></div></section>';
+ '<div class="towerFloor"><div><b>🏆 بطاقات الامتياز</b><span>'+owned.length+' / 15 بطاقة مكتسبة</span></div><button class="towerBtn" onclick="openOwnedCards()">عرض</button></div><div class="towerFloor"><div><b>🗡️ سيف مدمر الفراغ</b><span>'+profile.towerFragments.voidSword+' / 10 شظايا · مستوى '+profile.towerWeaponLevel+(profile.towerWeaponEquipped?' · مجهّز':'')+'</span></div><button class="towerBtn" onclick="openTowerArmory()">الحدادة</button></div></section>';
 }
 function openDeckBuilder(){
  ensure();
@@ -151,6 +153,20 @@ function openStatsUpgrade(){
  [['atk','⚔️ القوة'],['def','🛡️ الدفاع'],['block','⛨ الصد'],['dodge','💨 المراوغة']].map(x=>'<button class="pointBtn" onclick="spendTowerPoint(\''+x[0]+'\')"><b>'+x[1]+'</b><span>المستوى الحالي: '+profile.freeStats[x[0]]+'</span></button>').join('')+'</div>');
 }
 function spendTowerPoint(k){ensure();if(profile.towerPoints<1){msg('لا توجد نقاط حرة.');return}profile.towerPoints--;profile.freeStats[k]++;saveProfile();openStatsUpgrade();renderTower();}
+function openTowerArmory(){
+ ensure();
+ const pieces=profile.towerFragments.voidSword,level=profile.towerWeaponLevel,ready=pieces>=10&&level<5;
+ const bonus=level?1+2*level:0;
+ openPanel('⚒️ حدادة برج السماء','<div class="quest"><b>🗡️ سيف مدمر الفراغ</b><span>اجمع 10 شظايا من زعماء الطوابق لصناعة السيف. كل 10 شظايا إضافية تطوّره حتى المستوى 5.</span><div class="questBar"><i style="width:'+Math.min(100,pieces/10*100)+'%"></i></div><span>الشظايا: '+pieces+' / 10 · مستوى السيف: '+level+' / 5'+(level?' · هجوم البطل +'+bonus:'')+'</span></div>'+(level?'<div class="quest"><b>'+(profile.towerWeaponEquipped?'السيف مجهّز على بطلك':'السيف غير مجهّز')+'</b><span>تأثيره يرفع هجوم بطلك الرئيسي داخل المعارك.</span><button class="smallBtn" onclick="toggleTowerWeapon()">'+(profile.towerWeaponEquipped?'خلع السيف':'تجهيز السيف')+'</button></div>':'')+'<button class="smallBtn" '+(ready?'':'disabled')+' onclick="forgeVoidSword()">'+(level?'تطوير السيف · 10 شظايا':'اصنع السيف · 10 شظايا')+'</button>');
+}
+function forgeVoidSword(){
+ ensure();if(profile.towerFragments.voidSword<10||profile.towerWeaponLevel>=5)return;
+ profile.towerFragments.voidSword-=10;profile.towerWeaponLevel++;profile.towerWeaponEquipped=true;saveProfile();renderTower();openTowerArmory();
+}
+function toggleTowerWeapon(){
+ ensure();if(profile.towerWeaponLevel<1)return;
+ profile.towerWeaponEquipped=!profile.towerWeaponEquipped;saveProfile();renderTower();openTowerArmory();
+}
 function openOwnedCards(){
  ensure();openPanel('بطاقات امتياز البرج',ownedHtml());
 }
