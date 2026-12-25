@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 const html=fs.readFileSync("index.html","utf8");
 assert.match(html,/window\.supabase\?\.createClient\?window\.supabase\.createClient/,"Supabase CDN absence must not abort the game");
 assert.match(html,/if\(!supabaseClient\).*continuing in local mode/,"auth boot must gracefully fall back to local mode");
+assert.match(html,/navigator\.serviceWorker\.register\("\.\/service-worker\.js"/,"the installable web app must register its offline worker");
 assert.match(html,/if\(supabaseClient\)supabaseClient\.auth\.onAuthStateChange/,"auth listener must be optional");
 assert.match(html,/try\{localStorage\.setItem\(PROFILE_KEY,JSON\.stringify\(profile\)\);\}catch/,"profile saves must tolerate unavailable local storage");
 assert.match(html,/function saveProfileLocalOnly\(\)\{try\{localStorage\.setItem/,"cloud profile hydration must tolerate storage failures");

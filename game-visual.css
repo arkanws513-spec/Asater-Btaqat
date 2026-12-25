@@ -315,3 +315,12 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .energyHint{display:block;margin:4px 2px 0;color:#b9c7da;font-size:10px;line-height:1.45;text-align:center;opacity:.86}
 #battleScreen .ally-unit:disabled:not(.dead):not(.exhausted),#battleScreen .handCard:disabled:not(.fallen):not(.spent){opacity:.46;filter:saturate(.38) brightness(.78);cursor:not-allowed}
 
+
+/* PWA install control and linked standalone battle mode */
+.mastControls{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.installGameBtn{padding:8px 10px;border:1px solid #f4d58a66;border-radius:999px;background:linear-gradient(145deg,#263656,#111a30);color:#fff0c9;font-size:10px;font-weight:900;white-space:nowrap;box-shadow:inset 0 1px #fff2,0 4px 12px #0004}
+.installGameBtn:active{transform:translateY(1px)}
+.installGameBtn[hidden]{display:none!important}
+.homeModes .realtimeMode{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-decoration:none;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #ffe18c;outline-offset:3px}
+@media(max-width:390px){.mastBrand h1{font-size:17px}.installGameBtn{padding:7px 8px;font-size:9px}}

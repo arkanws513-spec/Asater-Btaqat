@@ -31,14 +31,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp -a index.html realtime.html favicon.svg *.css *.js assets _site/
-          # Keep unused source-only arena PNG masters in Git, not in the phone download.
-          rm -f _site/assets/battle/epic-arena.png \
-            _site/assets/battle/file_00000000e44881f481df07b81884f1fd.png \
-            _site/assets/battle/file_00000000eb9081f4a4cf182ebf92d25c.png
-          test ! -e _site/assets/battle/epic-arena.png
-          test ! -e _site/assets/battle/file_00000000e44881f481df07b81884f1fd.png
-          test ! -e _site/assets/battle/file_00000000eb9081f4a4cf182ebf92d25c.png
+          cp -a index.html realtime.html favicon.svg manifest.webmanifest *.css *.js assets _site/
+          rm -f _site/assets/cards/prompts.json
+          test -s _site/manifest.webmanifest
+          test -s _site/service-worker.js
+          test ! -e _site/assets/cards/prompts.json
           test -s _site/index.html
           test -s _site/realtime.html
           test -s _site/assets/battle/classic-sand-arena.webp
