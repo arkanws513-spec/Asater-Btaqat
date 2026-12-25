@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "أساطير البطاقات",
+  "short_name": "أساطير",
+  "description": "لعبة بطاقات عربية: كوّن فريقك، ارفع مستوى أبطالك، واصعد برج السماء.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#080b16",
+  "theme_color": "#080b16",
+  "categories": ["games"],
+  "icons": [{"src":"./favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}],
+  "shortcuts": [{"name":"المعركة اللحظية","short_name":"معركة لحظية","url":"./realtime.html","icons":[{"src":"./favicon.svg","sizes":"any","type":"image/svg+xml"}]}]
+}

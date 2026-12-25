@@ -1,12 +1,13 @@
-# Only ship public runtime assets in the Nginx image.
+# Keep the container context to browser runtime files and optimized game artwork.
 **
 !index.html
-!modes.css
-!modes.js
-!duel.css
-!duel.js
-!game-visual.css
 !realtime.html
-!realtime.css
-!realtime.js
+!favicon.svg
+!manifest.webmanifest
+!*.css
+!*.js
 !nginx.conf
+!assets/
+!assets/**
+assets/battle/*.png
+assets/cards/prompts.json

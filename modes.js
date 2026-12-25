@@ -176,8 +176,13 @@ function ownedHtml(){
 }
 function chooseTowerReward(){
  const available=TOWER_CARDS.filter(c=>!profile.towerOwned.includes(c.id));
+ if(!available.length){
+  profile.xpBooks.epic=(Number(profile.xpBooks.epic)||0)+2;saveProfile();updateHome();
+  openPanel('🏆 اكتملت بطاقات البرج','<div class="quest"><b>امتلكت جميع بطاقات الامتياز.</b><span>تحولت مكافأة الاختيار إلى مجلدَي خبرة أسطوريين.</span></div>');
+  return;
+ }
  const choices=shuffle(available).slice(0,15);
- openPanel('🎴 اختر بطاقة واحدة','<div class="quest"><b>اختيار عشوائي من 15 بطاقة مقلوبة</b><span>اختر بطاقة واحدة فقط. هذه البطاقة تصبح ملكك ولن تظهر عشوائيًا في المعارك.</span></div><div class="towerCards">'+choices.map((c,i)=>'<button class="towerCard back pickChoice" onclick="claimTowerCard(\''+c.id+'\')"><div class="tcIcon">❔</div><b>بطاقة '+(i+1)+'</b><small>مخفية</small></button>').join('')+'</div>');
+ openPanel('🎴 اختر بطاقة واحدة','<div class="quest"><b>اختيار عشوائي من '+choices.length+' بطاقة</b><span>اختر بطاقة واحدة فقط. هذه البطاقة تصبح ملكك ولن تظهر عشوائيًا في المعارك.</span></div><div class="towerCards">'+choices.map((c,i)=>'<button class="towerCard back pickChoice" onclick="claimTowerCard(\''+c.id+'\')"><div class="tcIcon">❔</div><b>بطاقة '+(i+1)+'</b><small>مخفية</small></button>').join('')+'</div>');
 }
 function claimTowerCard(id){
  ensure();

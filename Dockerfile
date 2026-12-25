@@ -2,8 +2,9 @@ FROM nginx:1.28-alpine
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 RUN rm -f /usr/share/nginx/html/50x.html /usr/share/nginx/html/404.html
-# Copy only the public game runtime; the .dockerignore also restricts build context.
-COPY index.html modes.css modes.js duel.css duel.js game-visual.css realtime.html realtime.css realtime.js /usr/share/nginx/html/
+# Ship the complete browser runtime and optimized artwork, excluding source masters via .dockerignore.
+COPY index.html realtime.html favicon.svg manifest.webmanifest *.css *.js /usr/share/nginx/html/
+COPY assets/ /usr/share/nginx/html/assets/
 
 EXPOSE 80
 

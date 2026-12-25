@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>أساطير البطاقات</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <style>
@@ -87,7 +90,7 @@ button{cursor:pointer;touch-action:manipulation}
 <section class="home screen show" id="homeScreen">
   <header class="homeMasthead">
     <div class="mastBrand"><span class="mastSigil">✦</span><div><small>REALMS OF LEGENDS</small><h1>أساطير <em>البطاقات</em></h1></div></div>
-    <div class="mastSeason"><i></i> الموسم الأول</div>
+    <div class="mastControls"><div class="mastSeason"><i></i> الموسم الأول</div><button class="installGameBtn" id="installGame" type="button" hidden>⬇ تثبيت اللعبة</button></div>
   </header>
   <div class="hero homeHero">
     <div class="heroShade"></div>
@@ -104,6 +107,7 @@ button{cursor:pointer;touch-action:manipulation}
     <button class="menuBtn modeCard monsters" id="openMonsters" onclick="enterMonsterLand()"><span class="menuGlyph">🐉</span><strong>أرض الوحوش</strong><span>طارد الوحوش واجمع كتب الخبرة</span></button>
     <button class="menuBtn modeCard training" id="openTraining" onclick="enterTrainingCamp()"><span class="menuGlyph">⚒</span><strong>جيم التدريب</strong><span>قوِّ بطلًا واحدًا بطاقة التدريب</span></button>
     <button class="menuBtn modeCard pvp" id="openPvp"><span class="menuGlyph">✧</span><strong>مواجهة لاعب</strong><span>اتصل بساحة القتال وتحدَّ لاعبًا</span></button>
+    <a class="menuBtn modeCard realtimeMode" id="openRealtime" href="./realtime.html"><span class="menuGlyph">⚡</span><strong>معركة لحظية</strong><span>حرّك بطلك وادعم فريقك · تجربة مستقلة</span></a>
   </div>
   <div class="homeSectionHead toolsHead"><div><small>YOUR COLLECTION & RECORD</small><h2>مملكتك</h2></div><span>إدارة وتطوير</span></div>
   <div class="homeTools">
@@ -715,12 +719,18 @@ document.getElementById("openEncyclopedia")?.addEventListener("click",renderEncy
 document.getElementById("closePanel")?.addEventListener("click",closePanel);
 document.getElementById("googleLogin")?.addEventListener("click",()=>window.startGoogleLogin?.());
 document.getElementById("googleLogout")?.addEventListener("click",async()=>{if(supabaseClient)await supabaseClient.auth.signOut();});
+let deferredInstallPrompt=null;
+const installButton=document.getElementById("installGame");
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;if(installButton)installButton.hidden=false;});
+installButton?.addEventListener("click",async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installButton.hidden=true;if(choice.outcome==="accepted")installButton.blur();});
+window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;if(installButton)installButton.hidden=true;});
+if("serviceWorker" in navigator&&window.isSecureContext)navigator.serviceWorker.register("./service-worker.js",{updateViaCache:"none"}).catch(error=>console.warn("Offline cache is unavailable:",error?.message||error));
 bootAuth();
 updateHome();
 showScreen("homeScreen");
 </script>
 <script src="intro-sequence.js?v=3"></script>
-<script src="modes.js?v=18"></script>
+<script src="modes.js?v=19"></script>
 <script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=11"></script><script src="battle-stage.js?v=11"></script><script src="battle-motion.js?v=10"></script><script src="duel.js?v=16"></script><script src="battle-audio.js?v=2"></script></body>
 </html>
 
