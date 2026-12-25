@@ -5,7 +5,7 @@ const js=fs.readFileSync('battle-motion.js','utf8');
 const css=fs.readFileSync('battle-motion.css','utf8');
 const duel=fs.readFileSync('duel.js','utf8');
 assert.ok(html.includes('battle-motion.css?v=9'));
-assert.ok(html.includes('battle-motion.js?v=8'));
+assert.ok(html.includes('battle-motion.js?v=10'));
 assert.match(js,/function clearSkillClasses\(el\).*startsWith\("skill-"\)/);
 const stage=fs.readFileSync('battle-stage.js','utf8');
 const stageCss=fs.readFileSync('battle-stage.css','utf8');
@@ -20,7 +20,7 @@ assert.ok(arenaCss.includes('height:31%!important')&&arenaCss.includes('object-f
 assert.ok(arenaCss.includes('>.arenaFighter:nth-child(1)')&&arenaCss.includes('>.arenaFighter:nth-child(5)'),'All five fighters must have explicit independent slots');
 assert.ok(stageCss.includes('fighterBody:before'),'Fighter ground-contact shadows remain available');
 assert.ok(arenaCss.includes('transform:none!important')&&arenaCss.includes('perspective:none!important'),'The mobile formation must not inherit perspective transforms');
-assert.ok(js.includes('function animateArenaApproach(a,t,side,launch)'),'Combat must animate the actual selected arena fighter before the cinematic cut');
+assert.ok(js.includes('function animateArenaApproach(a,t,result,side,launch)'),'Combat must animate the actual selected arena fighter before the cinematic cut');
 assert.ok(js.includes('getBoundingClientRect()')&&js.includes('--dash-x')&&js.includes('--dash-y'),'The attack path must be calculated from the real attacker and target positions');
 assert.ok(js.includes('arenaReceivingHit'),'The chosen target must visibly react at contact');
 assert.ok(stageCss.includes('@keyframes arenaDashToTarget')&&stageCss.includes('@keyframes arenaTargetContact'),'Arena dash and target impact animations must exist');
@@ -60,3 +60,4 @@ assert.ok(css.includes('assets/battle/classic-sand-arena.webp'));
 assert.ok(css.includes('.cinematicPedestal,.cinematicTeams{display:none!important}'));
 assert.ok(css.includes('.battleCinematic{background:#17120df7!important'));
 console.log('BATTLE_MOTION_INVARIANTS_PASS: cinematic attack uses the same generated classic arena, frameless full-body fighters, nine skill styles, impact and outcome animations');
+

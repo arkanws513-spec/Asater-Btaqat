@@ -4,7 +4,7 @@ const html=fs.readFileSync('index.html','utf8');
 const stage=fs.readFileSync('battle-stage.css','utf8');
 const motion=fs.readFileSync('battle-motion.css','utf8');
 const cinematic=fs.readFileSync('battle-cinematic.css','utf8');
-assert.ok(html.includes('battle-stage.css?v=26'),'stage cache version');
+assert.ok(html.includes('battle-stage.css?v=27'),'stage cache version');
 assert.ok(html.includes('battle-motion.css?v=9'),'motion cache version');
 assert.ok(html.includes('battle-cinematic.css?v=7'),'cinematic cache version');
 assert.ok(html.includes('battle-cinematic.js?v=11'),'element-specific impact script cache version');
@@ -19,3 +19,4 @@ assert.ok(stage.includes('arenaAmbientBreath'),'subtle ambient arena light');
 assert.ok(stage.includes('mix-blend-mode:soft-light'),'soft blended atmosphere');
 assert.ok(stage.includes('enemyFighter:before')&&stage.includes('playerFighter:before'),'coordinated team halos');
 console.log('COMBAT_VISUAL_POLISH_PASS: arena idle motion, selection aura, impact flash, shock ring, attack/evade/block feedback and reduced-motion support');
+

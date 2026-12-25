@@ -5,14 +5,14 @@ const modes=readFileSync("modes.js","utf8"),html=readFileSync("index.html","utf8
 const start=modes.indexOf("function getBattleDeck(){"),end=modes.indexOf("function buildTowerEnemy(",start);
 assert.ok(start>=0&&end>start);
 const cards=Array.from({length:30},(_,i)=>({id:"c"+String(i+1).padStart(2,"0"),max:25,atk:5}));
-const profile={deckIds:["c01","c02","c03","c04","c05"],towerOwned:[]};
-const ctx={profile,cardPool:cards,ensure(){},shuffle:a=>[...a],cardById:id=>cards.find(c=>c.id===id),freshMainHero:()=>({id:"main-hero",name:"قائد"}),freshRpgUnit:c=>({...c,rpgLevel:1,max:10,hp:10})};
+const profile={deckIds:["c01","c02","c03","c04"],deckLocked:true,towerOwned:[]};
+const ctx={profile,cardPool:cards,ensure(){},hasFixedDeck(){return profile.deckLocked&&profile.deckIds.length===4},shuffle:a=>[...a],cardById:id=>cards.find(c=>c.id===id),freshMainHero:()=>({id:"main-hero",name:"قائد"}),freshRpgUnit:c=>({...c,rpgLevel:1,max:10,hp:10})};
 vm.runInNewContext(modes.slice(start,end)+"\nthis.getBattleDeck=getBattleDeck;",ctx);
 const team=ctx.getBattleDeck();
 assert.equal(team.length,5);assert.equal(team[0].id,"main-hero");
 assert.equal(profile.deckIds.length,4);assert.equal(new Set(profile.deckIds).size,4);
 assert.equal(team.slice(1).every(x=>x.max===10&&x.hp===10),true);
-assert.match(modes,/بطلك الرئيسي ثابت ولا يمكن استبداله/);assert.match(modes,/اختر 4 أبطال فقط/);
+assert.match(modes,/بطلك الرئيسي ثابت ولا يمكن استبداله/);assert.match(modes,/اختر أربع بطاقات/);
 assert.match(modes,/window\.saveMainHeroName=saveMainHeroName/);assert.match(modes,/makeRandomArenaBotHero/);
 assert.match(html,/profile\.deckIds&&profile\.deckIds\.length===4/);
 assert.match(html,/function mergeCloudProfiles\(localProfile,cloudProfile\)/);assert.match(html,/profile=\{\.\.\.defaultProfile,\.\.\.mergeCloudProfiles\(localSnapshot,data\?\.profile\)\}/);assert.match(html,/await saveCloud\(\)/);
@@ -24,3 +24,4 @@ assert.equal(botDeck.length,5);assert.equal(botDeck[0].name,"ليث حارس ا�
 assert.ok(botDeck.slice(1).every(c=>c.max===14&&c.rpgLevel===3));
 assert.match(modes,/Array\.from\(\{length:4\}/,"Virtual bots must select four cards beside their main hero");
 console.log("RPG_TEAM_INVARIANTS_PASS: human and all CPU teams use a named main hero plus four RPG cards; legacy migration and cloud merge safe");
+

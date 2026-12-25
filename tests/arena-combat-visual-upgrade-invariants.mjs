@@ -5,7 +5,7 @@ const stage=fs.readFileSync("battle-stage.js","utf8");
 const css=fs.readFileSync("battle-stage.css","utf8");
 const html=fs.readFileSync("index.html","utf8");
 
-assert.ok(html.includes("battle-stage.css?v=26"),"combat motion CSS cache version");
+assert.ok(html.includes("battle-stage.css?v=27"),"combat motion CSS cache version");
 assert.match(stage,/health\.setAttribute\("role","progressbar"\)/);
 assert.match(stage,/health\.setAttribute\("aria-valuenow",String\(Math\.round\(pct\)\)\)/);
 assert.match(stage,/health\.setAttribute\("aria-valuetext",Math\.max\(0,unit\.hp\)\+" من "\+unit\.max\)/);
@@ -22,3 +22,4 @@ assert.ok(css.includes("translate3d(var(--dash-x,0),var(--dash-y,0),0)"));
 assert.ok(css.includes(".arenaFighter.arenaReceivingHit"));
 assert.ok(css.includes("@media(prefers-reduced-motion:reduce)"));
 console.log("ARENA_COMBAT_VISUAL_UPGRADE_PASS: team health, mobile labels, critical health, accessible health values, dash/recoil motion and reduced-motion support.");
+
