@@ -77,5 +77,5 @@ jobs:
             curl -fsS "http://127.0.0.1:8080/$asset" >/dev/null
           done
           actual="$(docker exec asater-btaqat-audit sh -c 'find /usr/share/nginx/html -maxdepth 1 -type f | sed "s|.*/||" | sort')"
-          expected="$(printf '%s\\n' arena-cinematic.css arena-faceoff.css battle-audio.js battle-cinematic.css battle-cinematic.js battle-motion.css battle-motion.js battle-stage.css battle-stage.js card-art.css duel.css duel.js favicon.svg game-visual.css index.html intro-sequence.js manifest.webmanifest modes.css modes.js realtime.css realtime.html realtime.js service-worker.js tower-intro.css tower-intro.js world-art.css | sort)"
+          expected="$(printf '%s\n' arena-cinematic.css arena-faceoff.css battle-audio.js battle-cinematic.css battle-cinematic.js battle-motion.css battle-motion.js battle-stage.css battle-stage.js card-art.css duel.css duel.js favicon.svg game-visual.css index.html intro-sequence.js manifest.webmanifest modes.css modes.js realtime.css realtime.html realtime.js service-worker.js tower-intro.css tower-intro.js world-art.css | sort)"
           diff -u <(printf '%s\n' "$expected") <(printf '%s\n' "$actual")
