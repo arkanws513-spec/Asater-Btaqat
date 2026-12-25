@@ -23,5 +23,5 @@ assert.match(worker,/url\.pathname\.includes\("\/assets\/"\)/);
 const files=JSON.parse(worker.match(/const CORE_FILES = (\[[\s\S]*?\]);/)?.[1]||"null");
 const art=JSON.parse(worker.match(/const CORE_ASSETS = (\[[\s\S]*?\]);/)?.[1]||"null");
 assert.ok(art.length>=90,"the complete optimized image set must be cached for offline play");
-for(const file of [...files,...art])assert.ok(fs.existsSync(file.replace(/^\.\//,"")),"PWA cache file is missing: "+file);
+for(const file of [...files,...art])assert.ok(fs.existsSync(file==="./"?"index.html":file.replace(/^\.\//,"")),"PWA cache file is missing: "+file);
 console.log("ANDROID_PWA_INVARIANTS_PASS: install metadata, offline app shell, lazy-cached art and visible live mode");

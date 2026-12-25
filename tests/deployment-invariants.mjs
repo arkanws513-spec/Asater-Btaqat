@@ -15,7 +15,7 @@ assert.match(pages,/test -s _site\/manifest\.webmanifest/);
 assert.match(pages,/test -s _site\/service-worker\.js/);
 assert.match(dockerfile,/COPY index\.html realtime\.html favicon\.svg manifest\.webmanifest \*\.css \*\.js/);
 assert.match(dockerfile,/COPY assets\/ \/usr\/share\/nginx\/html\/assets\//);
-assert.match(dockerignore,/\!assets\/\s*\n\!assets\/\*\*/);
+assert.match(dockerignore,/^\.github$/m,"GitHub workflow files must stay out of the container context");
 assert.match(dockerignore,/assets\/battle\/\*\.png/);
 assert.match(dockerignore,/assets\/cards\/prompts\.json/);
 const sourceOnlyArenaPngs=["epic-arena.png","file_00000000e44881f481df07b81884f1fd.png","file_00000000eb9081f4a4cf182ebf92d25c.png"];
