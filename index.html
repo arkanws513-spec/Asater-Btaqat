@@ -68,12 +68,12 @@ button{cursor:pointer;touch-action:manipulation}
 .googleBtn{position:relative;z-index:100;width:100%;margin-top:8px;padding:11px;border-radius:13px;border:1px solid #ffffff18;background:linear-gradient(135deg,#fff,#dfe8ff);color:#101525;font-weight:900;position:relative;z-index:30;pointer-events:auto;cursor:pointer}
 .logoutBtn{padding:9px 12px;border-radius:11px;background:#ffffff09;border:1px solid #ffffff12;color:#fff}
 </style>
-<link rel="stylesheet" href="game-visual.css?v=10">
+<link rel="stylesheet" href="game-visual.css?v=11">
 <link rel="stylesheet" href="battle-cinematic.css?v=7">
 <link rel="stylesheet" href="modes.css?v=2">
 <link rel="stylesheet" href="duel.css?v=5">
 <link rel="stylesheet" href="card-art.css?v=1">
-<link rel="stylesheet" href="world-art.css?v=9">
+<link rel="stylesheet" href="world-art.css?v=10">
 <link rel="stylesheet" href="tower-intro.css?v=1">
 <link rel="stylesheet" href="arena-faceoff.css?v=2">
 <link rel="stylesheet" href="battle-stage.css?v=27">
@@ -81,7 +81,7 @@ button{cursor:pointer;touch-action:manipulation}
 <link rel="stylesheet" href="arena-cinematic.css?v=14">
 </head>
 <body>
-<div id="cinematicIntro" aria-label="المقدمة السينمائية لأساطير البطاقات" aria-hidden="true"><div class="introSlides" id="introSlides"><img class="introFrame active" data-frame="0" src="assets/world/intro/01-awakening.webp" alt="" fetchpriority="high" decoding="async"><img class="introFrame" data-frame="1" src="assets/world/intro/02-lost-kingdom.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="2" src="assets/world/intro/03-the-call.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="3" src="assets/world/intro/04-dragon-awakens.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="4" src="assets/world/intro/05-the-portal.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="5" src="assets/world/intro/06-the-legendary-cards.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="6" src="assets/world/intro/07-war-of-realms.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="7" src="assets/world/intro/08-ascent.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="8" src="assets/world/intro/09-final-clash.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="9" src="assets/world/intro/10-the-throne.webp" alt="" fetchpriority="low" decoding="async"></div><div class="introShade"></div><div class="introStarfield"></div><div class="introPortal"></div><div class="introBeam"></div><button class="introSkip" id="introSkip" type="button">تخطي المقدمة »</button><div class="introFinal" id="introFinal"><div class="introFinalSigil">✦</div><h1>أساطير البطاقات</h1><p>رحلتك تبدأ الآن… اصنع أسطورتك</p><button id="introEnter" type="button">ابدأ الرحلة</button></div></div>
+<div id="cinematicIntro" aria-label="المقدمة السينمائية لأساطير البطاقات" aria-hidden="true"><div class="introSlides" id="introSlides"><img class="introFrame active" data-frame="0" src="assets/world/intro/01-awakening.webp" alt="" fetchpriority="high" decoding="async"><img class="introFrame" data-frame="1" src="assets/world/intro/02-lost-kingdom.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="2" src="assets/world/intro/03-the-call.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="3" src="assets/world/intro/04-dragon-awakens.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="4" src="assets/world/intro/05-the-portal.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="5" src="assets/world/intro/06-the-legendary-cards.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="6" src="assets/world/intro/07-war-of-realms.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="7" src="assets/world/intro/08-ascent.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="8" src="assets/world/intro/09-final-clash.webp" alt="" fetchpriority="low" decoding="async"><img class="introFrame" data-frame="9" src="assets/world/intro/10-the-throne.webp" alt="" fetchpriority="low" decoding="async"></div><div class="introShade"></div><div class="introStarfield"></div><div class="introPortal"></div><div class="introBeam"></div><button class="introSkip" id="introSkip" type="button">تخطي المقدمة »</button><div class="introProgress" id="introProgress" role="progressbar" aria-label="تقدم المقدمة" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="introFinal" id="introFinal"><div class="introFinalSigil">✦</div><h1>أساطير البطاقات</h1><p>رحلتك تبدأ الآن… اصنع أسطورتك</p><button id="introEnter" type="button">ابدأ الرحلة</button></div></div>
 <div id="towerCinematicIntro" aria-label="الافتتاحية السينمائية لبرج السماء" aria-hidden="true"><div class="towerIntroSlides"><img class="towerIntroFrame active" src="assets/world/tower-intro/01-first-sight.webp" alt="" fetchpriority="high" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/02-cloud-sea.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/03-golden-gates.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/04-ascending-bridge.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/05-crystal-spires.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/06-heavenly-sanctum.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/07-throne-of-sky.webp" alt="" loading="eager" decoding="async"><img class="towerIntroFrame" src="assets/world/tower-intro/08-tower-awakening.webp" alt="" loading="eager" decoding="async"></div><div class="towerIntroShade"></div><div class="towerIntroStars"></div><button class="towerIntroSkip" type="button">تخطي العرض »</button><div class="towerIntroFinal"><div class="towerIntroSigil">✦</div><h1>برج السماء</h1><p>ثمانية مشاهد… وبداية صعودك إلى العوالم العليا</p><button id="towerIntroEnter" type="button">ادخل برج السماء</button></div></div>
 <div class="app">
 <section class="home screen show" id="homeScreen">
@@ -94,13 +94,15 @@ button{cursor:pointer;touch-action:manipulation}
     <div class="heroCopy"><span class="heroKicker">YOUR LEGEND STARTS HERE</span><h2>اصنع <b>أسطورتك</b></h2><p>اجمع أبطالك، ابنِ تشكيلتك، واكتب حكايتك في ساحات القتال.</p></div>
     <div class="profile homeProfile">
       <div class="profileBox levelBox"><span>مستوى البطل</span><b id="homeLevel">1</b><div class="xpTrack"><div class="xpFill" id="xpFill"></div></div></div>
-      <div class="profileBox xpBox"><span>نقاط الخبرة</span><b id="homeXp">0 / 100</b><small>الخبرة نحو المستوى التالي</small></div>
+      <div class="profileBox xpBox"><span>نقاط الخبرة</span><b id="homeXp" dir="ltr">0 / 100</b><small>الخبرة نحو المستوى التالي</small></div>
     </div>
   </div>
   <div class="homeSectionHead"><div><small>ENTER THE ARENA</small><h2>اختر طريقك</h2></div><span>عوالم تنتظر تحديك</span></div>
   <div class="menuGrid homeModes">
     <button class="primaryWide homePlay" id="startGame"><span class="modeGlyph">⚔</span><span class="playCopy"><b>ابدأ مباراة</b><small>واجه خصمك في معركة تكتيكية 5 ضد 5</small></span><span class="playArrow">‹</span></button>
     <button class="menuBtn modeCard sky" id="openTower"><span class="menuGlyph">♜</span><strong>برج السماء</strong><span>50 طابقًا · تحديات ومكافآت نادرة</span></button>
+    <button class="menuBtn modeCard monsters" id="openMonsters" onclick="enterMonsterLand()"><span class="menuGlyph">🐉</span><strong>أرض الوحوش</strong><span>طارد الوحوش واجمع كتب الخبرة</span></button>
+    <button class="menuBtn modeCard training" id="openTraining" onclick="enterTrainingCamp()"><span class="menuGlyph">⚒</span><strong>جيم التدريب</strong><span>قوِّ بطلًا واحدًا بطاقة التدريب</span></button>
     <button class="menuBtn modeCard pvp" id="openPvp"><span class="menuGlyph">✧</span><strong>مواجهة لاعب</strong><span>اتصل بساحة القتال وتحدَّ لاعبًا</span></button>
   </div>
   <div class="homeSectionHead toolsHead"><div><small>YOUR COLLECTION & RECORD</small><h2>مملكتك</h2></div><span>إدارة وتطوير</span></div>
@@ -141,7 +143,15 @@ button{cursor:pointer;touch-action:manipulation}
 </section>
 
 <section class="screen" id="towerScreen" style="flex-direction:column;gap:9px"><button class="battleBack" onclick="goHome()">‹ العودة للصفحة الرئيسية</button><div class="top"><div class="logo">🏯 برج <span>السماء</span></div><div class="round">50 طابقًا</div></div><div id="towerContent"></div></section>
+<section class="screen progressionScreen" id="trainingScreen" style="flex-direction:column;gap:9px"><div class="top"><div class="logo">⚒ <span>جيم الأبطال</span></div><div class="round" id="trainingEnergyBadge">طاقة التدريب 10/10</div></div><div id="trainingContent"></div></section>
+<section class="screen progressionScreen" id="monsterScreen" style="flex-direction:column;gap:9px"><div class="top"><div class="logo">🐉 <span>أرض الوحوش</span></div><div class="round" id="bookCountBadge">كتب الخبرة 0</div></div><div id="monsterContent"></div></section>
 <section class="screen" id="pvpScreen" style="flex-direction:column;gap:9px"><button class="battleBack" onclick="goHome()">‹ العودة للصفحة الرئيسية</button><div class="top"><div class="logo">🌐 قتال <span>ضد لاعب</span></div></div><div id="pvpContent"></div></section>
+<nav class="androidNav" id="androidNav" aria-label="التنقل الرئيسي">
+  <button type="button" data-nav-screen="homeScreen" onclick="goHome()"><span>⌂</span><small>الرئيسية</small></button>
+  <button type="button" data-nav-screen="monsterScreen" onclick="enterMonsterLand()"><span>🐉</span><small>الوحوش</small></button>
+  <button type="button" data-nav-screen="trainingScreen" onclick="enterTrainingCamp()"><span>⚒</span><small>التدريب</small></button>
+  <button type="button" data-nav-action="deck" onclick="openDeckBuilder()"><span>🃏</span><small>الأبطال</small></button>
+</nav>
 <div class="panel" id="infoPanel"><div class="panelBox"><div class="panelHead"><h2 id="panelTitle"></h2><button class="close" id="closePanel">✕</button></div><div id="panelContent"></div></div></div>
 </div>
 <div class="overlay" id="overlay"><div class="modal"><div class="big" id="resultIcon">🏆</div><h1 id="resultTitle"></h1><p id="resultText"></p><button class="mainbtn" id="playAgain">مباراة جديدة</button></div></div>
@@ -185,7 +195,7 @@ const SUPABASE_KEY='sb_publishable_nM7yOvy6BgF-GeEJVGhU4w_VwJsDLDn';
 const supabaseClient=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 let cloudUser=null,cloudLoaded=false,cloudBusy=false,cloudLoginUserId=null;
 const PROFILE_KEY="card_legends_profile_v2";
-const defaultProfile={xp:0,level:1,wins:0,losses:0,matches:0,plays:0,kills:0,unlocked:[],questWins:0,questKills:0,cardProgress:{},rpgProgress:{},deckIds:[],deckLocked:false,mainHero:{name:"بطلي",xp:0,level:1}};
+const defaultProfile={xp:0,level:1,wins:0,losses:0,matches:0,plays:0,kills:0,unlocked:[],questWins:0,questKills:0,cardProgress:{},rpgProgress:{},heroTraining:{},xpBooks:{common:0,rare:0,epic:0},trainingEnergy:10,trainingEnergyAt:0,monsterHunts:0,monsterZoneBest:0,rpgCurveVersion:0,deckIds:[],deckLocked:false,mainHero:{name:"بطلي",xp:0,level:1}};
 function loadProfile(){try{return {...defaultProfile,...JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}")};}catch{return {...defaultProfile};}}
 let profile=loadProfile();
 function escapeGameHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
@@ -231,9 +241,9 @@ function renderAuth(){
   }
 }
 function mergeCloudProfiles(localProfile,cloudProfile){
-  const local=localProfile&&typeof localProfile==="object"?localProfile:{};
-  const cloud=cloudProfile&&typeof cloudProfile==="object"?cloudProfile:{};
-  const merged={...local,...cloud};
+  const local=migrateRpgProfile(localProfile&&typeof localProfile==="object"?localProfile:{});
+  const cloud=migrateRpgProfile(cloudProfile&&typeof cloudProfile==="object"?cloudProfile:{});
+  const merged={...local,...cloud,rpgCurveVersion:2};
   const counters=["xp","level","wins","losses","matches","plays","kills","questWins","questKills","pvpWins","pvpLosses","towerPoints","towerFloor"];
   counters.forEach(key=>{
     const a=Number(local[key]),b=Number(cloud[key]);
@@ -249,6 +259,12 @@ function mergeCloudProfiles(localProfile,cloudProfile){
   };
   merged.cardProgress=mergeProgress(local.cardProgress,cloud.cardProgress);
   merged.rpgProgress=mergeProgress(local.rpgProgress,cloud.rpgProgress);
+  merged.heroTraining=mergeTrainingProfiles(local.heroTraining,cloud.heroTraining);
+  merged.xpBooks={common:Math.max(0,Number(local.xpBooks?.common)||0,Number(cloud.xpBooks?.common)||0),rare:Math.max(0,Number(local.xpBooks?.rare)||0,Number(cloud.xpBooks?.rare)||0),epic:Math.max(0,Number(local.xpBooks?.epic)||0,Number(cloud.xpBooks?.epic)||0)};
+  merged.trainingEnergy=Math.min(10,Math.max(0,Math.min(Number.isFinite(Number(local.trainingEnergy))?Number(local.trainingEnergy):10,Number.isFinite(Number(cloud.trainingEnergy))?Number(cloud.trainingEnergy):10)));
+  merged.trainingEnergyAt=Math.max(0,Number(local.trainingEnergyAt)||0,Number(cloud.trainingEnergyAt)||0);
+  merged.monsterHunts=Math.max(0,Number(local.monsterHunts)||0,Number(cloud.monsterHunts)||0);
+  merged.monsterZoneBest=Math.max(0,Number(local.monsterZoneBest)||0,Number(cloud.monsterZoneBest)||0);
   const localHero=local.mainHero&&typeof local.mainHero==="object"?local.mainHero:{};
   const cloudHero=cloud.mainHero&&typeof cloud.mainHero==="object"?cloud.mainHero:{};
   const heroSource=(Number(localHero.xp)||0)>(Number(cloudHero.xp)||0)?localHero:cloudHero;
@@ -321,11 +337,15 @@ function xpNeed(){return 100+(profile.level-1)*50;}
 function addXP(amount){profile.xp+=amount;while(profile.xp>=xpNeed()){profile.xp-=xpNeed();profile.level++;}saveProfile();}
 function cardProgressInfo(id){if(!profile.cardProgress||typeof profile.cardProgress!=="object")profile.cardProgress={};const p=profile.cardProgress[id]||{xp:0};const xp=Math.max(0,Number(p.xp)||0),level=Math.min(5,1+Math.floor(xp/120));return {xp,level,next:level>=5?120:xp%120,needed:120};}
 function addCardXP(id,amount){const p=cardProgressInfo(id),xp=Math.min(480,p.xp+Math.max(0,amount)),level=Math.min(5,1+Math.floor(xp/120));profile.cardProgress[id]={xp,level};saveProfile();return {xp,level,leveled:level>p.level};}
-function rpgRequiredForLevel(level){return 100*Math.pow(3,Math.max(0,Number(level)||1)-1);}
-function rpgTotalXPForLevel(level){let total=0;for(let lv=1;lv<Math.max(1,Number(level)||1);lv++)total+=rpgRequiredForLevel(lv);return total;}
-function rpgLevelFromXP(xp){let level=1,remaining=Math.max(0,Number(xp)||0),needed=rpgRequiredForLevel(level);while(remaining>=needed&&level<1000){remaining-=needed;level++;needed=rpgRequiredForLevel(level);}return level;}
-function rpgProgressInfo(id){const p=id==="main-hero"?(profile.mainHero||{xp:0,level:1}):((profile.rpgProgress&&profile.rpgProgress[id])||{xp:0,level:1}),savedLevel=Math.max(1,Number(p.level)||1);let xp=Math.max(0,Number(p.xp)||0),level=rpgLevelFromXP(xp);if(savedLevel>level&&savedLevel===1+Math.floor(xp/100)){xp=rpgTotalXPForLevel(savedLevel)+(xp%100);if(id==="main-hero")profile.mainHero={...p,xp,level:savedLevel};else{if(!profile.rpgProgress||typeof profile.rpgProgress!=="object")profile.rpgProgress={};profile.rpgProgress[id]={...p,xp,level:savedLevel};}saveProfile();level=rpgLevelFromXP(xp);}const needed=rpgRequiredForLevel(level),next=Math.max(0,xp-rpgTotalXPForLevel(level));return {xp,level,needed,next,health:10+2*(level-1),attackBonus:level-1,defenseBonus:level-1,skillPower:1+(level-1)*.05};}
-function addRpgXP(id,amount){const old=rpgProgressInfo(id),xp=old.xp+Math.max(0,Number(amount)||0),level=rpgLevelFromXP(xp);if(id==="main-hero")profile.mainHero={...profile.mainHero,xp,level};else{if(!profile.rpgProgress||typeof profile.rpgProgress!=="object")profile.rpgProgress={};profile.rpgProgress[id]={...(profile.rpgProgress[id]||{}),xp,level};}const info=rpgProgressInfo(id);return {...info,leveled:level>old.level};}
+const RPG_MAX_LEVEL=50;
+function rpgRequiredForLevel(level){const lv=Math.max(1,Math.min(RPG_MAX_LEVEL,Math.floor(Number(level)||1))),step=lv-1;return Math.round(100+step*25+6*Math.pow(step,1.35));}
+function rpgTotalXPForLevel(level){let total=0;for(let lv=1;lv<Math.max(1,Math.min(RPG_MAX_LEVEL,Math.floor(Number(level)||1)));lv++)total+=rpgRequiredForLevel(lv);return total;}
+function rpgLevelFromXP(xp){let level=1,remaining=Math.max(0,Number(xp)||0);while(level<RPG_MAX_LEVEL&&remaining>=rpgRequiredForLevel(level)){remaining-=rpgRequiredForLevel(level);level++;}return level;}
+function mergeTrainingProfiles(a,b){const result={...(a&&typeof a==="object"?a:{}),...(b&&typeof b==="object"?b:{})};for(const id of new Set([...Object.keys(a&&typeof a==="object"?a:{}),...Object.keys(b&&typeof b==="object"?b:{})])){const left=a?.[id]&&typeof a[id]==="object"?a[id]:{},right=b?.[id]&&typeof b[id]==="object"?b[id]:{};result[id]={strength:Math.max(0,Math.min(10,Math.max(Number(left.strength)||0,Number(right.strength)||0))),endurance:Math.max(0,Math.min(10,Math.max(Number(left.endurance)||0,Number(right.endurance)||0))),focus:Math.max(0,Math.min(10,Math.max(Number(left.focus)||0,Number(right.focus)||0)))};}return result;}
+function migrateRpgProfile(source){const p={...(source||{})};if(Number(p.rpgCurveVersion)>=2)return p;const convert=unit=>{const old=unit&&typeof unit==="object"?unit:{},level=Math.max(1,Math.min(RPG_MAX_LEVEL,Math.floor(Number(old.level)||1))),oldXp=Math.max(0,Number(old.xp)||0);let oldBase=0;for(let lv=1;lv<level;lv++)oldBase+=100*Math.pow(3,lv-1);const oldNeed=100*Math.pow(3,level-1),ratio=Math.max(0,Math.min(.999999,(oldXp-oldBase)/oldNeed));return {...old,level,xp:rpgTotalXPForLevel(level)+Math.round(rpgRequiredForLevel(level)*ratio)};};p.mainHero=convert(p.mainHero);p.rpgProgress={...(p.rpgProgress&&typeof p.rpgProgress==="object"?p.rpgProgress:{})};for(const id of Object.keys(p.rpgProgress))p.rpgProgress[id]=convert(p.rpgProgress[id]);p.rpgCurveVersion=2;return p;}
+function rpgProgressInfo(id){const p=id==="main-hero"?(profile.mainHero||{xp:0,level:1}):((profile.rpgProgress&&profile.rpgProgress[id])||{xp:0,level:1}),maxXp=rpgTotalXPForLevel(RPG_MAX_LEVEL),xp=Math.min(maxXp,Math.max(0,Number(p.xp)||0)),level=rpgLevelFromXP(xp),next=level>=RPG_MAX_LEVEL?0:Math.max(0,xp-rpgTotalXPForLevel(level)),needed=level>=RPG_MAX_LEVEL?0:rpgRequiredForLevel(level);return {xp,level,needed,next,health:10+2*(level-1),attackBonus:level-1,defenseBonus:level-1,skillPower:1+(level-1)*.025,maxLevel:RPG_MAX_LEVEL};}
+function addRpgXP(id,amount){const old=rpgProgressInfo(id),maxXp=rpgTotalXPForLevel(RPG_MAX_LEVEL),xp=Math.min(maxXp,old.xp+Math.max(0,Number(amount)||0)),level=rpgLevelFromXP(xp);if(id==="main-hero")profile.mainHero={...profile.mainHero,xp,level};else{if(!profile.rpgProgress||typeof profile.rpgProgress!=="object")profile.rpgProgress={};profile.rpgProgress[id]={...(profile.rpgProgress[id]||{}),xp,level};}const info=rpgProgressInfo(id);return {...info,leveled:level>old.level};}
+profile=migrateRpgProfile(profile);
 function grantBattleRpgXP(win){if(!state||state.mode!=="tower"||!win||state._rpgXpGranted)return;state._rpgXpGranted=true;const reward=30;(state.player||[]).forEach(unit=>addRpgXP(unit.id,reward));saveProfile();}
 function discover(ids){const valid=new Set(cardPool.map(card=>card.id));profile.unlocked=[...new Set([...profile.unlocked,...ids.filter(id=>valid.has(id))])];saveProfile();}
 function updateHome(){
@@ -345,6 +365,8 @@ function showScreen(id){
   window.scrollTo(0,0);
   document.documentElement.scrollTop=0;
   document.body.scrollTop=0;
+  const nav=document.getElementById("androidNav");
+  if(nav){nav.hidden=id==="battleScreen";nav.querySelectorAll("[data-nav-screen]").forEach(button=>button.classList.toggle("active",button.dataset.navScreen===id));nav.querySelector("[data-nav-action=deck]")?.classList.remove("active");}
   updateHome();
 }
 function goHome(){
@@ -410,8 +432,8 @@ function renderEncyclopedia(){
 
 let state;
 function freshCard(x){return {...x,hp:x.max,shield:0,skip:0,used:false,usedThisRound:false,ultimateCharge:0,ultimateUsed:false,evolutionLevel:1};}
-function freshRpgUnit(x){const unit=freshCard(x),progress=rpgProgressInfo(x.id);unit.baseMax=Number(x.max)||10;unit.baseAtk=Number(x.atk)||0;unit.rpgLevel=progress.level;unit.max=progress.health;unit.hp=unit.max;unit.atk=unit.baseAtk+progress.attackBonus;unit.skillPower=progress.skillPower;return unit;}
-function freshMainHero(){const progress=rpgProgressInfo("main-hero"),name=String(profile.mainHero?.name||"بطلي").trim().slice(0,24)||"بطلي";return {id:"main-hero",name,icon:"👑",hp:progress.health,max:progress.health,baseMax:10,atk:5+progress.attackBonus,role:"البطل الرئيسي",desc:"قائد تشكيلتك الثابت، يكتسب الخبرة مع كل معركة مكتملة.",side:"البطل الرئيسي",shield:0,skip:0,used:false,usedThisRound:false,ultimateCharge:0,ultimateUsed:false,evolutionLevel:1,rpgLevel:progress.level,skillPower:progress.skillPower};}
+function freshRpgUnit(x){const unit=freshCard(x),progress=rpgProgressInfo(x.id),training=window.heroTrainingInfo?window.heroTrainingInfo(x.id):{healthBonus:0,attackBonus:0,skillMultiplier:1};unit.baseMax=Number(x.max)||10;unit.baseAtk=Number(x.atk)||0;unit.rpgLevel=progress.level;unit.max=progress.health+training.healthBonus;unit.hp=unit.max;unit.atk=unit.baseAtk+progress.attackBonus+training.attackBonus;unit.skillPower=progress.skillPower*training.skillMultiplier;unit.training=training;return unit;}
+function freshMainHero(){const progress=rpgProgressInfo("main-hero"),training=window.heroTrainingInfo?window.heroTrainingInfo("main-hero"):{healthBonus:0,attackBonus:0,skillMultiplier:1},name=String(profile.mainHero?.name||"بطلي").trim().slice(0,24)||"بطلي",max=progress.health+training.healthBonus;return {id:"main-hero",name,icon:"👑",hp:max,max,baseMax:10,atk:5+progress.attackBonus+training.attackBonus,role:"البطل الرئيسي",desc:"قائد تشكيلتك الثابتة. طوّره بالخبرة والتدريب.",side:"البطل الرئيسي",shield:0,skip:0,used:false,usedThisRound:false,ultimateCharge:0,ultimateUsed:false,evolutionLevel:1,rpgLevel:progress.level,skillPower:progress.skillPower*training.skillMultiplier,training};}
 function freshBotMainHero(name,level=1){const lv=Math.max(1,Number(level)||1),health=10+2*(lv-1),unit=freshMainHero();return {...unit,name:String(name||"منافس الساحة").slice(0,24),hp:health,max:health,rpgLevel:lv,atk:5+(lv-1),skillPower:1+(lv-1)*.05};}
 function freshBotRpgUnit(x,level=1){const lv=Math.max(1,Number(level)||1),unit=freshCard(x);unit.baseMax=Number(x.max)||10;unit.baseAtk=Number(x.atk)||0;unit.rpgLevel=lv;unit.max=10+2*(lv-1);unit.hp=unit.max;unit.atk=unit.baseAtk+(lv-1);unit.skillPower=1+(lv-1)*.05;return unit;}
 function shuffle(arr){
@@ -512,7 +534,7 @@ function render(){
   const cp=document.getElementById("combatPrompt");if(cp){cp.textContent=state.over?"انتهت المواجهة":state.turn!=="player"?"دور الخصم…":state.selected===null?"① اضغط على بطاقة من فريقك لاختيار المهاجم":"② اضغط على بطاقة من الخصم لتوجيه الهجوم";cp.classList.toggle("targetMode",state.selected!==null&&state.turn==="player");}
   const ultimateButton=document.getElementById("ultimateAction"),ultimateHero=state.selected===null?null:state.player[state.selected];
   if(ultimateButton){const charge=ultimateHero?Math.max(0,ultimateHero.ultimateCharge||0):0;ultimateButton.disabled=!ultimateHero||charge<100||ultimateHero.ultimateUsed||state.over||state.turn!=="player";ultimateButton.classList.toggle("ready",!ultimateButton.disabled);ultimateButton.classList.toggle("armed",!!state.ultimateMode);ultimateButton.textContent=state.ultimateMode?"✦ اختر هدف الضربة النهائية":ultimateHero?(ultimateHero.ultimateUsed?"✦ استُخدمت الضربة النهائية":`✦ ${window.getCardUltimateName?window.getCardUltimateName(ultimateHero.id):"الضربة النهائية"} · ${charge}%`):"✦ الضربة النهائية · اختر بطلاً";}
-  document.getElementById("round").textContent="المعركة "+battleNumber+" من 3 · الدور "+state.round;
+  document.getElementById("round").textContent=state.mode==="tower"?"برج السماء · الطابق "+state.towerFloor+" · الدور "+state.round:state.mode==="monsters"?"أرض الوحوش · "+(state.monsterZone?.name||"الصيد")+" · الدور "+state.round:"المعركة "+battleNumber+" من 3 · الدور "+state.round;
   updateMatchHud();
   document.getElementById("turn").textContent=state.turn==="player"?"أنت":"الخصم";
   document.getElementById("combo").textContent=state.combo;
@@ -600,6 +622,29 @@ function finishBattle(win){
     }
     return;
   }
+  if(state.mode==="monsters"){
+    battleEnding=true;state.over=true;state.monsterResult=win;
+    if(win){
+      profile.monsterHunts=(Number(profile.monsterHunts)||0)+1;
+      const zoneIndex=(window.MONSTER_ZONES||[]).findIndex(zone=>zone.id===state.monsterZone?.id);
+      profile.monsterZoneBest=Math.max(Number(profile.monsterZoneBest)||0,zoneIndex+1);
+      const reward=state.monsterReward||{};
+      Object.entries(reward).forEach(([book,count])=>{profile.xpBooks[book]=(Number(profile.xpBooks[book])||0)+Number(count||0);});
+      saveProfile();updateHome();window.renderMonsterLand?.();render();
+      const loot=Object.entries(reward).map(([book,count])=>({common:"📘 كتاب خبرة",rare:"📗 كتاب خبرة نادر",epic:"📕 مجلد خبرة أسطوري"}[book]+" ×"+count)).join("، ");
+      document.getElementById("resultIcon").textContent="📚";
+      document.getElementById("resultTitle").textContent="انتصار في أرض الوحوش!";
+      document.getElementById("resultText").textContent="هزمت "+(state.monsterZone?.boss||"حارس المنطقة")+" وحصلت على "+loot+". إجمالي انتصارات الصيد: "+profile.monsterHunts+".";
+      document.getElementById("playAgain").textContent="العودة إلى أرض الوحوش";
+    }else{
+      document.getElementById("resultIcon").textContent="🐾";
+      document.getElementById("resultTitle").textContent="نجا حارس المنطقة";
+      document.getElementById("resultText").textContent="لم تحصل على كتب هذه المرة. قوِّ فريقك بالتدريب أو الخبرة ثم حاول مجددًا.";
+      document.getElementById("playAgain").textContent="إعادة الصيد";
+    }
+    document.getElementById("overlay").classList.add("show");
+    return;
+  }
   battleEnding=true;state.over=true;
   if(win)matchPlayerWins++;else matchEnemyWins++;
   updateMatchHud();render();
@@ -629,6 +674,7 @@ document.getElementById("playAgain").onclick=()=>{
     if(window._towerRewardPending){window._towerRewardPending=false;renderTower();showScreen("towerScreen");setTimeout(window.chooseTowerReward,80);return;}
     renderTower();showScreen("towerScreen");return;
   }
+  if(state&&state.mode==="monsters"){const zoneId=state.monsterZone?.id;if(state.monsterResult){enterMonsterLand();return;}if(zoneId)window.startMonsterHunt(zoneId);return;}
   showScreen("battleScreen");
   if(matchOver){
     startMatch();
@@ -655,7 +701,8 @@ bootAuth();
 updateHome();
 showScreen("homeScreen");
 </script>
-<script src="intro-sequence.js?v=2"></script>
-<script src="modes.js?v=17"></script>
+<script src="intro-sequence.js?v=3"></script>
+<script src="modes.js?v=18"></script>
 <script src="tower-intro.js?v=1"></script><div class="duelOverlay" id="duelOverlay"><div class="duelArena"><div class="duelFx" id="duelFx"></div><div class="duelFlash" id="duelFlash"></div><div class="duelTop"><div class="duelTitle">مواجهة البطاقات</div><div class="duelRound" id="duelRound">المبارزة</div></div><div class="duelCards"><div class="duelCard playerCard" id="duelPlayer"></div><div class="duelVs">VS</div><div class="duelCard enemyCard" id="duelEnemy"></div></div><div class="duelStatus" id="duelStatus">تستعد البطاقتان للقتال...</div><div class="duelControls"><button class="duelAction" id="duelAction">⚔️ بدء الهجوم</button><button class="duelPause" id="duelPause">⏸️ إيقاف</button><button class="duelFinish" id="duelFinish">🏁 إنهاء المواجهة</button><button class="duelRetreat" id="duelRetreat">🚪 انسحاب</button></div></div></div><script src="battle-cinematic.js?v=11"></script><script src="battle-stage.js?v=11"></script><script src="battle-motion.js?v=10"></script><script src="duel.js?v=16"></script><script src="battle-audio.js?v=2"></script></body>
 </html>
+

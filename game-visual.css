@@ -208,6 +208,58 @@ button:disabled{cursor:not-allowed;filter:saturate(.55)}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+/* Android-first shell and thumb navigation */
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.app{padding-bottom:calc(88px + env(safe-area-inset-bottom));overscroll-behavior-y:contain}
+.androidNav{position:fixed;z-index:15;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 18px),620px);min-height:66px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:6px;border:1px solid #c7d4ff25;border-radius:22px;background:linear-gradient(145deg,#18213bea,#0a1020f2);box-shadow:0 14px 42px #000a,inset 0 1px #ffffff16;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.androidNav[hidden]{display:none!important}
+.androidNav button{display:flex;min-width:0;min-height:52px;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:15px;background:transparent;color:#95a3c3;touch-action:manipulation;transition:background .18s,color .18s,transform .18s}
+.androidNav button span{font-size:19px;line-height:1.1}
+.androidNav button small{font-size:9px;font-weight:800}
+.androidNav button.active{color:#ffe7a1;background:linear-gradient(145deg,#e2b95524,#b38aff14);box-shadow:inset 0 0 0 1px #ffe08d35}
+.androidNav button:active{transform:scale(.94)}
+.menuBtn,.primaryWide,.towerBtn,.pvpBtn,.trainingAction,.bookUseButton,.monsterHuntButton{min-height:48px;touch-action:manipulation}
+.homeModes .modeCard.monsters{border-color:#8cffb252;background:linear-gradient(145deg,#194839,#101c2d)!important;color:#edfff6!important}
+.homeModes .modeCard.training{border-color:#76caff55;background:linear-gradient(145deg,#173d5b,#101a30)!important;color:#e7f6ff!important}
+.homeModes .modeCard.monsters strong,.homeModes .modeCard.training strong{color:#f6f8ff}
+.homeModes .modeCard span{line-height:1.45}
+.progressionScreen{padding-bottom:8px}
+.progressionIntro{position:relative;overflow:hidden;padding:18px 16px;border:1px solid #d4c0714d;border-radius:22px;background:radial-gradient(circle at 90% 0,#b788ff29,transparent 45%),linear-gradient(145deg,#20294a,#101629);box-shadow:0 14px 34px #0006}
+.progressionIntro h2{margin:2px 0 5px;font-size:22px;color:#ffe4a0}
+.progressionIntro p{margin:0;color:#c5cee4;font-size:11px;line-height:1.65}
+.trainingEnergyCard{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:11px;margin:10px 0;padding:12px 14px;border:1px solid #78d7ff44;border-radius:17px;background:linear-gradient(110deg,#12324a,#171c36);box-shadow:0 10px 26px #0004}
+.trainingEnergyOrb{display:grid;width:42px;height:42px;place-items:center;border:1px solid #8ce4ff88;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c5f8ff,#3cb6df 28%,#143157 72%);box-shadow:0 0 20px #59d9ff55;color:#071628;font-size:20px}
+.trainingEnergyCard b{display:block;font-size:12px}.trainingEnergyCard small{display:block;margin-top:3px;color:#b4c9e1;font-size:9px}
+.trainingEnergyMeter{height:6px;margin-top:7px;overflow:hidden;border-radius:8px;background:#050d1b}.trainingEnergyMeter i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#42c9f2,#b0f7ff);box-shadow:0 0 10px #55dfff}
+.trainingRoster,.monsterZoneList{display:grid;gap:9px;margin-top:10px}
+.trainingHeroCard{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:10px;border:1px solid #ffffff18;border-radius:18px;background:linear-gradient(145deg,#202b49,#10182c);box-shadow:0 8px 20px #0004}
+.trainingHeroArt{position:relative;overflow:hidden;width:58px;height:76px;border-radius:12px;border:1px solid #f4db9a65;background:linear-gradient(145deg,#48638b,#171c31)}
+.trainingHeroArt img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.trainingHeroName{display:flex;align-items:center;justify-content:space-between;gap:5px}.trainingHeroName b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.trainingHeroName span{flex:none;color:#ffe39a;font-size:9px;font-weight:900}
+.trainingHeroMeta{margin-top:3px;color:#b7c4dc;font-size:9px;line-height:1.5}
+.trainingTrackRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:8px}
+.trainingAction{display:flex;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px;border:1px solid #8fbfff36;border-radius:11px;background:linear-gradient(145deg,#293858,#16223a);color:#edf7ff;font-size:9px;font-weight:900}
+.trainingAction span{font-size:8px;color:#b4c7e2;font-weight:700}
+.trainingAction:disabled{opacity:.42;filter:saturate(.5)}
+.bookShelf{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.bookItem{padding:10px 5px;text-align:center;border:1px solid #ffffff19;border-radius:13px;background:linear-gradient(145deg,#293550,#131b30)}
+.bookItem b{display:block;font-size:10px}.bookItem span{display:block;margin-top:4px;color:#c2cbe0;font-size:9px}
+.bookItem.common{border-color:#7acbff55}.bookItem.rare{border-color:#bb94ff66}.bookItem.epic{border-color:#ffc97177}
+.bookUseButton{width:100%;min-height:42px;margin-top:7px;padding:8px;border-radius:12px;background:linear-gradient(135deg,#f4d880,#bc8335);color:#211629;font-size:10px;font-weight:1000}
+.bookUseButton:disabled{opacity:.42;filter:saturate(.5)}
+.monsterZone{position:relative;overflow:hidden;padding:13px;border:1px solid #ffffff20;border-radius:19px;background:linear-gradient(145deg,#202c48,#11182c);box-shadow:0 9px 24px #0004}
+.monsterZone:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--zone-accent,#77d7af);box-shadow:0 0 18px var(--zone-accent,#77d7af)}
+.monsterZone.locked{opacity:.58;filter:saturate(.65)}
+.monsterZoneHead{display:flex;align-items:center;gap:9px}.monsterZoneIcon{display:grid;width:43px;height:43px;flex:none;place-items:center;border:1px solid #ffffff20;border-radius:14px;background:radial-gradient(circle,#ffffff20,transparent 75%);font-size:24px}
+.monsterZoneHead h3{margin:0;font-size:14px}.monsterZoneHead small{display:block;margin-top:3px;color:#b6c4dc;font-size:9px}
+.monsterZone p{margin:8px 0;color:#c0cbe0;font-size:10px;line-height:1.5}
+.monsterRewardLine{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;color:#ffe5a2;font-size:9px}
+.monsterHuntButton{width:100%;margin-top:9px;padding:11px;border:1px solid #ffffff22;border-radius:13px;background:linear-gradient(135deg,#69d8aa,#278b75);color:#061b1a;font-weight:1000}
+.monsterHuntButton:disabled{background:#3b465a;color:#b5bfd0}
+.progressionQuickLink{width:100%;margin-top:8px;padding:11px;border:1px solid #c5a5ff35;border-radius:13px;background:#ffffff08;color:#eadfff;font-size:10px;font-weight:900}
+@media(max-width:430px){body{padding-left:8px;padding-right:8px}.app{padding-left:7px;padding-right:7px}.home{padding:16px!important}.homeModes{grid-template-columns:repeat(2,minmax(0,1fr))}.homeModes .homePlay{grid-column:1/-1}.androidNav{min-height:64px}.trainingHeroCard{grid-template-columns:52px minmax(0,1fr);gap:8px}.trainingHeroArt{width:52px;height:70px}.trainingTrackRow{gap:4px}.trainingAction{font-size:8px}}
+@media(min-width:900px){.androidNav{width:min(calc(100% - 32px),760px)}.trainingRoster{grid-template-columns:repeat(2,minmax(0,1fr))}.monsterZoneList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* Real illustrated card faces in the battlefield and player hand */
 .card-unit .unitArt{position:relative;isolation:isolate}
 .card-unit .unitPortrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%;z-index:1;filter:saturate(1.08) contrast(1.05);transition:transform .35s,filter .3s}
@@ -262,3 +314,4 @@ button:disabled{cursor:not-allowed;filter:saturate(.55)}
 /* Clear energy feedback for tactical card selection. */
 .energyHint{display:block;margin:4px 2px 0;color:#b9c7da;font-size:10px;line-height:1.45;text-align:center;opacity:.86}
 #battleScreen .ally-unit:disabled:not(.dead):not(.exhausted),#battleScreen .handCard:disabled:not(.fallen):not(.spent){opacity:.46;filter:saturate(.38) brightness(.78);cursor:not-allowed}
+

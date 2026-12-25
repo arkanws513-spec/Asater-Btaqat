@@ -327,6 +327,58 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 @media(max-width:520px){.introFrame{object-position:center center}.introFinal{bottom:max(7vh,52px);padding-left:14px;padding-right:14px}.introFinal h1{font-size:clamp(34px,9vw,48px)}#introEnter{width:82%;max-width:290px}}
 @media(prefers-reduced-motion:reduce){.introFrame,.introFinal{transition:none!important}.introFrame.active{transform:none}.introStarfield,.introPortal,.introBeam,.introFinalSigil{animation:none!important}}
 
+/* Mobile opening polish and a clear cinematic progress cue */
+.introProgress{position:absolute;z-index:6;left:50%;bottom:calc(17px + env(safe-area-inset-bottom));display:flex;width:min(72vw,360px);height:4px;gap:5px;transform:translateX(-50%);transition:opacity .35s ease}
+.introProgress i{flex:1;min-width:0;border-radius:999px;background:#f1ead533;box-shadow:0 1px 4px #0009;transition:background .25s ease,box-shadow .25s ease,transform .25s ease}
+.introProgress i.complete{background:#e9d9ae99}
+.introProgress i.active{background:#ffe6a2;box-shadow:0 0 12px #ffdb7caa;transform:scaleY(1.65)}
+#cinematicIntro.final .introProgress{opacity:0;pointer-events:none}
+#introEnter{min-height:56px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.introSkip{min-height:42px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:520px){.introProgress{width:calc(100% - 42px);gap:4px;bottom:calc(14px + env(safe-area-inset-bottom))}.introFinal{bottom:max(9vh,64px)}.introFinal p{font-size:12px;margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.introProgress,.introProgress i{transition:none!important}}
+
+/* Refined game launcher for touch screens and compact Android viewports */
+.home.screen.show{gap:clamp(12px,2.5vw,17px);padding:clamp(13px,3.2vw,20px)!important;background-image:linear-gradient(180deg,#081226dc 0%,#080e1ee8 58%,#070b17f5 100%),url("assets/world/home.webp")!important}
+.homeMasthead{padding:4px 3px 12px}
+.mastSigil{position:relative;isolation:isolate;box-shadow:0 0 25px #eac76b26,inset 0 1px #fff5}
+.mastSigil:after{content:"";position:absolute;inset:-5px;border:1px solid #e6c8792e;border-radius:16px;transform:rotate(12deg);z-index:-1}
+.mastSeason{padding:8px 11px;box-shadow:inset 0 1px #fff2,0 5px 14px #0003}
+.homeHero{min-height:clamp(240px,42vh,330px);justify-content:flex-end;background-position:center 42%!important;box-shadow:0 20px 45px #0009,inset 0 1px #fff4!important}
+.homeHero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 76% 38%,#f6d59022,transparent 36%),linear-gradient(90deg,#050a1590,transparent 84%)}
+.heroCopy{max-width:94%;padding:0 2px}
+.heroKicker{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid #ffe09b55;border-radius:999px;background:#080e1b9e;backdrop-filter:blur(8px);font-size:8px;letter-spacing:1.8px}
+.heroKicker:before{content:"";width:5px;height:5px;border-radius:50%;background:#f5d996;box-shadow:0 0 9px #ffe7a0}
+.heroCopy h2{font-size:clamp(27px,7vw,36px);margin:9px 0 6px;letter-spacing:-.4px}
+.heroCopy p{max-width:340px;font-size:clamp(11px,2.7vw,13px);line-height:1.7}
+.homeProfile .profileBox{min-height:67px;box-shadow:inset 0 1px #ffffff12,0 7px 16px #0003}
+.homeProfile .levelBox{position:relative;overflow:hidden}
+.homeProfile .levelBox:after{content:"✦";position:absolute;top:7px;left:9px;color:#ffd77738;font-size:20px}
+.homeSectionHead{margin-top:1px}
+.homeSectionHead h2{font-size:19px}
+.homeModes .homePlay{min-height:78px;position:relative;overflow:hidden}
+.homeModes .homePlay:after{content:"";position:absolute;top:-45%;bottom:-45%;left:22%;width:25%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#fff5,transparent);pointer-events:none}
+.homeModes .modeGlyph{flex:none;box-shadow:inset 0 1px #fff5,0 4px 12px #50320b24}
+.homeModes .menuBtn{min-height:106px;align-items:flex-start;text-align:right}
+.homeModes .menuBtn strong{font-size:14px}
+.homeModes .menuBtn .menuGlyph{width:34px;height:34px}
+.homeModes .modeCard.sky{border-color:#d9c17c66!important;background:radial-gradient(circle at 85% 10%,#f3d57e20,transparent 38%),linear-gradient(145deg,#263858ed,#0b1428f7)!important}
+.homeModes .modeCard.monsters{background:radial-gradient(circle at 85% 10%,#6ce1a326,transparent 42%),linear-gradient(145deg,#174233ed,#0b1428f7)!important}
+.homeModes .modeCard.training{background:radial-gradient(circle at 85% 10%,#6ecbff28,transparent 42%),linear-gradient(145deg,#183e59ed,#0b1428f7)!important}
+.homeModes .modeCard.pvp{background:radial-gradient(circle at 85% 10%,#6ecbff24,transparent 42%),linear-gradient(145deg,#1c3650ed,#0b1428f7)!important}
+.homeModes .menuBtn>span:last-child{font-size:9px}
+.homeTools{gap:8px}
+.toolTile{min-height:90px;justify-content:center;border-color:#d9c17c50;box-shadow:inset 0 1px #fff2,0 8px 18px #0004}
+.toolTile>span{width:34px;height:34px}
+.homeAccount{border-color:#9bb9e04d!important}
+.homeFooter{padding-bottom:2px}
+@media(hover:hover){.homeModes .homePlay:hover{filter:brightness(1.08);transform:translateY(-2px)}.homeModes .homePlay:hover:after{animation:homeSweep .75s ease}.homeModes .menuBtn:hover{transform:translateY(-3px)}.toolTile:hover{transform:translateY(-2px);border-color:#e9cd8177}}
+@keyframes homeSweep{from{left:-30%}to{left:120%}}
+@media(max-width:520px){.homeHero{min-height:clamp(218px,34vh,275px);background-position:53% center!important}.homeProfile{grid-template-columns:.72fr 1.28fr}.homeModes{gap:8px!important}.homeModes .menuBtn{min-height:99px;padding:11px!important}.homeModes .menuBtn>span:last-child{font-size:8px}.toolTile{min-height:82px}}
+@media(max-width:360px){.home.screen.show{padding:11px!important;gap:11px}.homeMasthead{align-items:flex-start}.mastBrand{gap:7px}.mastSigil{width:34px;height:34px}.mastBrand h1{font-size:15px}.mastSeason{font-size:7px}.homeTools{grid-template-columns:repeat(2,minmax(0,1fr))}.toolTile{min-height:72px;display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;text-align:right;justify-items:start}.toolTile>span{grid-row:1/3;width:28px;height:28px}.toolTile b,.toolTile small{text-align:right}}
+@media(min-width:700px){.home.screen.show{padding:24px!important}.homeHero{min-height:300px}.homeModes .menuBtn{min-height:116px}.homeTools{gap:10px}}
+@media(prefers-reduced-motion:reduce){.homeModes .homePlay:after{display:none}}
+
 /* Keep the older opening vignette from obscuring the new full-screen frames */
 #cinematicIntro:after{display:none!important}
 .introShade{background:linear-gradient(180deg,#03061020 0%,#03061000 30%,#03061018 58%,#030610a0 84%,#02040de8 100%),radial-gradient(ellipse at center,transparent 42%,#02040d44 100%)}
@@ -334,3 +386,4 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .introBeam{animation:introBeamSoft 5.8s ease-in-out both}
 @keyframes introPortalSoft{0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(-50deg)}35%{opacity:.34}100%{opacity:.27;transform:translate(-50%,-50%) scale(1.15) rotate(25deg)}}
 @keyframes introBeamSoft{0%,15%{opacity:0;transform:translateX(-50%) rotate(18deg) scaleY(.3)}48%{opacity:.28}100%{opacity:0;transform:translateX(80%) rotate(18deg) scaleY(1.1)}}
+
