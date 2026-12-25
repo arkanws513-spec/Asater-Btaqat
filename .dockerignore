@@ -1,13 +1,10 @@
-# Keep the container context to browser runtime files and optimized game artwork.
-**
-!index.html
-!realtime.html
-!favicon.svg
-!manifest.webmanifest
-!*.css
-!*.js
-!nginx.conf
-!assets/
-!assets/**
+# Copy only runtime files from the build context; omit VCS, local tools and test files.
+.git
+.github
+tests
+tools
+supabase
+*.md
+*.py
 assets/battle/*.png
 assets/cards/prompts.json
